@@ -2,11 +2,15 @@
 name = "universal-compliance-shell"
 version = "0.1.0"
 edition = "2021"
-default-run = "universal-compliance-shell"
+default-run = "ChemShield"
 
 [lib]
 name = "universal_compliance_shell_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "ChemShield"
+path = "src/main.rs"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
