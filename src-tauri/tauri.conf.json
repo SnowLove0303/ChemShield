@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "identifier": "com.universal.compliance.shell",
   "build": {
-    "frontendDist": "../frontend"
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
   },
   "app": {
     "windows": [
@@ -12,6 +15,8 @@
         "title": "",
         "width": 1024,
         "height": 720,
+        "minWidth": 720,
+        "minHeight": 480,
         "resizable": true,
         "visible": true
       }
