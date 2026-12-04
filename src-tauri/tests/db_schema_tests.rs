@@ -2,8 +2,9 @@ use universal_compliance_shell_lib::infra::db::{
     init_schema, open_in_memory,
     repo::{
         insert_evaluation_result, list_evaluation_results, list_projects,
-        list_rules_by_regulation, list_substance_groups, query_regulations, rename_project,
-        upsert_project, upsert_regulation, upsert_regulation_rule, upsert_substance_group,
+        list_regulation_facets, list_rules_by_regulation, list_substance_groups,
+        query_regulation_summaries, query_regulations, rename_project, upsert_project,
+        upsert_regulation, upsert_regulation_rule, upsert_substance_group,
         EvaluationResultRecord, ProjectRecord, RegulationRecord, RegulationRuleRecord,
         SubstanceGroupRecord,
     },
@@ -352,4 +353,81 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
     // 4) AfPS PAK stores both BLACKLIST and GROUP_SUM on the same CAS across scopes.
     let afps_rules = list_rules_by_regulation(&conn, "r-afps").expect("list afps rules");
     assert_eq!(afps_rules.len(), 2);
+}
+
+#[test]
+fn query_regulation_summaries_aggregates_counts_facets_and_escaped_keywords() {
+    let conn = open_in_memory().expect("open in-memory sqlite");
+    init_schema(&conn).expect("init schema");
+
+    let regs = vec![
+        RegulationRecord {
+            id: "reg-1".into(),
+            code: "REG_ALPHA".into(),
+            name_zh: "玩具通用限值标准 100% 管控".into(),
+            name_en: Some("Toy Standard Alpha".into()),
+            country_region: "US_CA".into(),
+            industry: "玩具, 通用".into(),
+            version: "2026.1".into(),
+        },
+        RegulationRecord {
+            id: "reg-2".into(),
+            code: "REG_BETA".into(),
+            name_zh: "消费品化学规范_Beta".into(),
+            name_en: Some("Consumer Beta".into()),
+            country_region: "JP, KR".into(),
+            industry: "鞋服纺织,通用".into(),
+            version: "Rev_2".into(),
+        },
+    ];
+    for reg in &regs {
+        upsert_regulation(&conn, reg).expect("upsert regulation");
+    }
+
+    // Only reg-1 receives 2 rules; reg-2 deliberately has 0 rules.
+    for idx in 1..=2 {
+        upsert_regulation_rule(
+            &conn,
+            &RegulationRuleRecord {
+                id: format!("rl-{idx}"),
+                regulation_id: "reg-1".into(),
+                group_id: None,
+                cas_no: format!("METRIC-TEST-{idx}"),
+                substance_name: Some(format!("Indicator {idx}")),
+                rule_mode: "BLACKLIST".into(),
+                limit_value: Some(100.0),
+                limit_unit: "ppm".into(),
+                scope: None,
+            },
+        )
+        .expect("insert rule");
+    }
+
+    let facets = list_regulation_facets(&conn).expect("facets");
+    assert_eq!(facets.countries, vec!["US_CA", "JP", "KR"]);
+    assert_eq!(facets.industries, vec!["玩具", "通用", "鞋服纺织"]);
+
+    let all = query_regulation_summaries(&conn, &[], &[], None).expect("all summaries");
+    assert_eq!(all.len(), 2);
+    assert_eq!(all[0].code, "REG_ALPHA");
+    assert_eq!(all[0].rule_count, 2);
+    assert_eq!(all[1].code, "REG_BETA");
+    assert_eq!(all[1].rule_count, 0);
+
+    // Escaped '%' and '_' must match literally, not as SQL wildcards.
+    let pct_hits =
+        query_regulation_summaries(&conn, &[], &[], Some("100%")).expect("percent keyword");
+    assert_eq!(pct_hits.len(), 1);
+    assert_eq!(pct_hits[0].code, "REG_ALPHA");
+
+    let underscore_hits =
+        query_regulation_summaries(&conn, &[], &[], Some("_Beta")).expect("underscore keyword");
+    assert_eq!(underscore_hits.len(), 1);
+    assert_eq!(underscore_hits[0].code, "REG_BETA");
+
+    // Combined country + industry + case-insensitive English keyword filter.
+    let combined = query_regulation_summaries(&conn, &["JP"], &["通用"], Some("consumer"))
+        .expect("combined filter");
+    assert_eq!(combined.len(), 1);
+    assert_eq!(combined[0].code, "REG_BETA");
 }

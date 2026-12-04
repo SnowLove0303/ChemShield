@@ -32,6 +32,26 @@ pub struct RegulationRecord {
     pub version: String,
 }
 
+/// Summary projection of a regulation paired with its total rule count (`L1` read model).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RegulationSummaryRecord {
+    pub id: String,
+    pub code: String,
+    pub name_zh: String,
+    pub name_en: Option<String>,
+    pub country_region: String,
+    pub industry: String,
+    pub version: String,
+    pub rule_count: usize,
+}
+
+/// Dynamically aggregated country and industry filter facets from stored regulations.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RegulationFacets {
+    pub countries: Vec<String>,
+    pub industries: Vec<String>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SubstanceGroupRecord {
     pub id: String,
@@ -216,30 +236,13 @@ pub fn query_regulations(
     countries: &[&str],
     industries: &[&str],
 ) -> DbResult<Vec<RegulationRecord>> {
-    let mut clauses = Vec::new();
-    let mut values: Vec<Value> = Vec::new();
-
-    if !countries.is_empty() {
-        clauses.push(build_token_match_clause("country_region", countries, &mut values));
-    }
-    if !industries.is_empty() {
-        clauses.push(build_token_match_clause("industry", industries, &mut values));
-    }
-
-    let sql = if clauses.is_empty() {
+    let (where_sql, values) =
+        build_regulation_where_clause("regulations", countries, industries, None);
+    let sql = format!(
         "SELECT id, code, name_zh, name_en, country_region, industry, version
-         FROM regulations
+         FROM regulations{where_sql}
          ORDER BY code ASC"
-            .to_owned()
-    } else {
-        format!(
-            "SELECT id, code, name_zh, name_en, country_region, industry, version
-             FROM regulations
-             WHERE {}
-             ORDER BY code ASC",
-            clauses.join(" AND ")
-        )
-    };
+    );
 
     let mut stmt = conn.prepare(&sql)?;
     collect_rows(&mut stmt, rusqlite::params_from_iter(values), |row| {
@@ -252,6 +255,61 @@ pub fn query_regulations(
             industry: row.get(5)?,
             version: row.get(6)?,
         })
+    })
+}
+
+/// Queries regulations with exact country/industry token filters, escaped keyword search, and rule counts.
+pub fn query_regulation_summaries(
+    conn: &Connection,
+    countries: &[&str],
+    industries: &[&str],
+    keyword: Option<&str>,
+) -> DbResult<Vec<RegulationSummaryRecord>> {
+    let (where_sql, values) =
+        build_regulation_where_clause("r", countries, industries, keyword);
+    let sql = format!(
+        "SELECT r.id, r.code, r.name_zh, r.name_en, r.country_region, r.industry, r.version,
+                COUNT(rr.id) AS rule_count
+         FROM regulations r
+         LEFT JOIN regulation_rules rr ON rr.regulation_id = r.id{where_sql}
+         GROUP BY r.id
+         ORDER BY r.code ASC"
+    );
+
+    let mut stmt = conn.prepare(&sql)?;
+    collect_rows(&mut stmt, rusqlite::params_from_iter(values), |row| {
+        let raw_count: i64 = row.get(7)?;
+        Ok(RegulationSummaryRecord {
+            id: row.get(0)?,
+            code: row.get(1)?,
+            name_zh: row.get(2)?,
+            name_en: row.get(3)?,
+            country_region: row.get(4)?,
+            industry: row.get(5)?,
+            version: row.get(6)?,
+            rule_count: usize::try_from(raw_count).unwrap_or(0),
+        })
+    })
+}
+
+/// Extracts distinct country/region and industry tokens dynamically from persisted regulations.
+pub fn list_regulation_facets(conn: &Connection) -> DbResult<RegulationFacets> {
+    let mut stmt = conn.prepare(
+        "SELECT country_region, industry FROM regulations ORDER BY code ASC",
+    )?;
+    let rows = collect_rows(&mut stmt, [], |row| {
+        Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+    })?;
+
+    let mut countries = Vec::new();
+    let mut industries = Vec::new();
+    for (country_raw, industry_raw) in rows {
+        push_unique_csv_tokens(&country_raw, &mut countries);
+        push_unique_csv_tokens(&industry_raw, &mut industries);
+    }
+    Ok(RegulationFacets {
+        countries,
+        industries,
     })
 }
 
@@ -405,6 +463,83 @@ pub fn list_rules_by_regulation(
             scope: row.get(8)?,
         })
     })
+}
+
+fn build_regulation_where_clause(
+    qualifier: &str,
+    countries: &[&str],
+    industries: &[&str],
+    keyword: Option<&str>,
+) -> (String, Vec<Value>) {
+    let mut clauses = Vec::new();
+    let mut values = Vec::new();
+
+    let clean_countries: Vec<&str> = countries
+        .iter()
+        .map(|s| s.trim())
+        .filter(|s| !s.is_empty())
+        .collect();
+    if !clean_countries.is_empty() {
+        clauses.push(build_token_match_clause(
+            &format!("{qualifier}.country_region"),
+            &clean_countries,
+            &mut values,
+        ));
+    }
+
+    let clean_industries: Vec<&str> = industries
+        .iter()
+        .map(|s| s.trim())
+        .filter(|s| !s.is_empty())
+        .collect();
+    if !clean_industries.is_empty() {
+        clauses.push(build_token_match_clause(
+            &format!("{qualifier}.industry"),
+            &clean_industries,
+            &mut values,
+        ));
+    }
+
+    if let Some(kw) = keyword.map(str::trim).filter(|s| !s.is_empty()) {
+        let pattern = escape_like_pattern(kw);
+        clauses.push(format!(
+            "({qualifier}.code LIKE ? ESCAPE '\\' COLLATE NOCASE \
+              OR {qualifier}.name_zh LIKE ? ESCAPE '\\' COLLATE NOCASE \
+              OR COALESCE({qualifier}.name_en, '') LIKE ? ESCAPE '\\' COLLATE NOCASE \
+              OR {qualifier}.version LIKE ? ESCAPE '\\' COLLATE NOCASE)"
+        ));
+        for _ in 0..4 {
+            values.push(Value::Text(pattern.clone()));
+        }
+    }
+
+    if clauses.is_empty() {
+        (String::new(), values)
+    } else {
+        (format!(" WHERE {}", clauses.join(" AND ")), values)
+    }
+}
+
+fn escape_like_pattern(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len() + 4);
+    for ch in raw.chars() {
+        match ch {
+            '\\' | '%' | '_' => {
+                out.push('\\');
+                out.push(ch);
+            }
+            _ => out.push(ch),
+        }
+    }
+    format!("%{out}%")
+}
+
+fn push_unique_csv_tokens(raw: &str, target: &mut Vec<String>) {
+    for token in raw.split(',').map(str::trim).filter(|s| !s.is_empty()) {
+        if !target.iter().any(|existing| existing == token) {
+            target.push(token.to_owned());
+        }
+    }
 }
 
 fn build_token_match_clause(column: &str, items: &[&str], values: &mut Vec<Value>) -> String {

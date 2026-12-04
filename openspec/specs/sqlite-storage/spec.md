@@ -29,3 +29,10 @@ The storage layer MUST support importing regulation records with single or comma
 #### Scenario: 多机制真实法规样本试装验证
 - **WHEN** 通过仓储接口写入分别覆盖单项限值（`ppm`）、条件限制（`CONDITIONAL`）、分级多项加和（`AfPS` 类）与体积浓度单位（`g/L`）的样本规则
 - **THEN** 全部样本规则无需改动核心源码即可正常入库、按法规检索与回读，`CHECK` 约束拒绝非法 `rule_mode`。
+
+### Requirement: 法规列表摘要与动态分类聚合查询
+The storage layer MUST provide `query_regulation_summaries` returning persisted regulation attributes paired with exact `COUNT(regulation_rules.id)` rule counts, supporting optional exact country/industry token matching and escaped keyword search across `code`, `name_zh`, `name_en`, and `version`, and MUST provide `list_regulation_facets` extracting deduplicated country and industry tokens dynamically from `regulations`.
+
+#### Scenario: 聚合规则条目数与关键词转义过滤
+- **WHEN** 对包含多国、多行业与不同规则数量的 SQLite 实例调用 `query_regulation_summaries` 与 `list_regulation_facets`
+- **THEN** 返回每部法规精确的 `rule_count`（含 `0` 条规则法规），国家/行业维度列表无硬编码且按精确令牌去重输出，关键词检索支持模糊匹配且对 `%`/`_` 通配符安全转义。

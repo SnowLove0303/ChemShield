@@ -13,11 +13,11 @@ The desktop shell MUST render a collapsible left vertical primary navigation rai
 - **THEN** 展开态下侧栏顶部在收起开关左侧的可用区域内均衡居中显示矢量 `ChemShield` 精密切角文字标（左右留白协调、不与收起开关碰撞），收起态自动隐藏避免挤压，目标导航项唯一高亮激活，且窗口缩放与左侧栏收起时二级导航栏始终保持完整可见与不溢出。
 
 ### Requirement: 少字原则与零废话空白画布边界
-The navigation shell MUST keep navigation labels concise, MUST satisfy UI anti-slop density budgets, and MUST keep the unimplemented main content stage below the secondary navigation bar completely free of explanatory prose, placeholder cards, or decorative text.
+The navigation shell MUST keep navigation labels concise, MUST satisfy UI anti-slop density budgets, and MUST keep unimplemented secondary tabs (`CAS输入与核查报告`, `项目记录`) completely free of explanatory prose, placeholder cards, or decorative text while keeping implemented views (`法规库`) strictly compliant with low-text-density rules.
 
 #### Scenario: 静态界面纯空白画布与防 Slop 校验
 - **WHEN** 对前端源码执行 UI Slop 审计并切换任意一/二级导航项
-- **THEN** 二级导航栏之外的主工作区 `<main>` 不包含任何静态说明文本、引导段落、嵌套卡片或多余装饰标签。
+- **THEN** 未实现页签 `CAS输入与核查报告` 与 `项目记录` 的主工作区 `<main>` 保持纯空白，已实现的 `法规库` 页签不含说明废话与装饰性卡片。
 
 ### Requirement: 五态完备性与全键盘可达性
 Every interactive control in the navigation rail MUST implement distinct Default, Hover, Focus-Visible, Active, and Disabled visual states and support keyboard navigation (`Tab` / `Enter` / `Space`).

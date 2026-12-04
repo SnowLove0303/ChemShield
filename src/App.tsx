@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { BrandWordmark } from "./components/BrandWordmark";
+import { RegulationLibraryView } from "./components/RegulationLibraryView";
 import { SidebarNav } from "./components/SidebarNav";
 import { SubNavBar } from "./components/SubNavBar";
 import { APP_BRAND_NAME, PRIMARY_NAV_ITEMS } from "./config/navigation";
@@ -46,7 +47,11 @@ export function App() {
           className="workspace-stage"
           data-route={activeSubId ? `${activePrimaryId}:${activeSubId}` : activePrimaryId}
           aria-label={activeSub?.label ?? activePrimary?.label ?? ""}
-        />
+        >
+          {activePrimaryId === "compliance" && activeSubId === "regulations" && (
+            <RegulationLibraryView />
+          )}
+        </main>
       </div>
     </div>
   );
