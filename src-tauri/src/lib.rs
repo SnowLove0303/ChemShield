@@ -1,3 +1,5 @@
+pub mod core;
+pub mod domain;
 pub mod infra;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]

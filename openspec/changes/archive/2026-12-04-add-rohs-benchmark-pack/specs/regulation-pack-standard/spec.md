@@ -1,0 +1,24 @@
+# regulation-pack-standard Specification
+
+## Purpose
+定义可插拔外部法律法规数据包（JSON）的通用标准契约、CAS 入口校验位门禁、幂等事务导入行为以及作为标杆的欧盟 RoHS / 中国 RoHS 10 项及其子物质数据范围。
+
+## ADDED Requirements
+
+### Requirement: 通用可插拔法规数据包标准与 CAS 校验门禁
+The importer MUST load external regulation JSON packs conforming to `schemas/regulation-pack.schema.json`, MUST validate every CAS entry using standard check-digit arithmetic in L2 `core::cas` (allowing explicit non-CAS metric keys only when prefixed with `METRIC:`), and MUST atomically upsert the regulation, shared substance groups, and rules into SQLite without modifying engine source code for new regulations.
+
+#### Scenario: 异构外部法规包零源码改动幂等导入
+- **WHEN** 使用通用导入器先后导入不同国家、行业和规则模式的外部 JSON 数据包（包括共享同一 `substance_groups.code` 的多部法规）
+- **THEN** 共享组别按 `code` 幂等复用不冲突，重复导入同一数据包保持结果完全幂等，无需改动 Rust 核心源码。
+
+#### Scenario: 非法 CAS 校验位或缺失组别引用被拦截
+- **WHEN** 外部法规包中存在校验位错误的 `cas_no` 或引用了未定义的 `group_code`
+- **THEN** 导入器在入库前报错拒绝整包写入（事务回滚），数据库不残留半截脏数据。
+
+### Requirement: EU RoHS 与 中国 RoHS 10 项及子物质标杆数据包
+The project MUST provide `schemas/regulations/eu_rohs.json` and `schemas/regulations/cn_rohs.json` covering all 10 restricted RoHS items (Cd at 100 ppm; Pb, Hg, Cr(VI), PBB, PBDE, DEHP, BBP, DBP, DIBP at 1000 ppm) and their verified sub-substance CAS entries, with clear version, homogeneous material, and exemption notes.
+
+#### Scenario: 欧盟与中国 RoHS 标杆包完整入库与跨组穿透
+- **WHEN** 将 `eu_rohs.json` 与 `cn_rohs.json` 导入 SQLite 并按国家（`EU` / `CN`）与行业检索
+- **THEN** 两部法规均完整入库且各自关联 10 个核心受控组别及全部子物质规则；同时命中铅和六价铬的化合物（如 `7758-97-6`）同时关联 `ELM_PB` 与 `ELM_CR6` 且不产生主键冲突。

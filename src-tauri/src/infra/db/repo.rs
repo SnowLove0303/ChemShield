@@ -182,6 +182,35 @@ pub fn upsert_regulation(conn: &Connection, regulation: &RegulationRecord) -> Db
     Ok(())
 }
 
+/// Upserts a regulation keyed by `code` and returns the persisted `id`.
+pub fn upsert_regulation_by_code(
+    conn: &Connection,
+    regulation: &RegulationRecord,
+) -> DbResult<String> {
+    let persisted_id: String = conn.query_row(
+        "INSERT INTO regulations (id, code, name_zh, name_en, country_region, industry, version)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+         ON CONFLICT(code) DO UPDATE SET
+           name_zh = excluded.name_zh,
+           name_en = excluded.name_en,
+           country_region = excluded.country_region,
+           industry = excluded.industry,
+           version = excluded.version
+         RETURNING id",
+        params![
+            regulation.id,
+            regulation.code,
+            regulation.name_zh,
+            regulation.name_en,
+            regulation.country_region,
+            regulation.industry,
+            regulation.version,
+        ],
+        |row| row.get(0),
+    )?;
+    Ok(persisted_id)
+}
+
 pub fn query_regulations(
     conn: &Connection,
     countries: &[&str],
@@ -246,6 +275,53 @@ pub fn upsert_substance_group(conn: &Connection, group: &SubstanceGroupRecord) -
     Ok(())
 }
 
+/// Upserts a substance group keyed by `code` and returns the persisted `id`.
+pub fn upsert_substance_group_by_code(
+    conn: &Connection,
+    group: &SubstanceGroupRecord,
+) -> DbResult<String> {
+    let persisted_id: String = conn.query_row(
+        "INSERT INTO substance_groups (id, code, name_zh, name_en, kind)
+         VALUES (?1, ?2, ?3, ?4, ?5)
+         ON CONFLICT(code) DO UPDATE SET
+           name_zh = excluded.name_zh,
+           name_en = excluded.name_en,
+           kind = excluded.kind
+         RETURNING id",
+        params![
+            group.id,
+            group.code,
+            group.name_zh,
+            group.name_en,
+            group.kind,
+        ],
+        |row| row.get(0),
+    )?;
+    Ok(persisted_id)
+}
+
+pub fn get_substance_group_by_code(
+    conn: &Connection,
+    code: &str,
+) -> DbResult<Option<SubstanceGroupRecord>> {
+    let mut stmt = conn.prepare(
+        "SELECT id, code, name_zh, name_en, kind FROM substance_groups WHERE code = ?1",
+    )?;
+    let mut rows = stmt.query_map(params![code], |row| {
+        Ok(SubstanceGroupRecord {
+            id: row.get(0)?,
+            code: row.get(1)?,
+            name_zh: row.get(2)?,
+            name_en: row.get(3)?,
+            kind: row.get(4)?,
+        })
+    })?;
+    match rows.next() {
+        Some(item) => Ok(Some(item?)),
+        None => Ok(None),
+    }
+}
+
 pub fn list_substance_groups(conn: &Connection) -> DbResult<Vec<SubstanceGroupRecord>> {
     let mut stmt = conn.prepare(
         "SELECT id, code, name_zh, name_en, kind FROM substance_groups ORDER BY code ASC",
@@ -288,6 +364,22 @@ pub fn upsert_regulation_rule(conn: &Connection, rule: &RegulationRuleRecord) ->
         ],
     )?;
     Ok(())
+}
+
+/// Replaces all rules for `regulation_id` within an active transaction or connection.
+pub fn replace_rules_for_regulation(
+    conn: &Connection,
+    regulation_id: &str,
+    rules: &[RegulationRuleRecord],
+) -> DbResult<usize> {
+    conn.execute(
+        "DELETE FROM regulation_rules WHERE regulation_id = ?1",
+        params![regulation_id],
+    )?;
+    for rule in rules {
+        upsert_regulation_rule(conn, rule)?;
+    }
+    Ok(rules.len())
 }
 
 pub fn list_rules_by_regulation(
