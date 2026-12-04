@@ -1,7 +1,14 @@
 import type { LucideIcon } from "lucide-react";
-import { FlaskConical, FolderKanban, Scale, Settings } from "lucide-react";
+import { FileCheck2, FlaskConical, FolderKanban, Scale } from "lucide-react";
 
 export type NavSection = "top" | "bottom";
+
+export interface SubNavItem {
+  id: string;
+  label: string;
+  icon?: LucideIcon;
+  disabled?: boolean;
+}
 
 export interface NavItem {
   id: string;
@@ -9,11 +16,19 @@ export interface NavItem {
   section: NavSection;
   icon: LucideIcon;
   disabled?: boolean;
+  subItems?: readonly SubNavItem[];
 }
 
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
-  { id: "compliance", label: "合规筛查", section: "top", icon: FlaskConical },
-  { id: "records", label: "项目记录", section: "top", icon: FolderKanban },
-  { id: "regulations", label: "法规库", section: "top", icon: Scale },
-  { id: "settings", label: "系统设置", section: "bottom", icon: Settings },
+  {
+    id: "compliance",
+    label: "合规筛查",
+    section: "top",
+    icon: FlaskConical,
+    subItems: [
+      { id: "cas-check", label: "CAS输入与核查报告", icon: FileCheck2 },
+      { id: "records", label: "项目记录", icon: FolderKanban },
+      { id: "regulations", label: "法规库", icon: Scale },
+    ],
+  },
 ];
