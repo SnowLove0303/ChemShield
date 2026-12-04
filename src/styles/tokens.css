@@ -115,6 +115,8 @@ body,
 .sidebar-brand {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex: 1;
   min-width: 0;
   padding-left: var(--space-1);
 }
