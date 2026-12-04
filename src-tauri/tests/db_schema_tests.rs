@@ -3,8 +3,8 @@ use universal_compliance_shell_lib::infra::db::{
     repo::{
         insert_evaluation_result, list_evaluation_results, list_projects,
         list_regulation_facets, list_rules_by_regulation, list_substance_groups,
-        query_regulation_summaries, query_regulations, rename_project, upsert_project,
-        upsert_regulation, upsert_regulation_rule, upsert_substance_group,
+        query_regulation_detail, query_regulation_summaries, query_regulations, rename_project,
+        upsert_project, upsert_regulation, upsert_regulation_rule, upsert_substance_group,
         EvaluationResultRecord, ProjectRecord, RegulationRecord, RegulationRuleRecord,
         SubstanceGroupRecord,
     },
@@ -430,4 +430,130 @@ fn query_regulation_summaries_aggregates_counts_facets_and_escaped_keywords() {
         .expect("combined filter");
     assert_eq!(combined.len(), 1);
     assert_eq!(combined[0].code, "REG_BETA");
+    assert!(!combined[0].updated_at.trim().is_empty());
+}
+
+#[test]
+fn updated_at_migrates_legacy_db_and_refreshes_on_rule_mutations_and_detail_query() {
+    // Simulate a legacy DB created before regulations.updated_at existed.
+    let conn = open_in_memory().expect("open memory");
+    conn.execute_batch(
+        "CREATE TABLE regulations (
+            id TEXT PRIMARY KEY NOT NULL,
+            code TEXT NOT NULL UNIQUE,
+            name_zh TEXT NOT NULL,
+            name_en TEXT,
+            country_region TEXT NOT NULL,
+            industry TEXT NOT NULL,
+            version TEXT NOT NULL
+        );
+        INSERT INTO regulations (id, code, name_zh, name_en, country_region, industry, version)
+        VALUES ('reg-legacy', 'LEGACY_1', '旧库法规', NULL, 'CN', '电子电器', '1.0');",
+    )
+    .expect("seed legacy table");
+
+    // Idempotent init_schema must add updated_at, backfill it, and install triggers.
+    init_schema(&conn).expect("migrate legacy schema");
+    let after_migrate = query_regulation_summaries(&conn, &[], &[], None).expect("query migrated");
+    assert_eq!(after_migrate.len(), 1);
+    assert!(!after_migrate[0].updated_at.trim().is_empty());
+
+    // Set sentinel timestamp to verify SQLite trigger auto-updates on rule insert/update/delete.
+    conn.execute(
+        "UPDATE regulations SET updated_at = '2000-01-01 00:00:00' WHERE id = 'reg-legacy'",
+        [],
+    )
+    .expect("set sentinel timestamp");
+
+    upsert_substance_group(
+        &conn,
+        &SubstanceGroupRecord {
+            id: "grp-a".into(),
+            code: "GRP_A".into(),
+            name_zh: "重金属类".into(),
+            name_en: None,
+            kind: "GROUP".into(),
+        },
+    )
+    .expect("upsert group");
+
+    upsert_regulation_rule(
+        &conn,
+        &RegulationRuleRecord {
+            id: "r-1".into(),
+            regulation_id: "reg-legacy".into(),
+            group_id: Some("grp-a".into()),
+            cas_no: "7439-92-1".into(),
+            substance_name: Some("铅".into()),
+            rule_mode: "BLACKLIST".into(),
+            limit_value: Some(1000.0),
+            limit_unit: "ppm".into(),
+            scope: Some("电子部件".into()),
+        },
+    )
+    .expect("insert rule 1");
+
+    let after_insert = query_regulation_summaries(&conn, &[], &[], None).expect("after insert");
+    assert_ne!(after_insert[0].updated_at, "2000-01-01 00:00:00");
+
+    // Reset sentinel and verify rule deletion also triggers updated_at refresh.
+    conn.execute(
+        "UPDATE regulations SET updated_at = '2000-01-01 00:00:00' WHERE id = 'reg-legacy'",
+        [],
+    )
+    .expect("reset sentinel");
+    upsert_regulation_rule(
+        &conn,
+        &RegulationRuleRecord {
+            id: "r-2".into(),
+            regulation_id: "reg-legacy".into(),
+            group_id: None,
+            cas_no: "METRIC:VOC".into(),
+            substance_name: Some("总VOC".into()),
+            rule_mode: "CONDITIONAL".into(),
+            limit_value: Some(50.0),
+            limit_unit: "g/L".into(),
+            scope: None,
+        },
+    )
+    .expect("insert rule 2");
+    conn.execute("DELETE FROM regulation_rules WHERE id = 'r-2'", [])
+        .expect("delete rule 2");
+    let after_delete = query_regulation_summaries(&conn, &[], &[], None).expect("after delete");
+    assert_ne!(after_delete[0].updated_at, "2000-01-01 00:00:00");
+
+    // Re-insert ungrouped rule and verify detail query joins groups & filters cleanly.
+    upsert_regulation_rule(
+        &conn,
+        &RegulationRuleRecord {
+            id: "r-2".into(),
+            regulation_id: "reg-legacy".into(),
+            group_id: None,
+            cas_no: "METRIC:VOC".into(),
+            substance_name: Some("总VOC".into()),
+            rule_mode: "CONDITIONAL".into(),
+            limit_value: Some(50.0),
+            limit_unit: "g/L".into(),
+            scope: None,
+        },
+    )
+    .expect("reinsert rule 2");
+
+    let full_detail = query_regulation_detail(&conn, "reg-legacy", None, None, None)
+        .expect("detail")
+        .expect("some detail");
+    assert_eq!(full_detail.regulation.rule_count, 2);
+    assert_eq!(full_detail.groups.len(), 1);
+    assert_eq!(full_detail.rule_modes, vec!["BLACKLIST", "CONDITIONAL"]);
+    assert_eq!(full_detail.rules.len(), 2);
+
+    let filtered = query_regulation_detail(&conn, "reg-legacy", Some("GRP_A"), None, Some("7439"))
+        .expect("filtered detail")
+        .expect("some filtered");
+    assert_eq!(filtered.rules.len(), 1);
+    assert_eq!(filtered.rules[0].group_name_zh.as_deref(), Some("重金属类"));
+
+    assert!(query_regulation_detail(&conn, "missing-reg", None, None, None)
+        .expect("missing detail")
+        .is_none());
 }

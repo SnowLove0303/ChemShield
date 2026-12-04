@@ -2,13 +2,17 @@ import { useEffect, useState } from "react";
 import { Globe, Layers, RotateCcw, Search, X } from "lucide-react";
 import {
   fetchRegulationCatalog,
+  type RegulationDetailResponse,
   type RegulationFacets,
   type RegulationSummary,
 } from "../services/regulations";
+import { RegulationDetailView } from "./RegulationDetailView";
 
 export interface RegulationLibraryViewProps {
   initialItems?: RegulationSummary[];
   initialFacets?: RegulationFacets;
+  initialActiveId?: string | null;
+  initialDetail?: RegulationDetailResponse;
 }
 
 function formatIndustries(raw: string): string {
@@ -19,6 +23,14 @@ function formatIndustries(raw: string): string {
     .join(" · ");
 }
 
+function formatUpdatedDate(raw: string): string {
+  const trimmed = raw.trim();
+  if (trimmed.length >= 10) {
+    return trimmed.slice(0, 10);
+  }
+  return trimmed || "—";
+}
+
 function formatIndex(index: number): string {
   return String(index + 1).padStart(2, "0");
 }
@@ -26,6 +38,8 @@ function formatIndex(index: number): string {
 export function RegulationLibraryView({
   initialItems,
   initialFacets,
+  initialActiveId = null,
+  initialDetail,
 }: RegulationLibraryViewProps) {
   const [items, setItems] = useState<RegulationSummary[]>(initialItems ?? []);
   const [facets, setFacets] = useState<RegulationFacets>(
@@ -34,13 +48,20 @@ export function RegulationLibraryView({
   const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
   const [selectedIndustry, setSelectedIndustry] = useState<string | null>(null);
   const [keyword, setKeyword] = useState<string>("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [activeRegulationId, setActiveRegulationId] = useState<string | null>(initialActiveId);
+  const [lastViewedId, setLastViewedId] = useState<string | null>(initialActiveId);
   const [loading, setLoading] = useState<boolean>(initialItems === undefined);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState<number>(0);
 
   useEffect(() => {
-    if (initialItems !== undefined && reloadTick === 0 && !selectedCountry && !selectedIndustry && !keyword) {
+    if (
+      initialItems !== undefined &&
+      reloadTick === 0 &&
+      !selectedCountry &&
+      !selectedIndustry &&
+      !keyword
+    ) {
       return;
     }
 
@@ -57,9 +78,6 @@ export function RegulationLibraryView({
         if (cancelled) return;
         setItems(res.items);
         setFacets(res.facets);
-        setSelectedId((prev) =>
-          prev && res.items.some((item) => item.id === prev) ? prev : null,
-        );
       })
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -76,6 +94,19 @@ export function RegulationLibraryView({
     };
   }, [selectedCountry, selectedIndustry, keyword, reloadTick, initialItems]);
 
+  if (activeRegulationId !== null) {
+    return (
+      <RegulationDetailView
+        regulationId={activeRegulationId}
+        initialDetail={initialDetail}
+        onBack={() => {
+          setActiveRegulationId(null);
+          setReloadTick((n) => n + 1);
+        }}
+      />
+    );
+  }
+
   const hasActiveFilter =
     selectedCountry !== null || selectedIndustry !== null || keyword.trim().length > 0;
 
@@ -83,6 +114,11 @@ export function RegulationLibraryView({
     setSelectedCountry(null);
     setSelectedIndustry(null);
     setKeyword("");
+  };
+
+  const handleOpenRegulation = (id: string) => {
+    setLastViewedId(id);
+    setActiveRegulationId(id);
   };
 
   return (
@@ -190,6 +226,7 @@ export function RegulationLibraryView({
           <span>法律法规名称</span>
           <span>国家</span>
           <span>行业</span>
+          <span>更新时间</span>
           <span className="reg-align-right">总条目</span>
         </div>
 
@@ -225,7 +262,7 @@ export function RegulationLibraryView({
           ) : (
             <div className="reg-strip-list" role="listbox" aria-label="法律法规列表">
               {items.map((item, idx) => {
-                const isSelected = selectedId === item.id;
+                const isSelected = lastViewedId === item.id;
                 return (
                   <button
                     key={item.id}
@@ -233,9 +270,7 @@ export function RegulationLibraryView({
                     role="option"
                     aria-selected={isSelected}
                     className="reg-strip"
-                    onClick={() =>
-                      setSelectedId((prev) => (prev === item.id ? null : item.id))
-                    }
+                    onClick={() => handleOpenRegulation(item.id)}
                   >
                     <span className="reg-col-index">{formatIndex(idx)}</span>
                     <span className="reg-col-name" title={`${item.name_zh} (${item.code})`}>
@@ -246,6 +281,9 @@ export function RegulationLibraryView({
                     </span>
                     <span className="reg-col-industry" title={item.industry}>
                       {formatIndustries(item.industry)}
+                    </span>
+                    <span className="reg-col-updated" title={`最后更新时间：${item.updated_at}`}>
+                      {formatUpdatedDate(item.updated_at)}
                     </span>
                     <span className="reg-col-count reg-align-right">
                       <span className="reg-count-value">{item.rule_count} 条</span>

@@ -28,11 +28,11 @@ fn imports_eu_and_cn_rohs_benchmark_packs_idempotently() {
     assert_eq!(eu_reimport.rules_written, 111);
     assert_eq!(list_substance_groups(&conn).expect("groups").len(), 10);
 
-    let eu_regs = query_regulations(&conn, &["EU"], &["涂料"]).expect("query EU coating");
+    let eu_regs = query_regulations(&conn, &["EU"], &["电子电器"]).expect("query EU electronics");
     assert_eq!(eu_regs.len(), 1);
     assert_eq!(eu_regs[0].code, "EU_ROHS");
 
-    let cn_regs = query_regulations(&conn, &["CN"], &["胶粘剂"]).expect("query CN adhesive");
+    let cn_regs = query_regulations(&conn, &["CN"], &["电子电器"]).expect("query CN electronics");
     assert_eq!(cn_regs.len(), 1);
     assert_eq!(cn_regs[0].code, "CN_ROHS");
 

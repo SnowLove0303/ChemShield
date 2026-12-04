@@ -10,7 +10,8 @@ use tauri::Manager;
 use crate::domain::regulation_pack::import_regulation_pack_file;
 use crate::infra::db::open_and_init;
 use crate::infra::db::repo::{
-    list_regulation_facets, query_regulation_summaries, RegulationFacets, RegulationSummaryRecord,
+    list_regulation_facets, query_regulation_detail, query_regulation_summaries,
+    RegulationDetailResult, RegulationFacets, RegulationSummaryRecord,
 };
 
 struct AppDbState {
@@ -46,6 +47,26 @@ fn list_regulations(
     let facets = list_regulation_facets(&conn).map_err(|err| err.to_string())?;
 
     Ok(RegulationCatalogResponse { items, facets })
+}
+
+#[tauri::command]
+fn get_regulation_detail(
+    state: tauri::State<'_, AppDbState>,
+    regulation_id: String,
+    group_code: Option<String>,
+    rule_mode: Option<String>,
+    keyword: Option<String>,
+) -> Result<RegulationDetailResult, String> {
+    let conn = open_and_init(&state.db_path).map_err(|err| err.to_string())?;
+    query_regulation_detail(
+        &conn,
+        regulation_id.trim(),
+        group_code.as_deref(),
+        rule_mode.as_deref(),
+        keyword.as_deref(),
+    )
+    .map_err(|err| err.to_string())?
+    .ok_or_else(|| format!("regulation '{regulation_id}' not found"))
 }
 
 fn parse_optional_tokens(raw: Option<&str>) -> Vec<String> {
@@ -134,7 +155,7 @@ pub fn run() {
             app.manage(AppDbState { db_path });
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![list_regulations])
+        .invoke_handler(tauri::generate_handler![list_regulations, get_regulation_detail])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

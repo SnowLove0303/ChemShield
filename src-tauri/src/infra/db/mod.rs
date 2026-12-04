@@ -17,9 +17,72 @@ pub type DbResult<T> = Result<T, DbError>;
 
 const SCHEMA_SQL: &str = include_str!("schema.sql");
 
-/// Applies the idempotent 5-table database schema.
+/// Applies the idempotent 5-table database schema, column migrations, and triggers.
 pub fn init_schema(conn: &Connection) -> DbResult<()> {
     conn.execute_batch(SCHEMA_SQL)?;
+    migrate_regulations_updated_at(conn)?;
+    ensure_regulation_triggers(conn)?;
+    Ok(())
+}
+
+fn migrate_regulations_updated_at(conn: &Connection) -> DbResult<()> {
+    let mut stmt = conn.prepare("PRAGMA table_info(regulations)")?;
+    let columns = stmt.query_map([], |row| row.get::<_, String>(1))?;
+    let mut has_updated_at = false;
+    for col in columns {
+        if col? == "updated_at" {
+            has_updated_at = true;
+            break;
+        }
+    }
+
+    if !has_updated_at {
+        conn.execute_batch(
+            "ALTER TABLE regulations ADD COLUMN updated_at TEXT NOT NULL DEFAULT '';\n\
+             UPDATE regulations\n\
+             SET updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')\n\
+             WHERE updated_at = '';",
+        )?;
+    } else {
+        conn.execute(
+            "UPDATE regulations
+             SET updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')
+             WHERE TRIM(updated_at) = ''",
+            [],
+        )?;
+    }
+    Ok(())
+}
+
+fn ensure_regulation_triggers(conn: &Connection) -> DbResult<()> {
+    conn.execute_batch(
+        "CREATE TRIGGER IF NOT EXISTS trg_regulation_rules_touch_insert
+         AFTER INSERT ON regulation_rules
+         BEGIN
+             UPDATE regulations
+             SET updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')
+             WHERE id = NEW.regulation_id;
+         END;
+
+         CREATE TRIGGER IF NOT EXISTS trg_regulation_rules_touch_update
+         AFTER UPDATE ON regulation_rules
+         BEGIN
+             UPDATE regulations
+             SET updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')
+             WHERE id = NEW.regulation_id;
+             UPDATE regulations
+             SET updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')
+             WHERE id = OLD.regulation_id AND OLD.regulation_id != NEW.regulation_id;
+         END;
+
+         CREATE TRIGGER IF NOT EXISTS trg_regulation_rules_touch_delete
+         AFTER DELETE ON regulation_rules
+         BEGIN
+             UPDATE regulations
+             SET updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')
+             WHERE id = OLD.regulation_id;
+         END;",
+    )?;
     Ok(())
 }
 

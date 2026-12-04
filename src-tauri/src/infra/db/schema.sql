@@ -28,7 +28,8 @@ CREATE TABLE IF NOT EXISTS regulations (
     name_en TEXT,
     country_region TEXT NOT NULL,
     industry TEXT NOT NULL,
-    version TEXT NOT NULL
+    version TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_regulations_country_region

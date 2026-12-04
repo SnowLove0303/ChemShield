@@ -8,6 +8,7 @@ export interface RegulationSummary {
   country_region: string;
   industry: string;
   version: string;
+  updated_at: string;
   rule_count: number;
 }
 
@@ -21,9 +22,44 @@ export interface RegulationCatalogResponse {
   facets: RegulationFacets;
 }
 
+export interface SubstanceGroupSummary {
+  id: string;
+  code: string;
+  name_zh: string;
+  name_en: string | null;
+  kind: string;
+}
+
+export interface RegulationRuleDetail {
+  id: string;
+  regulation_id: string;
+  group_code: string | null;
+  group_name_zh: string | null;
+  cas_no: string;
+  substance_name: string | null;
+  rule_mode: string;
+  limit_value: number | null;
+  limit_unit: string;
+  scope: string | null;
+}
+
+export interface RegulationDetailResponse {
+  regulation: RegulationSummary;
+  groups: SubstanceGroupSummary[];
+  rule_modes: string[];
+  rules: RegulationRuleDetail[];
+}
+
 export interface RegulationFilterQuery {
   country?: string | null;
   industry?: string | null;
+  keyword?: string;
+}
+
+export interface RegulationDetailQuery {
+  regulationId: string;
+  groupCode?: string | null;
+  ruleMode?: string | null;
   keyword?: string;
 }
 
@@ -41,6 +77,22 @@ export async function fetchRegulationCatalog(
   return invoke<RegulationCatalogResponse>("list_regulations", {
     country: query.country ?? null,
     industry: query.industry ?? null,
+    keyword: normalizedKeyword.length > 0 ? normalizedKeyword : null,
+  });
+}
+
+export async function fetchRegulationDetail(
+  query: RegulationDetailQuery,
+): Promise<RegulationDetailResponse> {
+  if (!isTauri()) {
+    throw new Error("Tauri runtime unavailable");
+  }
+
+  const normalizedKeyword = query.keyword?.trim() ?? "";
+  return invoke<RegulationDetailResponse>("get_regulation_detail", {
+    regulationId: query.regulationId,
+    groupCode: query.groupCode ?? null,
+    ruleMode: query.ruleMode ?? null,
     keyword: normalizedKeyword.length > 0 ? normalizedKeyword : null,
   });
 }

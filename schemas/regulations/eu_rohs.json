@@ -5,7 +5,7 @@
     "name_zh": "欧盟 RoHS 2.0 限制物质指令",
     "name_en": "EU RoHS Directive 2011/65/EU & (EU) 2015/863",
     "country_region": "EU",
-    "industry": "电子电气,涂料,胶粘剂,通用",
+    "industry": "电子电器",
     "version": "2011/65/EU & (EU) 2015/863 (现行10项; 2024-12撤销MCCPs/TBBP-A; 豁免见2025/1802,2025/2363,2025/2364)"
   },
   "groups": [

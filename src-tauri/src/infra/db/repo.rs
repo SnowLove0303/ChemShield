@@ -42,7 +42,32 @@ pub struct RegulationSummaryRecord {
     pub country_region: String,
     pub industry: String,
     pub version: String,
+    pub updated_at: String,
     pub rule_count: usize,
+}
+
+/// Rule projection enriched with its optional substance group display fields.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RegulationRuleDetailRecord {
+    pub id: String,
+    pub regulation_id: String,
+    pub group_code: Option<String>,
+    pub group_name_zh: Option<String>,
+    pub cas_no: String,
+    pub substance_name: Option<String>,
+    pub rule_mode: String,
+    pub limit_value: Option<f64>,
+    pub limit_unit: String,
+    pub scope: Option<String>,
+}
+
+/// Complete detail view payload for one regulation and its dynamically discovered rule facets.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RegulationDetailResult {
+    pub regulation: RegulationSummaryRecord,
+    pub groups: Vec<SubstanceGroupRecord>,
+    pub rule_modes: Vec<String>,
+    pub rules: Vec<RegulationRuleDetailRecord>,
 }
 
 /// Dynamically aggregated country and industry filter facets from stored regulations.
@@ -180,15 +205,16 @@ pub fn list_evaluation_results(
 
 pub fn upsert_regulation(conn: &Connection, regulation: &RegulationRecord) -> DbResult<()> {
     conn.execute(
-        "INSERT INTO regulations (id, code, name_zh, name_en, country_region, industry, version)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+        "INSERT INTO regulations (id, code, name_zh, name_en, country_region, industry, version, updated_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'))
          ON CONFLICT(id) DO UPDATE SET
            code = excluded.code,
            name_zh = excluded.name_zh,
            name_en = excluded.name_en,
            country_region = excluded.country_region,
            industry = excluded.industry,
-           version = excluded.version",
+           version = excluded.version,
+           updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')",
         params![
             regulation.id,
             regulation.code,
@@ -208,14 +234,15 @@ pub fn upsert_regulation_by_code(
     regulation: &RegulationRecord,
 ) -> DbResult<String> {
     let persisted_id: String = conn.query_row(
-        "INSERT INTO regulations (id, code, name_zh, name_en, country_region, industry, version)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+        "INSERT INTO regulations (id, code, name_zh, name_en, country_region, industry, version, updated_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'))
          ON CONFLICT(code) DO UPDATE SET
            name_zh = excluded.name_zh,
            name_en = excluded.name_en,
            country_region = excluded.country_region,
            industry = excluded.industry,
-           version = excluded.version
+           version = excluded.version,
+           updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')
          RETURNING id",
         params![
             regulation.id,
@@ -269,7 +296,7 @@ pub fn query_regulation_summaries(
         build_regulation_where_clause("r", countries, industries, keyword);
     let sql = format!(
         "SELECT r.id, r.code, r.name_zh, r.name_en, r.country_region, r.industry, r.version,
-                COUNT(rr.id) AS rule_count
+                r.updated_at, COUNT(rr.id) AS rule_count
          FROM regulations r
          LEFT JOIN regulation_rules rr ON rr.regulation_id = r.id{where_sql}
          GROUP BY r.id
@@ -277,18 +304,21 @@ pub fn query_regulation_summaries(
     );
 
     let mut stmt = conn.prepare(&sql)?;
-    collect_rows(&mut stmt, rusqlite::params_from_iter(values), |row| {
-        let raw_count: i64 = row.get(7)?;
-        Ok(RegulationSummaryRecord {
-            id: row.get(0)?,
-            code: row.get(1)?,
-            name_zh: row.get(2)?,
-            name_en: row.get(3)?,
-            country_region: row.get(4)?,
-            industry: row.get(5)?,
-            version: row.get(6)?,
-            rule_count: usize::try_from(raw_count).unwrap_or(0),
-        })
+    collect_rows(&mut stmt, rusqlite::params_from_iter(values), map_regulation_summary_row)
+}
+
+fn map_regulation_summary_row(row: &Row<'_>) -> rusqlite::Result<RegulationSummaryRecord> {
+    let raw_count: i64 = row.get(8)?;
+    Ok(RegulationSummaryRecord {
+        id: row.get(0)?,
+        code: row.get(1)?,
+        name_zh: row.get(2)?,
+        name_en: row.get(3)?,
+        country_region: row.get(4)?,
+        industry: row.get(5)?,
+        version: row.get(6)?,
+        updated_at: row.get(7)?,
+        rule_count: usize::try_from(raw_count).unwrap_or(0),
     })
 }
 
@@ -463,6 +493,113 @@ pub fn list_rules_by_regulation(
             scope: row.get(8)?,
         })
     })
+}
+
+/// Queries full detail metadata, associated substance groups, rule modes, and filtered rules for a regulation.
+pub fn query_regulation_detail(
+    conn: &Connection,
+    regulation_id: &str,
+    group_code: Option<&str>,
+    rule_mode: Option<&str>,
+    keyword: Option<&str>,
+) -> DbResult<Option<RegulationDetailResult>> {
+    let mut reg_stmt = conn.prepare(
+        "SELECT r.id, r.code, r.name_zh, r.name_en, r.country_region, r.industry, r.version,
+                r.updated_at, COUNT(rr.id) AS rule_count
+         FROM regulations r
+         LEFT JOIN regulation_rules rr ON rr.regulation_id = r.id
+         WHERE r.id = ?1
+         GROUP BY r.id",
+    )?;
+    let mut reg_rows = reg_stmt.query_map(params![regulation_id], map_regulation_summary_row)?;
+    let Some(reg_res) = reg_rows.next() else {
+        return Ok(None);
+    };
+    let regulation = reg_res?;
+
+    let mut group_stmt = conn.prepare(
+        "SELECT DISTINCT g.id, g.code, g.name_zh, g.name_en, g.kind
+         FROM substance_groups g
+         INNER JOIN regulation_rules rr ON rr.group_id = g.id
+         WHERE rr.regulation_id = ?1
+         ORDER BY g.code ASC",
+    )?;
+    let groups = collect_rows(&mut group_stmt, params![regulation_id], |row| {
+        Ok(SubstanceGroupRecord {
+            id: row.get(0)?,
+            code: row.get(1)?,
+            name_zh: row.get(2)?,
+            name_en: row.get(3)?,
+            kind: row.get(4)?,
+        })
+    })?;
+
+    let mut mode_stmt = conn.prepare(
+        "SELECT DISTINCT rule_mode
+         FROM regulation_rules
+         WHERE regulation_id = ?1
+         ORDER BY rule_mode ASC",
+    )?;
+    let rule_modes = collect_rows(&mut mode_stmt, params![regulation_id], |row| row.get(0))?;
+
+    let mut clauses = vec!["rr.regulation_id = ?".to_owned()];
+    let mut values = vec![Value::Text(regulation_id.to_owned())];
+
+    if let Some(gc) = group_code.map(str::trim).filter(|s| !s.is_empty()) {
+        clauses.push("g.code = ?".to_owned());
+        values.push(Value::Text(gc.to_owned()));
+    }
+    if let Some(mode) = rule_mode.map(str::trim).filter(|s| !s.is_empty()) {
+        clauses.push("rr.rule_mode = ?".to_owned());
+        values.push(Value::Text(mode.to_owned()));
+    }
+    if let Some(kw) = keyword.map(str::trim).filter(|s| !s.is_empty()) {
+        let pattern = escape_like_pattern(kw);
+        clauses.push(
+            "(rr.cas_no LIKE ? ESCAPE '\\' COLLATE NOCASE \
+              OR COALESCE(rr.substance_name, '') LIKE ? ESCAPE '\\' COLLATE NOCASE \
+              OR COALESCE(rr.scope, '') LIKE ? ESCAPE '\\' COLLATE NOCASE \
+              OR COALESCE(g.name_zh, '') LIKE ? ESCAPE '\\' COLLATE NOCASE \
+              OR COALESCE(g.code, '') LIKE ? ESCAPE '\\' COLLATE NOCASE)"
+                .to_owned(),
+        );
+        for _ in 0..5 {
+            values.push(Value::Text(pattern.clone()));
+        }
+    }
+
+    let sql = format!(
+        "SELECT rr.id, rr.regulation_id, g.code, g.name_zh, rr.cas_no, rr.substance_name,
+                rr.rule_mode, rr.limit_value, rr.limit_unit, rr.scope
+         FROM regulation_rules rr
+         LEFT JOIN substance_groups g ON g.id = rr.group_id
+         WHERE {}
+         ORDER BY COALESCE(g.code, ''), rr.cas_no ASC, rr.id ASC",
+        clauses.join(" AND ")
+    );
+
+    let mut stmt = conn.prepare(&sql)?;
+    let rules = collect_rows(&mut stmt, rusqlite::params_from_iter(values), |row| {
+        Ok(RegulationRuleDetailRecord {
+            id: row.get(0)?,
+            regulation_id: row.get(1)?,
+            group_code: row.get(2)?,
+            group_name_zh: row.get(3)?,
+            cas_no: row.get(4)?,
+            substance_name: row.get(5)?,
+            rule_mode: row.get(6)?,
+            limit_value: row.get(7)?,
+            limit_unit: row.get(8)?,
+            scope: row.get(9)?,
+        })
+    })?;
+
+    Ok(Some(RegulationDetailResult {
+        regulation,
+        groups,
+        rule_modes,
+        rules,
+    }))
 }
 
 fn build_regulation_where_clause(
