@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BrandWordmark } from "./components/BrandWordmark";
 import { SidebarNav } from "./components/SidebarNav";
 import { SubNavBar } from "./components/SubNavBar";
 import { APP_BRAND_NAME, PRIMARY_NAV_ITEMS } from "./config/navigation";
@@ -32,6 +33,7 @@ export function App() {
     <div className="app-shell">
       <SidebarNav
         brandName={APP_BRAND_NAME}
+        brandSlot={<BrandWordmark label={APP_BRAND_NAME} className="sidebar-brand-svg" />}
         items={PRIMARY_NAV_ITEMS}
         activeId={activePrimaryId}
         collapsed={collapsed}

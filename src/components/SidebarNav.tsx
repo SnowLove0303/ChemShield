@@ -1,7 +1,9 @@
+import type { ReactNode } from "react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import type { NavItem } from "../config/navigation";
 
 export interface SidebarNavProps {
+  brandSlot?: ReactNode;
   brandName?: string;
   items: readonly NavItem[];
   activeId: string;
@@ -11,6 +13,7 @@ export interface SidebarNavProps {
 }
 
 export function SidebarNav({
+  brandSlot,
   brandName,
   items,
   activeId,
@@ -41,17 +44,19 @@ export function SidebarNav({
     );
   };
 
+  const hasBrand = !collapsed && Boolean(brandSlot || brandName);
+
   return (
     <aside
       className="sidebar-rail"
       aria-label="主导航"
       data-collapsed={collapsed ? "true" : "false"}
     >
-      <div className="sidebar-header" data-has-brand={!collapsed && brandName ? "true" : "false"}>
-        {!collapsed && brandName && (
-          <span className="sidebar-brand" title={brandName}>
-            {brandName}
-          </span>
+      <div className="sidebar-header" data-has-brand={hasBrand ? "true" : "false"}>
+        {hasBrand && (
+          <div className="sidebar-brand" title={brandName}>
+            {brandSlot ?? brandName}
+          </div>
         )}
         <button
           type="button"
