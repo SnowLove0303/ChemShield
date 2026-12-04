@@ -49,8 +49,10 @@ CREATE TABLE IF NOT EXISTS regulation_rules (
     regulation_id TEXT NOT NULL REFERENCES regulations(id) ON DELETE CASCADE,
     group_id TEXT REFERENCES substance_groups(id) ON DELETE SET NULL,
     cas_no TEXT NOT NULL,
-    rule_mode TEXT NOT NULL CHECK (rule_mode IN ('BLACKLIST', 'GROUP_SUM', 'WHITELIST')),
-    limit_ppm REAL,
+    substance_name TEXT,
+    rule_mode TEXT NOT NULL CHECK (rule_mode IN ('BLACKLIST', 'GROUP_SUM', 'WHITELIST', 'CONDITIONAL')),
+    limit_value REAL,
+    limit_unit TEXT NOT NULL DEFAULT 'ppm',
     scope TEXT
 );
 

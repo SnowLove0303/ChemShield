@@ -43,7 +43,6 @@ fn project_folder_and_evaluation_results_enforce_fk_and_support_lookup() {
     let conn = open_in_memory().expect("open in-memory sqlite");
     init_schema(&conn).expect("init schema");
 
-    // Boundary check: inserting result for non-existent project folder must fail.
     let orphan = EvaluationResultRecord {
         id: "res-orphan".into(),
         project_id: "missing-project".into(),
@@ -117,6 +116,10 @@ fn regulations_filter_orthogonally_by_country_and_industry_and_validate_checks()
     let filtered = query_regulations(&conn, &["REGION_1"], &["SECTOR_COATING"]).expect("query");
     assert_eq!(filtered, vec![reg_a.clone()]);
 
+    // Boundary: partial token must NOT substring-match.
+    let partial = query_regulations(&conn, &["REGION_1"], &["SECTOR"]).expect("partial query");
+    assert!(partial.is_empty());
+
     let grp = SubstanceGroupRecord {
         id: "grp-1".into(),
         code: "GRP_TEST".into(),
@@ -144,8 +147,10 @@ fn regulations_filter_orthogonally_by_country_and_industry_and_validate_checks()
         regulation_id: "reg-a".into(),
         group_id: Some("grp-1".into()),
         cas_no: "0000-00-0".into(),
+        substance_name: Some("测试物质".into()),
         rule_mode: "GROUP_SUM".into(),
-        limit_ppm: Some(1000.0),
+        limit_value: Some(1000.0),
+        limit_unit: "ppm".into(),
         scope: Some("SUB_SCOPE_1".into()),
     };
     let rule_2 = RegulationRuleRecord {
@@ -153,9 +158,11 @@ fn regulations_filter_orthogonally_by_country_and_industry_and_validate_checks()
         regulation_id: "reg-a".into(),
         group_id: None,
         cas_no: "0000-00-1".into(),
-        rule_mode: "WHITELIST".into(),
-        limit_ppm: None,
-        scope: None,
+        substance_name: Some("条件物质".into()),
+        rule_mode: "CONDITIONAL".into(),
+        limit_value: None,
+        limit_unit: "ppm".into(),
+        scope: Some("Entry X".into()),
     };
     upsert_regulation_rule(&conn, &rule_1).expect("upsert rule_1");
     upsert_regulation_rule(&conn, &rule_2).expect("upsert rule_2");
@@ -165,8 +172,10 @@ fn regulations_filter_orthogonally_by_country_and_industry_and_validate_checks()
         regulation_id: "reg-a".into(),
         group_id: None,
         cas_no: "0000-00-2".into(),
+        substance_name: None,
         rule_mode: "INVALID_MODE".into(),
-        limit_ppm: None,
+        limit_value: None,
+        limit_unit: "ppm".into(),
         scope: None,
     };
     assert!(
@@ -176,4 +185,171 @@ fn regulations_filter_orthogonally_by_country_and_industry_and_validate_checks()
 
     let rules = list_rules_by_regulation(&conn, "reg-a").expect("list rules");
     assert_eq!(rules.len(), 2);
+}
+
+#[test]
+fn stress_test_real_multi_country_industry_regulations_fit_schema() {
+    let conn = open_in_memory().expect("open in-memory sqlite");
+    init_schema(&conn).expect("init schema");
+
+    let regs = vec![
+        RegulationRecord {
+            id: "r-rohs".into(),
+            code: "EU_ROHS".into(),
+            name_zh: "欧盟 RoHS 2.0 限制物质清单".into(),
+            name_en: Some("EU RoHS 2.0 (2011/65/EU & (EU) 2015/863)".into()),
+            country_region: "EU".into(),
+            industry: "电子电气".into(),
+            version: "2015/863".into(),
+        },
+        RegulationRecord {
+            id: "r-ax17".into(),
+            code: "REACH_ANNEX_XVII".into(),
+            name_zh: "欧盟 REACH 附录 XVII 限制物质清单".into(),
+            name_en: Some("REACH Annex XVII".into()),
+            country_region: "EU".into(),
+            industry: "电子电气, 鞋服纺织, 涂料, 胶粘剂".into(),
+            version: "2026".into(),
+        },
+        RegulationRecord {
+            id: "r-afps".into(),
+            code: "AFPS_PAK".into(),
+            name_zh: "德国 AfPS GS 2019:01 PAK 多环芳烃限制".into(),
+            name_en: Some("AfPS GS 2019:01 PAK".into()),
+            country_region: "DE".into(),
+            industry: "鞋服纺织,消费品".into(),
+            version: "2019:01".into(),
+        },
+        RegulationRecord {
+            id: "r-gb33372".into(),
+            code: "CN_GB_33372_2020".into(),
+            name_zh: "中国胶粘剂挥发性有机化合物限量".into(),
+            name_en: Some("GB 33372-2020".into()),
+            country_region: "CN".into(),
+            industry: "胶粘剂".into(),
+            version: "2020".into(),
+        },
+    ];
+    for reg in &regs {
+        upsert_regulation(&conn, reg).expect("insert regulation");
+    }
+
+    let groups = vec![
+        SubstanceGroupRecord {
+            id: "g-pb".into(),
+            code: "ELM_LEAD".into(),
+            name_zh: "铅及化合物 (Pb)".into(),
+            name_en: Some("Lead".into()),
+            kind: "ELEMENT".into(),
+        },
+        SubstanceGroupRecord {
+            id: "g-phthalates".into(),
+            code: "GRP_PHTHALATES".into(),
+            name_zh: "邻苯二甲酸酯类".into(),
+            name_en: Some("Phthalates".into()),
+            kind: "GROUP".into(),
+        },
+        SubstanceGroupRecord {
+            id: "g-pahs".into(),
+            code: "GRP_PAHS_15".into(),
+            name_zh: "15项多环芳烃 (PAHs)".into(),
+            name_en: Some("15 PAHs".into()),
+            kind: "GROUP".into(),
+        },
+    ];
+    for grp in &groups {
+        upsert_substance_group(&conn, grp).expect("insert group");
+    }
+
+    let rules = vec![
+        RegulationRuleRecord {
+            id: "rl-rohs-pb".into(),
+            regulation_id: "r-rohs".into(),
+            group_id: Some("g-pb".into()),
+            cas_no: "7439-92-1".into(),
+            substance_name: Some("铅".into()),
+            rule_mode: "BLACKLIST".into(),
+            limit_value: Some(1000.0),
+            limit_unit: "ppm".into(),
+            scope: None,
+        },
+        RegulationRuleRecord {
+            id: "rl-ax17-pb".into(),
+            regulation_id: "r-ax17".into(),
+            group_id: Some("g-pb".into()),
+            cas_no: "7439-92-1".into(),
+            substance_name: Some("铅".into()),
+            rule_mode: "CONDITIONAL".into(),
+            limit_value: None,
+            limit_unit: "ppm".into(),
+            scope: Some("Entry 63: 消费品及可触及部件限制".into()),
+        },
+        RegulationRuleRecord {
+            id: "rl-ax17-dehp".into(),
+            regulation_id: "r-ax17".into(),
+            group_id: Some("g-phthalates".into()),
+            cas_no: "117-81-7".into(),
+            substance_name: Some("邻苯二甲酸二(2-乙基己基)酯 (DEHP)".into()),
+            rule_mode: "GROUP_SUM".into(),
+            limit_value: Some(1000.0),
+            limit_unit: "ppm".into(),
+            scope: Some("Entry 51: 四项邻苯总和".into()),
+        },
+        RegulationRuleRecord {
+            id: "rl-afps-bap-cat1".into(),
+            regulation_id: "r-afps".into(),
+            group_id: Some("g-pahs".into()),
+            cas_no: "50-32-8".into(),
+            substance_name: Some("苯并[a]芘".into()),
+            rule_mode: "BLACKLIST".into(),
+            limit_value: Some(0.2),
+            limit_unit: "ppm".into(),
+            scope: Some("Category 1".into()),
+        },
+        RegulationRuleRecord {
+            id: "rl-afps-bap-sum1".into(),
+            regulation_id: "r-afps".into(),
+            group_id: Some("g-pahs".into()),
+            cas_no: "50-32-8".into(),
+            substance_name: Some("苯并[a]芘".into()),
+            rule_mode: "GROUP_SUM".into(),
+            limit_value: Some(1.0),
+            limit_unit: "ppm".into(),
+            scope: Some("Category 1 (15 PAH Sum)".into()),
+        },
+        RegulationRuleRecord {
+            id: "rl-gb33372-voc".into(),
+            regulation_id: "r-gb33372".into(),
+            group_id: None,
+            cas_no: "METRIC-VOC".into(),
+            substance_name: Some("挥发性有机化合物 (VOC)".into()),
+            rule_mode: "BLACKLIST".into(),
+            limit_value: Some(50.0),
+            limit_unit: "g/L".into(),
+            scope: Some("水基型聚氨酯胶粘剂".into()),
+        },
+    ];
+    for rule in &rules {
+        upsert_regulation_rule(&conn, rule).expect("insert rule");
+    }
+
+    // 1) Multi-industry comma token match for EU + 鞋服纺织 -> only REACH_ANNEX_XVII.
+    let eu_textile = query_regulations(&conn, &["EU"], &["鞋服纺织"]).expect("query eu textile");
+    assert_eq!(eu_textile.len(), 1);
+    assert_eq!(eu_textile[0].code, "REACH_ANNEX_XVII");
+
+    // 2) Substring guard: "鞋服" must not match "鞋服纺织".
+    let substring_guard = query_regulations(&conn, &["EU"], &["鞋服"]).expect("substring check");
+    assert!(substring_guard.is_empty());
+
+    // 3) CN + 胶粘剂 -> CN_GB_33372_2020 with g/L unit preserved.
+    let cn_adh = query_regulations(&conn, &["CN"], &["胶粘剂"]).expect("query cn adhesive");
+    assert_eq!(cn_adh.len(), 1);
+    let cn_rules = list_rules_by_regulation(&conn, &cn_adh[0].id).expect("list cn rules");
+    assert_eq!(cn_rules[0].limit_value, Some(50.0));
+    assert_eq!(cn_rules[0].limit_unit, "g/L");
+
+    // 4) AfPS PAK stores both BLACKLIST and GROUP_SUM on the same CAS across scopes.
+    let afps_rules = list_rules_by_regulation(&conn, "r-afps").expect("list afps rules");
+    assert_eq!(afps_rules.len(), 2);
 }

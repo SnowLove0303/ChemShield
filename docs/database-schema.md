@@ -45,8 +45,8 @@
 | `code` | `TEXT` | 否 | `UNIQUE` | 法规唯一代码（如 `EU_ROHS`、`CN_GB_33372_2020`） |
 | `name_zh` | `TEXT` | 否 | — | 法规中文名称（中文报告依据） |
 | `name_en` | `TEXT` | 是 | — | 法规英文名称（英文报告依据） |
-| `country_region` | `TEXT` | 否 | `INDEX` | 所属国家/地区（如 `CN`、`EU`、`US`、`DE`、`GLOBAL`） |
-| `industry` | `TEXT` | 否 | `INDEX` | 适用行业（如 `通用`、`涂料`、`胶粘剂`、`鞋服纺织`、`电子电气`、`食品接触`） |
+| `country_region` | `TEXT` | 否 | `INDEX` | 所属国家/地区（单值或逗号分隔标签，如 `CN`、`EU`、`US`、`DE`、`GLOBAL`） |
+| `industry` | `TEXT` | 否 | `INDEX` | 适用行业（单值或逗号分隔标签，如 `通用`、`涂料`、`胶粘剂`、`电子电气,鞋服纺织`） |
 | `version` | `TEXT` | 否 | — | 生效版本或修订批次（如 `2026-01 (253项)`） |
 
 ### 4. `substance_groups`（常见组别 / 单质表）
@@ -69,6 +69,8 @@
 | `regulation_id` | `TEXT` | 否 | `FOREIGN KEY -> regulations(id)` | 所属法规 ID |
 | `group_id` | `TEXT` | 是 | `FOREIGN KEY -> substance_groups(id)` | 所属组别/单质 ID（全组未命中时用于反向推导不含清单） |
 | `cas_no` | `TEXT` | 否 | `INDEX` | 受控或允许物质的 CAS 号 |
-| `rule_mode` | `TEXT` | 否 | `CHECK (rule_mode IN ('BLACKLIST', 'GROUP_SUM', 'WHITELIST'))` | 判定模式：`BLACKLIST`（黑名单/单限值）、`GROUP_SUM`（同组加和限值）、`WHITELIST`（正面清单） |
-| `limit_ppm` | `REAL` | 是 | — | 限值（统一以 `ppm` 计）；`NULL` 表示禁用/不得刻意添加 |
-| `scope` | `TEXT` | 是 | — | 细分适用条件（如“直接皮肤接触”“木器涂料”）；同一法规下不同子类目限值不同时填写，其余留空 |
+| `substance_name` | `TEXT` | 是 | — | 受控/允许物质标准名称（便于仅输 CAS 时弹窗与报告直接显示物质名） |
+| `rule_mode` | `TEXT` | 否 | `CHECK (rule_mode IN ('BLACKLIST', 'GROUP_SUM', 'WHITELIST', 'CONDITIONAL'))` | 判定模式：`BLACKLIST`（禁用或单限值）、`GROUP_SUM`（同组加和限值）、`WHITELIST`（正面清单）、`CONDITIONAL`（特定用途/条件限制，需弹窗确认） |
+| `limit_value` | `REAL` | 是 | — | 限值数值；`NULL` 表示禁用/不得刻意添加或非数值条件限制 |
+| `limit_unit` | `TEXT` | 否 | `DEFAULT 'ppm'` | 限值单位（如 `ppm`、`g/L`、`pct`） |
+| `scope` | `TEXT` | 是 | — | 细分适用条件或条目编号（如 `Entry 51: 玩具及儿童护理用品`、`Category 1`）；其余留空 |

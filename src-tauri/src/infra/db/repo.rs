@@ -47,8 +47,10 @@ pub struct RegulationRuleRecord {
     pub regulation_id: String,
     pub group_id: Option<String>,
     pub cas_no: String,
+    pub substance_name: Option<String>,
     pub rule_mode: String,
-    pub limit_ppm: Option<f64>,
+    pub limit_value: Option<f64>,
+    pub limit_unit: String,
     pub scope: Option<String>,
 }
 
@@ -189,10 +191,10 @@ pub fn query_regulations(
     let mut values: Vec<Value> = Vec::new();
 
     if !countries.is_empty() {
-        clauses.push(build_in_clause("country_region", countries, &mut values));
+        clauses.push(build_token_match_clause("country_region", countries, &mut values));
     }
     if !industries.is_empty() {
-        clauses.push(build_in_clause("industry", industries, &mut values));
+        clauses.push(build_token_match_clause("industry", industries, &mut values));
     }
 
     let sql = if clauses.is_empty() {
@@ -262,22 +264,26 @@ pub fn list_substance_groups(conn: &Connection) -> DbResult<Vec<SubstanceGroupRe
 pub fn upsert_regulation_rule(conn: &Connection, rule: &RegulationRuleRecord) -> DbResult<()> {
     conn.execute(
         "INSERT INTO regulation_rules (
-           id, regulation_id, group_id, cas_no, rule_mode, limit_ppm, scope
-         ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+           id, regulation_id, group_id, cas_no, substance_name, rule_mode, limit_value, limit_unit, scope
+         ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
          ON CONFLICT(id) DO UPDATE SET
            regulation_id = excluded.regulation_id,
            group_id = excluded.group_id,
            cas_no = excluded.cas_no,
+           substance_name = excluded.substance_name,
            rule_mode = excluded.rule_mode,
-           limit_ppm = excluded.limit_ppm,
+           limit_value = excluded.limit_value,
+           limit_unit = excluded.limit_unit,
            scope = excluded.scope",
         params![
             rule.id,
             rule.regulation_id,
             rule.group_id,
             rule.cas_no,
+            rule.substance_name,
             rule.rule_mode,
-            rule.limit_ppm,
+            rule.limit_value,
+            rule.limit_unit,
             rule.scope,
         ],
     )?;
@@ -289,7 +295,7 @@ pub fn list_rules_by_regulation(
     regulation_id: &str,
 ) -> DbResult<Vec<RegulationRuleRecord>> {
     let mut stmt = conn.prepare(
-        "SELECT id, regulation_id, group_id, cas_no, rule_mode, limit_ppm, scope
+        "SELECT id, regulation_id, group_id, cas_no, substance_name, rule_mode, limit_value, limit_unit, scope
          FROM regulation_rules
          WHERE regulation_id = ?1
          ORDER BY cas_no ASC, id ASC",
@@ -300,19 +306,24 @@ pub fn list_rules_by_regulation(
             regulation_id: row.get(1)?,
             group_id: row.get(2)?,
             cas_no: row.get(3)?,
-            rule_mode: row.get(4)?,
-            limit_ppm: row.get(5)?,
-            scope: row.get(6)?,
+            substance_name: row.get(4)?,
+            rule_mode: row.get(5)?,
+            limit_value: row.get(6)?,
+            limit_unit: row.get(7)?,
+            scope: row.get(8)?,
         })
     })
 }
 
-fn build_in_clause(column: &str, items: &[&str], values: &mut Vec<Value>) -> String {
-    let placeholders = vec!["?"; items.len()].join(", ");
-    for item in items {
-        values.push(Value::Text((*item).to_owned()));
-    }
-    format!("{column} IN ({placeholders})")
+fn build_token_match_clause(column: &str, items: &[&str], values: &mut Vec<Value>) -> String {
+    let parts: Vec<String> = items
+        .iter()
+        .map(|item| {
+            values.push(Value::Text(item.trim().to_owned()));
+            format!("instr(',' || replace({column}, ', ', ',') || ',', ',' || ? || ',') > 0")
+        })
+        .collect();
+    format!("({})", parts.join(" OR "))
 }
 
 fn collect_rows<T, P, F>(stmt: &mut rusqlite::Statement<'_>, params: P, mapper: F) -> DbResult<Vec<T>>
