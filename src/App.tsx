@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SidebarNav } from "./components/SidebarNav";
 import { SubNavBar } from "./components/SubNavBar";
-import { PRIMARY_NAV_ITEMS } from "./config/navigation";
+import { APP_BRAND_NAME, PRIMARY_NAV_ITEMS } from "./config/navigation";
 
 export function App() {
   const [activePrimaryId, setActivePrimaryId] = useState<string>(PRIMARY_NAV_ITEMS[0].id);
@@ -31,6 +31,7 @@ export function App() {
   return (
     <div className="app-shell">
       <SidebarNav
+        brandName={APP_BRAND_NAME}
         items={PRIMARY_NAV_ITEMS}
         activeId={activePrimaryId}
         collapsed={collapsed}

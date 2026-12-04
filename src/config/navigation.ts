@@ -1,6 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import { FileCheck2, FlaskConical, FolderKanban, Scale } from "lucide-react";
 
+export const APP_BRAND_NAME = "ChemShield";
+
 export type NavSection = "top" | "bottom";
 
 export interface SubNavItem {

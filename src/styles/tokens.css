@@ -102,8 +102,26 @@ body,
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: var(--space-2);
+  height: 32px;
   margin-bottom: var(--space-3);
   width: 100%;
+}
+
+.sidebar-header[data-has-brand="true"] {
+  justify-content: space-between;
+}
+
+.sidebar-brand {
+  padding-left: var(--space-2);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--color-fg-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .sidebar-rail[data-collapsed="true"] .sidebar-header {

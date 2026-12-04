@@ -2,6 +2,7 @@ import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import type { NavItem } from "../config/navigation";
 
 export interface SidebarNavProps {
+  brandName?: string;
   items: readonly NavItem[];
   activeId: string;
   collapsed: boolean;
@@ -10,6 +11,7 @@ export interface SidebarNavProps {
 }
 
 export function SidebarNav({
+  brandName,
   items,
   activeId,
   collapsed,
@@ -45,7 +47,12 @@ export function SidebarNav({
       aria-label="主导航"
       data-collapsed={collapsed ? "true" : "false"}
     >
-      <div className="sidebar-header">
+      <div className="sidebar-header" data-has-brand={!collapsed && brandName ? "true" : "false"}>
+        {!collapsed && brandName && (
+          <span className="sidebar-brand" title={brandName}>
+            {brandName}
+          </span>
+        )}
         <button
           type="button"
           className="sidebar-toggle"
