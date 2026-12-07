@@ -149,6 +149,9 @@ export function ComplianceReportView({
     const isEditing = editingCas === casNo;
     const errText = lookupErrorByCas[casNo];
     const sourceLabel = formatNameSource(source);
+    const tooltip = [nameZh, nameEn, sourceLabel ? `来源：${sourceLabel}` : null]
+      .filter(Boolean)
+      .join(" · ");
 
     if (isEditing) {
       return (
@@ -189,14 +192,25 @@ export function ComplianceReportView({
       );
     }
 
+    if (nameZh) {
+      return (
+        <div className="rpt-zhname-row" title={tooltip || undefined}>
+          <span className="rpt-cell-main">{nameZh}</span>
+          <button
+            type="button"
+            className="rpt-inline-link rpt-inline-muted rpt-hover-edit"
+            onClick={() => startEditName(casNo, nameZh)}
+          >
+            改名
+          </button>
+        </div>
+      );
+    }
+
     return (
       <div className="rpt-zhname-cell">
         <div className="rpt-cell-main">
-          {nameZh ? (
-            nameZh
-          ) : (
-            <span className="rpt-muted">暂未收录中文名</span>
-          )}
+          <span className="rpt-muted">暂未收录</span>
         </div>
         {nameEn && (
           <div className="rpt-cell-sub" title={nameEn}>
@@ -204,23 +218,20 @@ export function ComplianceReportView({
           </div>
         )}
         <div className="rpt-inline-actions">
-          {sourceLabel && <span className="rpt-source-note">{sourceLabel}</span>}
-          {!nameZh && (
-            <button
-              type="button"
-              className="rpt-inline-link"
-              disabled={isBusy}
-              onClick={() => void handleOnlineLookup(casNo)}
-            >
-              {isBusy ? "查询中…" : "联网查名称"}
-            </button>
-          )}
+          <button
+            type="button"
+            className="rpt-inline-link"
+            disabled={isBusy}
+            onClick={() => void handleOnlineLookup(casNo)}
+          >
+            {isBusy ? "查询中…" : "联网查名称"}
+          </button>
           <button
             type="button"
             className="rpt-inline-link rpt-inline-muted"
             onClick={() => startEditName(casNo, nameZh)}
           >
-            {nameZh ? "改名" : "补充中文名"}
+            补充中文名
           </button>
         </div>
         {errText && <div className="rpt-inline-err">{errText}</div>}
@@ -454,12 +465,21 @@ export function ComplianceReportView({
                               <th className="rpt-col-note">原料 / 备注</th>
                               <th className="rpt-col-input">录入含量</th>
                               <th className="rpt-col-hit">命中物质 / 管控组</th>
-                              <th className="rpt-col-limit">法规限值与模式</th>
-                              <th className="rpt-col-outcome">核查结论与说明</th>
+                              <th className="rpt-col-limit">法规限值</th>
+                              <th className="rpt-col-outcome">核查结论</th>
                             </tr>
                           </thead>
                           <tbody>
-                            {visibleItems.map((item) => (
+                            {visibleItems.map((item) => {
+                              const showConverted =
+                                Boolean(item.converted_ppm_display) &&
+                                !item.input_display.endsWith(" ppm") &&
+                                item.converted_ppm_display !== item.input_display;
+                              const showSpecialRuleMode =
+                                Boolean(item.primary_rule_mode) &&
+                                item.primary_rule_mode !== "BLACKLIST";
+
+                              return (
                               <tr key={`${sec.regulation_id}-${item.row_id}`} data-outcome={item.outcome}>
                                 <td className="rpt-col-idx">
                                   {String(item.row_number).padStart(2, "0")}
@@ -476,7 +496,7 @@ export function ComplianceReportView({
                                 <td className="rpt-col-note">{item.material_note ?? "—"}</td>
                                 <td className="rpt-col-input">
                                   <div className="rpt-cell-main">{item.input_display}</div>
-                                  {item.converted_ppm_display && (
+                                  {showConverted && (
                                     <div className="rpt-cell-sub">{item.converted_ppm_display}</div>
                                   )}
                                 </td>
@@ -489,9 +509,9 @@ export function ComplianceReportView({
                                         {item.primary_substance_name ?? item.cas_no}
                                       </div>
                                       <div className="rpt-cell-sub">
-                                        {item.primary_group_name ?? "独立受控条目"}
+                                        {item.primary_group_name ?? "独立条目"}
                                         {item.matched_rule_count > 1
-                                          ? `（共命中 ${item.matched_rule_count} 条条款）`
+                                          ? `（${item.matched_rule_count} 条）`
                                           : ""}
                                       </div>
                                     </>
@@ -499,7 +519,7 @@ export function ComplianceReportView({
                                 </td>
                                 <td className="rpt-col-limit">
                                   <div className="rpt-cell-main">{item.limit_display}</div>
-                                  {item.primary_rule_mode && (
+                                  {showSpecialRuleMode && (
                                     <div className="rpt-cell-sub">
                                       {formatRuleMode(item.primary_rule_mode)}
                                     </div>
@@ -510,13 +530,16 @@ export function ComplianceReportView({
                                     <span className="rpt-status-dot" aria-hidden="true" />
                                     <strong>{item.outcome_label}</strong>
                                   </div>
-                                  <div className="rpt-cell-sub">{item.explanation}</div>
+                                  {item.outcome === "RISK" && (
+                                    <div className="rpt-cell-sub">区间/边界可能越限，请核实精确含量</div>
+                                  )}
                                   {item.scope_note && (
                                     <div className="rpt-cell-scope">适用条件：{item.scope_note}</div>
                                   )}
                                 </td>
                               </tr>
-                            ))}
+                              );
+                            })}
                           </tbody>
                         </table>
                       )}
@@ -546,11 +569,14 @@ export function ComplianceReportView({
                         <span className="rpt-mono">{inputRow.cas_no}</span>
                         {inputRow.substance_name_zh ? ` · ${inputRow.substance_name_zh}` : ""}
                       </span>
-                      <span className="rpt-group-meta">
-                        {inputRow.substance_name_en ? `${inputRow.substance_name_en} · ` : ""}
+                      <span className="rpt-group-meta" title={inputRow.substance_name_en ?? undefined}>
                         {inputRow.material_note ? `${inputRow.material_note} · ` : ""}
-                        录入：{inputRow.input_display}
-                        {inputRow.converted_ppm_display ? ` (${inputRow.converted_ppm_display})` : ""}
+                        {inputRow.input_display}
+                        {inputRow.converted_ppm_display &&
+                        !inputRow.input_display.endsWith(" ppm") &&
+                        inputRow.converted_ppm_display !== inputRow.input_display
+                          ? ` (${inputRow.converted_ppm_display})`
+                          : ""}
                       </span>
                     </div>
                     {!inputRow.substance_name_zh && (
@@ -573,8 +599,8 @@ export function ComplianceReportView({
                           <th className="rpt-col-reg">法律法规</th>
                           <th className="rpt-col-region">国家 · 行业</th>
                           <th className="rpt-col-hit">命中物质 / 管控组</th>
-                          <th className="rpt-col-limit">法规限值与模式</th>
-                          <th className="rpt-col-outcome">核查结论与说明</th>
+                          <th className="rpt-col-limit">法规限值</th>
+                          <th className="rpt-col-outcome">核查结论</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -593,14 +619,14 @@ export function ComplianceReportView({
                                     {item.primary_substance_name ?? item.cas_no}
                                   </div>
                                   <div className="rpt-cell-sub">
-                                    {item.primary_group_name ?? "独立受控条目"}
+                                    {item.primary_group_name ?? "独立条目"}
                                   </div>
                                 </>
                               )}
                             </td>
                             <td className="rpt-col-limit">
                               <div className="rpt-cell-main">{item.limit_display}</div>
-                              {item.primary_rule_mode && (
+                              {item.primary_rule_mode && item.primary_rule_mode !== "BLACKLIST" && (
                                 <div className="rpt-cell-sub">
                                   {formatRuleMode(item.primary_rule_mode)}
                                 </div>
@@ -611,7 +637,9 @@ export function ComplianceReportView({
                                 <span className="rpt-status-dot" aria-hidden="true" />
                                 <strong>{item.outcome_label}</strong>
                               </div>
-                              <div className="rpt-cell-sub">{item.explanation}</div>
+                              {item.outcome === "RISK" && (
+                                <div className="rpt-cell-sub">区间/边界可能越限，请核实精确含量</div>
+                              )}
                               {item.scope_note && (
                                 <div className="rpt-cell-scope">适用条件：{item.scope_note}</div>
                               )}

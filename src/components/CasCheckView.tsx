@@ -534,7 +534,9 @@ export function CasCheckView({
                 <th className="cas-col-val">含量（选填）</th>
                 <th className="cas-col-unit">单位</th>
                 <th className="cas-col-note">原料 / 备注（选填）</th>
-                <th className="cas-col-status">输入检测状态</th>
+                <th className="cas-col-zhname">中文名称</th>
+                <th className="cas-col-status">校验结果</th>
+                <th className="cas-col-basis">核算口径</th>
                 <th className="cas-col-ops">操作</th>
               </tr>
             </thead>
@@ -542,7 +544,11 @@ export function CasCheckView({
               {rows.map((row, idx) => {
                 const validated = validationById.get(row.row_id);
                 const status = validated?.status ?? "EMPTY";
-                const statusText = validated?.messages.join("；") ?? "待输入 CAS 号";
+                const statusLabel = validated?.status_label ?? "待输入";
+                const casMeta = validated?.normalized_cas
+                  ? casNamesByCas[validated.normalized_cas]
+                  : undefined;
+                const basisText = validated?.assessment_summary ?? "—";
 
                 return (
                   <tr key={row.row_id} data-status={status}>
@@ -612,18 +618,29 @@ export function CasCheckView({
                         aria-label={`第 ${idx + 1} 行备注`}
                       />
                     </td>
+                    <td
+                      className="cas-col-zhname"
+                      title={
+                        casMeta?.name_en
+                          ? `${casMeta.name_zh ?? ""} (${casMeta.name_en})`
+                          : casMeta?.name_zh ?? undefined
+                      }
+                    >
+                      {casMeta?.name_zh ? (
+                        <span className="cas-zhname-text">{casMeta.name_zh}</span>
+                      ) : (
+                        <span className="cas-muted-hint">—</span>
+                      )}
+                    </td>
                     <td className="cas-col-status">
                       <span className="cas-status-line" data-status={status}>
                         <span className="cas-status-dot" aria-hidden="true" />
-                        <span>
-                          {validated?.normalized_cas &&
-                            casNamesByCas[validated.normalized_cas]?.name_zh && (
-                              <strong className="cas-status-name">
-                                {casNamesByCas[validated.normalized_cas].name_zh} ·{" "}
-                              </strong>
-                            )}
-                          {statusText}
-                        </span>
+                        <span>{statusLabel}</span>
+                      </span>
+                    </td>
+                    <td className="cas-col-basis">
+                      <span className="cas-basis-text" data-status={status}>
+                        {basisText}
                       </span>
                     </td>
                     <td className="cas-col-ops">

@@ -35,6 +35,8 @@ export interface ValidatedCasRow {
   concentration_bounds: NormalizedConcentration | null;
   assessment_mode: AssessmentMode | null;
   status: ValidationSeverity;
+  status_label: string;
+  assessment_summary: string | null;
   is_duplicate: boolean;
   duplicate_rows: number[];
   messages: string[];
@@ -75,6 +77,8 @@ export async function validateCasInputs(
         concentration_bounds: null,
         assessment_mode: null,
         status: "EMPTY",
+        status_label: "待输入",
+        assessment_summary: null,
         is_duplicate: false,
         duplicate_rows: [],
         messages: ["待连接桌面引擎校验"],

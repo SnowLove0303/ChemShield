@@ -1842,34 +1842,44 @@ body,
 }
 
 .cas-col-idx {
-  width: 48px;
+  width: 44px;
   color: var(--color-fg-muted);
   font-size: 12px;
   font-weight: 600;
 }
 
 .cas-col-cas {
-  width: 164px;
+  width: 138px;
 }
 
 .cas-col-val {
-  width: 126px;
+  width: 116px;
 }
 
 .cas-col-unit {
-  width: 92px;
+  width: 82px;
 }
 
 .cas-col-note {
-  width: 150px;
+  width: 134px;
+}
+
+.cas-col-zhname {
+  min-width: 150px;
+  max-width: 220px;
 }
 
 .cas-col-status {
-  min-width: 240px;
+  width: 112px;
+  white-space: nowrap;
+}
+
+.cas-col-basis {
+  min-width: 185px;
 }
 
 .cas-col-ops {
-  width: 52px;
+  width: 46px;
   text-align: center;
 }
 
@@ -2469,14 +2479,48 @@ body,
   text-align: center;
 }
 
-.cas-status-name {
+.cas-zhname-text {
   color: var(--color-fg-primary);
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.cas-basis-text {
+  color: var(--color-fg-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.cas-basis-text[data-status="VALID"],
+.cas-basis-text[data-status="WARNING"] {
+  color: var(--color-fg-secondary);
+}
+
+.cas-basis-text[data-status="ERROR"] {
+  color: #b91c1c;
+  font-weight: 500;
 }
 
 .rpt-col-zhname {
-  min-width: 175px;
-  max-width: 240px;
+  min-width: 165px;
+  max-width: 230px;
+}
+
+.rpt-zhname-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rpt-hover-edit {
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.rpt-table tbody tr:hover .rpt-hover-edit,
+.rpt-hover-edit:focus-visible {
+  opacity: 1;
 }
 
 .rpt-zhname-cell {

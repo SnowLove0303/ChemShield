@@ -92,6 +92,8 @@ pub struct ValidatedCasRow {
     pub concentration_bounds: Option<NormalizedConcentration>,
     pub assessment_mode: Option<AssessmentMode>,
     pub status: ValidationSeverity,
+    pub status_label: String,
+    pub assessment_summary: Option<String>,
     pub is_duplicate: bool,
     pub duplicate_rows: Vec<usize>,
     pub messages: Vec<String>,
@@ -208,6 +210,7 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
         if let Err(CasError::Empty) = cas_check {
             if content_trimmed.is_some() {
                 error_count += 1;
+                let msg = "已填写含量，请补充对应 CAS 号".to_owned();
                 validated_rows.push(ValidatedCasRow {
                     row_id: row.row_id.clone(),
                     row_number: row_num,
@@ -216,9 +219,11 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
                     concentration_bounds: None,
                     assessment_mode: None,
                     status: ValidationSeverity::Error,
+                    status_label: "异常".to_owned(),
+                    assessment_summary: Some(msg.clone()),
                     is_duplicate: false,
                     duplicate_rows: Vec::new(),
-                    messages: vec!["已填写含量，请补充对应 CAS 号".to_owned()],
+                    messages: vec![msg],
                 });
             } else {
                 validated_rows.push(ValidatedCasRow {
@@ -229,6 +234,8 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
                     concentration_bounds: None,
                     assessment_mode: None,
                     status: ValidationSeverity::Empty,
+                    status_label: "待输入".to_owned(),
+                    assessment_summary: None,
                     is_duplicate: false,
                     duplicate_rows: Vec::new(),
                     messages: vec!["待输入 CAS 号".to_owned()],
@@ -287,6 +294,26 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
             messages.push(format!("与{} CAS 重复", row_refs.join("、")));
         }
 
+        let status_label = if has_error {
+            "异常".to_owned()
+        } else if is_duplicate {
+            let refs: Vec<String> = duplicate_rows.iter().map(|n| format!("第{n}行")).collect();
+            format!("重复（{}）", refs.join("、"))
+        } else {
+            "通过".to_owned()
+        };
+
+        let assessment_summary = if has_error {
+            messages.first().cloned()
+        } else {
+            match (assessment_mode, concentration_bounds.as_ref()) {
+                (Some(AssessmentMode::Quantitative), Some(bounds)) => {
+                    Some(format_assessment_basis(bounds))
+                }
+                _ => Some("定性 · 仅查限值".to_owned()),
+            }
+        };
+
         let status = if has_error {
             error_count += 1;
             ValidationSeverity::Error
@@ -315,6 +342,8 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
             concentration_bounds: if has_error { None } else { concentration_bounds },
             assessment_mode: if has_error { None } else { assessment_mode },
             status,
+            status_label,
+            assessment_summary,
             is_duplicate,
             duplicate_rows,
             messages,
@@ -578,6 +607,20 @@ fn format_concentration_summary(bounds: &NormalizedConcentration) -> String {
     }
 }
 
+fn format_assessment_basis(bounds: &NormalizedConcentration) -> String {
+    let ppm_expr = format_bounds_ppm(bounds);
+    match bounds.kind {
+        ConcentrationInputKind::Exact => format!("定量 · 折算 {ppm_expr}"),
+        ConcentrationInputKind::Range => format!("按区间定量 · {ppm_expr}"),
+        ConcentrationInputKind::GreaterThan | ConcentrationInputKind::GreaterOrEqual => {
+            format!("按下界定量 · {ppm_expr}")
+        }
+        ConcentrationInputKind::LessThan | ConcentrationInputKind::LessOrEqual => {
+            format!("按上界定量 · {ppm_expr}")
+        }
+    }
+}
+
 pub(crate) fn format_bounds_ppm(bounds: &NormalizedConcentration) -> String {
     match (bounds.kind, bounds.upper_ppm) {
         (ConcentrationInputKind::Exact, Some(ppm)) => format!("{} ppm", format_ppm(ppm)),
@@ -770,6 +813,16 @@ mod tests {
         assert_eq!(res.error_count, 0);
         assert_eq!(res.valid_count, 5);
         assert!(res.can_run_check);
+        assert_eq!(res.rows[0].status_label, "通过");
+        assert_eq!(
+            res.rows[0].assessment_summary.as_deref(),
+            Some("按区间定量 · 10000 ~ 50000 ppm")
+        );
+        assert_eq!(res.rows[1].status_label, "通过");
+        assert_eq!(
+            res.rows[1].assessment_summary.as_deref(),
+            Some("按下界定量 · > 400000 ppm")
+        );
 
         let b0 = res.rows[0].concentration_bounds.as_ref().unwrap();
         assert_eq!(b0.kind, ConcentrationInputKind::Range);
