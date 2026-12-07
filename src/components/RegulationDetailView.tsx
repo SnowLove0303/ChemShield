@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
-import { ArrowLeft, RotateCcw, Search, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ChevronRight, RotateCcw, Search, X } from "lucide-react";
 import {
   fetchRegulationDetail,
   type RegulationDetailResponse,
+  type RegulationRuleDetail,
 } from "../services/regulations";
 
 export interface RegulationDetailViewProps {
@@ -10,6 +11,18 @@ export interface RegulationDetailViewProps {
   onBack: () => void;
   initialDetail?: RegulationDetailResponse;
 }
+
+type DetailViewMode = "grouped" | "flat";
+
+interface RuleGroupSection {
+  key: string;
+  title: string;
+  code: string | null;
+  limitSummary: string | null;
+  rules: RegulationRuleDetail[];
+}
+
+const UNGROUPED_KEY = "__UNGROUPED__";
 
 const RULE_MODE_LABELS: Record<string, string> = {
   BLACKLIST: "禁用/限量",
@@ -30,6 +43,81 @@ function formatLimit(limitValue: number | null, limitUnit: string): string {
   return `${numText} ${limitUnit}`;
 }
 
+export function groupRulesByCategory(rules: RegulationRuleDetail[]): RuleGroupSection[] {
+  const sections: RuleGroupSection[] = [];
+  const sectionMap = new Map<string, RuleGroupSection>();
+
+  for (const rule of rules) {
+    const key = rule.group_code ?? UNGROUPED_KEY;
+    let section = sectionMap.get(key);
+    if (!section) {
+      section = {
+        key,
+        title: rule.group_name_zh ?? "独立管控条目",
+        code: rule.group_code,
+        limitSummary: null,
+        rules: [],
+      };
+      sectionMap.set(key, section);
+      sections.push(section);
+    }
+    section.rules.push(rule);
+  }
+
+  for (const section of sections) {
+    const distinctLimits = new Set(
+      section.rules.map((r) => formatLimit(r.limit_value, r.limit_unit)),
+    );
+    if (distinctLimits.size === 1) {
+      const onlyLimit = distinctLimits.values().next().value;
+      section.limitSummary = onlyLimit && onlyLimit !== "—" ? onlyLimit : null;
+    } else if (distinctLimits.size > 1) {
+      section.limitSummary = "多项限值";
+    }
+  }
+
+  return sections;
+}
+
+function renderRulesTable(rules: RegulationRuleDetail[], showGroupColumn: boolean) {
+  return (
+    <table className="reg-detail-table">
+      <thead>
+        <tr>
+          <th className="col-idx">序号</th>
+          {showGroupColumn && <th className="col-group">管控组别</th>}
+          <th className="col-cas">CAS 号</th>
+          <th className="col-substance">物质名称</th>
+          <th className="col-mode">管控模式</th>
+          <th className="col-limit">限值 / 单位</th>
+          <th className="col-scope">适用范围 / 豁免说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rules.map((rule, idx) => (
+          <tr key={rule.id}>
+            <td className="col-idx">{String(idx + 1).padStart(3, "0")}</td>
+            {showGroupColumn && (
+              <td className="col-group" title={rule.group_name_zh ?? undefined}>
+                {rule.group_name_zh ?? "—"}
+              </td>
+            )}
+            <td className="col-cas">{rule.cas_no}</td>
+            <td className="col-substance">{rule.substance_name ?? "—"}</td>
+            <td className="col-mode">
+              <span className="reg-mode-label">{formatRuleMode(rule.rule_mode)}</span>
+            </td>
+            <td className="col-limit">
+              {formatLimit(rule.limit_value, rule.limit_unit)}
+            </td>
+            <td className="col-scope">{rule.scope ?? "—"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export function RegulationDetailView({
   regulationId,
   onBack,
@@ -39,6 +127,8 @@ export function RegulationDetailView({
   const [groupCode, setGroupCode] = useState<string>("");
   const [ruleMode, setRuleMode] = useState<string>("");
   const [keyword, setKeyword] = useState<string>("");
+  const [viewMode, setViewMode] = useState<DetailViewMode>("grouped");
+  const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState<boolean>(initialDetail === undefined);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState<number>(0);
@@ -47,6 +137,7 @@ export function RegulationDetailView({
     setGroupCode("");
     setRuleMode("");
     setKeyword("");
+    setExpandedKeys({});
   }, [regulationId]);
 
   useEffect(() => {
@@ -91,13 +182,44 @@ export function RegulationDetailView({
     };
   }, [regulationId, groupCode, ruleMode, keyword, reloadTick, initialDetail]);
 
+  const sections = useMemo(
+    () => groupRulesByCategory(detail?.rules ?? []),
+    [detail?.rules],
+  );
+
   const hasActiveFilter =
     groupCode !== "" || ruleMode !== "" || keyword.trim().length > 0;
+
+  const allExpanded =
+    sections.length > 0 && sections.every((section) => Boolean(expandedKeys[section.key]));
+  const anyExpanded = sections.some((section) => Boolean(expandedKeys[section.key]));
 
   const handleReset = () => {
     setGroupCode("");
     setRuleMode("");
     setKeyword("");
+  };
+
+  const handleToggleGroup = (key: string) => {
+    if (hasActiveFilter) {
+      return;
+    }
+    setExpandedKeys((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  };
+
+  const handleExpandAll = () => {
+    const next: Record<string, boolean> = {};
+    for (const section of sections) {
+      next[section.key] = true;
+    }
+    setExpandedKeys(next);
+  };
+
+  const handleCollapseAll = () => {
+    setExpandedKeys({});
   };
 
   return (
@@ -192,8 +314,51 @@ export function RegulationDetailView({
 
         <div className="reg-toolbar-meta">
           <span className="reg-count-pill">
-            当前显示 {detail?.rules.length ?? 0} 条
+            {viewMode === "grouped"
+              ? `${sections.length} 组 · ${detail?.rules.length ?? 0} 条`
+              : `当前显示 ${detail?.rules.length ?? 0} 条`}
           </span>
+
+          {viewMode === "grouped" && (
+            <div className="reg-view-switch" role="group" aria-label="组别折叠控制">
+              <button
+                type="button"
+                className="reg-view-btn"
+                disabled={sections.length === 0 || hasActiveFilter || allExpanded}
+                onClick={handleExpandAll}
+              >
+                全部展开
+              </button>
+              <button
+                type="button"
+                className="reg-view-btn"
+                disabled={sections.length === 0 || hasActiveFilter || !anyExpanded}
+                onClick={handleCollapseAll}
+              >
+                全部收起
+              </button>
+            </div>
+          )}
+
+          <div className="reg-view-switch" role="group" aria-label="视图模式切换">
+            <button
+              type="button"
+              className="reg-view-btn"
+              aria-pressed={viewMode === "grouped"}
+              onClick={() => setViewMode("grouped")}
+            >
+              分组
+            </button>
+            <button
+              type="button"
+              className="reg-view-btn"
+              aria-pressed={viewMode === "flat"}
+              onClick={() => setViewMode("flat")}
+            >
+              平铺
+            </button>
+          </div>
+
           <button
             type="button"
             className="reg-reset-btn"
@@ -206,7 +371,7 @@ export function RegulationDetailView({
         </div>
       </div>
 
-      <div className="reg-detail-table-wrap">
+      <div className={viewMode === "flat" ? "reg-detail-table-wrap" : "reg-group-scroll"}>
         {errorMessage ? (
           <div className="reg-state-box" role="alert">
             <span>{errorMessage}</span>
@@ -231,39 +396,53 @@ export function RegulationDetailView({
               </button>
             )}
           </div>
+        ) : viewMode === "flat" ? (
+          renderRulesTable(detail.rules, true)
         ) : (
-          <table className="reg-detail-table">
-            <thead>
-              <tr>
-                <th className="col-idx">序号</th>
-                <th className="col-group">管控组别</th>
-                <th className="col-cas">CAS 号</th>
-                <th className="col-substance">物质名称</th>
-                <th className="col-mode">管控模式</th>
-                <th className="col-limit">限值 / 单位</th>
-                <th className="col-scope">适用范围 / 豁免说明</th>
-              </tr>
-            </thead>
-            <tbody>
-              {detail.rules.map((rule, idx) => (
-                <tr key={rule.id}>
-                  <td className="col-idx">{String(idx + 1).padStart(3, "0")}</td>
-                  <td className="col-group" title={rule.group_name_zh ?? undefined}>
-                    {rule.group_name_zh ?? "—"}
-                  </td>
-                  <td className="col-cas">{rule.cas_no}</td>
-                  <td className="col-substance">{rule.substance_name ?? "—"}</td>
-                  <td className="col-mode">
-                    <span className="reg-mode-label">{formatRuleMode(rule.rule_mode)}</span>
-                  </td>
-                  <td className="col-limit">
-                    {formatLimit(rule.limit_value, rule.limit_unit)}
-                  </td>
-                  <td className="col-scope">{rule.scope ?? "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="reg-group-list">
+            {sections.map((section, idx) => {
+              const isExpanded = hasActiveFilter || Boolean(expandedKeys[section.key]);
+              const panelId = `reg-group-panel-${idx}`;
+              return (
+                <div
+                  key={section.key}
+                  className="reg-group-card"
+                  data-expanded={isExpanded ? "true" : "false"}
+                >
+                  <button
+                    type="button"
+                    className="reg-group-trigger"
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
+                    onClick={() => handleToggleGroup(section.key)}
+                  >
+                    <ChevronRight
+                      className="reg-group-chevron"
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="reg-group-index">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="reg-group-title">{section.title}</span>
+                    {section.code && <span className="reg-group-code">{section.code}</span>}
+                    <span className="reg-group-right">
+                      {section.limitSummary && (
+                        <span className="reg-group-limit">{section.limitSummary}</span>
+                      )}
+                      <span className="reg-group-count">{section.rules.length} 条</span>
+                    </span>
+                  </button>
+                  {isExpanded && (
+                    <div id={panelId} className="reg-group-panel">
+                      {renderRulesTable(section.rules, false)}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         )}
       </div>
     </section>
