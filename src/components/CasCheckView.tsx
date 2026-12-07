@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, Plus, Trash2, X } from "lucide-react";
+import { CheckCircle2, Plus, Trash2, X } from "lucide-react";
 import {
   validateCasInputs,
   type CasBatchValidation,
@@ -323,7 +323,6 @@ export function CasCheckView({
               onClick={() => setPickerOpen(true)}
             >
               <span>下一步</span>
-              <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
         </div>
