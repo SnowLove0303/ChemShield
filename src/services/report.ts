@@ -28,6 +28,9 @@ export interface ComplianceCheckItem {
   row_id: string;
   row_number: number;
   cas_no: string;
+  substance_name_zh: string | null;
+  substance_name_en: string | null;
+  substance_name_source: string | null;
   material_note: string | null;
   input_display: string;
   converted_ppm_display: string | null;
@@ -86,6 +89,9 @@ export interface ReportInputRowSummary {
   row_id: string;
   row_number: number;
   cas_no: string;
+  substance_name_zh: string | null;
+  substance_name_en: string | null;
+  substance_name_source: string | null;
   material_note: string | null;
   input_display: string;
   converted_ppm_display: string | null;

@@ -1,0 +1,8 @@
+## MODIFIED Requirements
+
+### Requirement: 结构化 CAS 输入工作台与多法规多选准备区
+The `CAS输入与核查报告` secondary tab MUST keep the main stage focused strictly on the structured editable CAS input table (`序号`, `CAS 号`, `含量(选填)`, `单位`, `备注(选填)`, `输入检测状态`, `操作`) backed by `validate_cas_inputs` (enriched on valid CAS rows with offline-resolved Chinese substance names from `resolve_cas_names` for immediate confirmation) and its concise text-only primary action button (`下一步`), MUST open a draggable modal regulation-selection dialog (`选择比对法规`) driven dynamically by `list_regulations` (with clean 4-band hierarchy merging pending CAS summary into header subtitle instead of a separate banner, keyword search across name/code/country/industry alongside country/industry dropdowns, select-all/clear, single-column non-wrapping one-regulation-per-row list, viewport-clamped titlebar dragging, and Esc/cancel without losing input state) only when clicking `下一步` after CAS validation passes, and MUST require at least one selected regulation before clicking `开始检测` to compute and transition into the `ComplianceReportView` without persisting raw formula inputs.
+
+#### Scenario: 逐行结构化录入、实时校验反馈与多法规勾选联动
+- **WHEN** 用户在 `CAS输入与核查报告` 页点击 `下一步` 打开 `选择比对法规` 弹窗，拖动标题栏平移窗口位置，输入关键词与国家/行业组合过滤，并在单列逐行列表中勾选目标法规后点击 `开始检测`
+- **THEN** 主页保持纯净全高录表且有效 CAS 实时回显标准中文名辅助校对，不常驻法规选择面板；每行实时反馈清晰体检状态；当存在报错或无有效 CAS 时无法推进；弹窗支持按国家/行业多选法规及 `Esc`/取消返回并保留数据，勾选并点击 `开始检测` 后直接计算并展示基础核查报告。

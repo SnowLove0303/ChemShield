@@ -8,9 +8,11 @@ import {
   X,
 } from "lucide-react";
 import {
+  resolveCasNames,
   validateCasInputs,
   type CasBatchValidation,
   type CasInputRow,
+  type CasNameMetadata,
   type ConcentrationUnit,
   type ValidatedCasRow,
 } from "../services/cas";
@@ -90,6 +92,7 @@ export function CasCheckView({
       : [createEmptyRow(1), createEmptyRow(2), createEmptyRow(3)],
   );
   const [validation, setValidation] = useState<CasBatchValidation | null>(null);
+  const [casNamesByCas, setCasNamesByCas] = useState<Record<string, CasNameMetadata>>({});
   const [activeStage, setActiveStage] = useState<"input" | "report">("input");
   const [reportData, setReportData] = useState<ComplianceReport | null>(null);
   const [reportLoading, setReportLoading] = useState<boolean>(false);
@@ -147,6 +150,32 @@ export function CasCheckView({
       cancelled = true;
     };
   }, [rows]);
+
+  useEffect(() => {
+    const validCas = Array.from(
+      new Set(
+        (validation?.rows ?? [])
+          .map((r) => r.normalized_cas)
+          .filter((cas): cas is string => Boolean(cas)),
+      ),
+    );
+    if (validCas.length === 0) {
+      return;
+    }
+
+    let cancelled = false;
+    resolveCasNames(validCas)
+      .then((res) => {
+        if (!cancelled && Object.keys(res).length > 0) {
+          setCasNamesByCas((prev) => ({ ...prev, ...res }));
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [validation]);
 
   useEffect(() => {
     if (!pickerOpen) return;
@@ -399,6 +428,39 @@ export function CasCheckView({
     }
   };
 
+  const handleCatalogUpdated = (casNo: string, meta: CasNameMetadata) => {
+    setCasNamesByCas((prev) => ({ ...prev, [casNo]: meta }));
+    setReportData((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        input_rows: prev.input_rows.map((r) =>
+          r.cas_no === casNo
+            ? {
+                ...r,
+                substance_name_zh: meta.name_zh ?? r.substance_name_zh,
+                substance_name_en: meta.name_en ?? r.substance_name_en,
+                substance_name_source: meta.source,
+              }
+            : r,
+        ),
+        sections: prev.sections.map((sec) => ({
+          ...sec,
+          items: sec.items.map((item) =>
+            item.cas_no === casNo
+              ? {
+                  ...item,
+                  substance_name_zh: meta.name_zh ?? item.substance_name_zh,
+                  substance_name_en: meta.name_en ?? item.substance_name_en,
+                  substance_name_source: meta.source,
+                }
+              : item,
+          ),
+        })),
+      };
+    });
+  };
+
   return (
     <section className="cas-check" aria-label="CAS输入与核查报告">
       {activeStage === "report" && reportData ? (
@@ -406,6 +468,7 @@ export function CasCheckView({
           report={reportData}
           onBackToInput={() => setActiveStage("input")}
           onReselectRegulations={openPicker}
+          onCatalogUpdated={handleCatalogUpdated}
         />
       ) : (
         <div className="cas-editor-panel">
@@ -552,7 +615,15 @@ export function CasCheckView({
                     <td className="cas-col-status">
                       <span className="cas-status-line" data-status={status}>
                         <span className="cas-status-dot" aria-hidden="true" />
-                        <span>{statusText}</span>
+                        <span>
+                          {validated?.normalized_cas &&
+                            casNamesByCas[validated.normalized_cas]?.name_zh && (
+                              <strong className="cas-status-name">
+                                {casNamesByCas[validated.normalized_cas].name_zh} ·{" "}
+                              </strong>
+                            )}
+                          {statusText}
+                        </span>
                       </span>
                     </td>
                     <td className="cas-col-ops">

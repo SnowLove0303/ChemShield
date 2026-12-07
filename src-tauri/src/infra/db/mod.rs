@@ -1,3 +1,4 @@
+pub mod catalog;
 pub mod repo;
 
 use std::path::Path;

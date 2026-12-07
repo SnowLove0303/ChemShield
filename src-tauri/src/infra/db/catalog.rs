@@ -1,0 +1,342 @@
+use std::collections::{HashMap, HashSet};
+use std::fs::File;
+use std::io::{BufRead, BufReader};
+use std::path::Path;
+
+use rusqlite::{params, types::Value, Connection};
+
+use super::{open_connection, DbResult};
+use crate::core::cas::normalize_cas;
+use crate::core::report::CasNameMetadata;
+
+const CATALOG_SCHEMA_SQL: &str = "
+CREATE TABLE IF NOT EXISTS cas_catalog (
+    cas_no TEXT PRIMARY KEY NOT NULL,
+    name_zh TEXT,
+    name_en TEXT,
+    source TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'))
+);
+";
+
+/// Initializes the companion CAS chemical name catalog database.
+pub fn open_and_init_catalog(path: &Path) -> DbResult<Connection> {
+    let conn = open_connection(path)?;
+    init_catalog_schema(&conn)?;
+    Ok(conn)
+}
+
+/// Applies the idempotent schema for `cas_catalog.db`.
+pub fn init_catalog_schema(conn: &Connection) -> DbResult<()> {
+    conn.execute_batch(CATALOG_SCHEMA_SQL)?;
+    Ok(())
+}
+
+/// Seeds the companion catalog from a `cas_no\tname_zh\tname_en` TSV file if no IECSC entries exist yet.
+pub fn seed_catalog_from_tsv_if_empty(conn: &mut Connection, tsv_path: &Path) -> DbResult<usize> {
+    let existing_count: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM cas_catalog WHERE source = 'IECSC'",
+        [],
+        |row| row.get(0),
+    )?;
+    if existing_count > 0 {
+        return Ok(0);
+    }
+
+    let file = File::open(tsv_path)?;
+    let reader = BufReader::new(file);
+    let tx = conn.transaction()?;
+    let mut inserted = 0usize;
+
+    {
+        let mut stmt = tx.prepare(
+            "INSERT OR IGNORE INTO cas_catalog (cas_no, name_zh, name_en, source)
+             VALUES (?1, ?2, ?3, 'IECSC')",
+        )?;
+
+        for line_res in reader.lines() {
+            let line = line_res?;
+            let trimmed = line.trim_end_matches(&['\r', '\n'][..]);
+            if trimmed.is_empty() {
+                continue;
+            }
+            let mut cols = trimmed.splitn(3, '\t');
+            let raw_cas = cols.next().unwrap_or("").trim();
+            let raw_zh = cols.next().unwrap_or("").trim();
+            let raw_en = cols.next().unwrap_or("").trim();
+            if raw_cas.is_empty() || (raw_zh.is_empty() && raw_en.is_empty()) {
+                continue;
+            }
+            let Ok(canonical_cas) = normalize_cas(raw_cas) else {
+                continue;
+            };
+            let name_zh = (!raw_zh.is_empty()).then_some(raw_zh);
+            let name_en = (!raw_en.is_empty()).then_some(raw_en);
+            inserted += stmt.execute(params![canonical_cas, name_zh, name_en])?;
+        }
+    }
+
+    tx.commit()?;
+    Ok(inserted)
+}
+
+/// Inserts or updates a user-curated or online-cached CAS name entry after canonical validation.
+pub fn upsert_catalog_entry(
+    conn: &Connection,
+    raw_cas: &str,
+    name_zh: Option<&str>,
+    name_en: Option<&str>,
+    source: &str,
+) -> Result<CasNameMetadata, String> {
+    let canonical_cas = normalize_cas(raw_cas).map_err(|err| err.to_string())?;
+    let clean_zh = name_zh.map(str::trim).filter(|s| !s.is_empty()).map(ToOwned::to_owned);
+    let clean_en = name_en.map(str::trim).filter(|s| !s.is_empty()).map(ToOwned::to_owned);
+    if clean_zh.is_none() && clean_en.is_none() {
+        return Err("请至少填写中文名称或英文名称".to_owned());
+    }
+
+    let clean_source = match source.trim().to_ascii_uppercase().as_str() {
+        "MANUAL" => "MANUAL",
+        "WIKIDATA" => "WIKIDATA",
+        "PUBCHEM" => "PUBCHEM",
+        "WIKIDATA_PUBCHEM" => "WIKIDATA_PUBCHEM",
+        _ => "MANUAL",
+    };
+
+    conn.execute(
+        "INSERT INTO cas_catalog (cas_no, name_zh, name_en, source)
+         VALUES (?1, ?2, ?3, ?4)
+         ON CONFLICT(cas_no) DO UPDATE SET
+           name_zh = CASE
+             WHEN excluded.source = 'MANUAL' THEN COALESCE(excluded.name_zh, cas_catalog.name_zh)
+             ELSE COALESCE(cas_catalog.name_zh, excluded.name_zh)
+           END,
+           name_en = COALESCE(excluded.name_en, cas_catalog.name_en),
+           source = CASE
+             WHEN cas_catalog.source = 'MANUAL' AND excluded.source != 'MANUAL' THEN cas_catalog.source
+             ELSE excluded.source
+           END,
+           updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')",
+        params![canonical_cas, clean_zh, clean_en, clean_source],
+    )
+    .map_err(|err| err.to_string())?;
+
+    let mut out = lookup_catalog_batch(conn, std::slice::from_ref(&canonical_cas))
+        .map_err(|err| err.to_string())?;
+    Ok(out.remove(&canonical_cas).unwrap_or(CasNameMetadata {
+        name_zh: clean_zh,
+        name_en: clean_en,
+        source: clean_source.to_owned(),
+    }))
+}
+
+/// Queries `cas_catalog.db` for a batch of canonical CAS numbers.
+pub fn lookup_catalog_batch(
+    conn: &Connection,
+    cas_list: &[String],
+) -> DbResult<HashMap<String, CasNameMetadata>> {
+    let unique = dedupe_cas(cas_list);
+    let mut map = HashMap::new();
+    if unique.is_empty() {
+        return Ok(map);
+    }
+
+    for chunk in unique.chunks(400) {
+        let placeholders = vec!["?"; chunk.len()].join(", ");
+        let sql = format!(
+            "SELECT cas_no, name_zh, name_en, source
+             FROM cas_catalog
+             WHERE cas_no IN ({placeholders})"
+        );
+        let values: Vec<Value> = chunk.iter().cloned().map(Value::Text).collect();
+        let mut stmt = conn.prepare(&sql)?;
+        let rows = stmt.query_map(rusqlite::params_from_iter(values), |row| {
+            Ok((
+                row.get::<_, String>(0)?,
+                row.get::<_, Option<String>>(1)?,
+                row.get::<_, Option<String>>(2)?,
+                row.get::<_, String>(3)?,
+            ))
+        })?;
+        for row_res in rows {
+            let (cas_no, name_zh, name_en, source) = row_res?;
+            map.insert(
+                cas_no,
+                CasNameMetadata {
+                    name_zh,
+                    name_en,
+                    source,
+                },
+            );
+        }
+    }
+
+    Ok(map)
+}
+
+/// Cross-references `compliance.db` across all imported regulations (even unselected ones) for CAS names.
+pub fn lookup_names_in_regulations(
+    compliance_conn: &Connection,
+    cas_list: &[String],
+) -> DbResult<HashMap<String, CasNameMetadata>> {
+    let unique = dedupe_cas(cas_list);
+    let mut map: HashMap<String, CasNameMetadata> = HashMap::new();
+    if unique.is_empty() {
+        return Ok(map);
+    }
+
+    for chunk in unique.chunks(400) {
+        let placeholders = vec!["?"; chunk.len()].join(", ");
+        let sql = format!(
+            "SELECT cas_no, substance_name
+             FROM regulation_rules
+             WHERE cas_no IN ({placeholders})
+               AND substance_name IS NOT NULL
+               AND TRIM(substance_name) != ''"
+        );
+        let values: Vec<Value> = chunk.iter().cloned().map(Value::Text).collect();
+        let mut stmt = compliance_conn.prepare(&sql)?;
+        let rows = stmt.query_map(rusqlite::params_from_iter(values), |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+        })?;
+        for row_res in rows {
+            let (cas_no, raw_name) = row_res?;
+            let clean = raw_name.trim().to_owned();
+            if clean.is_empty() {
+                continue;
+            }
+            let has_zh = contains_cjk(&clean);
+            let entry = map.entry(cas_no).or_insert_with(|| CasNameMetadata {
+                name_zh: has_zh.then(|| clean.clone()),
+                name_en: (!has_zh).then(|| clean.clone()),
+                source: "REGULATION_LIBRARY".to_owned(),
+            });
+            if has_zh && entry.name_zh.is_none() {
+                entry.name_zh = Some(clean);
+            } else if !has_zh && entry.name_en.is_none() {
+                entry.name_en = Some(clean);
+            }
+        }
+    }
+
+    Ok(map)
+}
+
+/// Resolves CAS names with priority: MANUAL > IECSC/REGULATION_LIBRARY Chinese > cached online > English fallback.
+pub fn resolve_cas_metadata_combined(
+    compliance_conn: &Connection,
+    catalog_conn: Option<&Connection>,
+    cas_list: &[String],
+) -> DbResult<HashMap<String, CasNameMetadata>> {
+    let reg_names = lookup_names_in_regulations(compliance_conn, cas_list)?;
+    let cat_names = match catalog_conn {
+        Some(conn) => lookup_catalog_batch(conn, cas_list)?,
+        None => HashMap::new(),
+    };
+
+    let mut combined = HashMap::new();
+    for cas in dedupe_cas(cas_list) {
+        let cat = cat_names.get(&cas);
+        let reg = reg_names.get(&cas);
+
+        let resolved = match (cat, reg) {
+            (Some(c), r_opt) if c.source == "MANUAL" => Some(CasNameMetadata {
+                name_zh: c.name_zh.clone().or_else(|| r_opt.and_then(|r| r.name_zh.clone())),
+                name_en: c.name_en.clone().or_else(|| r_opt.and_then(|r| r.name_en.clone())),
+                source: "MANUAL".to_owned(),
+            }),
+            (Some(c), Some(r)) => {
+                let (name_zh, src) = if let Some(rz) = r.name_zh.clone() {
+                    (Some(rz), r.source.clone())
+                } else if let Some(cz) = c.name_zh.clone() {
+                    (Some(cz), c.source.clone())
+                } else {
+                    (None, c.source.clone())
+                };
+                let name_en = c.name_en.clone().or_else(|| r.name_en.clone());
+                Some(CasNameMetadata {
+                    name_zh,
+                    name_en,
+                    source: src,
+                })
+            }
+            (Some(c), None) => Some(c.clone()),
+            (None, Some(r)) => Some(r.clone()),
+            (None, None) => None,
+        };
+
+        if let Some(meta) = resolved {
+            combined.insert(cas, meta);
+        }
+    }
+
+    Ok(combined)
+}
+
+fn dedupe_cas(cas_list: &[String]) -> Vec<String> {
+    let mut seen = HashSet::new();
+    let mut out = Vec::new();
+    for raw in cas_list {
+        if let Ok(canon) = normalize_cas(raw) {
+            if seen.insert(canon.clone()) {
+                out.push(canon);
+            }
+        }
+    }
+    out
+}
+
+fn contains_cjk(text: &str) -> bool {
+    text.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::infra::db::open_in_memory;
+    use std::io::Write;
+
+    #[test]
+    fn seeds_tsv_looks_up_and_prioritizes_manual_override() {
+        let compliance = open_in_memory().unwrap();
+        crate::infra::db::init_schema(&compliance).unwrap();
+
+        let mut catalog = open_in_memory().unwrap();
+        init_catalog_schema(&catalog).unwrap();
+
+        let tmp_dir = std::env::temp_dir();
+        let tmp_tsv = tmp_dir.join(format!("test_iecsc_{}.tsv", std::process::id()));
+        {
+            let mut f = File::create(&tmp_tsv).unwrap();
+            writeln!(f, "64742-95-6\t轻芳烃溶剂石脑油(石油)\tSolvent naphtha").unwrap();
+            writeln!(f, "7732-18-5\t水\tWater").unwrap();
+        }
+
+        let count = seed_catalog_from_tsv_if_empty(&mut catalog, &tmp_tsv).unwrap();
+        let _ = std::fs::remove_file(&tmp_tsv);
+        assert_eq!(count, 2);
+
+        let idempotent = seed_catalog_from_tsv_if_empty(&mut catalog, Path::new("nonexistent.tsv")).unwrap();
+        assert_eq!(idempotent, 0);
+
+        upsert_catalog_entry(&catalog, "7732-18-5", Some("纯水（车间习惯）"), None, "MANUAL").unwrap();
+
+        let resolved = resolve_cas_metadata_combined(
+            &compliance,
+            Some(&catalog),
+            &["64742-95-6".into(), "7732-18-5".into()],
+        )
+        .unwrap();
+
+        assert_eq!(
+            resolved.get("64742-95-6").and_then(|m| m.name_zh.as_deref()),
+            Some("轻芳烃溶剂石脑油(石油)")
+        );
+        assert_eq!(resolved.get("64742-95-6").map(|m| m.source.as_str()), Some("IECSC"));
+        assert_eq!(
+            resolved.get("7732-18-5").and_then(|m| m.name_zh.as_deref()),
+            Some("纯水（车间习惯）")
+        );
+        assert_eq!(resolved.get("7732-18-5").map(|m| m.source.as_str()), Some("MANUAL"));
+    }
+}

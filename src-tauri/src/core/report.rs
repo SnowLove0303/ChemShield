@@ -95,11 +95,21 @@ pub struct MatchedRuleSummary {
     pub explanation: String,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CasNameMetadata {
+    pub name_zh: Option<String>,
+    pub name_en: Option<String>,
+    pub source: String,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ComplianceCheckItem {
     pub row_id: String,
     pub row_number: usize,
     pub cas_no: String,
+    pub substance_name_zh: Option<String>,
+    pub substance_name_en: Option<String>,
+    pub substance_name_source: Option<String>,
     pub material_note: Option<String>,
     pub input_display: String,
     pub converted_ppm_display: Option<String>,
@@ -162,6 +172,9 @@ pub struct ReportInputRowSummary {
     pub row_id: String,
     pub row_number: usize,
     pub cas_no: String,
+    pub substance_name_zh: Option<String>,
+    pub substance_name_en: Option<String>,
+    pub substance_name_source: Option<String>,
     pub material_note: Option<String>,
     pub input_display: String,
     pub converted_ppm_display: Option<String>,
@@ -196,6 +209,9 @@ struct PreparedInputRow<'a> {
     raw: &'a CasInputRow,
     validated: &'a ValidatedCasRow,
     cas_no: String,
+    substance_name_zh: Option<String>,
+    substance_name_en: Option<String>,
+    substance_name_source: Option<String>,
     mode: AssessmentMode,
     input_display: String,
     converted_ppm_display: Option<String>,
@@ -206,6 +222,15 @@ pub fn evaluate_compliance_report(
     rows: &[CasInputRow],
     regulations: &[ReportRegulationSpec],
 ) -> Result<ComplianceReport, String> {
+    evaluate_compliance_report_with_catalog(rows, regulations, &HashMap::new())
+}
+
+/// Evaluates validated CAS rows with an injected CAS chemical name dictionary.
+pub fn evaluate_compliance_report_with_catalog(
+    rows: &[CasInputRow],
+    regulations: &[ReportRegulationSpec],
+    cas_catalog: &HashMap<String, CasNameMetadata>,
+) -> Result<ComplianceReport, String> {
     if regulations.is_empty() {
         return Err("请至少选择 1 部比对法律法规".to_owned());
     }
@@ -213,6 +238,15 @@ pub fn evaluate_compliance_report(
     let validation = validate_cas_batch(rows);
     if !validation.can_run_check {
         return Err("CAS 输入存在异常或尚未录入有效 CAS 号，请先修正后再检测".to_owned());
+    }
+
+    let mut rule_names_fallback: HashMap<&str, &str> = HashMap::new();
+    for reg in regulations {
+        for rule in &reg.rules {
+            if let Some(name) = rule.substance_name.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+                rule_names_fallback.entry(rule.cas_no.trim()).or_insert(name);
+            }
+        }
     }
 
     let prepared_rows: Vec<PreparedInputRow<'_>> = rows
@@ -229,10 +263,24 @@ pub fn evaluate_compliance_report(
                 .concentration_bounds
                 .as_ref()
                 .map(format_bounds_ppm);
+            let cat_meta = cas_catalog.get(&cas_no);
+            let fallback_rule_name = rule_names_fallback.get(cas_no.as_str()).copied();
+            let substance_name_zh = cat_meta
+                .and_then(|m| m.name_zh.clone())
+                .or_else(|| fallback_rule_name.filter(|s| s.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c))).map(ToOwned::to_owned));
+            let substance_name_en = cat_meta
+                .and_then(|m| m.name_en.clone())
+                .or_else(|| fallback_rule_name.filter(|s| !s.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c))).map(ToOwned::to_owned));
+            let substance_name_source = cat_meta
+                .map(|m| m.source.clone())
+                .or_else(|| fallback_rule_name.map(|_| "MATCHED_RULE".to_owned()));
             Some(PreparedInputRow {
                 raw,
                 validated,
                 cas_no,
+                substance_name_zh,
+                substance_name_en,
+                substance_name_source,
                 mode,
                 input_display,
                 converted_ppm_display,
@@ -250,6 +298,9 @@ pub fn evaluate_compliance_report(
             row_id: entry.raw.row_id.clone(),
             row_number: entry.validated.row_number,
             cas_no: entry.cas_no.clone(),
+            substance_name_zh: entry.substance_name_zh.clone(),
+            substance_name_en: entry.substance_name_en.clone(),
+            substance_name_source: entry.substance_name_source.clone(),
             material_note: entry.raw.material_note.clone(),
             input_display: entry.input_display.clone(),
             converted_ppm_display: entry.converted_ppm_display.clone(),
@@ -325,6 +376,9 @@ pub fn evaluate_compliance_report(
                     row_id: entry.raw.row_id.clone(),
                     row_number: entry.validated.row_number,
                     cas_no: entry.cas_no.clone(),
+                    substance_name_zh: entry.substance_name_zh.clone(),
+                    substance_name_en: entry.substance_name_en.clone(),
+                    substance_name_source: entry.substance_name_source.clone(),
                     material_note: entry.raw.material_note.clone(),
                     input_display: entry.input_display.clone(),
                     converted_ppm_display: entry.converted_ppm_display.clone(),
@@ -372,6 +426,9 @@ pub fn evaluate_compliance_report(
                     row_id: entry.raw.row_id.clone(),
                     row_number: entry.validated.row_number,
                     cas_no: entry.cas_no.clone(),
+                    substance_name_zh: entry.substance_name_zh.clone(),
+                    substance_name_en: entry.substance_name_en.clone(),
+                    substance_name_source: entry.substance_name_source.clone(),
                     material_note: entry.raw.material_note.clone(),
                     input_display: entry.input_display.clone(),
                     converted_ppm_display: entry.converted_ppm_display.clone(),
@@ -942,5 +999,58 @@ mod tests {
             material_note: None,
         }];
         assert!(evaluate_compliance_report(&valid_rows, &[]).is_err());
+    }
+
+    #[test]
+    fn attaches_catalog_chinese_names_to_unlisted_and_controlled_items() {
+        let rows = vec![
+            CasInputRow {
+                row_id: "r1".into(),
+                cas_no: "64742-95-6".into(),
+                content_raw: Some("25".into()),
+                unit: "%".into(),
+                material_note: Some("芳香溶剂".into()),
+            },
+            CasInputRow {
+                row_id: "r2".into(),
+                cas_no: "7732-18-5".into(),
+                content_raw: None,
+                unit: "%".into(),
+                material_note: None,
+            },
+        ];
+        let mut catalog = HashMap::new();
+        catalog.insert(
+            "64742-95-6".to_owned(),
+            CasNameMetadata {
+                name_zh: Some("轻芳烃溶剂石脑油(石油)".to_owned()),
+                name_en: Some("Solvent naphtha, petroleum, light arom.".to_owned()),
+                source: "IECSC".to_owned(),
+            },
+        );
+        catalog.insert(
+            "7732-18-5".to_owned(),
+            CasNameMetadata {
+                name_zh: Some("水".to_owned()),
+                name_en: Some("Water".to_owned()),
+                source: "IECSC".to_owned(),
+            },
+        );
+
+        let regs = vec![sample_regulations().into_iter().next().unwrap()];
+        let report = evaluate_compliance_report_with_catalog(&rows, &regs, &catalog).unwrap();
+        assert_eq!(
+            report.input_rows[0].substance_name_zh.as_deref(),
+            Some("轻芳烃溶剂石脑油(石油)")
+        );
+        assert_eq!(report.sections[0].items[0].outcome, CheckOutcome::NotListed);
+        assert_eq!(
+            report.sections[0].items[0].substance_name_zh.as_deref(),
+            Some("轻芳烃溶剂石脑油(石油)")
+        );
+        assert_eq!(
+            report.sections[0].items[1].substance_name_zh.as_deref(),
+            Some("水")
+        );
     }
 }

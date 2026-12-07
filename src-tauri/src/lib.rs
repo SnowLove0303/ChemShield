@@ -2,7 +2,7 @@ pub mod core;
 pub mod domain;
 pub mod infra;
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use serde::Serialize;
@@ -10,9 +10,14 @@ use tauri::Manager;
 
 use crate::core::cas::{validate_cas_batch, CasBatchValidation, CasInputRow};
 use crate::core::report::{
-    evaluate_compliance_report, ComplianceReport, ReportRegulationSpec, ReportRuleSpec,
+    evaluate_compliance_report_with_catalog, CasNameMetadata, ComplianceReport,
+    ReportRegulationSpec, ReportRuleSpec,
 };
 use crate::domain::regulation_pack::import_regulation_pack_file;
+use crate::infra::db::catalog::{
+    open_and_init_catalog, resolve_cas_metadata_combined, seed_catalog_from_tsv_if_empty,
+    upsert_catalog_entry,
+};
 use crate::infra::db::open_and_init;
 use crate::infra::db::repo::{
     list_regulation_facets, query_regulation_detail, query_regulation_summaries,
@@ -21,6 +26,7 @@ use crate::infra::db::repo::{
 
 struct AppDbState {
     db_path: PathBuf,
+    catalog_db_path: PathBuf,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -151,9 +157,66 @@ fn find_regulation_pack_dir() -> Option<PathBuf> {
     candidates.into_iter().find(|path| path.is_dir())
 }
 
+fn seed_catalog_if_empty(catalog_db_path: &Path) -> Result<(), Box<dyn std::error::Error>> {
+    let mut conn = open_and_init_catalog(catalog_db_path)?;
+    if let Some(tsv_path) = find_cas_catalog_tsv() {
+        let _ = seed_catalog_from_tsv_if_empty(&mut conn, &tsv_path)?;
+    }
+    Ok(())
+}
+
+fn find_cas_catalog_tsv() -> Option<PathBuf> {
+    let mut candidates = Vec::new();
+    if let Ok(exe_path) = std::env::current_exe() {
+        if let Some(exe_dir) = exe_path.parent() {
+            candidates.push(exe_dir.join("schemas").join("catalogs").join("iecsc_cas_catalog.tsv"));
+            if let Some(parent) = exe_dir.parent() {
+                candidates.push(parent.join("schemas").join("catalogs").join("iecsc_cas_catalog.tsv"));
+            }
+        }
+    }
+    if let Ok(cwd) = std::env::current_dir() {
+        candidates.push(cwd.join("schemas").join("catalogs").join("iecsc_cas_catalog.tsv"));
+        if let Some(parent) = cwd.parent() {
+            candidates.push(parent.join("schemas").join("catalogs").join("iecsc_cas_catalog.tsv"));
+        }
+    }
+    candidates.into_iter().find(|path| path.is_file())
+}
+
 #[tauri::command]
 fn validate_cas_inputs(rows: Vec<CasInputRow>) -> CasBatchValidation {
     validate_cas_batch(&rows)
+}
+
+#[tauri::command]
+fn resolve_cas_names(
+    state: tauri::State<'_, AppDbState>,
+    cas_numbers: Vec<String>,
+) -> Result<HashMap<String, CasNameMetadata>, String> {
+    let compliance_conn = open_and_init(&state.db_path).map_err(|err| err.to_string())?;
+    let catalog_conn = open_and_init_catalog(&state.catalog_db_path).ok();
+    resolve_cas_metadata_combined(&compliance_conn, catalog_conn.as_ref(), &cas_numbers)
+        .map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn save_cas_catalog_entry(
+    state: tauri::State<'_, AppDbState>,
+    cas_no: String,
+    name_zh: Option<String>,
+    name_en: Option<String>,
+    source: String,
+) -> Result<CasNameMetadata, String> {
+    let catalog_conn =
+        open_and_init_catalog(&state.catalog_db_path).map_err(|err| err.to_string())?;
+    upsert_catalog_entry(
+        &catalog_conn,
+        &cas_no,
+        name_zh.as_deref(),
+        name_en.as_deref(),
+        &source,
+    )
 }
 
 #[tauri::command]
@@ -207,7 +270,12 @@ fn generate_compliance_report(
         });
     }
 
-    evaluate_compliance_report(&rows, &specs)
+    let cas_list: Vec<String> = rows.iter().map(|r| r.cas_no.clone()).collect();
+    let catalog_conn = open_and_init_catalog(&state.catalog_db_path).ok();
+    let catalog_map = resolve_cas_metadata_combined(&conn, catalog_conn.as_ref(), &cas_list)
+        .map_err(|err| err.to_string())?;
+
+    evaluate_compliance_report_with_catalog(&rows, &specs, &catalog_map)
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -216,13 +284,20 @@ pub fn run() {
         .setup(|app| {
             let db_path = resolve_db_path(app.handle())?;
             seed_regulations_if_empty(&db_path)?;
-            app.manage(AppDbState { db_path });
+            let catalog_db_path = db_path.with_file_name("cas_catalog.db");
+            seed_catalog_if_empty(&catalog_db_path)?;
+            app.manage(AppDbState {
+                db_path,
+                catalog_db_path,
+            });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             list_regulations,
             get_regulation_detail,
             validate_cas_inputs,
+            resolve_cas_names,
+            save_cas_catalog_entry,
             generate_compliance_report
         ])
         .run(tauri::generate_context!())
