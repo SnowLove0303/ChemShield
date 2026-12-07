@@ -444,7 +444,7 @@ export function ComplianceReportView({
                     )}
                   </div>
                   <div className="rpt-table-wrap">
-                    <table className="rpt-table">
+                    <table className="rpt-table rpt-table-by-cas">
                       <thead>
                         <tr>
                           <th className="rpt-col-reg">法律法规</th>
