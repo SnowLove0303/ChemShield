@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use serde::Serialize;
 use tauri::Manager;
 
+use crate::core::cas::{validate_cas_batch, CasBatchValidation, CasInputRow};
 use crate::domain::regulation_pack::import_regulation_pack_file;
 use crate::infra::db::open_and_init;
 use crate::infra::db::repo::{
@@ -146,6 +147,11 @@ fn find_regulation_pack_dir() -> Option<PathBuf> {
     candidates.into_iter().find(|path| path.is_dir())
 }
 
+#[tauri::command]
+fn validate_cas_inputs(rows: Vec<CasInputRow>) -> CasBatchValidation {
+    validate_cas_batch(&rows)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -155,7 +161,11 @@ pub fn run() {
             app.manage(AppDbState { db_path });
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![list_regulations, get_regulation_detail])
+        .invoke_handler(tauri::generate_handler![
+            list_regulations,
+            get_regulation_detail,
+            validate_cas_inputs
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

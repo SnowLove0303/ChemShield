@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { BrandWordmark } from "./components/BrandWordmark";
+import { CasCheckView } from "./components/CasCheckView";
 import { RegulationLibraryView } from "./components/RegulationLibraryView";
 import { SidebarNav } from "./components/SidebarNav";
 import { SubNavBar } from "./components/SubNavBar";
@@ -48,6 +49,9 @@ export function App() {
           data-route={activeSubId ? `${activePrimaryId}:${activeSubId}` : activePrimaryId}
           aria-label={activeSub?.label ?? activePrimary?.label ?? ""}
         >
+          {activePrimaryId === "compliance" && activeSubId === "cas-check" && (
+            <CasCheckView />
+          )}
           {activePrimaryId === "compliance" && activeSubId === "regulations" && (
             <RegulationLibraryView />
           )}
