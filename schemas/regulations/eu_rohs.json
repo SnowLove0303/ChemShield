@@ -8,15 +8,15 @@
     "industry": "电子电器",
     "version": "2011/65/EU & (EU) 2015/863",
     "profile": {
-      "authority": "European Commission (欧盟委员会)",
+      "authority": "欧盟委员会",
       "status": "现行有效",
-      "effective_date": "2019-07-22 全面实施 10 项；2024-12 撤销 MCCPs/TBBP-A 提案",
-      "source_ref": "Directive 2011/65/EU、Delegated Directive (EU) 2015/863；豁免修订见 (EU) 2025/1802 / 2025/2363 / 2025/2364",
-      "applicable_scenarios": "产品出口或投放欧盟/EEA 市场且属于电子电气设备（EEE），或作为配套涂层、胶粘剂、塑胶与金属均质材料供货给下游欧盟出口整机客户时适用。",
-      "controlled_objects": "指令 Annex I 覆盖的 11 类电子电气设备（含线缆、备件及零部件），按最低层级机械拆分的均质材料（Homogeneous Material）逐一管控。",
-      "core_requirements": "受控 10 项有害物质须低于均质材料质量分数限量（Cd ≤ 100 ppm / 0.01%，Pb/Hg/Cr(VI)/PBBs/PBDEs 及 DEHP/BBP/DBP/DIBP ≤ 1000 ppm / 0.1%），为贴附 CE 标志及合规声明的强制前提。",
-      "exemption_rules": "特定不可替代技术用途可适用指令 Annex III 与 Annex IV 豁免清单（部分玻璃/陶瓷/高铅焊料等豁免按 (EU) 2025/1802 等最新委派指令有效期执行）。",
-      "calculation_method": "Pb、Hg、Cd、Cr(VI) 按均质材料中对应元素（如以 Pb 计）质量分数核算，PBBs/PBDEs 按多溴家族加和核算，邻苯二甲酸酯按单一物质质量分数核算；检测依据 IEC 62321 与 EN IEC 63000。"
+      "effective_date": "现行 10 项已全面实施",
+      "source_ref": "欧盟 RoHS 2.0 指令及后续豁免修订（2025/1802 等）",
+      "applicable_scenarios": "产品要出口到欧盟市场，或您的涂料、胶粘剂、零部件供货给出口欧盟的电子电器厂时适用。",
+      "controlled_objects": "出口欧盟的电子电器整机、线缆及配件；检查时按拆开后的每一种单一材料分别达标，不能整机混算平均值。",
+      "core_requirements": "镉不能超过 100 ppm（0.01%），铅、汞、六价铬、多溴联苯、多溴二苯醚及 4 项邻苯均不能超过 1000 ppm（0.1%），是贴 CE 标志上市的硬门槛。",
+      "exemption_rules": "部分暂时没有替代方案的特殊工艺用途（如特定高铅焊料、玻璃或陶瓷等），可按指令附件 III / IV 豁免清单在有效期内豁免。",
+      "calculation_method": "铅、汞、镉、六价铬按对应的金属元素含量折算，多溴和邻苯按物质本身含量计算；通常按 IEC 62321 标准检测。"
     }
   },
   "groups": [

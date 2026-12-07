@@ -25,29 +25,24 @@ interface RuleGroupSection {
 
 const UNGROUPED_KEY = "__UNGROUPED__";
 
-const PROFILE_GRID_FIELDS: ReadonlyArray<{
+const PROFILE_ROWS: ReadonlyArray<{
   key: keyof Pick<
     RegulationProfile,
-    "controlled_objects" | "core_requirements" | "exemption_rules" | "calculation_method"
+    | "applicable_scenarios"
+    | "controlled_objects"
+    | "core_requirements"
+    | "exemption_rules"
+    | "calculation_method"
   >;
   label: string;
+  emphasis?: boolean;
 }> = [
-  { key: "controlled_objects", label: "管控对象与范围" },
-  { key: "core_requirements", label: "核心判定基准" },
-  { key: "exemption_rules", label: "豁免与例外机制" },
-  { key: "calculation_method", label: "核算与检测口径" },
+  { key: "applicable_scenarios", label: "适用情况", emphasis: true },
+  { key: "controlled_objects", label: "管什么" },
+  { key: "core_requirements", label: "限值要求" },
+  { key: "exemption_rules", label: "例外豁免" },
+  { key: "calculation_method", label: "怎么算/测" },
 ];
-
-function buildProfileSubmeta(
-  nameEn: string | null,
-  version: string,
-  profile: RegulationProfile | null,
-): string {
-  const parts = [nameEn, version, profile?.authority, profile?.effective_date]
-    .map((item) => item?.trim() ?? "")
-    .filter((item) => item.length > 0);
-  return parts.join(" · ");
-}
 
 const RULE_MODE_LABELS: Record<string, string> = {
   BLACKLIST: "禁用/限量",
@@ -66,6 +61,11 @@ function formatLimit(limitValue: number | null, limitUnit: string): string {
   }
   const numText = Number.isInteger(limitValue) ? String(limitValue) : String(limitValue);
   return `${numText} ${limitUnit}`;
+}
+
+function formatUpdatedDate(raw: string): string {
+  const trimmed = raw.trim();
+  return trimmed.length >= 10 ? trimmed.slice(0, 10) : trimmed;
 }
 
 export function groupRulesByCategory(rules: RegulationRuleDetail[]): RuleGroupSection[] {
@@ -214,20 +214,35 @@ export function RegulationDetailView({
   );
 
   const profile = detail?.regulation.profile ?? null;
-  const profileGridEntries = useMemo(
+  const factSlots = useMemo(() => {
+    if (!detail) return [];
+    const items: Array<{ label: string; value: string }> = [
+      { label: "标准号", value: detail.regulation.version },
+    ];
+    if (profile?.authority?.trim()) {
+      items.push({ label: "主管机构", value: profile.authority.trim() });
+    }
+    if (profile?.effective_date?.trim()) {
+      items.push({ label: "实施时间", value: profile.effective_date.trim() });
+    }
+    if (profile?.source_ref?.trim()) {
+      items.push({ label: "依据文件", value: profile.source_ref.trim() });
+    }
+    return items.filter((item) => item.value.length > 0);
+  }, [detail, profile]);
+
+  const profileRows = useMemo(
     () =>
-      PROFILE_GRID_FIELDS.map((field) => ({
-        key: field.key,
-        label: field.label,
-        value: profile?.[field.key]?.trim() ?? "",
-      })).filter((entry) => entry.value.length > 0),
+      PROFILE_ROWS.map((item) => ({
+        key: item.key,
+        label: item.label,
+        emphasis: Boolean(item.emphasis),
+        value: profile?.[item.key]?.trim() ?? "",
+      })).filter((item) => item.value.length > 0),
     [profile],
   );
-  const applicableScenarios = profile?.applicable_scenarios?.trim() ?? "";
-  const sourceRef = profile?.source_ref?.trim() ?? "";
-  const hasProfileDetails =
-    applicableScenarios.length > 0 || profileGridEntries.length > 0 || sourceRef.length > 0;
 
+  const hasProfileDetails = profileRows.length > 0;
   const hasActiveFilter =
     groupCode !== "" || ruleMode !== "" || keyword.trim().length > 0;
 
@@ -273,17 +288,11 @@ export function RegulationDetailView({
 
         {detail && (
           <div className="reg-detail-meta-strip">
-            <span className="reg-meta-item">编码：{detail.regulation.code}</span>
-            <span className="reg-meta-item">国家：{detail.regulation.country_region}</span>
-            <span className="reg-meta-item">行业：{detail.regulation.industry}</span>
             <span className="reg-meta-item">
-              更新时间：{detail.regulation.updated_at}
+              {detail.groups.length} 大类 · {detail.regulation.rule_count} 条管控物质
             </span>
-            <span className="reg-meta-item">
-              管控组别：{detail.groups.length} 类
-            </span>
-            <span className="reg-meta-item reg-meta-strong">
-              总条目：{detail.regulation.rule_count} 条
+            <span className="reg-meta-item" title={detail.regulation.updated_at}>
+              更新于 {formatUpdatedDate(detail.regulation.updated_at)}
             </span>
           </div>
         )}
@@ -295,8 +304,10 @@ export function RegulationDetailView({
             <div className="reg-profile-title-row">
               <h2 className="reg-detail-title">{detail.regulation.name_zh}</h2>
               {profile?.status && (
-                <span className="reg-status-pill">{profile.status}</span>
+                <span className="reg-head-status">{profile.status}</span>
               )}
+              <span className="reg-head-flag">{detail.regulation.country_region}</span>
+              <span className="reg-head-flag">{detail.regulation.industry}</span>
             </div>
             {hasProfileDetails && (
               <button
@@ -315,34 +326,34 @@ export function RegulationDetailView({
               </button>
             )}
           </div>
-          <div className="reg-detail-version">
-            {buildProfileSubmeta(
-              detail.regulation.name_en,
-              detail.regulation.version,
-              profile,
-            )}
-          </div>
+
+          {detail.regulation.name_en && (
+            <div className="reg-profile-subtitle">{detail.regulation.name_en}</div>
+          )}
+
+          {factSlots.length > 0 && (
+            <div className="reg-fact-strip">
+              {factSlots.map((slot) => (
+                <div key={slot.label} className="reg-fact-item">
+                  <span className="reg-fact-label">{slot.label}</span>
+                  <span className="reg-fact-value">{slot.value}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
           {profileExpanded && hasProfileDetails && (
-            <div className="reg-profile-body">
-              {applicableScenarios.length > 0 && (
-                <div className="reg-profile-scenario">
-                  <span className="reg-profile-label">适用情形（何时适用）</span>
-                  <span className="reg-profile-text">{applicableScenarios}</span>
+            <div className="reg-profile-rows">
+              {profileRows.map((row) => (
+                <div
+                  key={row.key}
+                  className="reg-profile-row"
+                  data-emphasis={row.emphasis ? "true" : "false"}
+                >
+                  <span className="reg-profile-key">{row.label}</span>
+                  <span className="reg-profile-val">{row.value}</span>
                 </div>
-              )}
-              {profileGridEntries.length > 0 && (
-                <div className="reg-profile-grid">
-                  {profileGridEntries.map((entry) => (
-                    <div key={entry.key} className="reg-profile-item">
-                      <span className="reg-profile-label">{entry.label}</span>
-                      <span className="reg-profile-text">{entry.value}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {sourceRef.length > 0 && (
-                <div className="reg-profile-source">权威依据：{sourceRef}</div>
-              )}
+              ))}
             </div>
           )}
         </div>
@@ -505,6 +516,7 @@ export function RegulationDetailView({
                     className="reg-group-trigger"
                     aria-expanded={isExpanded}
                     aria-controls={panelId}
+                    title={section.code ? `${section.title} (${section.code})` : section.title}
                     onClick={() => handleToggleGroup(section.key)}
                   >
                     <ChevronRight
@@ -517,7 +529,6 @@ export function RegulationDetailView({
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="reg-group-title">{section.title}</span>
-                    {section.code && <span className="reg-group-code">{section.code}</span>}
                     <span className="reg-group-right">
                       {section.limitSummary && (
                         <span className="reg-group-limit">{section.limitSummary}</span>
