@@ -62,13 +62,13 @@ impl CheckOutcome {
 
     fn label_zh(self) -> &'static str {
         match self {
-            Self::Fail => "明确超标",
-            Self::Risk => "存在超标风险",
-            Self::ReviewRequired => "需核实条件",
-            Self::NotWhitelisted => "未纳入白名单",
-            Self::ControlledQualitative => "受控 · 仅查限值",
-            Self::Pass => "合规（未超标）",
-            Self::NotListed => "未列入受控清单",
+            Self::Fail => "超标",
+            Self::Risk => "待核实",
+            Self::ReviewRequired => "限用条件",
+            Self::NotWhitelisted => "未在白名单",
+            Self::ControlledQualitative => "受控",
+            Self::Pass => "达标",
+            Self::NotListed => "未受控",
         }
     }
 }
@@ -733,9 +733,9 @@ fn collect_aggregation_warnings(
             String::new()
         };
         let action_hint = if combined_outcome == CheckOutcome::Fail {
-            "合并已超过限值；若同属单一均质材料或同一配方，整体判定超标。"
+            "合并超标"
         } else {
-            "合并存在超限风险；若同属单一均质材料或同一配方，请核实精确用量。"
+            "合并待核实"
         };
 
         out.push(GroupAggregationWarning {
@@ -750,7 +750,7 @@ fn collect_aggregation_warnings(
             qualitative_row_count: qual_rows,
             outcome: combined_outcome,
             message: format!(
-                "{row_desc}命中「{label}」，合并含量约 {combined_ppm_display}{qual_suffix}，对比限值 {limit_display}：{action_hint}"
+                "{row_desc}「{label}」合计 {combined_ppm_display}{qual_suffix}（限值 {limit_display}），{action_hint}"
             ),
         });
     }
@@ -803,29 +803,26 @@ fn compute_overall_verdict(
     warnings: &[GroupAggregationWarning],
 ) -> (OverallVerdict, String) {
     if summary.fail_count > 0 || warnings.iter().any(|w| w.outcome == CheckOutcome::Fail) {
-        (OverallVerdict::Fail, "存在超标或不合规项".to_owned())
+        (OverallVerdict::Fail, "存在超标项".to_owned())
     } else if summary.risk_count > 0
         || summary.review_count > 0
         || summary.not_whitelisted_count > 0
         || warnings.iter().any(|w| w.outcome == CheckOutcome::Risk)
     {
-        (OverallVerdict::Risk, "存在待核实风险项".to_owned())
+        (OverallVerdict::Risk, "存在待核实项".to_owned())
     } else if summary.qualitative_count > 0 {
-        (
-            OverallVerdict::QualitativeOnly,
-            "受控限值已查出（待补含量确认）".to_owned(),
-        )
+        (OverallVerdict::QualitativeOnly, "受控待补含量".to_owned())
     } else {
-        (OverallVerdict::Pass, "暂未发现受控超标".to_owned())
+        (OverallVerdict::Pass, "未见超标".to_owned())
     }
 }
 
 fn format_rule_limit(limit_value: Option<f64>, limit_unit: &str, rule_mode: &str) -> String {
     let Some(val) = limit_value else {
         return match rule_mode {
-            "WHITELIST" => "准用（无额外上限）".to_owned(),
-            "CONDITIONAL" => "按适用条件判定".to_owned(),
-            _ => "禁止使用（无豁免限值）".to_owned(),
+            "WHITELIST" => "准用".to_owned(),
+            "CONDITIONAL" => "条件限制".to_owned(),
+            _ => "禁用".to_owned(),
         };
     };
 

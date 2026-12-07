@@ -483,7 +483,7 @@ export function CasCheckView({
               onClick={() => handleAddRow(true)}
             >
               <Plus size={14} strokeWidth={1.75} aria-hidden="true" />
-              <span>添加一行</span>
+              <span>添加行</span>
             </button>
             <button
               type="button"
@@ -497,7 +497,7 @@ export function CasCheckView({
               className="cas-mini-btn"
               onClick={handleClearAllRows}
             >
-              清空重填
+              清空
             </button>
           </div>
 
@@ -533,13 +533,13 @@ export function CasCheckView({
             <thead>
               <tr>
                 <th className="cas-col-idx">序号</th>
-                <th className="cas-col-cas">CAS 号 *</th>
-                <th className="cas-col-val">含量（选填）</th>
+                <th className="cas-col-cas">CAS 号</th>
+                <th className="cas-col-val">含量</th>
                 <th className="cas-col-unit">单位</th>
-                <th className="cas-col-note">原料 / 备注（选填）</th>
+                <th className="cas-col-note">原料 / 备注</th>
                 <th className="cas-col-zhname">中文名称</th>
-                <th className="cas-col-status">校验结果</th>
-                <th className="cas-col-basis">核算口径</th>
+                <th className="cas-col-status">状态</th>
+                <th className="cas-col-basis">核算</th>
                 <th className="cas-col-ops">操作</th>
               </tr>
             </thead>
@@ -569,7 +569,7 @@ export function CasCheckView({
                         }
                         onBlur={() => handleCasBlur(row.row_id)}
                         onKeyDown={(event) => handleRowKeyDown(event, idx)}
-                        placeholder="如 7439-92-1"
+                        placeholder={idx === 0 ? "7439-92-1" : undefined}
                         aria-label={`第 ${idx + 1} 行 CAS 号`}
                       />
                     </td>
@@ -584,7 +584,7 @@ export function CasCheckView({
                           })
                         }
                         onKeyDown={(event) => handleRowKeyDown(event, idx)}
-                        placeholder="如 1-5 / ＞40"
+                        placeholder={idx === 0 ? "1-5 或 >40" : undefined}
                         aria-label={`第 ${idx + 1} 行含量`}
                       />
                     </td>
@@ -617,7 +617,7 @@ export function CasCheckView({
                           })
                         }
                         onKeyDown={(event) => handleRowKeyDown(event, idx)}
-                        placeholder="如 颜料 / 助剂"
+                        placeholder={idx === 0 ? "原料 / 助剂" : undefined}
                         aria-label={`第 ${idx + 1} 行备注`}
                       />
                     </td>
@@ -638,8 +638,7 @@ export function CasCheckView({
                     </td>
                     <td className="cas-col-status">
                       <span className="cas-status-line" data-status={status}>
-                        <span className="cas-status-dot" aria-hidden="true" />
-                        <span>{statusLabel}</span>
+                        {statusLabel}
                       </span>
                     </td>
                     <td className="cas-col-basis">
@@ -702,10 +701,13 @@ export function CasCheckView({
                 <h2 id="cas-picker-modal-title" className="cas-section-title">
                   选择比对法规
                 </h2>
-                <span className="cas-modal-submeta">
-                  已选 {selectedRegIds.length}/{allRegulations.length} 部 · 待检{" "}
-                  {validCount} 条 CAS（查限值 {qualCount} / 判超标 {quantCount}
-                  {duplicateCount > 0 ? ` / 重复 ${duplicateCount}` : ""}）
+                <span
+                  className="cas-modal-submeta"
+                  title={`查限值 ${qualCount} 项 · 判超标 ${quantCount} 项${
+                    duplicateCount > 0 ? ` · 重复 ${duplicateCount} 项` : ""
+                  }`}
+                >
+                  已选 {selectedRegIds.length}/{allRegulations.length} · 待检 {validCount} 项
                 </span>
               </div>
               <button
@@ -731,7 +733,7 @@ export function CasCheckView({
                   className="reg-search-input cas-modal-search-input"
                   value={regSearch}
                   onChange={(event) => setRegSearch(event.target.value)}
-                  placeholder="搜索法规名称、编码、国家或行业…"
+                  placeholder="搜索法规名称或编号"
                   aria-label="搜索比对法规"
                 />
                 {regSearch && (
@@ -837,10 +839,7 @@ export function CasCheckView({
               </div>
             )}
 
-            <div className="cas-modal-footer">
-              <span className="cas-muted-hint">
-                可拖动标题栏移动窗口 · 返回修改 CAS 仍保留当前勾选
-              </span>
+            <div className="cas-modal-footer cas-modal-footer-end">
               <div className="cas-modal-footer-actions">
                 <button
                   type="button"

@@ -176,7 +176,7 @@ export function RegulationLibraryView({
           </div>
 
           <div className="reg-toolbar-meta">
-            <span className="reg-count-pill">共 {items.length} 部</span>
+            <span className="reg-count-pill">{items.length} 部</span>
             <button
               type="button"
               className="reg-reset-btn"

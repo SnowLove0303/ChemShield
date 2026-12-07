@@ -3,7 +3,7 @@
   --color-canvas-default: #ffffff;
   --color-surface-hover: #f1f5f9;
 
-  --color-fg-primary: #0f172a;
+  --color-fg-primary: #1e293b;
   --color-fg-secondary: #475569;
   --color-fg-muted: #94a3b8;
 
@@ -26,7 +26,8 @@
   --sidebar-width-expanded: clamp(154px, 14.5vw, 192px);
   --sidebar-width-collapsed: 56px;
 
-  --font-sans: "Segoe UI", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter Variable", "Inter", "Noto Sans SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Mono", ui-monospace, monospace;
 }
 
 *,
@@ -1201,7 +1202,7 @@ body,
 
 .reg-detail-table .col-cas {
   width: 112px;
-  font-family: "Consolas", "Cascadia Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   white-space: nowrap;
 }
@@ -1386,9 +1387,9 @@ body,
   border-radius: 4px;
   background-color: var(--color-surface-hover);
   color: var(--color-fg-secondary);
-  font-family: "Consolas", "Cascadia Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .reg-group-card[data-expanded="true"] .reg-group-code {
@@ -1599,6 +1600,10 @@ body,
   padding: 12px var(--space-6);
   border-top: 1px solid var(--color-border-default);
   background-color: var(--color-canvas-subtle);
+}
+
+.cas-modal-footer-end {
+  justify-content: flex-end;
 }
 
 .cas-modal-footer-actions {
@@ -1827,7 +1832,7 @@ body,
   border-bottom: 1px solid var(--color-border-default);
   color: var(--color-fg-secondary);
   font-size: clamp(11px, 0.9vw, 12px);
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1912,7 +1917,7 @@ body,
 }
 
 .cas-mono-input {
-  font-family: "Consolas", "Cascadia Mono", monospace;
+  font-family: var(--font-mono);
 }
 
 .cas-cell-input::placeholder {
@@ -1938,26 +1943,14 @@ body,
 .cas-status-line {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   font-size: 12px;
   line-height: 1.4;
   color: var(--color-fg-muted);
 }
 
-.cas-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--color-border-emphasis);
-  flex-shrink: 0;
-}
-
 .cas-status-line[data-status="VALID"] {
   color: #047857;
-}
-
-.cas-status-line[data-status="VALID"] .cas-status-dot {
-  background-color: #10b981;
+  font-weight: 500;
 }
 
 .cas-status-line[data-status="WARNING"] {
@@ -1965,17 +1958,9 @@ body,
   font-weight: 500;
 }
 
-.cas-status-line[data-status="WARNING"] .cas-status-dot {
-  background-color: #f59e0b;
-}
-
 .cas-status-line[data-status="ERROR"] {
   color: #b91c1c;
   font-weight: 500;
-}
-
-.cas-status-line[data-status="ERROR"] .cas-status-dot {
-  background-color: #ef4444;
 }
 
 .cas-row-del {
@@ -2127,35 +2112,10 @@ body,
   gap: 8px 12px;
 }
 
-.rpt-verdict-dot,
-.rpt-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-border-emphasis);
-  flex-shrink: 0;
-}
-
-.rpt-summary-strip[data-verdict="FAIL"] .rpt-verdict-dot {
-  background-color: #ef4444;
-}
-
-.rpt-summary-strip[data-verdict="RISK"] .rpt-verdict-dot {
-  background-color: #f59e0b;
-}
-
-.rpt-summary-strip[data-verdict="QUALITATIVE_ONLY"] .rpt-verdict-dot {
-  background-color: #0284c7;
-}
-
-.rpt-summary-strip[data-verdict="PASS"] .rpt-verdict-dot {
-  background-color: #10b981;
-}
-
 .rpt-verdict-title {
   color: var(--color-fg-primary);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .rpt-verdict-scope {
@@ -2231,18 +2191,9 @@ body,
 .rpt-warning-row {
   display: flex;
   align-items: baseline;
-  gap: 8px;
   color: var(--color-fg-primary);
   font-size: 12.5px;
   line-height: 1.45;
-}
-
-.rpt-warning-row[data-outcome="FAIL"] .rpt-status-dot {
-  background-color: #ef4444;
-}
-
-.rpt-warning-row[data-outcome="RISK"] .rpt-status-dot {
-  background-color: #f59e0b;
 }
 
 .rpt-scroll-area {
@@ -2348,7 +2299,7 @@ body,
   background-color: var(--color-canvas-default);
   color: var(--color-fg-muted);
   font-size: clamp(11px, 0.9vw, 11.5px);
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2368,16 +2319,18 @@ body,
 
 .rpt-table tbody tr[data-outcome="FAIL"] {
   background-color: #fffafa;
+  box-shadow: inset 3px 0 0 #ef4444;
 }
 
 .rpt-table tbody tr[data-outcome="RISK"],
 .rpt-table tbody tr[data-outcome="REVIEW_REQUIRED"],
 .rpt-table tbody tr[data-outcome="NOT_WHITELISTED"] {
   background-color: #fffdf5;
+  box-shadow: inset 3px 0 0 #f59e0b;
 }
 
 .rpt-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
 .rpt-col-idx {
@@ -2463,16 +2416,11 @@ body,
 .rpt-outcome-line {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   font-size: 12.5px;
 }
 
 .rpt-outcome-line[data-outcome="FAIL"] {
   color: #b91c1c;
-}
-
-.rpt-outcome-line[data-outcome="FAIL"] .rpt-status-dot {
-  background-color: #ef4444;
 }
 
 .rpt-outcome-line[data-outcome="RISK"],
@@ -2481,26 +2429,12 @@ body,
   color: #b45309;
 }
 
-.rpt-outcome-line[data-outcome="RISK"] .rpt-status-dot,
-.rpt-outcome-line[data-outcome="REVIEW_REQUIRED"] .rpt-status-dot,
-.rpt-outcome-line[data-outcome="NOT_WHITELISTED"] .rpt-status-dot {
-  background-color: #f59e0b;
-}
-
 .rpt-outcome-line[data-outcome="CONTROLLED_QUALITATIVE"] {
   color: #0369a1;
 }
 
-.rpt-outcome-line[data-outcome="CONTROLLED_QUALITATIVE"] .rpt-status-dot {
-  background-color: #0284c7;
-}
-
 .rpt-outcome-line[data-outcome="PASS"] {
   color: #047857;
-}
-
-.rpt-outcome-line[data-outcome="PASS"] .rpt-status-dot {
-  background-color: #10b981;
 }
 
 .rpt-outcome-line[data-outcome="NOT_LISTED"] {

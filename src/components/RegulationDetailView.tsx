@@ -115,7 +115,7 @@ function renderRulesTable(rules: RegulationRuleDetail[], showGroupColumn: boolea
           <th className="col-substance">物质名称</th>
           <th className="col-mode">管控模式</th>
           <th className="col-limit">限值 / 单位</th>
-          <th className="col-scope">适用范围 / 豁免说明</th>
+          <th className="col-scope">适用范围</th>
         </tr>
       </thead>
       <tbody>
@@ -283,16 +283,16 @@ export function RegulationDetailView({
       <div className="reg-detail-topbar">
         <button type="button" className="reg-back-btn" onClick={onBack}>
           <ArrowLeft size={15} strokeWidth={1.75} aria-hidden="true" />
-          <span>返回法规库</span>
+          <span>返回</span>
         </button>
 
         {detail && (
           <div className="reg-detail-meta-strip">
             <span className="reg-meta-item">
-              {detail.groups.length} 大类 · {detail.regulation.rule_count} 条管控物质
+              {detail.groups.length} 组 · {detail.regulation.rule_count} 条
             </span>
             <span className="reg-meta-item" title={detail.regulation.updated_at}>
-              更新于 {formatUpdatedDate(detail.regulation.updated_at)}
+              {formatUpdatedDate(detail.regulation.updated_at)}
             </span>
           </div>
         )}
@@ -316,7 +316,7 @@ export function RegulationDetailView({
                 aria-expanded={profileExpanded}
                 onClick={() => setProfileExpanded((prev) => !prev)}
               >
-                <span>{profileExpanded ? "收起说明" : "展开说明"}</span>
+                <span>{profileExpanded ? "收起" : "详情"}</span>
                 <ChevronDown
                   className="reg-profile-toggle-icon"
                   size={14}

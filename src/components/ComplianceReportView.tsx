@@ -110,7 +110,7 @@ export function ComplianceReportView({
         <div className="rpt-topbar-actions">
           <button type="button" className="cas-secondary-btn" onClick={onBackToInput}>
             <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
-            <span>返回修改 CAS</span>
+            <span>返回</span>
           </button>
           <button type="button" className="cas-mini-btn" onClick={onReselectRegulations}>
             <SlidersHorizontal size={13} strokeWidth={1.75} aria-hidden="true" />
@@ -134,7 +134,7 @@ export function ComplianceReportView({
               aria-pressed={filterMode === "issues"}
               onClick={() => setFilterMode("issues")}
             >
-              仅超标与风险
+              仅风险/超标
             </button>
             <button
               type="button"
@@ -142,7 +142,7 @@ export function ComplianceReportView({
               aria-pressed={filterMode === "controlled"}
               onClick={() => setFilterMode("controlled")}
             >
-              仅命中受控
+              仅受控
             </button>
           </div>
 
@@ -153,7 +153,7 @@ export function ComplianceReportView({
               aria-pressed={groupMode === "by-regulation"}
               onClick={() => setGroupMode("by-regulation")}
             >
-              按法规查看
+              按法规
             </button>
             <button
               type="button"
@@ -161,7 +161,7 @@ export function ComplianceReportView({
               aria-pressed={groupMode === "by-cas"}
               onClick={() => setGroupMode("by-cas")}
             >
-              按物质汇总
+              按物质
             </button>
           </div>
         </div>
@@ -169,25 +169,24 @@ export function ComplianceReportView({
 
       <div className="rpt-summary-strip" data-verdict={summary.overall_verdict}>
         <div className="rpt-verdict-main">
-          <span className="rpt-verdict-dot" aria-hidden="true" />
           <strong className="rpt-verdict-title">{summary.verdict_label}</strong>
           <span className="rpt-verdict-scope">
-            已比对 {summary.regulation_count} 部法规 · {summary.cas_count} 行有效 CAS
+            {summary.regulation_count} 部法规 · {summary.cas_count} 项 CAS
           </span>
         </div>
 
         <div className="rpt-kpi-list">
           <span className="rpt-kpi-item" data-tone={summary.fail_count > 0 ? "fail" : "muted"}>
-            明确超标 {summary.fail_count}
+            超标 {summary.fail_count}
           </span>
           <span className="rpt-kpi-item" data-tone={riskReviewTotal > 0 ? "risk" : "muted"}>
-            风险/待核实 {riskReviewTotal}
+            待核实 {riskReviewTotal}
           </span>
           <span
             className="rpt-kpi-item"
             data-tone={summary.qualitative_count > 0 ? "qual" : "muted"}
           >
-            仅查限值 {summary.qualitative_count}
+            查限值 {summary.qualitative_count}
           </span>
           <span className="rpt-kpi-item" data-tone={summary.pass_count > 0 ? "pass" : "muted"}>
             达标 {summary.pass_count}
@@ -199,10 +198,14 @@ export function ComplianceReportView({
       </div>
 
       {group_warnings.length > 0 && (
-        <div className="rpt-warnings-box" role="region" aria-label="同组或重复物质合并提醒">
+        <div
+          className="rpt-warnings-box"
+          role="region"
+          aria-label="同组或重复合并警示"
+          title="按单一配方全量合并估算；若各行来自独立部件送测，请以单行判定为准"
+        >
           <div className="rpt-warnings-head">
-            <strong>同组 / 重复物质累计参考提醒（{group_warnings.length} 项）</strong>
-            <span>按单一配方全量合并估算；若各行来自独立部件送测，请以单行判定为准</span>
+            <strong>同组 / 重复合并警示（{group_warnings.length} 项）</strong>
           </div>
           <ul className="rpt-warnings-list">
             {group_warnings.map((warning) => (
@@ -211,9 +214,8 @@ export function ComplianceReportView({
                 className="rpt-warning-row"
                 data-outcome={warning.outcome}
               >
-                <span className="rpt-status-dot" aria-hidden="true" />
                 <div className="rpt-warning-text">
-                  <strong>[{warning.regulation_name_zh}]</strong> {warning.message}
+                  <strong>{warning.regulation_name_zh}</strong> · {warning.message}
                 </div>
               </li>
             ))}
@@ -265,7 +267,7 @@ export function ComplianceReportView({
                       )}
                       {secIssueCount - sec.summary.fail_count > 0 && (
                         <span className="rpt-kpi-item" data-tone="risk">
-                          风险/核实 {secIssueCount - sec.summary.fail_count}
+                          待核实 {secIssueCount - sec.summary.fail_count}
                         </span>
                       )}
                       {sec.summary.qualitative_count > 0 && (
@@ -365,16 +367,12 @@ export function ComplianceReportView({
                                     </div>
                                   )}
                                 </td>
-                                <td className="rpt-col-outcome">
+                                <td className="rpt-col-outcome" title={item.explanation}>
                                   <div className="rpt-outcome-line" data-outcome={item.outcome}>
-                                    <span className="rpt-status-dot" aria-hidden="true" />
                                     <strong>{item.outcome_label}</strong>
                                   </div>
-                                  {item.outcome === "RISK" && (
-                                    <div className="rpt-cell-sub">区间/边界可能越限，请核实精确含量</div>
-                                  )}
                                   {item.scope_note && (
-                                    <div className="rpt-cell-scope">适用条件：{item.scope_note}</div>
+                                    <div className="rpt-cell-scope">条件：{item.scope_note}</div>
                                   )}
                                 </td>
                               </tr>
@@ -416,7 +414,7 @@ export function ComplianceReportView({
                   <div className="rpt-group-head rpt-group-head-static" title={headerTooltip || undefined}>
                     <div className="rpt-group-title-wrap">
                       <span className="rpt-group-title">
-                        #{String(inputRow.row_number).padStart(2, "0")}{" "}
+                        {String(inputRow.row_number).padStart(2, "0")}{" "}
                         <span className="rpt-mono">{inputRow.cas_no}</span>
                         {inputRow.substance_name_zh ? ` · ${inputRow.substance_name_zh}` : ""}
                       </span>
@@ -483,16 +481,12 @@ export function ComplianceReportView({
                                 </div>
                               )}
                             </td>
-                            <td className="rpt-col-outcome">
+                            <td className="rpt-col-outcome" title={item.explanation}>
                               <div className="rpt-outcome-line" data-outcome={item.outcome}>
-                                <span className="rpt-status-dot" aria-hidden="true" />
                                 <strong>{item.outcome_label}</strong>
                               </div>
-                              {item.outcome === "RISK" && (
-                                <div className="rpt-cell-sub">区间/边界可能越限，请核实精确含量</div>
-                              )}
                               {item.scope_note && (
-                                <div className="rpt-cell-scope">适用条件：{item.scope_note}</div>
+                                <div className="rpt-cell-scope">条件：{item.scope_note}</div>
                               )}
                             </td>
                           </tr>
