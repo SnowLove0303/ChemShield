@@ -1,11 +1,19 @@
+use universal_compliance_shell_lib::core::cas::CasInputRow;
+use universal_compliance_shell_lib::core::report::{
+    evaluate_compliance_report, CheckOutcome, ReportRegulationSpec, ReportRuleSpec,
+};
 use universal_compliance_shell_lib::domain::regulation_pack::import_regulation_pack_str;
 use universal_compliance_shell_lib::infra::db::{
     init_schema, open_in_memory,
-    repo::{list_rules_by_regulation, list_substance_groups, query_regulations},
+    repo::{
+        list_rules_by_regulation, list_substance_groups, query_regulation_detail,
+        query_regulations,
+    },
 };
 
 const EU_ROHS_JSON: &str = include_str!("../../schemas/regulations/eu_rohs.json");
 const CN_ROHS_JSON: &str = include_str!("../../schemas/regulations/cn_rohs.json");
+const EU_REACH_SVHC_JSON: &str = include_str!("../../schemas/regulations/eu_reach_svhc.json");
 
 #[test]
 fn imports_eu_and_cn_rohs_benchmark_packs_idempotently() {
@@ -165,4 +173,161 @@ fn rejects_invalid_cas_and_unknown_group_atomically() {
         query_regulations(&conn, &[], &[]).expect("query").is_empty(),
         "transaction rollback must leave zero partial regulation rows"
     );
+}
+
+#[test]
+fn imports_eu_reach_svhc_pack_idempotently_with_rohs_and_evaluates_batch36() {
+    let mut conn = open_in_memory().expect("open sqlite");
+    init_schema(&conn).expect("init schema");
+
+    let rohs_summary = import_regulation_pack_str(&mut conn, EU_ROHS_JSON).expect("import EU RoHS");
+    assert_eq!(rohs_summary.groups_upserted, 10);
+    assert_eq!(rohs_summary.rules_written, 111);
+
+    let svhc_summary =
+        import_regulation_pack_str(&mut conn, EU_REACH_SVHC_JSON).expect("import EU REACH SVHC");
+    assert_eq!(svhc_summary.regulation_code, "EU_REACH_SVHC");
+    assert_eq!(svhc_summary.groups_upserted, 4);
+    assert_eq!(svhc_summary.rules_written, 344);
+
+    // Re-importing EU REACH SVHC must be idempotent and coexist with EU RoHS.
+    let svhc_reimport =
+        import_regulation_pack_str(&mut conn, EU_REACH_SVHC_JSON).expect("re-import SVHC");
+    assert_eq!(svhc_reimport.rules_written, 344);
+    assert_eq!(list_substance_groups(&conn).expect("groups").len(), 14);
+
+    let eu_general = query_regulations(&conn, &["EU"], &["通用"]).expect("query EU general");
+    assert_eq!(eu_general.len(), 1);
+    assert_eq!(eu_general[0].code, "EU_REACH_SVHC");
+
+    let eu_rohs_only =
+        query_regulations(&conn, &["EU"], &["电子电器"]).expect("query EU electronics");
+    assert_eq!(eu_rohs_only.len(), 1);
+    assert_eq!(eu_rohs_only[0].code, "EU_ROHS");
+
+    let detail = query_regulation_detail(&conn, &eu_general[0].id, None, None, None)
+        .expect("query svhc detail")
+        .expect("svhc detail present");
+    assert_eq!(detail.groups.len(), 4);
+    assert_eq!(detail.rules.len(), 344);
+    assert!(detail
+        .rules
+        .iter()
+        .all(|r| !r.cas_no.starts_with("METRIC:") && r.rule_mode == "BLACKLIST"));
+    assert!(detail
+        .rules
+        .iter()
+        .all(|r| r.limit_value == Some(1000.0) && r.limit_unit == "ppm"));
+
+    let profile = detail
+        .regulation
+        .profile
+        .as_ref()
+        .expect("svhc profile present");
+    assert!(profile
+        .core_requirements
+        .as_deref()
+        .is_some_and(|s| s.contains("第 33") && s.contains("SCIP")));
+    assert!(profile
+        .controlled_objects
+        .as_deref()
+        .is_some_and(|s| s.contains("18 项")));
+
+    let hexane = detail
+        .rules
+        .iter()
+        .find(|r| r.cas_no == "110-54-3")
+        .expect("n-hexane rule");
+    assert!(hexane
+        .substance_name
+        .as_deref()
+        .is_some_and(|s| s.contains("正己烷")));
+
+    let bpaf = detail
+        .rules
+        .iter()
+        .find(|r| r.cas_no == "1478-61-1")
+        .expect("bpaf representative rule");
+    assert!(bpaf
+        .substance_name
+        .as_deref()
+        .is_some_and(|s| s.contains("双酚 AF")));
+
+    // Verify L2 evaluation behavior on batch 36 substances (0.05% warn vs 0.2% fail).
+    let spec = ReportRegulationSpec {
+        id: detail.regulation.id,
+        code: detail.regulation.code,
+        name_zh: detail.regulation.name_zh,
+        name_en: detail.regulation.name_en,
+        country_region: detail.regulation.country_region,
+        industry: detail.regulation.industry,
+        version: detail.regulation.version,
+        rules: detail
+            .rules
+            .into_iter()
+            .map(|r| ReportRuleSpec {
+                rule_id: r.id,
+                group_code: r.group_code,
+                group_name_zh: r.group_name_zh,
+                cas_no: r.cas_no,
+                substance_name: r.substance_name,
+                rule_mode: r.rule_mode,
+                limit_value: r.limit_value,
+                limit_unit: r.limit_unit,
+                scope: r.scope,
+            })
+            .collect(),
+    };
+
+    let warn_report = evaluate_compliance_report(
+        &[
+            CasInputRow {
+                row_id: "r1".into(),
+                cas_no: "110-54-3".into(),
+                content_raw: Some("0.05".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "r2".into(),
+                cas_no: "1478-61-1".into(),
+                content_raw: Some("0.05".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+        ],
+        std::slice::from_ref(&spec),
+    )
+    .expect("evaluate warn report");
+    assert_eq!(warn_report.sections[0].summary.warn_count, 2);
+    assert!(warn_report.sections[0]
+        .items
+        .iter()
+        .all(|item| item.outcome == CheckOutcome::RestrictedWarn));
+
+    let fail_report = evaluate_compliance_report(
+        &[
+            CasInputRow {
+                row_id: "r1".into(),
+                cas_no: "110-54-3".into(),
+                content_raw: Some("0.2".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "r2".into(),
+                cas_no: "1478-61-1".into(),
+                content_raw: Some("0.2".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+        ],
+        &[spec],
+    )
+    .expect("evaluate fail report");
+    assert_eq!(fail_report.sections[0].summary.fail_count, 2);
+    assert!(fail_report.sections[0]
+        .items
+        .iter()
+        .all(|item| item.outcome == CheckOutcome::Fail));
 }

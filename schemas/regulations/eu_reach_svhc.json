@@ -1,0 +1,3146 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "EU_REACH_SVHC",
+    "name_zh": "欧盟 REACH 法规高度关注物质 (SVHC) 授权候选清单",
+    "name_en": "EU REACH Candidate List of Substances of Very High Concern (SVHC) for Authorisation",
+    "country_region": "EU",
+    "industry": "通用",
+    "version": "EC 1907/2006 (2026-02 第36批 · 253项)",
+    "profile": {
+      "authority": "欧洲化学品管理局 (ECHA) 及欧盟委员会",
+      "status": "现行有效（持续更新至第 36 批）",
+      "effective_date": "第 36 批于 2026-02-04 生效（共 253 项）",
+      "source_ref": "欧盟 REACH 法规 (EC) No 1907/2006 第 59 条授权候选清单、第 33 条、第 7(2) 条及废弃物框架指令 2008/98/EC SCIP 通报要求",
+      "applicable_scenarios": "产品（物品、配制品/混合物或材料）出口至欧盟/欧洲经济区市场，或作为上游原材料、涂料、胶粘剂、零部件供货给出口欧盟的制造商时均适用。",
+      "controlled_objects": "涵盖出口欧盟的各类物品（含复杂产品拆解后的单个子物品）、化学品原料及工业制品，共 253 项官方 SVHC 条目。其中 235 项含官方 CAS 号（拆分为 317 个合法 CAS）；另有 18 项官方未分配单一 CAS 的家族/UVCB 条目（含硅酸铝耐火陶瓷纤维、氧化锆硅酸铝耐火陶瓷纤维、4-叔辛基酚聚氧乙烯醚、4-壬基酚、4-壬基酚聚氧乙烯醚、过硼酸钠盐、DOTE/MOTE 反应混合物、得克隆 Dechlorane Plus、RP-HP 反应产物、HFPO-DA/GenX 及其盐和酰卤、TNPP 亚磷酸三壬基苯酯、PFBS 及其盐、TBPH 及其异构体、PFHpA 及其盐、八氟丙基吗啉反应混合物、OAPP 反应产物、活性棕 51 盐、双酚 AF/BPAF 及其盐），本库已将其 27 个不重复代表性母体/成员 CAS 一并纳入筛查（合计 344 条 CAS 规则）。",
+      "core_requirements": "SVHC 候选清单并非直接禁售黑名单，而是法定信息传递与官方通报门槛：任一物品中任意 SVHC 物质含量超过 0.1% w/w（1000 ppm）时，供应商须向 B 端下游接收方履行 REACH 第 33(1) 条安全使用信息传递义务，并向 ECHA 提交 SCIP 数据库通报；若消费者依第 33(2) 条询问，须在 45 日内免费答复。若单个生产商/进口商年出口物品中该 SVHC 总量超过 1 吨/年，还须在列入清单后 6 个月内依第 7(2) 条向 ECHA 通报。",
+      "exemption_rules": "仅第 7(2) 条通报义务存在两种法定豁免情形：(1) 在正常或可合理预见的使用及处置条件下可排除人类或环境暴露；(2) 该用途已被任何企业就同一用途完成 REACH 注册（第 7(6) 条）。第 33 条供应链告知与 SCIP 通报义务原则上无浓度以外的行业豁免；部分含杂质限定条件条目（如含 ≥0.1% 米氏酮、4-HPbl 或壬基酚等）须同步核查前体与杂质来源。",
+      "calculation_method": "按“先拆后算、每一独立物品分别判定”原则（欧盟法院 C-106/14 裁决）：对复杂成品拆解后的最小独立子物品分别计算单个 SVHC 物质的质量百分比（w/w % 或 ppm）；对 18 项无单一官方 CAS 的家族/盐类/UVCB 条目（如 HFPO-DA 及其盐和酰卤、PFBS 及其盐、PFHpA 及其盐、BPAF 及其盐、耐火陶瓷纤维等），如配方使用未列入本库代表性 CAS 的其他盐类、异构体或 UVCB 反应产物，须结合工艺物料名称与 SDS 第 3 节成分声明合并复核。"
+    }
+  },
+  "groups": [
+    {
+      "code": "GRP_SVHC_CMR",
+      "name_zh": "致癌、致突变或生殖毒性物质 (CMR)",
+      "name_en": "Carcinogenic, Mutagenic or Toxic for Reproduction (CMR)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_SVHC_PBT_VPVB",
+      "name_zh": "持久性、生物蓄积性与毒性物质 (PBT/vPvB)",
+      "name_en": "PBT and vPvB substances",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_SVHC_ED",
+      "name_zh": "内分泌干扰物 (ED)",
+      "name_en": "Endocrine-disrupting substances",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_SVHC_ELOC",
+      "name_zh": "同等关注水平物质 (ELOC：呼吸致敏/靶器官毒性等)",
+      "name_en": "Equivalent level of concern substances (ELOC)",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "101-77-9",
+      "substance_name": "4,4'-二氨基二苯基甲烷 (4,4'- Diaminodiphenylmethane (MDA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #1 | 列入日期: 2008-10-28 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "81-15-2",
+      "substance_name": "1-(1,1-二甲基乙基)-3,5-二甲基-2,4,6-三硝基苯 (5-tert-butyl-2,4,6-trinitro-m-xylene (Musk xylene))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #2 | 列入日期: 2008-10-28 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "85535-84-8",
+      "substance_name": "氯化-C10-13-烷烃 (Alkanes, C10-13, chloro (Short Chain Chlorinated Paraffins))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #3 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #4 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯 (Benzyl butyl phthalate (BBP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #5 | 列入日期: 2008-10-28 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯 (Bis (2-ethylhexyl)phthalate (DEHP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #6 | 列入日期: 2008-10-28 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "56-35-9",
+      "substance_name": "二(三丁基锡)氧化物 (Bis(tributyltin) oxide (TBTO))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #7 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7646-79-9",
+      "substance_name": "氯化钴（II） (Cobalt dichloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #8 | 列入日期: 2008-10-28 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1303-28-2",
+      "substance_name": "五氧化二砷 (Diarsenic pentaoxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #9 | 列入日期: 2008-10-28 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1327-53-3",
+      "substance_name": "三氧化二砷 (Diarsenic trioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #10 | 列入日期: 2008-10-28 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二正丁酯 (Dibutyl phthalate (DBP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #11 | 列入日期: 2008-10-28 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "25637-99-4",
+      "substance_name": "六溴环十二烷 (Hexabromocyclododecane (HBCDD))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #12 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "3194-55-6",
+      "substance_name": "1,2,5,6,9,10-六溴环十二烷 (1,2,5,6,9,10-Hexabromocyclododecane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #12 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "134237-50-6",
+      "substance_name": "α-六溴环十二烷 (Alpha-hexabromocyclododecane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #12 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "134237-51-7",
+      "substance_name": "β-六溴环十二烷 (Beta-hexabromocyclododecane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #12 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "134237-52-8",
+      "substance_name": "γ-六溴环十二烷 (Gamma-hexabromocyclododecane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #12 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7784-40-9",
+      "substance_name": "砷酸氢铅 (Lead hydrogen arsenate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #13 | 列入日期: 2008-10-28 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7789-12-0",
+      "substance_name": "二水合重铬酸钠 (Sodium dichromate dihydrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #14 | 列入日期: 2008-10-28 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "10588-01-9",
+      "substance_name": "重铬酸钠 (Sodium dichromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #14 | 列入日期: 2008-10-28 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "15606-95-8",
+      "substance_name": "砷酸三乙酯 (Triethyl arsenate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #15 | 列入日期: 2008-10-28 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "121-14-2",
+      "substance_name": "2,4-二硝基甲苯 (2,4-Dinitrotoluene (2,4-DNT))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #16 | 列入日期: 2010-01-13 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "90640-80-5",
+      "substance_name": "蒽油 (Anthracene oil)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #17 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "90640-81-6",
+      "substance_name": "蒽油，蒽糊 (Anthracene oil, anthracene paste)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #18 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；致突变性 (Article 57b)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "91995-15-2",
+      "substance_name": "蒽油，蒽糊，蒽馏分 (Anthracene oil, anthracene paste, anthracene fraction)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #19 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；致突变性 (Article 57b)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "91995-17-4",
+      "substance_name": "蒽油，蒽糊，轻油 (Anthracene oil, anthracene paste, distn. lights)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #20 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；致突变性 (Article 57b)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "90640-82-7",
+      "substance_name": "蒽油，含蒽量低 (Anthracene oil, anthracene-low)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #21 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；致突变性 (Article 57b)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯 (Diisobutyl phthalate (DIBP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #22 | 列入日期: 2010-01-13 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅 (Lead chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #23 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12656-85-8",
+      "substance_name": "钼铬红 / 颜料红104 (Lead chromate molybdate sulphate red (C.I. Pigment Red 104))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #24 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1344-37-2",
+      "substance_name": "硫铬酸铅黄 / 颜料黄34 (Lead sulfochromate yellow (C.I. Pigment Yellow 34))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #25 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "65996-93-2",
+      "substance_name": "煤焦油沥青(高温) (Pitch, coal tar, high temp.)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #26 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "115-96-8",
+      "substance_name": "三(β-氯乙基)磷酸酯 (Tris(2-chloroethyl)phosphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #27 | 列入日期: 2010-01-13 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "79-06-1",
+      "substance_name": "2-丙烯酰胺 (Acrylamide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #28 | 列入日期: 2010-03-30 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7789-09-5",
+      "substance_name": "重铬酸铵 (Ammonium dichromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #29 | 列入日期: 2010-06-18 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "10043-35-3",
+      "substance_name": "硼酸 (Boric acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #30 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "11113-50-1",
+      "substance_name": "硼酸 (Boric acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #30 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1303-96-4",
+      "substance_name": "硼砂 (Disodium tetraborate decahydrate (Borax))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #31 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1330-43-4",
+      "substance_name": "四硼酸钠 (Disodium tetraborate, anhydrous)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #31 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12179-04-3",
+      "substance_name": "氧化硼钠五水合物 (Disodium tetraborate pentahydrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #31 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7789-00-6",
+      "substance_name": "铬酸钾 (Potassium chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #32 | 列入日期: 2010-06-18 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7778-50-9",
+      "substance_name": "重铬酸钾 (Potassium dichromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #33 | 列入日期: 2010-06-18 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7775-11-3",
+      "substance_name": "铬酸钠 (Sodium chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #34 | 列入日期: 2010-06-18 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12267-73-1",
+      "substance_name": "水合硼酸钠 (Tetraboron disodium heptaoxide, hydrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #35 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "79-01-6",
+      "substance_name": "三氯乙烯 (Trichloroethylene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #36 | 列入日期: 2010-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "110-80-5",
+      "substance_name": "乙二醇单乙醚 (2-Ethoxyethanol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #37 | 列入日期: 2010-12-15 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "109-86-4",
+      "substance_name": "2-甲氧基乙醇 (2-Methoxyethanol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #38 | 列入日期: 2010-12-15 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7738-94-5",
+      "substance_name": "铬酸 (Chromic acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #39 | 列入日期: 2010-12-15 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "13530-68-2",
+      "substance_name": "铬酸 (Dichromic acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #39 | 列入日期: 2010-12-15 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1333-82-0",
+      "substance_name": "三氧化铬 / 铬酸酐 (Chromium trioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #40 | 列入日期: 2010-12-15 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "513-79-1",
+      "substance_name": "碳酸钴(Ⅱ) (Cobalt(II) carbonate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #41 | 列入日期: 2010-12-15 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "71-48-7",
+      "substance_name": "乙酸钴 (Cobalt(II) diacetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #42 | 列入日期: 2010-12-15 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "10141-05-6",
+      "substance_name": "硝酸钴(2+) (Cobalt(II) dinitrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #43 | 列入日期: 2010-12-15 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "10124-43-3",
+      "substance_name": "硫酸钴 (Cobalt(II) sulphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #44 | 列入日期: 2010-12-15 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "872-50-4",
+      "substance_name": "1-甲基-2-吡咯烷酮 (1-Methyl-2-pyrrolidone (NMP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #45 | 列入日期: 2011-06-20 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "71888-89-6",
+      "substance_name": "邻苯二甲酸二 C6-8 支链烷基酯(富 C7) (1,2-Benzenedicarboxylic acid, di-C6-8-branched alkyl esters, C7-rich)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #46 | 列入日期: 2011-06-20 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "68515-42-4",
+      "substance_name": "1,2-苯二酸-二(C7-11 支链与直链)烷基(醇)酯 (1,2-Benzenedicarboxylic acid, di-C7-11-branched and linear alkyl esters)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #47 | 列入日期: 2011-06-20 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "96-18-4",
+      "substance_name": "1,2,3-三氯丙烷 (1,2,3-trichloropropane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #48 | 列入日期: 2011-06-20 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "111-15-9",
+      "substance_name": "乙酸-2-乙氧基乙酯 (2-Ethoxyethyl acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #49 | 列入日期: 2011-06-20 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "302-01-2",
+      "substance_name": "肼 (Hydrazine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #50 | 列入日期: 2011-06-20 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7803-57-8",
+      "substance_name": "一水合肼 (Hydrazine monohydrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #50 | 列入日期: 2011-06-20 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7789-06-2",
+      "substance_name": "铬酸锶 (Strontium chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #51 | 列入日期: 2011-06-20 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "107-06-2",
+      "substance_name": "1,2-二氯乙烷 (1,2-Dichloroethane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #52 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "90-04-0",
+      "substance_name": "邻氨基苯甲醚 (2-Methoxyaniline,o-Anisidine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #53 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "101-14-4",
+      "substance_name": "4,4'-二氨基-3,3'-二氯二苯基甲烷 (2,2'-dichloro-4,4'-methylenedianiline (MOCA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #54 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "140-66-9",
+      "substance_name": "4-(1,1,3,3-四甲基丁基)苯酚 (4-(1,1,3,3-tetramethylbutyl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #55 | 列入日期: 2011-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7778-39-4",
+      "substance_name": "砷酸 (Arsenic acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #57 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "111-96-6",
+      "substance_name": "二甘醇双甲醚 (Bis(2-methoxyethyl) ether)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #58 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "117-82-8",
+      "substance_name": "1,2-苯二甲酸二(2-甲氧乙基)酯 (Bis(2-methoxyethyl) phthalate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #59 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7778-44-1",
+      "substance_name": "砷酸钙 (Calcium arsenate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #60 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "24613-89-6",
+      "substance_name": "铬酸铬 (Dichromium tris(chromate))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #61 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "25214-70-4",
+      "substance_name": "甲醛与苯胺的聚合物 (Formaldehyde, oligomeric reaction products with aniline)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #62 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "13424-46-9",
+      "substance_name": "叠氮化铅 (Lead diazide, Lead azide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #63 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "6477-64-1",
+      "substance_name": "苦味酸铅 (Lead dipicrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #64 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "15245-44-0",
+      "substance_name": "收敛酸铅 (Lead styphnate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #65 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "127-19-5",
+      "substance_name": "N,N-二甲基乙酰胺 (N,N-dimethylacetamide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #66 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "49663-84-5",
+      "substance_name": "颜料黄 36:1 (Pentazinc chromate octahydroxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #67 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "77-09-8",
+      "substance_name": "酚酞 (Phenolphthalein)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #68 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "11103-86-9",
+      "substance_name": "氢氧化铬酸锌钾 (Potassium hydroxyoctaoxodizincatedichromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #69 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "3687-31-8",
+      "substance_name": "二砷酸三铅 (砷酸铅) (Trilead diarsenate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #70 | 列入日期: 2011-12-19 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "2580-56-5",
+      "substance_name": "碱性艳蓝 B (C.I. Basic Blue 26)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #72 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "548-62-9",
+      "substance_name": "碱性紫 5BN (C.I. Basic Violet 3)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #73 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "112-49-2",
+      "substance_name": "三甘醇二甲醚 (1,2-bis(2-methoxyethoxy)ethane (TEGDME,triglyme))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #74 | 列入日期: 2012-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "110-71-4",
+      "substance_name": "乙二醇二甲醚 (1,2-dimethoxyethane,ethylene glycol dimethyl ether (EGDME))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #75 | 列入日期: 2012-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "2451-62-9",
+      "substance_name": "1,3,5-三(环氧乙烷基甲基)-1,3,5-三嗪-2,4,6(1H,3H,5H)-三酮 (1,3,5-Tris(oxiran-2-ylmethyl)-1,3,5-triazinane-2,4,6-trione (TGIC))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #76 | 列入日期: 2012-06-18 | 致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "59653-74-6",
+      "substance_name": "1,3,5-三(环氧乙烷基甲基)-1,3,5-三嗪-2,4,6-(1H,3H,5H)-三酮立体异构体 (1,3,5-tris[(2S and 2R)-2,3-epoxypropyl]-1,3,5-triazine-2,4,6-(1H,3H,5H)-trione (β-TGIC))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #77 | 列入日期: 2012-06-18 | 致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "561-41-1",
+      "substance_name": "α,α-二[(二甲氨基)苯基]-4-甲氨基苯甲醇 (4,4'-Bis(dimethylamino)-4''-(methylamino)trityl alcohol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #78 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "90-94-8",
+      "substance_name": "米蚩酮 (4,4'-bis(dimethylamino)benzophenone (Michler’s ketone))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #79 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1303-86-2",
+      "substance_name": "三氧化二硼 (Diboron trioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #80 | 列入日期: 2012-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "75-12-7",
+      "substance_name": "甲酰胺 (Formamide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #81 | 列入日期: 2012-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "17570-76-2",
+      "substance_name": "甲磺酸铅(2+)盐 (Lead(II) bis(methanesulfonate))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #82 | 列入日期: 2012-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "101-61-1",
+      "substance_name": "N,N,N'N'-四甲基-4,4'-二氨基二苯甲烷 (N,N,N',N'-tetramethyl-4,4'-methylenedianiline (Michler’s base))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #83 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "6786-83-0",
+      "substance_name": "α,α-双[4-(二甲氨基)苯基]-4-苯基氨基-1-萘甲醇 (C.I. Solvent Blue 4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #84 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "69011-06-9",
+      "substance_name": "二盐基邻苯二甲酸铅 ([Phthalato(2-)]dioxotrilead)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #85 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "106-94-5",
+      "substance_name": "溴代正丙烷 (1-bromopropane (n-propyl bromide))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #86 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "84777-06-0",
+      "substance_name": "1,2-苯二甲酸二戊酯，支链和直链的 (1,2-Benzenedicarboxylic acid, dipentylester, branched and linear)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #87 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "629-14-1",
+      "substance_name": "1,2-二乙氧基乙烷 (1,2-Diethoxyethane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #88 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "143860-04-2",
+      "substance_name": "3-乙基-2-甲基-2-(3-甲基丁基)-1,3-噁唑烷 (3-ethyl-2-methyl-2-(3-methylbutyl)-1,3-oxazolidine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #89 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "60-09-3",
+      "substance_name": "4-氨基偶氮苯 (4-Aminoazobenzene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #91 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "95-80-7",
+      "substance_name": "2,4-二氨基甲苯 (4-methyl-m-phenylenediamine (toluene-2,4-diamine))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #92 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "838-88-0",
+      "substance_name": "4,4'-甲撑二(2-甲基苯胺) (4,4'-methylenedi-o-toluidine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #94 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "101-80-4",
+      "substance_name": "4,4'-二氨基二苯醚 (4,4'-oxydianiline and its salts)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #95 | 列入日期: 2012-12-19 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "120-71-8",
+      "substance_name": "2-甲氧基-5-甲基苯胺 (6-methoxy-m-toluidine (p-cresidine))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #96 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "51404-69-4",
+      "substance_name": "碱式乙酸铅 (Acetic acid, lead salt, basic)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #97 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "92-67-1",
+      "substance_name": "联苯-4-胺 (Biphenyl-4-ylamine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #98 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴二苯醚 (Bis(pentabromophenyl) ether (decabromodiphenyl ether) (DecaBDE))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #99 | 列入日期: 2012-12-19 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "85-42-7",
+      "substance_name": "六氢化邻苯二甲酸酐 (Cyclohexane-1,2-dicarboxylic anhydride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #100 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "13149-00-3",
+      "substance_name": "六氢-1,3-异苯并呋喃二酮 (cis-Cyclohexane-1,2-dicarboxylic anhydride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #100 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "14166-21-3",
+      "substance_name": "反式环己烷-1,2-二甲酸酐 (trans-Cyclohexane-1,2-dicarboxylic anhydride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #100 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "123-77-3",
+      "substance_name": "二氮烯二甲酰胺 (Diazene-1,2-dicarboxamide (C,C`-azodi(formamide)) (ADCA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #101 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "683-18-1",
+      "substance_name": "二丁基二氯化锡 (Dibutyltin dichloride (DBTC))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #102 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "64-67-5",
+      "substance_name": "硫酸二乙酯 (Diethyl sulphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #103 | 列入日期: 2012-12-19 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "605-50-5",
+      "substance_name": "邻苯二甲酸二异戊酯 (Diisopentylphthalate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #104 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "77-78-1",
+      "substance_name": "硫酸二甲酯 (Dimethyl sulphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #105 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "88-85-7",
+      "substance_name": "2-(1-甲基丙基)-4,6-二硝基苯酚 (Dinoseb (6-sec-butyl-2,4-dinitrophenol))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #106 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12578-12-0",
+      "substance_name": "双(十八酸基)二氧代三铅 (Dioxobis(stearato)trilead)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #107 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "91031-62-8",
+      "substance_name": "C16-18-脂肪酸铅盐 (Fatty acids, C16-18, lead salts)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #108 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "110-00-9",
+      "substance_name": "呋喃 (Furan)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #109 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "2058-94-8",
+      "substance_name": "二十一氟十一烷酸 (全氟十一酸) (Henicosafluoroundecanoic acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #110 | 列入日期: 2012-12-19 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "376-06-7",
+      "substance_name": "全氟十四酸 (Heptacosafluorotetradecanoic acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #111 | 列入日期: 2012-12-19 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "25550-51-0",
+      "substance_name": "甲基六氢化邻苯二甲酸酐 (Hexahydromethylphthalic anhydride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #112 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "19438-60-9",
+      "substance_name": "六氢-4-甲基邻苯二甲酸酐 (Hexahydro-4-methylphthalic anhydride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #112 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "48122-14-1",
+      "substance_name": "六氢-1-甲基邻苯二甲酸酐 (Hexahydro-1-methylphthalic anhydride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #112 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "57110-29-9",
+      "substance_name": "4-甲基六氢苯二甲酸酐 (Hexahydro-3-methylphthalic anhydride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #112 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "13814-96-5",
+      "substance_name": "氟硼酸铅 (Lead bis(tetrafluoroborate))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #113 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "20837-86-9",
+      "substance_name": "氨基氰铅(2+)盐(1:1) (Lead cyanamidate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #114 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "10099-74-8",
+      "substance_name": "硝酸铅 (Lead dinitrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #115 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1317-36-8",
+      "substance_name": "一氧化铅 (Lead monoxide (lead oxide))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #116 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12036-76-9",
+      "substance_name": "碱式硫酸铅 (Lead oxide sulfate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #117 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12060-00-3",
+      "substance_name": "钛酸铅 (Lead titanium trioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #118 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12626-81-2",
+      "substance_name": "锆钛酸铅 (Lead titanium zirconium oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #119 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "625-45-6",
+      "substance_name": "甲氧基乙酸 (Methoxyacetic acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #120 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "75-56-9",
+      "substance_name": "1,2-环氧丙烷 (Methyloxirane (Propylene oxide))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #121 | 列入日期: 2012-12-19 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "79-16-3",
+      "substance_name": "N-甲基乙酰胺 (N-methylacetamide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #122 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "776297-69-9",
+      "substance_name": "邻苯二甲酸正戊基异戊基酯 (NPIPP) (N-pentyl-isopentylphthalate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #123 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "68-12-2",
+      "substance_name": "N,N-二甲基甲酰胺 (N,N-dimethylformamide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #124 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "97-56-3",
+      "substance_name": "2-甲基-4-[(2-甲苯基)偶氮]苯胺 (o-aminoazotoluene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #125 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "95-53-4",
+      "substance_name": "邻甲苯胺 (o-Toluidine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #126 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1314-41-6",
+      "substance_name": "四氧化三铅 / 红丹 (Orange lead (lead tetroxide))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #127 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "72629-94-8",
+      "substance_name": "二十五氟十三烷酸 (全氟十三酸) (Pentacosafluorotridecanoic acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #128 | 列入日期: 2012-12-19 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12065-90-6",
+      "substance_name": "氧化铅与硫酸铅的复合物 (Pentalead tetraoxide sulphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #129 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "8012-00-8",
+      "substance_name": "C.I.颜料黄 41 (Pyrochlore, antimony lead yellow)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #130 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "68784-75-8",
+      "substance_name": "掺杂铅硅酸钡 (Silicic acid (H2Si2O5), barium salt (1:1), lead-doped)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #131 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "11120-22-2",
+      "substance_name": "磷酸铅 (Silicic acid, lead salt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #132 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "62229-08-7",
+      "substance_name": "二碱式亚硫酸铅 (Sulfurous acid, lead salt, dibasic)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #133 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "78-00-2",
+      "substance_name": "四乙基铅 (Tetraethyllead)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #134 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12202-17-4",
+      "substance_name": "硫酸三氧化四铅 (Tetralead trioxide sulphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #135 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "307-55-1",
+      "substance_name": "二十三氟十二烷酸 (全氟十二酸) (Tricosafluorododecanoic acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #136 | 列入日期: 2012-12-19 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1319-46-6",
+      "substance_name": "碱式碳酸铅 (Trilead bis(carbonate) dihydroxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #137 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12141-20-7",
+      "substance_name": "磷酸氧化铅 (Trilead dioxide phosphonate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #138 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "3825-26-1",
+      "substance_name": "十五氟代辛酸铵盐 (Ammonium pentadecafluorooctanoate (APFO))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #140 | 列入日期: 2013-06-20 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉 (Cadmium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #141 | 列入日期: 2013-06-20 | 致癌性 (Article 57a)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1306-19-0",
+      "substance_name": "氧化镉 (Cadmium oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #142 | 列入日期: 2013-06-20 | 致癌性 (Article 57a)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "131-18-0",
+      "substance_name": "邻苯二甲酸二戊酯 (Dipentyl phthalate (DPP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #143 | 列入日期: 2013-06-20 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "335-67-1",
+      "substance_name": "十五氟辛酸 (Pentadecafluorooctanoic acid (PFOA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #144 | 列入日期: 2013-06-20 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1306-23-6",
+      "substance_name": "硫化镉 (Cadmium sulphide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #145 | 列入日期: 2013-12-16 | 致癌性 (Article 57a)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "84-75-3",
+      "substance_name": "邻苯二甲酸二己酯 (Dihexyl phthalate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #146 | 列入日期: 2013-12-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "573-58-0",
+      "substance_name": "直接大红 4B (C.I. Direct Red 28 (Congo Red))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #147 | 列入日期: 2013-12-16 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1937-37-7",
+      "substance_name": "直接黑 BN (C.I. Direct Black 38)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #148 | 列入日期: 2013-12-16 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "96-45-7",
+      "substance_name": "2-咪唑烷硫酮 (Imidazolidine-2-thione (2-imidazoline-2-thiol))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #149 | 列入日期: 2013-12-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "301-04-2",
+      "substance_name": "乙酸铅 (Lead di(acetate))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #150 | 列入日期: 2013-12-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "25155-23-1",
+      "substance_name": "磷酸二甲酚(1:3)酯 (Trixylyl phosphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #151 | 列入日期: 2013-12-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "68515-50-4",
+      "substance_name": "邻苯二甲酸二庚酯(支链和直链) (1,2-Benzenedicarboxylic acid, dihexylester, branched and linear)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #152 | 列入日期: 2014-06-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "10108-64-2",
+      "substance_name": "氯化镉 (Cadmium chloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #153 | 列入日期: 2014-06-16 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7632-04-4",
+      "substance_name": "过硼酸钠 (Sodium peroxometaborate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #155 | 列入日期: 2014-06-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "25973-55-1",
+      "substance_name": "2-[2-羟基-3,5-二(1,1-二甲基丙基苯基)]-2H-苯并三唑 (2-(2H-benzotriazol-2-yl)-4,6-ditertpentylphenol (UV-328))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #156 | 列入日期: 2014-12-17 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "3846-71-7",
+      "substance_name": "2-(2 H)-苯并三氮唑-2-基)-4,6-双(1,1-二甲基乙基)苯酚 (2-benzotriazol-2-yl-4,6-di-tert-butylphenol (UV-320))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #157 | 列入日期: 2014-12-17 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "15571-58-1",
+      "substance_name": "10-乙基-4,4-二辛基-7-氧代-8-氧杂-3,5-二硫杂-4-锡杂十四烷酸 2-乙基己基酯 (2-ethylhexyl 10-ethyl-4,4-dioctyl-7-oxo-8-oxa-3,5-dithia-4-stannatetradecanoate (DOTE))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #158 | 列入日期: 2014-12-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7790-79-6",
+      "substance_name": "氟化镉 (Cadmium fluoride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #159 | 列入日期: 2014-12-17 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "10124-36-4",
+      "substance_name": "硫酸镉 (Cadmium sulfate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #160 | 列入日期: 2014-12-17 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "31119-53-6",
+      "substance_name": "硫酸镉 (水合物/变体) (Cadmium sulfate (hydrate/variant))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #160 | 列入日期: 2014-12-17 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "68515-51-5",
+      "substance_name": "1,2-苯二羧酸二 C6-10 烷酯 (1,2-Benzenedicarboxylic acid, di-C6-10-alkyl esters)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #162 | 列入日期: 2015-06-15 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "68648-93-1",
+      "substance_name": "(癸基、己基、辛基)酯与 1,2-苯二甲酸的复合物 (1,2-Benzenedicarboxylic acid, mixed decyl and hexyl and octyl diesters)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #162 | 列入日期: 2015-06-15 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "117933-89-8",
+      "substance_name": "2-(2,4-二甲基-3-环己烯-1-基)-5-甲基-5-(1-甲基丙基)1,3-二噁烷 (5-sec-Butyl-2-(2,4-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "343934-04-3",
+      "substance_name": "5-仲丁基-2-(2,4-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (异构体) (5-sec-Butyl-2-(2,4-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane (isomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "343934-05-4",
+      "substance_name": "5-仲丁基-2-(4,6-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (异构体) (5-sec-Butyl-2-(4,6-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane (isomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "676367-02-5",
+      "substance_name": "5-仲丁基-2-(2,4-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (立体异构体) (5-sec-Butyl-2-(2,4-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane (stereoisomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "676367-03-6",
+      "substance_name": "5-仲丁基-2-(2,4-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (立体异构体) (5-sec-Butyl-2-(2,4-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane (stereoisomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "676367-04-7",
+      "substance_name": "5-仲丁基-2-(2,4-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (立体异构体) (5-sec-Butyl-2-(2,4-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane (stereoisomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "676367-05-8",
+      "substance_name": "5-仲丁基-2-(2,4-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (立体异构体) (5-sec-Butyl-2-(2,4-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane (stereoisomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "676367-06-9",
+      "substance_name": "5-仲丁基-2-(2,4-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (立体异构体) (5-sec-Butyl-2-(2,4-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane (stereoisomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "676367-07-0",
+      "substance_name": "5-仲丁基-2-(2,4-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (立体异构体) (5-sec-Butyl-2-(2,4-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane (stereoisomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "676367-08-1",
+      "substance_name": "5-仲丁基-2-(4,6-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (立体异构体) (5-sec-Butyl-2-(4,6-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane (stereoisomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "676367-09-2",
+      "substance_name": "5-仲丁基-2-(4,6-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (立体异构体) (5-sec-Butyl-2-(4,6-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane (stereoisomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "186309-28-4",
+      "substance_name": "5-仲丁基-2-(4,6-二甲基环己-3-烯-1-基)-5-甲基-1,3-二噁烷 (5-sec-Butyl-2-(4,6-dimethylcyclohex-3-en-1-yl)-5-methyl-1,3-dioxane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1120-71-4",
+      "substance_name": "1,2-氧杂硫代羟烷-2,2-二氧化物 (1,3-propanesultone)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #164 | 列入日期: 2015-12-17 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "36437-37-3",
+      "substance_name": "2-(2'-羟基-3'-仲丁基-5'-叔丁基苯基)苯并三唑 (2-(2H-benzotriazol-2-yl)-4-(tert-butyl)-6-(sec-butyl)phenol (UV-350))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #165 | 列入日期: 2015-12-17 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "3864-99-1",
+      "substance_name": "2-(5-氯-2 H-苯并三唑-2-基)-4,6-二(1,1-二甲基乙基)苯酚 (2,4-di-tert-butyl-6-(5-chlorobenzotriazol-2-yl)phenol (UV-327))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #166 | 列入日期: 2015-12-17 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "98-95-3",
+      "substance_name": "硝基苯 (Nitrobenzene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #167 | 列入日期: 2015-12-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "375-95-1",
+      "substance_name": "全氟壬酸 (Perfluorononanoic acid (PFNA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #168 | 列入日期: 2015-12-17 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "21049-39-8",
+      "substance_name": "全氟壬酸钠 (Sodium perfluorononanoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #168 | 列入日期: 2015-12-17 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "4149-60-4",
+      "substance_name": "全氟壬酸铵 (Ammonium perfluorononanoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #168 | 列入日期: 2015-12-17 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene (Benzo[def]chrysene))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #169 | 列入日期: 2016-06-20 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "6465-71-0",
+      "substance_name": "4-(庚-4-基)苯酚 (4-(Heptan-4-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "6465-74-3",
+      "substance_name": "4-(庚-3-基)苯酚 (4-(Heptan-3-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "6863-24-7",
+      "substance_name": "4-(庚-2-基)苯酚 (4-(Heptan-2-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "1987-50-4",
+      "substance_name": "4-正庚基苯酚 (4-Heptylphenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "72624-02-3",
+      "substance_name": "庚基苯酚衍生物 (Phenol, heptyl derivs.)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "1824346-00-0",
+      "substance_name": "4-(3-乙基戊-3-基)苯酚 (4-(3-Ethylpentan-3-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "911371-07-8",
+      "substance_name": "4-(2,4-二甲基戊-2-基)苯酚 (4-(2,4-Dimethylpentan-2-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "911371-06-7",
+      "substance_name": "4-(2,3-二甲基戊-2-基)苯酚 (4-(2,3-Dimethylpentan-2-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "911370-98-4",
+      "substance_name": "4-(2-甲基己-2-基)苯酚 (4-(2-Methylhexan-2-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "861011-60-1",
+      "substance_name": "4-(4-甲基己-2-基)苯酚 (4-(4-Methylhexan-2-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "861010-65-3",
+      "substance_name": "4-(3-甲基己-2-基)苯酚 (4-(3-Methylhexan-2-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "857629-71-1",
+      "substance_name": "4-(5-甲基己-2-基)苯酚 (4-(5-Methylhexan-2-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "854904-93-1",
+      "substance_name": "4-(2,2-二甲基戊-3-基)苯酚 (4-(2,2-Dimethylpentan-3-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "854904-92-0",
+      "substance_name": "4-(3-甲基己-3-基)苯酚 (4-(3-Methylhexan-3-yl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "102570-52-5",
+      "substance_name": "4-(2,2-二甲基戊基)苯酚 (4-(2,2-Dimethylpentyl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "100532-36-3",
+      "substance_name": "4-(1-乙基-1-甲基丁基)苯酚 (4-(1-Ethyl-1-methylbutyl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "72861-06-4",
+      "substance_name": "4-(2-甲基己基)苯酚 (4-(2-Methylhexyl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "71945-81-8",
+      "substance_name": "4-(1-甲基己基)苯酚 (4-(1-Methylhexyl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "37872-24-5",
+      "substance_name": "4-(3-乙基戊基)苯酚 (4-(3-Ethylpentyl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "33104-11-9",
+      "substance_name": "4-(1-丙基丁基)苯酚 (4-(1-Propylbutyl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "30784-32-8",
+      "substance_name": "4-(2,3-二甲基戊基)苯酚 (4-(2,3-Dimethylpentyl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "30784-31-7",
+      "substance_name": "4-(2,4-二甲基戊基)苯酚 (4-(2,4-Dimethylpentyl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "30784-27-1",
+      "substance_name": "4-(3-甲基己基)苯酚 (4-(3-Methylhexyl)phenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "80-46-6",
+      "substance_name": "4-(1,1-二甲基丙基)苯酚 (p-(1,1-dimethylpropyl)phenol (PTAP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #171 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "80-05-7",
+      "substance_name": "双酚 A (4,4'-isopropylidenediphenol (bisphenol A))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #172 | 列入日期: 2017-01-12 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "335-76-2",
+      "substance_name": "全氟癸酸 (Nonadecafluorodecanoic acid (PFDA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #173 | 列入日期: 2017-01-12 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "3108-42-7",
+      "substance_name": "全氟癸酸铵 (Ammonium nonadecafluorodecanoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #173 | 列入日期: 2017-01-12 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "3830-45-3",
+      "substance_name": "全氟癸酸钠 (Sodium nonadecafluorodecanoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #173 | 列入日期: 2017-01-12 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "355-46-4",
+      "substance_name": "全氟己烷磺酸 (Perfluorohexane-1-sulphonic acid and its salts (PFHxS))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #174 | 列入日期: 2017-07-07 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benz[a]anthracene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #175 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1718-53-2",
+      "substance_name": "苯并[a]蒽-d12 (Benz[a]anthracene-d12)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #175 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "513-78-0",
+      "substance_name": "碳酸镉 (Cadmium carbonate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #176 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；致突变性 (Article 57b)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "21041-95-2",
+      "substance_name": "氢氧化镉 (Cadmium hydroxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #177 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；致突变性 (Article 57b)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "10022-68-1",
+      "substance_name": "硝酸镉四水合物 (Cadmium nitrate tetrahydrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #178 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；致突变性 (Article 57b)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "10325-94-7",
+      "substance_name": "硝酸镉 (Cadmium nitrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #178 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；致突变性 (Article 57b)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛 (Chrysene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #179 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1719-03-5",
+      "substance_name": "䓛-d12 (Chrysene-d12)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #179 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "552-30-7",
+      "substance_name": "1,3-二氢-1,3-二氧代-5-异苯并呋喃羧酸 (benzene-1,2,4-tricarboxylic acid 1,2 anhydride (trimellitic anhydride)(TMA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #182 | 列入日期: 2018-06-27 | 呼吸道致敏性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝 (Benzo[ghi]perylene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #183 | 列入日期: 2018-06-27 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "541-02-6",
+      "substance_name": "十甲基环五硅氧烷 (Decamethylcyclopentasiloxane (D5))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #184 | 列入日期: 2018-06-27 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "84-61-7",
+      "substance_name": "邻苯二甲酸二环己酯 (Dicyclohexyl phthalate (DCHP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #185 | 列入日期: 2018-06-27 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "12008-41-2",
+      "substance_name": "氧化硼钠 (Disodium octaborate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #186 | 列入日期: 2018-06-27 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "540-97-6",
+      "substance_name": "十二甲基环六硅氧烷 (Dodecamethylcyclohexasiloxane(D6))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #187 | 列入日期: 2018-06-27 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "107-15-3",
+      "substance_name": "1,2-二氨基乙烷 (Ethylenediamine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #188 | 列入日期: 2018-06-27 | 呼吸道致敏性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅 (Lead)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #189 | 列入日期: 2018-06-27 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "556-67-2",
+      "substance_name": "八甲基环四硅氧烷 (Octamethylcyclotetrasiloxane(D4))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #190 | 列入日期: 2018-06-27 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "61788-32-7",
+      "substance_name": "氢化三联苯 (Terphenyl, hydrogenated)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #191 | 列入日期: 2018-06-27 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "15087-24-8",
+      "substance_name": "1,7,7-三甲基-3-(苯亚甲基)双环[2,2,1]庚-2-酮 (1,7,7-trimethyl-3-(phenylmethylene)bicyclo[2.2.1]heptan-2-one (3-benzylidene camphor; 3-BC))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #192 | 列入日期: 2019-01-15 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "6807-17-6",
+      "substance_name": "2,2-双(4'-羟基苯基)-4-甲基戊烷 (2,2-bis(4'-hydroxyphenyl)-4-methylpentane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #193 | 列入日期: 2019-01-15 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #194 | 列入日期: 2019-01-15 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #195 | 列入日期: 2019-01-15 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "93951-69-0",
+      "substance_name": "荧蒽-d10 (Fluoranthene-d10)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #195 | 列入日期: 2019-01-15 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #196 | 列入日期: 2019-01-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #197 | 列入日期: 2019-01-15 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "1718-52-1",
+      "substance_name": "芘-d10 (Pyrene-d10)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #197 | 列入日期: 2019-01-15 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "110-49-6",
+      "substance_name": "2-甲氧基乙酸乙酯 (2-methoxyethyl acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #198 | 列入日期: 2019-07-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "98-54-4",
+      "substance_name": "对叔丁基苯酚 (4-tert-butylphenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #200 | 列入日期: 2019-07-16 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "119313-12-1",
+      "substance_name": "2-苄基-2-(二甲氨基)-1-(4-吗啉代苯基)-1-丁酮 (2-benzyl-2-dimethylamino-4'-morpholinobutyrophenone)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #202 | 列入日期: 2020-01-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "71868-10-5",
+      "substance_name": "2-甲基-1-[4-(甲基硫代)苯基]-2-(4-吗啉基)-1-丙酮 (2-methyl-1-(4-methylthiophenyl)-2-morpholinopropan-1-one)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #203 | 列入日期: 2020-01-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "71850-09-4",
+      "substance_name": "邻苯二甲酸二异己酯 (DIHxP) (Diisohexyl phthalate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #204 | 列入日期: 2020-01-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1072-63-5",
+      "substance_name": "1-乙烯基-1H-咪唑 (1-vinylimidazole)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #206 | 列入日期: 2020-06-25 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "693-98-1",
+      "substance_name": "2-甲基-1H-咪唑 (2-methylimidazole)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #207 | 列入日期: 2020-06-25 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "94-26-8",
+      "substance_name": "对羟基苯甲酸丁酯 (butyl 4-hydroxybenzoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #208 | 列入日期: 2020-06-25 | 内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "22673-19-4",
+      "substance_name": "二丁基双(2,4-戊二酸根合-O,O')-(OC-6-11)-锡 (Dibutylbis(pentane-2,4-dionato-O,O')tin)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #209 | 列入日期: 2020-06-25 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "143-24-8",
+      "substance_name": "三水缩四乙二醇二甲醚 (Bis(2-(2-methoxyethoxy)ethyl)ether)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #210 | 列入日期: 2021-01-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "3648-18-8",
+      "substance_name": "二辛基双[(1-氧代十二烷基)氧]锡烷 (Dioctyltin dilaurate (DOTL))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #211 | 列入日期: 2021-01-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "123-91-1",
+      "substance_name": "1,4-二噁烷 (1,4-dioxane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #212 | 列入日期: 2021-07-08 | 致癌性 (Article 57a)；同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "75166-31-3",
+      "substance_name": "(R)-2-(4-叔丁基苄基)丙醛 ((R)-2-(4-tert-Butylbenzyl)propionaldehyde)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #213 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "80-54-6",
+      "substance_name": "4-(1,1-二甲基乙基)-α-甲基-苯丙醇 (2-(4-tert-Butylbenzyl)propionaldehyde (Lilial))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #213 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "75166-30-2",
+      "substance_name": "(S)-2-(4-叔丁基苄基)丙醛 ((S)-2-(4-tert-Butylbenzyl)propionaldehyde)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #213 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1522-92-5",
+      "substance_name": "3-溴-2,2-二溴乙基丙醇 (3-Bromo-2,2-bis(bromomethyl)propan-1-ol (TBNPA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #214 | 列入日期: 2021-07-08 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "36483-57-5",
+      "substance_name": "三溴新戊醇 (2,2-Dimethylpropan-1-ol, tribromo derivative (TBNPA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #214 | 列入日期: 2021-07-08 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "3296-90-0",
+      "substance_name": "2,2-双(溴甲基)-1,3-丙二醇 (2,2-Bis(bromomethyl)propane-1,3-diol (BMP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #214 | 列入日期: 2021-07-08 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "96-13-9",
+      "substance_name": "2,3-二溴丙醇 (2,3-Dibromo-1-propanol (2,3-DBPA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #214 | 列入日期: 2021-07-08 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "77-40-7",
+      "substance_name": "双酚B (4,4'-(1-methylpropylidene)bisphenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #215 | 列入日期: 2021-07-08 | 内分泌干扰特性-人体健康与环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "111-30-8",
+      "substance_name": "戊二醛 (glutaral)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #216 | 列入日期: 2021-07-08 | 呼吸道致敏性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "1372804-76-6",
+      "substance_name": "中链氯化石蜡 (C14-C17 氯代烷) (Medium-chain chlorinated paraffins (C14-C17 chloroalkanes))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #217 | 列入日期: 2021-07-08 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "85535-85-9",
+      "substance_name": "C14-17-氯代烷 (Alkanes, C14-17, chloro (MCCP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #217 | 列入日期: 2021-07-08 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "198840-65-2",
+      "substance_name": "中链氯化石蜡 (C14-C17 线型氯代烷) (Alkanes, C14-17, chloro, linear (MCCP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #217 | 列入日期: 2021-07-08 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "25747-83-5",
+      "substance_name": "原硼酸钠盐 (二钠/三钠变体) (Orthoboric acid, disodium/trisodium salt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "22454-04-2",
+      "substance_name": "原硼酸钠盐 (二钠盐) (Orthoboric acid, disodium salt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "14312-40-4",
+      "substance_name": "硼酸三钠 (Trisodium orthoborate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1333-73-9",
+      "substance_name": "硼酸钠盐 (Boric acid, sodium salt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "13840-56-7",
+      "substance_name": "硼酸钠 (Orthoboric acid, sodium salt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "14890-53-0",
+      "substance_name": "原硼酸钠盐 (一钠盐) (Orthoboric acid, monosodium salt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "210555-94-5",
+      "substance_name": "4-十二烷基苯酚 (4-Dodecylphenol, branched)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "27459-10-5",
+      "substance_name": "4-异十二烷基苯酚 (4-Isododecylphenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "27147-75-7",
+      "substance_name": "十二烷基苯酚 (混合异构体) (Dodecylphenol (mixed isomers))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "121158-58-5",
+      "substance_name": "支链的十二烷基苯酚 (Phenol, dodecyl-, branched)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "74499-35-7",
+      "substance_name": "四丙烯基苯酚衍生物 (Phenol, (tetrapropenyl) derivs.)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "57427-55-1",
+      "substance_name": "对十二烷基苯酚 (支链) (Phenol, p-dodecyl-, branched)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "1782069-81-1",
+      "substance_name": "(1R,3E,4S)-1,7,7-三甲基-3-[(4-甲基苯基)亚甲基]双环[2.2.1]庚-2-酮 ((1R,3E,4S)-1,7,7-Trimethyl-3-[(4-methylphenyl)methylene]bicyclo[2.2.1]heptan-2-one)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "95342-41-9",
+      "substance_name": "(1S,3Z,4R)-1,7,7-三甲基-3-[(4-甲基苯基)亚甲基]双环[2.2.1]庚-2-酮 ((1S,3Z,4R)-1,7,7-Trimethyl-3-[(4-methylphenyl)methylene]bicyclo[2.2.1]heptan-2-one)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "852541-25-4",
+      "substance_name": "(1S,3E,4R)-1,7,7-三甲基-3-[(4-甲基苯基)亚甲基]双环[2.2.1]庚-2-酮 ((1S,3E,4R)-1,7,7-Trimethyl-3-[(4-methylphenyl)methylene]bicyclo[2.2.1]heptan-2-one)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "36861-47-9",
+      "substance_name": "(±)-1,7,7-三甲基-[(4-甲基苯基)亚甲基]-双环[2,2,1]庚烷-2-酮 ((±)-1,7,7-Trimethyl-3-[(4-methylphenyl)methylene]bicyclo[2.2.1]heptan-2-one (4-MBC))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "741687-98-9",
+      "substance_name": "(1R,3Z,4S)-1,7,7-三甲基-3-[(4-甲基苯基)亚甲基]双环[2.2.1]庚-2-酮 ((1R,3Z,4S)-1,7,7-Trimethyl-3-[(4-methylphenyl)methylene]bicyclo[2.2.1]heptan-2-one)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "852541-30-1",
+      "substance_name": "(1R,4S)-1,7,7-三甲基-3-[(4-甲基苯基)亚甲基]双环[2.2.1]庚-2-酮 ((1R,4S)-1,7,7-Trimethyl-3-[(4-methylphenyl)methylene]bicyclo[2.2.1]heptan-2-one)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "852541-21-0",
+      "substance_name": "(1S,4R)-1,7,7-三甲基-3-[(4-甲基苯基)亚甲基]双环[2.2.1]庚-2-酮 ((1S,4R)-1,7,7-Trimethyl-3-[(4-methylphenyl)methylene]bicyclo[2.2.1]heptan-2-one)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "119-47-1",
+      "substance_name": "2,2'-亚甲基双(4-甲基-6-叔丁基苯酚) (6,6'-di-tert-butyl-2,2'-methylenedi-p-cresol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #221 | 列入日期: 2022-01-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "255881-94-8",
+      "substance_name": "S-(三环[5.2.1.0(2,6)]癸-3-烯-8(或9)-基) O-(异丙基或异丁基或2-乙基己基) O-(异丙基或异丁基或2-乙基己基) 二硫代磷酸酯 (S-(Tricyclo[5.2.1.0(2,6)]dec-3-en-8(or 9)-yl) O,O-bis(isopropyl/isobutyl/2-ethylhexyl) phosphorodithioate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #222 | 列入日期: 2022-01-17 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1067-53-4",
+      "substance_name": "6-乙烯基-6-(2-甲氧基乙氧基)-2,5,7,10-四氧杂-6-硅杂十一烷 (tris(2-methoxyethoxy)vinylsilane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #223 | 列入日期: 2022-01-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "924-42-5",
+      "substance_name": "N-羟甲基-2-丙烯酰胺 (N-(hydroxymethyl)acrylamide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #224 | 列入日期: 2022-06-10 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "37853-59-1",
+      "substance_name": "1,2-二(2,4,6-三溴苯氧基)乙烷 (1,1'-[ethane-1,2-diylbisoxy]bis[2,4,6-tribromobenzene])",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #225 | 列入日期: 2023-01-17 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "79-94-7",
+      "substance_name": "四溴双酚 A (2,2',6,6'-tetrabromo-4,4'-isopropylidenediphenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #226 | 列入日期: 2023-01-17 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "80-09-1",
+      "substance_name": "双酚 S (4,4'-sulphonyldiphenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #227 | 列入日期: 2023-01-17 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "13701-59-2",
+      "substance_name": "偏硼酸钡 (Barium diboron tetraoxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #228 | 列入日期: 2023-01-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "4247-02-3",
+      "substance_name": "4-羟基苯甲酸 2-甲基丙酯 (Isobutyl 4-hydroxybenzoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #230 | 列入日期: 2023-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "108-78-1",
+      "substance_name": "1,3,5-三嗪-2,4,6-三胺 (Melamine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #231 | 列入日期: 2023-01-17 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "80-07-9",
+      "substance_name": "4,4'-二氯二苯砜 (Bis(4-chlorophenyl) sulphone (BCPS))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #234 | 列入日期: 2023-06-14 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "75980-60-8",
+      "substance_name": "二苯基(2,4,6-三甲基苯甲酰基)氧化膦 (Diphenyl(2,4,6-trimethylbenzoyl) phosphine oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #235 | 列入日期: 2023-06-14 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "3147-75-9",
+      "substance_name": "2-[2-羟基-5-(1,1,3,3-四甲丁基)苯基]苯并三唑 (2-(2H-benzotriazol-2-yl)-4-(1,1,3,3-tetramethylbutyl)phenol. (UV-329))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #236 | 列入日期: 2024-01-23 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "119344-86-4",
+      "substance_name": "2-(二甲基氨基)-2-[(4-甲苯基)甲基]-1-[4-(4-吗啉代)苯基]-1-丁酮(9CI) (2-(dimethylamino)-2-[(4-methylphenyl)methyl]-1-[4-(morpholin-4-yl)phenyl]butan-1-one)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #237 | 列入日期: 2024-01-23 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "732-26-3",
+      "substance_name": "2,4,6-三(1,1-二甲基乙基)苯酚 (2,4,6-tri-tert-butylphenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #238 | 列入日期: 2024-01-23 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "3896-11-5",
+      "substance_name": "2-(5-氯-2 H-苯三唑-2-基)-6-(1,1-二甲基乙基)-4-甲基苯酚 (Bumetrizole (UV-326))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #239 | 列入日期: 2024-01-23 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "80-43-3",
+      "substance_name": "过氧化二异丙苯 (Bis(α,α-dimethylbenzyl) peroxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #241 | 列入日期: 2024-06-27 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "115-86-6",
+      "substance_name": "磷酸三苯酯 (Triphenyl phosphate (TPhP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #242 | 列入日期: 2024-11-07 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "2156592-54-8",
+      "substance_name": "6-[(C10-C13)-烷基-(支链、不饱和)-2,5-二氧代吡咯烷-1-基]己酸 (Tetra-PSCA) (6-[(C10-C13)-alkyl-(branched, unsaturated)-2,5-dioxopyrrolidin-1-yl]hexanoic acid (Tetra-PSCA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #243 | 列入日期: 2025-01-21 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "597-82-0",
+      "substance_name": "硫代磷酸（O,O,O-三苯基）酯 (O,O,O-triphenyl phosphorothioate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #244 | 列入日期: 2025-01-21 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "107-51-7",
+      "substance_name": "八甲基三硅氧烷 (Octamethyltrisiloxane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #245 | 列入日期: 2025-01-21 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "338-83-0",
+      "substance_name": "1,1,2,2,3,3,3-七氟- N,N-双(七氟丙基)-1-丙胺 (Perfluamine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #246 | 列入日期: 2025-01-21 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "192268-65-8",
+      "substance_name": "叔丁基-O,O,O-三苯基硫代磷酸酯 (Reaction mass of: triphenylthiophosphate and tertiary butylated phenyl derivatives)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #247 | 列入日期: 2025-01-21 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "17928-28-8",
+      "substance_name": "1,1,1,3,5,5,5-七甲基-3-[(三甲基硅基)氧基]三硅氧烷 (1,1,1,3,5,5,5-Heptamethyl-3-[(trimethylsilyl)oxy]trisiloxane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #248 | 列入日期: 2025-06-25 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "141-62-8",
+      "substance_name": "十甲基四硅氧烷 (Decamethyltetrasiloxane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #249 | 列入日期: 2025-06-25 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "84852-53-9",
+      "substance_name": "1,1'-(1,2-亚乙基)双[五溴苯] (1,1'-(ethane-1,2-diyl)bis[pentabromobenzene] (DBDPE))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #251 | 列入日期: 2025-11-05 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "110-54-3",
+      "substance_name": "正己烷 (n-Hexane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #253 | 列入日期: 2026-02-04 | 特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "142844-00-6",
+      "substance_name": "硅酸铝耐火陶瓷纤维 (Aluminosilicate Refractory Ceramic Fibres (RCF))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #56 (无单一官方CAS家族代表物质: 硅酸铝耐火陶瓷纤维 (Aluminosilicate RCF)) | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "9036-19-5",
+      "substance_name": "聚乙二醇辛基苯基醚 (Triton X-100 类) (Polyethylene glycol octylphenyl ether (Triton X-100))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #90 (无单一官方CAS家族代表物质: 4-(1,1,3,3-四甲基丁基)苯酚乙氧基化物 (4-叔辛基酚聚氧乙烯醚, 4-tert-OPnEO)) | 列入日期: 2012-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "9002-93-1",
+      "substance_name": "辛基酚聚氧乙烯醚 (Octylphenol ethoxylate (4-tert-OPnEO))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #90 (无单一官方CAS家族代表物质: 4-(1,1,3,3-四甲基丁基)苯酚乙氧基化物 (4-叔辛基酚聚氧乙烯醚, 4-tert-OPnEO)) | 列入日期: 2012-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "84852-15-3",
+      "substance_name": "4-壬基酚 (支链) (4-Nonylphenol, branched)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #93 (无单一官方CAS家族代表物质: 4-壬基酚，支链和线性 (4-NP)) | 列入日期: 2012-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚 (异构体混合物) (Nonylphenol (mixed isomers))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #93 (无单一官方CAS家族代表物质: 4-壬基酚，支链和线性 (4-NP)) | 列入日期: 2012-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "104-40-5",
+      "substance_name": "4-正壬基苯酚 (4-Nonylphenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #93 (无单一官方CAS家族代表物质: 4-壬基酚，支链和线性 (4-NP)) | 列入日期: 2012-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "9016-45-9",
+      "substance_name": "壬基酚聚氧乙烯醚 (Nonylphenol ethoxylate (NPnEO))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #139 (无单一官方CAS家族代表物质: 4-壬基酚聚氧乙烯醚，支链和线性 (4-NPnEO)) | 列入日期: 2013-06-20 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "26027-38-3",
+      "substance_name": "4-壬基酚聚氧乙烯醚 (4-Nonylphenol ethoxylate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #139 (无单一官方CAS家族代表物质: 4-壬基酚聚氧乙烯醚，支链和线性 (4-NPnEO)) | 列入日期: 2013-06-20 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "68412-54-4",
+      "substance_name": "支链壬基酚聚氧乙烯醚 (4-Nonylphenol ethoxylate, branched)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #139 (无单一官方CAS家族代表物质: 4-壬基酚聚氧乙烯醚，支链和线性 (4-NPnEO)) | 列入日期: 2013-06-20 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "127087-87-0",
+      "substance_name": "4-壬基酚(支链)聚氧乙烯醚 (Poly(oxy-1,2-ethanediyl), alpha-(4-nonylphenyl)-omega-hydroxy-, branched)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #139 (无单一官方CAS家族代表物质: 4-壬基酚聚氧乙烯醚，支链和线性 (4-NPnEO)) | 列入日期: 2013-06-20 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "15120-21-5",
+      "substance_name": "过硼酸钠 (无水) (Sodium perborate, anhydrous)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #154 (无单一官方CAS家族代表物质: 过硼酸钠；过硼酸钠盐) | 列入日期: 2014-06-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "11138-47-9",
+      "substance_name": "过硼酸钠 (通用 CAS) (Perboric acid, sodium salt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #154 (无单一官方CAS家族代表物质: 过硼酸钠；过硼酸钠盐) | 列入日期: 2014-06-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "27107-89-7",
+      "substance_name": "三(2-乙基己基巯基乙酸)单正辛基锡 (MOTE) (Tris(2-ethylhexyl thioglycolate) monooctyltin (MOTE))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #161 (无单一官方CAS家族代表物质: 10-乙基-4,4-二辛基-7-氧代-8-氧杂-3,5-二硫杂-4-锡杂十四烷酸-2-乙基己酯与单辛基锡酯的反应质量 (DOTE 与 MOTE 反应混合物)) | 列入日期: 2014-12-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "13560-89-9",
+      "substance_name": "得克隆 (Dechlorane Plus) (Dechlorane Plus)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #180 (无单一官方CAS家族代表物质: 双(六氯环戊二烯)环辛烷 (得克隆 / Dechlorane Plus 及其顺反异构体)) | 列入日期: 2018-01-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "135821-03-3",
+      "substance_name": "顺式得克隆 (syn-DP) (syn-Dechlorane Plus)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #180 (无单一官方CAS家族代表物质: 双(六氯环戊二烯)环辛烷 (得克隆 / Dechlorane Plus 及其顺反异构体)) | 列入日期: 2018-01-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "135821-74-8",
+      "substance_name": "反式得克隆 (anti-DP) (anti-Dechlorane Plus)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #180 (无单一官方CAS家族代表物质: 双(六氯环戊二烯)环辛烷 (得克隆 / Dechlorane Plus 及其顺反异构体)) | 列入日期: 2018-01-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "13252-13-6",
+      "substance_name": "全氟(2-甲基-3-氧杂己酸) (HFPO-DA 酸) (Perfluoro(2-methyl-3-oxahexanoic) acid (HFPO-DA / GenX acid))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #199 (无单一官方CAS家族代表物质: 2,3,3,3-四氟-2-(七氟丙氧基)丙酸及其盐和酰卤 (HFPO-DA / GenX)) | 列入日期: 2019-07-16 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "62037-80-3",
+      "substance_name": "全氟(2-甲基-3-氧杂己酸)铵 (GenX / FRD-902) (Ammonium perfluoro(2-methyl-3-oxahexanoate) (GenX / FRD-902))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #199 (无单一官方CAS家族代表物质: 2,3,3,3-四氟-2-(七氟丙氧基)丙酸及其盐和酰卤 (HFPO-DA / GenX)) | 列入日期: 2019-07-16 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "2062-98-8",
+      "substance_name": "2,3,3,3-四氟-2-(七氟丙氧基)丙酰氟 (2,3,3,3-Tetrafluoro-2-(heptafluoropropoxy)propionyl fluoride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #199 (无单一官方CAS家族代表物质: 2,3,3,3-四氟-2-(七氟丙氧基)丙酸及其盐和酰卤 (HFPO-DA / GenX)) | 列入日期: 2019-07-16 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ED",
+      "cas_no": "26523-78-4",
+      "substance_name": "亚磷酸三(壬基苯)酯 (TNPP) (Tris(nonylphenyl) phosphite (TNPP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #201 (无单一官方CAS家族代表物质: 亚磷酸三(4-壬基苯基，支链和线性)酯 (TNPP，含 ≥0.1% w/w 4-壬基酚)) | 列入日期: 2019-07-16 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "375-73-5",
+      "substance_name": "全氟丁烷磺酸 (PFBS) (Perfluorobutane sulfonic acid (PFBS))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #205 (无单一官方CAS家族代表物质: 全氟丁烷磺酸及其盐 (PFBS 及其盐)) | 列入日期: 2020-01-16 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_ELOC",
+      "cas_no": "29420-49-3",
+      "substance_name": "全氟丁烷磺酸钾 (PFBS-K) (Potassium perfluorobutanesulfonate (PFBS-K))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #205 (无单一官方CAS家族代表物质: 全氟丁烷磺酸及其盐 (PFBS 及其盐)) | 列入日期: 2020-01-16 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_PBT_VPVB",
+      "cas_no": "26040-51-7",
+      "substance_name": "四溴邻苯二甲酸双(2-乙基己基)酯 (TBPH) (Bis(2-ethylhexyl) tetrabromophthalate (TBPH))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #229 (无单一官方CAS家族代表物质: 四溴邻苯二甲酸双(2-乙基己基)酯 (TBPH，涵盖任何单个异构体及其组合)) | 列入日期: 2023-01-17 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "375-85-9",
+      "substance_name": "全氟庚酸 (PFHpA) (Perfluoroheptanoic acid (PFHpA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #232 (无单一官方CAS家族代表物质: 全氟庚酸及其盐 (PFHpA 及其盐)) | 列入日期: 2023-01-17 | 生殖毒性 (Article 57c)；同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "6130-43-4",
+      "substance_name": "全氟庚酸铵 (Ammonium perfluoroheptanoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #232 (无单一官方CAS家族代表物质: 全氟庚酸及其盐 (PFHpA 及其盐)) | 列入日期: 2023-01-17 | 生殖毒性 (Article 57c)；同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "20109-59-5",
+      "substance_name": "全氟庚酸钠 (Sodium perfluoroheptanoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #232 (无单一官方CAS家族代表物质: 全氟庚酸及其盐 (PFHpA 及其盐)) | 列入日期: 2023-01-17 | 生殖毒性 (Article 57c)；同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    },
+    {
+      "group_code": "GRP_SVHC_CMR",
+      "cas_no": "1478-61-1",
+      "substance_name": "双酚 AF (BPAF) (Bisphenol AF (BPAF))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "SVHC #252 (无单一官方CAS家族代表物质: 4,4'-[2,2,2-三氟-1-(三氟甲基)亚乙基]双酚及其盐 (双酚 AF / BPAF 及其盐)) | 列入日期: 2026-02-04 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+    }
+  ]
+}
