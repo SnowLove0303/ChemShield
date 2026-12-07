@@ -7,10 +7,16 @@ export type CheckOutcome =
   | "REVIEW_REQUIRED"
   | "NOT_WHITELISTED"
   | "CONTROLLED_QUALITATIVE"
+  | "RESTRICTED_WARN"
   | "PASS"
   | "NOT_LISTED";
 
-export type OverallVerdict = "FAIL" | "RISK" | "QUALITATIVE_ONLY" | "PASS";
+export type OverallVerdict =
+  | "FAIL"
+  | "RISK"
+  | "RESTRICTED_ALERT"
+  | "QUALITATIVE_ONLY"
+  | "PASS";
 
 export interface MatchedRuleSummary {
   rule_id: string;
@@ -69,6 +75,7 @@ export interface RegulationSectionSummary {
   review_count: number;
   not_whitelisted_count: number;
   qualitative_count: number;
+  warn_count?: number;
   pass_count: number;
   not_listed_count: number;
   has_findings: boolean;
@@ -110,6 +117,7 @@ export interface ComplianceReportSummary {
   review_count: number;
   not_whitelisted_count: number;
   qualitative_count: number;
+  warn_count?: number;
   pass_count: number;
   not_listed_count: number;
   group_warning_count: number;

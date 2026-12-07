@@ -30,7 +30,8 @@ function isIssueOutcome(outcome: CheckOutcome): boolean {
     outcome === "FAIL" ||
     outcome === "RISK" ||
     outcome === "REVIEW_REQUIRED" ||
-    outcome === "NOT_WHITELISTED"
+    outcome === "NOT_WHITELISTED" ||
+    outcome === "RESTRICTED_WARN"
   );
 }
 
@@ -66,6 +67,7 @@ export function ComplianceReportView({
   });
 
   const { summary, input_rows, sections, group_warnings } = report;
+  const warnCount = summary.warn_count ?? 0;
   const riskReviewTotal =
     summary.risk_count + summary.review_count + summary.not_whitelisted_count;
 
@@ -134,7 +136,7 @@ export function ComplianceReportView({
               aria-pressed={filterMode === "issues"}
               onClick={() => setFilterMode("issues")}
             >
-              仅风险/超标
+              仅警示/超标
             </button>
             <button
               type="button"
@@ -181,6 +183,9 @@ export function ComplianceReportView({
           </span>
           <span className="rpt-kpi-item" data-tone={riskReviewTotal > 0 ? "risk" : "muted"}>
             待核实 {riskReviewTotal}
+          </span>
+          <span className="rpt-kpi-item" data-tone={warnCount > 0 ? "risk" : "muted"}>
+            受限警示 {warnCount}
           </span>
           <span
             className="rpt-kpi-item"
@@ -268,6 +273,11 @@ export function ComplianceReportView({
                       {secIssueCount - sec.summary.fail_count > 0 && (
                         <span className="rpt-kpi-item" data-tone="risk">
                           待核实 {secIssueCount - sec.summary.fail_count}
+                        </span>
+                      )}
+                      {(sec.summary.warn_count ?? 0) > 0 && (
+                        <span className="rpt-kpi-item" data-tone="risk">
+                          受限警示 {sec.summary.warn_count}
                         </span>
                       )}
                       {sec.summary.qualitative_count > 0 && (
@@ -371,6 +381,9 @@ export function ComplianceReportView({
                                   <div className="rpt-outcome-line" data-outcome={item.outcome}>
                                     <strong>{item.outcome_label}</strong>
                                   </div>
+                                  {item.outcome !== "NOT_LISTED" && item.outcome !== "PASS" && (
+                                    <div className="rpt-outcome-note">{item.explanation}</div>
+                                  )}
                                   {item.scope_note && (
                                     <div className="rpt-cell-scope">条件：{item.scope_note}</div>
                                   )}
@@ -485,6 +498,9 @@ export function ComplianceReportView({
                               <div className="rpt-outcome-line" data-outcome={item.outcome}>
                                 <strong>{item.outcome_label}</strong>
                               </div>
+                              {item.outcome !== "NOT_LISTED" && item.outcome !== "PASS" && (
+                                <div className="rpt-outcome-note">{item.explanation}</div>
+                              )}
                               {item.scope_note && (
                                 <div className="rpt-cell-scope">条件：{item.scope_note}</div>
                               )}

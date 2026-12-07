@@ -43,6 +43,7 @@ pub enum CheckOutcome {
     ReviewRequired,
     NotWhitelisted,
     ControlledQualitative,
+    RestrictedWarn,
     Pass,
     NotListed,
 }
@@ -50,11 +51,12 @@ pub enum CheckOutcome {
 impl CheckOutcome {
     fn severity_rank(self) -> u8 {
         match self {
-            Self::Fail => 6,
-            Self::Risk => 5,
-            Self::NotWhitelisted => 4,
-            Self::ReviewRequired => 3,
-            Self::ControlledQualitative => 2,
+            Self::Fail => 7,
+            Self::Risk => 6,
+            Self::NotWhitelisted => 5,
+            Self::ReviewRequired => 4,
+            Self::ControlledQualitative => 3,
+            Self::RestrictedWarn => 2,
             Self::Pass => 1,
             Self::NotListed => 0,
         }
@@ -67,6 +69,7 @@ impl CheckOutcome {
             Self::ReviewRequired => "限用条件",
             Self::NotWhitelisted => "未在白名单",
             Self::ControlledQualitative => "受控",
+            Self::RestrictedWarn => "受限警示",
             Self::Pass => "达标",
             Self::NotListed => "未受控",
         }
@@ -78,6 +81,7 @@ impl CheckOutcome {
 pub enum OverallVerdict {
     Fail,
     Risk,
+    RestrictedAlert,
     QualitativeOnly,
     Pass,
 }
@@ -153,6 +157,8 @@ pub struct RegulationSectionSummary {
     pub review_count: usize,
     pub not_whitelisted_count: usize,
     pub qualitative_count: usize,
+    #[serde(default)]
+    pub warn_count: usize,
     pub pass_count: usize,
     pub not_listed_count: usize,
     pub has_findings: bool,
@@ -198,6 +204,8 @@ pub struct ComplianceReportSummary {
     pub review_count: usize,
     pub not_whitelisted_count: usize,
     pub qualitative_count: usize,
+    #[serde(default)]
+    pub warn_count: usize,
     pub pass_count: usize,
     pub not_listed_count: usize,
     pub group_warning_count: usize,
@@ -330,6 +338,7 @@ pub fn evaluate_compliance_report_with_catalog(
         review_count: 0,
         not_whitelisted_count: 0,
         qualitative_count: 0,
+        warn_count: 0,
         pass_count: 0,
         not_listed_count: 0,
         group_warning_count: 0,
@@ -354,6 +363,7 @@ pub fn evaluate_compliance_report_with_catalog(
             review_count: 0,
             not_whitelisted_count: 0,
             qualitative_count: 0,
+            warn_count: 0,
             pass_count: 0,
             not_listed_count: 0,
             has_findings: false,
@@ -508,12 +518,12 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
             if is_conditional {
                 (
                     CheckOutcome::ReviewRequired,
-                    format!("受条件条款管控，限值 {limit_display}；当前未填含量，请结合条件核实。"),
+                    format!("列入条件受限清单（限值 {limit_display}），待补含量并核实条件"),
                 )
             } else {
                 (
                     CheckOutcome::ControlledQualitative,
-                    format!("列入受控清单，限值要求：{limit_display}。"),
+                    format!("列入受限清单（限值 {limit_display}），待补含量"),
                 )
             }
         }
@@ -521,17 +531,17 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
             if is_whitelist {
                 (
                     CheckOutcome::Pass,
-                    "已列入准用白名单，当前条款未设额外含量上限。".to_owned(),
+                    "列入准用白名单，无附加含量上限".to_owned(),
                 )
             } else if is_conditional {
                 (
                     CheckOutcome::ReviewRequired,
-                    "列入条件管控条款，未填含量；请核实适用范围说明。".to_owned(),
+                    "列入条件受限清单，待补含量并核实条件".to_owned(),
                 )
             } else {
                 (
                     CheckOutcome::ControlledQualitative,
-                    "列入受控禁用条款（未设定量豁免限值），未填含量。".to_owned(),
+                    "列入受限禁用清单，未设豁免限值".to_owned(),
                 )
             }
         }
@@ -540,31 +550,39 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
                 LimitComplianceOutcome::Fail => (
                     CheckOutcome::Fail,
                     format!(
-                        "输入含量（{}）已超过法规限值 {limit_display}。",
+                        "实测 {} 超出限值 {limit_display}",
                         format_bounds_ppm(bounds)
                     ),
                 ),
                 LimitComplianceOutcome::PossibleExceedance => (
                     CheckOutcome::Risk,
                     format!(
-                        "输入范围/边界（{}）可能超过法规限值 {limit_display}，请核实精确含量。",
+                        "区间 {} 跨越或逼近 {limit_display}，请核实",
                         format_bounds_ppm(bounds)
                     ),
                 ),
                 LimitComplianceOutcome::Pass => {
-                    if is_conditional {
+                    if is_whitelist {
+                        (
+                            CheckOutcome::Pass,
+                            format!(
+                                "白名单准用，{} 符合 {limit_display}",
+                                format_bounds_ppm(bounds)
+                            ),
+                        )
+                    } else if is_conditional {
                         (
                             CheckOutcome::ReviewRequired,
                             format!(
-                                "数值（{}）未超 {limit_display}，但属条件限制条款，请核实适用范围。",
+                                "条件受限（{} / {limit_display}），需核实适用条件",
                                 format_bounds_ppm(bounds)
                             ),
                         )
                     } else {
                         (
-                            CheckOutcome::Pass,
+                            CheckOutcome::RestrictedWarn,
                             format!(
-                                "输入含量（{}）符合限值要求（{limit_display}）。",
+                                "列入受限清单（{} / 限值 {limit_display}），暂未超限仍需管控",
                                 format_bounds_ppm(bounds)
                             ),
                         )
@@ -576,21 +594,21 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
             if is_whitelist {
                 (
                     CheckOutcome::Pass,
-                    "已列入准用白名单且未设附加含量上限。".to_owned(),
+                    "列入准用白名单，无附加含量上限".to_owned(),
                 )
             } else {
                 match evaluate_concentration_limit(bounds, 0.0, true) {
                     LimitComplianceOutcome::Fail => (
                         CheckOutcome::Fail,
                         format!(
-                            "当前条款未设定豁免限值（禁用/零限值），但录入含 {}。",
+                            "受限禁用物质（无豁免限值），实测含 {}",
                             format_bounds_ppm(bounds)
                         ),
                     ),
                     LimitComplianceOutcome::PossibleExceedance => (
                         CheckOutcome::Risk,
                         format!(
-                            "当前条款未设定豁免限值，录入 {} 无法排除检出风险。",
+                            "受限禁用物质（无豁免限值），{} 无法排除检出风险",
                             format_bounds_ppm(bounds)
                         ),
                     ),
@@ -598,10 +616,13 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
                         if is_conditional {
                             (
                                 CheckOutcome::ReviewRequired,
-                                "未检测到含量添加，请确认是否满足条款适用条件。".to_owned(),
+                                "列入条件受限清单（0 ppm），请核实条件".to_owned(),
                             )
                         } else {
-                            (CheckOutcome::Pass, "未含该受控禁用物质（0 ppm）。".to_owned())
+                            (
+                                CheckOutcome::RestrictedWarn,
+                                "列入受限禁用清单（0 ppm），注意不得刻意添加".to_owned(),
+                            )
                         }
                     }
                 }
@@ -787,6 +808,11 @@ fn tally_outcome(
             sec.has_findings = true;
             batch.qualitative_count += 1;
         }
+        CheckOutcome::RestrictedWarn => {
+            sec.warn_count += 1;
+            sec.has_findings = true;
+            batch.warn_count += 1;
+        }
         CheckOutcome::Pass => {
             sec.pass_count += 1;
             batch.pass_count += 1;
@@ -810,6 +836,8 @@ fn compute_overall_verdict(
         || warnings.iter().any(|w| w.outcome == CheckOutcome::Risk)
     {
         (OverallVerdict::Risk, "存在待核实项".to_owned())
+    } else if summary.warn_count > 0 {
+        (OverallVerdict::RestrictedAlert, "含受限物质（暂未超限）".to_owned())
     } else if summary.qualitative_count > 0 {
         (OverallVerdict::QualitativeOnly, "受控待补含量".to_owned())
     } else {
@@ -974,8 +1002,8 @@ mod tests {
         assert_eq!(rohs_items[0].outcome, CheckOutcome::ControlledQualitative);
         assert_eq!(rohs_items[0].limit_display, "≤ 1000 ppm");
         assert_eq!(rohs_items[1].outcome, CheckOutcome::Risk);
-        assert_eq!(rohs_items[2].outcome, CheckOutcome::Pass);
-        assert_eq!(rohs_items[3].outcome, CheckOutcome::Pass);
+        assert_eq!(rohs_items[2].outcome, CheckOutcome::RestrictedWarn);
+        assert_eq!(rohs_items[3].outcome, CheckOutcome::RestrictedWarn);
         assert_eq!(rohs_items[4].outcome, CheckOutcome::NotListed);
 
         assert_eq!(report.group_warnings.len(), 1);
@@ -986,6 +1014,36 @@ mod tests {
         let wl_items = &report.sections[1].items;
         assert_eq!(wl_items[0].outcome, CheckOutcome::NotWhitelisted);
         assert_eq!(wl_items[4].outcome, CheckOutcome::Pass);
+    }
+
+    #[test]
+    fn warns_when_restricted_substance_is_below_limit_while_keeping_whitelist_pass() {
+        let rows = vec![
+            CasInputRow {
+                row_id: "low-pb".into(),
+                cas_no: "7439-92-1".into(),
+                content_raw: Some("0.01".into()),
+                unit: "%".into(),
+                material_note: Some("微量杂质".into()),
+            },
+            CasInputRow {
+                row_id: "safe-solvent".into(),
+                cas_no: "108-01-0".into(),
+                content_raw: Some("2.5".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+        ];
+        let rohs_only = vec![sample_regulations().into_iter().next().unwrap()];
+        let report = evaluate_compliance_report(&rows, &rohs_only).expect("valid report");
+
+        assert_eq!(report.summary.overall_verdict, OverallVerdict::RestrictedAlert);
+        assert_eq!(report.summary.verdict_label, "含受限物质（暂未超限）");
+        assert_eq!(report.summary.warn_count, 1);
+        assert_eq!(report.sections[0].items[0].outcome, CheckOutcome::RestrictedWarn);
+        assert_eq!(report.sections[0].items[0].outcome_label, "受限警示");
+        assert!(report.sections[0].items[0].explanation.contains("受限清单"));
+        assert_eq!(report.sections[0].items[1].outcome, CheckOutcome::NotListed);
     }
 
     #[test]

@@ -2090,7 +2090,8 @@ body,
   background-color: #fef2f2;
 }
 
-.rpt-summary-strip[data-verdict="RISK"] {
+.rpt-summary-strip[data-verdict="RISK"],
+.rpt-summary-strip[data-verdict="RESTRICTED_ALERT"] {
   border-color: #fde68a;
   background-color: #fffbeb;
 }
@@ -2324,7 +2325,8 @@ body,
 
 .rpt-table tbody tr[data-outcome="RISK"],
 .rpt-table tbody tr[data-outcome="REVIEW_REQUIRED"],
-.rpt-table tbody tr[data-outcome="NOT_WHITELISTED"] {
+.rpt-table tbody tr[data-outcome="NOT_WHITELISTED"],
+.rpt-table tbody tr[data-outcome="RESTRICTED_WARN"] {
   background-color: #fffdf5;
   box-shadow: inset 3px 0 0 #f59e0b;
 }
@@ -2425,8 +2427,16 @@ body,
 
 .rpt-outcome-line[data-outcome="RISK"],
 .rpt-outcome-line[data-outcome="REVIEW_REQUIRED"],
-.rpt-outcome-line[data-outcome="NOT_WHITELISTED"] {
+.rpt-outcome-line[data-outcome="NOT_WHITELISTED"],
+.rpt-outcome-line[data-outcome="RESTRICTED_WARN"] {
   color: #b45309;
+}
+
+.rpt-outcome-note {
+  margin-top: 2px;
+  color: var(--color-fg-secondary);
+  font-size: 11.5px;
+  line-height: 1.4;
 }
 
 .rpt-outcome-line[data-outcome="CONTROLLED_QUALITATIVE"] {
