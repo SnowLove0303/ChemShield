@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CheckCircle2, Plus, Trash2, X } from "lucide-react";
+import {
+  CheckCircle2,
+  GripHorizontal,
+  Plus,
+  Search,
+  Trash2,
+  X,
+} from "lucide-react";
 import {
   validateCasInputs,
   type CasBatchValidation,
@@ -38,6 +45,17 @@ export function CasCheckView({
 }: CasCheckViewProps) {
   const nextRowSeqRef = useRef<number>(4);
   const casInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+  const modalDialogRef = useRef<HTMLDivElement | null>(null);
+  const dragStartRef = useRef<{
+    mouseX: number;
+    mouseY: number;
+    originX: number;
+    originY: number;
+    minDx: number;
+    maxDx: number;
+    minDy: number;
+    maxDy: number;
+  } | null>(null);
 
   const [allRegulations, setAllRegulations] = useState<RegulationSummary[]>(
     initialRegulations ?? [],
@@ -45,6 +63,7 @@ export function CasCheckView({
   const [facets, setFacets] = useState<RegulationFacets>(
     initialFacets ?? { countries: [], industries: [] },
   );
+  const [regSearch, setRegSearch] = useState<string>("");
   const [countryFilter, setCountryFilter] = useState<string>("");
   const [industryFilter, setIndustryFilter] = useState<string>("");
   const [selectedRegIds, setSelectedRegIds] = useState<string[]>(() =>
@@ -54,6 +73,11 @@ export function CasCheckView({
     initialRegulations === undefined,
   );
   const [pickerOpen, setPickerOpen] = useState<boolean>(false);
+  const [dragOffset, setDragOffset] = useState<{ x: number; y: number }>({
+    x: 0,
+    y: 0,
+  });
+  const [isDragging, setIsDragging] = useState<boolean>(false);
 
   const [rows, setRows] = useState<CasInputRow[]>(() =>
     initialRows && initialRows.length > 0
@@ -120,6 +144,8 @@ export function CasCheckView({
     if (!pickerOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        setIsDragging(false);
+        dragStartRef.current = null;
         setPickerOpen(false);
       }
     };
@@ -129,7 +155,34 @@ export function CasCheckView({
     };
   }, [pickerOpen]);
 
+  useEffect(() => {
+    if (!isDragging) return;
+    const handleMouseMove = (event: MouseEvent) => {
+      const start = dragStartRef.current;
+      if (!start) return;
+      const rawDx = event.clientX - start.mouseX;
+      const rawDy = event.clientY - start.mouseY;
+      const clampedDx = Math.min(start.maxDx, Math.max(start.minDx, rawDx));
+      const clampedDy = Math.min(start.maxDy, Math.max(start.minDy, rawDy));
+      setDragOffset({
+        x: start.originX + clampedDx,
+        y: start.originY + clampedDy,
+      });
+    };
+    const handleMouseUp = () => {
+      setIsDragging(false);
+      dragStartRef.current = null;
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseup", handleMouseUp);
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, [isDragging]);
+
   const filteredRegulations = useMemo(() => {
+    const keyword = regSearch.trim().toLowerCase();
     return allRegulations.filter((reg) => {
       if (countryFilter) {
         const tokens = reg.country_region.split(",").map((s) => s.trim());
@@ -139,9 +192,19 @@ export function CasCheckView({
         const tokens = reg.industry.split(",").map((s) => s.trim());
         if (!tokens.includes(industryFilter)) return false;
       }
+      if (keyword) {
+        const matched = [
+          reg.name_zh,
+          reg.name_en ?? "",
+          reg.code,
+          reg.country_region,
+          reg.industry,
+        ].some((field) => field.toLowerCase().includes(keyword));
+        if (!matched) return false;
+      }
       return true;
     });
-  }, [allRegulations, countryFilter, industryFilter]);
+  }, [allRegulations, countryFilter, industryFilter, regSearch]);
 
   const validationById = useMemo(() => {
     const map = new Map<string, ValidatedCasRow>();
@@ -263,6 +326,45 @@ export function CasCheckView({
   const canOpenPicker = Boolean(validation?.can_run_check);
   const canConfirmCheck = canOpenPicker && selectedRegIds.length > 0;
 
+  const openPicker = () => {
+    setDragOffset({ x: 0, y: 0 });
+    setIsDragging(false);
+    dragStartRef.current = null;
+    setPickerOpen(true);
+  };
+
+  const closePicker = () => {
+    setIsDragging(false);
+    dragStartRef.current = null;
+    setPickerOpen(false);
+  };
+
+  const handleModalHeaderMouseDown = (
+    event: React.MouseEvent<HTMLDivElement>,
+  ) => {
+    if (event.button !== 0) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest("button, a, input, select")) {
+      return;
+    }
+    const dialogEl = modalDialogRef.current;
+    if (!dialogEl) return;
+    const rect = dialogEl.getBoundingClientRect();
+    const safeMargin = 16;
+    dragStartRef.current = {
+      mouseX: event.clientX,
+      mouseY: event.clientY,
+      originX: dragOffset.x,
+      originY: dragOffset.y,
+      minDx: Math.min(0, safeMargin - rect.left),
+      maxDx: Math.max(0, window.innerWidth - safeMargin - rect.right),
+      minDy: Math.min(0, safeMargin - rect.top),
+      maxDy: Math.max(0, window.innerHeight - safeMargin - rect.bottom),
+    };
+    setIsDragging(true);
+    event.preventDefault();
+  };
+
   const handleConfirmValidationReady = () => {
     if (!validation || !validation.can_run_check || selectedRegIds.length === 0) {
       return;
@@ -274,7 +376,7 @@ export function CasCheckView({
     setReadyNotice(
       `已确认检测条件：共 ${validation.valid_count} 条有效 CAS（仅查限值 ${qualCount} 条 · 带含量判定 ${quantCount} 条）${dupText}，已选 ${selectedRegIds.length} 部比对法规，已就绪对接下一步「基础核查报告」。`,
     );
-    setPickerOpen(false);
+    closePicker();
   };
 
   return (
@@ -320,7 +422,7 @@ export function CasCheckView({
               type="button"
               className="cas-primary-btn"
               disabled={!canOpenPicker}
-              onClick={() => setPickerOpen(true)}
+              onClick={openPicker}
             >
               <span>下一步</span>
             </button>
@@ -452,42 +554,79 @@ export function CasCheckView({
           role="presentation"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
-              setPickerOpen(false);
+              closePicker();
             }
           }}
         >
           <div
+            ref={modalDialogRef}
             className="cas-modal-dialog"
             role="dialog"
             aria-modal="true"
             aria-labelledby="cas-picker-modal-title"
+            data-dragging={isDragging ? "true" : "false"}
+            style={{
+              transform: `translate(${dragOffset.x}px, ${dragOffset.y}px)`,
+            }}
           >
-            <div className="cas-modal-header">
+            <div
+              className="cas-modal-header"
+              onMouseDown={handleModalHeaderMouseDown}
+            >
               <div className="cas-modal-title-group">
+                <GripHorizontal
+                  size={15}
+                  className="cas-modal-drag-icon"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
                 <h2 id="cas-picker-modal-title" className="cas-section-title">
                   选择比对法规
                 </h2>
-                <span className="cas-target-count">
-                  已选 {selectedRegIds.length} / {allRegulations.length} 部
+                <span className="cas-modal-submeta">
+                  已选 {selectedRegIds.length}/{allRegulations.length} 部 · 待检{" "}
+                  {validCount} 条 CAS（查限值 {qualCount} / 判超标 {quantCount}
+                  {duplicateCount > 0 ? ` / 重复 ${duplicateCount}` : ""}）
                 </span>
               </div>
               <button
                 type="button"
                 className="cas-modal-close"
                 aria-label="关闭选择比对法规弹窗"
-                onClick={() => setPickerOpen(false)}
+                onClick={closePicker}
               >
                 <X size={16} strokeWidth={1.75} aria-hidden="true" />
               </button>
             </div>
 
-            <div className="cas-modal-summary">
-              待核查清单：共 <strong>{validCount}</strong> 条有效 CAS（仅查限值{" "}
-              {qualCount} 条 · 带含量判定 {quantCount} 条）
-              {duplicateCount > 0 ? `，含 ${duplicateCount} 行重复提醒` : ""}
-            </div>
-
             <div className="cas-modal-filters">
+              <label className="reg-search-box cas-modal-search">
+                <Search
+                  size={14}
+                  className="reg-search-icon"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  className="reg-search-input cas-modal-search-input"
+                  value={regSearch}
+                  onChange={(event) => setRegSearch(event.target.value)}
+                  placeholder="搜索法规名称、编码、国家或行业…"
+                  aria-label="搜索比对法规"
+                />
+                {regSearch && (
+                  <button
+                    type="button"
+                    className="reg-search-clear"
+                    aria-label="清空法规搜索"
+                    onClick={() => setRegSearch("")}
+                  >
+                    <X size={13} strokeWidth={1.75} aria-hidden="true" />
+                  </button>
+                )}
+              </label>
+
               <label className="reg-select-field">
                 <span>国家</span>
                 <select
@@ -541,7 +680,7 @@ export function CasCheckView({
             </div>
 
             <div className="cas-modal-body">
-              <div className="cas-target-grid">
+              <div className="cas-target-list">
                 {regsLoading && allRegulations.length === 0 ? (
                   <span className="cas-muted-hint">正在读取法规库…</span>
                 ) : filteredRegulations.length === 0 ? (
@@ -575,13 +714,13 @@ export function CasCheckView({
 
             <div className="cas-modal-footer">
               <span className="cas-muted-hint">
-                返回修改 CAS 仍保留当前勾选
+                可拖动标题栏移动窗口 · 返回修改 CAS 仍保留当前勾选
               </span>
               <div className="cas-modal-footer-actions">
                 <button
                   type="button"
                   className="cas-secondary-btn"
-                  onClick={() => setPickerOpen(false)}
+                  onClick={closePicker}
                 >
                   取消
                 </button>

@@ -1456,10 +1456,11 @@ body,
   font-weight: 600;
 }
 
-.cas-target-count {
-  color: var(--color-brand-hover);
+.cas-modal-submeta {
+  color: var(--color-fg-secondary);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .cas-modal-backdrop {
@@ -1476,13 +1477,14 @@ body,
 .cas-modal-dialog {
   display: flex;
   flex-direction: column;
-  width: min(860px, 100%);
+  width: min(820px, 100%);
   max-height: min(640px, calc(100vh - 48px));
   background-color: var(--color-canvas-default);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
   box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
   overflow: hidden;
+  will-change: transform;
 }
 
 .cas-modal-header {
@@ -1490,15 +1492,29 @@ body,
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: 14px var(--space-6);
+  padding: 12px var(--space-6);
   border-bottom: 1px solid var(--color-border-default);
   background-color: var(--color-canvas-subtle);
+  cursor: grab;
+  user-select: none;
+}
+
+.cas-modal-dialog[data-dragging="true"] .cas-modal-header {
+  cursor: grabbing;
 }
 
 .cas-modal-title-group {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-2);
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.cas-modal-drag-icon {
+  align-self: center;
+  color: var(--color-fg-muted);
+  flex-shrink: 0;
 }
 
 .cas-modal-close {
@@ -1531,24 +1547,25 @@ body,
   outline-offset: 2px;
 }
 
-.cas-modal-summary {
-  padding: 10px var(--space-6);
-  background-color: var(--color-brand-subtle);
-  border-bottom: 1px solid var(--color-border-default);
-  color: var(--color-fg-primary);
-  font-size: 12.5px;
-  line-height: 1.5;
-}
-
 .cas-modal-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: 12px var(--space-6);
+  gap: 8px 12px;
+  padding: 10px var(--space-6);
   border-bottom: 1px solid var(--color-border-default);
   background-color: var(--color-canvas-default);
+}
+
+.cas-modal-search {
+  flex: 1 1 200px;
+  min-width: 180px;
+  max-width: none;
+}
+
+.cas-modal-search-input {
+  height: 30px;
+  font-size: 12.5px;
 }
 
 .cas-modal-filter-actions {
@@ -1562,14 +1579,14 @@ body,
   flex: 1;
   min-height: 96px;
   overflow-y: auto;
-  padding: var(--space-4) var(--space-6);
+  padding: 12px var(--space-6);
   background-color: var(--color-canvas-default);
 }
 
-.cas-target-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: var(--space-2);
+.cas-target-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .cas-modal-footer {
@@ -1627,6 +1644,9 @@ body,
 .cas-reg-name {
   flex: 1;
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   line-height: 1.35;
   color: var(--color-fg-primary);
   font-size: 12.5px;
