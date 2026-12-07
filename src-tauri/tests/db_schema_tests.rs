@@ -101,6 +101,7 @@ fn regulations_filter_orthogonally_by_country_and_industry_and_validate_checks()
         country_region: "REGION_1".into(),
         industry: "SECTOR_COATING".into(),
         version: "2026.1".into(),
+        profile: None,
     };
     let reg_b = RegulationRecord {
         id: "reg-b".into(),
@@ -110,6 +111,7 @@ fn regulations_filter_orthogonally_by_country_and_industry_and_validate_checks()
         country_region: "REGION_2".into(),
         industry: "SECTOR_TEXTILE".into(),
         version: "2026.2".into(),
+        profile: None,
     };
     upsert_regulation(&conn, &reg_a).expect("upsert reg_a");
     upsert_regulation(&conn, &reg_b).expect("upsert reg_b");
@@ -202,6 +204,7 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
             country_region: "EU".into(),
             industry: "电子电气".into(),
             version: "2015/863".into(),
+            profile: None,
         },
         RegulationRecord {
             id: "r-ax17".into(),
@@ -211,6 +214,7 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
             country_region: "EU".into(),
             industry: "电子电气, 鞋服纺织, 涂料, 胶粘剂".into(),
             version: "2026".into(),
+            profile: None,
         },
         RegulationRecord {
             id: "r-afps".into(),
@@ -220,6 +224,7 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
             country_region: "DE".into(),
             industry: "鞋服纺织,消费品".into(),
             version: "2019:01".into(),
+            profile: None,
         },
         RegulationRecord {
             id: "r-gb33372".into(),
@@ -229,6 +234,7 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
             country_region: "CN".into(),
             industry: "胶粘剂".into(),
             version: "2020".into(),
+            profile: None,
         },
     ];
     for reg in &regs {
@@ -369,6 +375,12 @@ fn query_regulation_summaries_aggregates_counts_facets_and_escaped_keywords() {
             country_region: "US_CA".into(),
             industry: "玩具, 通用".into(),
             version: "2026.1".into(),
+            profile: Some(universal_compliance_shell_lib::infra::db::repo::RegulationProfile {
+                authority: Some("Test Authority".into()),
+                status: Some("现行有效".into()),
+                applicable_scenarios: Some("玩具出口时适用".into()),
+                ..Default::default()
+            }),
         },
         RegulationRecord {
             id: "reg-2".into(),
@@ -378,6 +390,7 @@ fn query_regulation_summaries_aggregates_counts_facets_and_escaped_keywords() {
             country_region: "JP, KR".into(),
             industry: "鞋服纺织,通用".into(),
             version: "Rev_2".into(),
+            profile: None,
         },
     ];
     for reg in &regs {
@@ -411,8 +424,16 @@ fn query_regulation_summaries_aggregates_counts_facets_and_escaped_keywords() {
     assert_eq!(all.len(), 2);
     assert_eq!(all[0].code, "REG_ALPHA");
     assert_eq!(all[0].rule_count, 2);
+    assert_eq!(
+        all[0]
+            .profile
+            .as_ref()
+            .and_then(|p| p.applicable_scenarios.as_deref()),
+        Some("玩具出口时适用")
+    );
     assert_eq!(all[1].code, "REG_BETA");
     assert_eq!(all[1].rule_count, 0);
+    assert!(all[1].profile.is_none());
 
     // Escaped '%' and '_' must match literally, not as SQL wildcards.
     let pct_hits =

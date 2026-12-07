@@ -19,7 +19,22 @@
         "name_en": { "type": ["string", "null"] },
         "country_region": { "type": "string", "minLength": 1 },
         "industry": { "type": "string", "minLength": 1 },
-        "version": { "type": "string", "minLength": 1 }
+        "version": { "type": "string", "minLength": 1 },
+        "profile": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "authority": { "type": ["string", "null"] },
+            "status": { "type": ["string", "null"] },
+            "effective_date": { "type": ["string", "null"] },
+            "source_ref": { "type": ["string", "null"] },
+            "applicable_scenarios": { "type": ["string", "null"] },
+            "controlled_objects": { "type": ["string", "null"] },
+            "core_requirements": { "type": ["string", "null"] },
+            "exemption_rules": { "type": ["string", "null"] },
+            "calculation_method": { "type": ["string", "null"] }
+          }
+        }
       }
     },
     "groups": {

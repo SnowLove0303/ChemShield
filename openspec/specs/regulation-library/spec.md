@@ -20,11 +20,11 @@ The regulation library page MUST display matched regulations below the control z
 - **THEN** 每部法规占一条独立通栏横条，按顺序呈现 `01/02…` 序号、法规名称、国家、行业、最近更新时间与总条目数（`111`），点击任意横条呈现视觉反馈并直接切换进入该法规对应的独立管控清单页。
 
 ### Requirement: 第二页独立管控清单详情页与返回导航
-Clicking a regulation strip MUST transition the workspace into a dedicated detail page featuring a `← 返回法规库` navigation button, a regulation summary header (`name_zh`, `version`/`code`, `country_region`, `industry`, `updated_at`, group count, and total rule count), dynamic group/mode/keyword filtering, view mode switching (`分组` / `平铺`), and the complete controlled substance/rule inventory.
+Clicking a regulation strip MUST transition the workspace into a dedicated detail page featuring a `← 返回法规库` navigation button, a collapsible standardized regulation overview card (header identity with `name_zh`, optional `status`, `name_en`, `version`, `authority`, `effective_date`, `source_ref`, followed by structured overview blocks when present for `适用情形`, `管控对象与范围`, `核心判定基准`, `豁免与例外机制`, and `核算与检测口径`), dynamic group/mode/keyword filtering, view mode switching (`分组` / `平铺`), and the complete controlled substance/rule inventory.
 
 #### Scenario: 进入独立页查阅完整管控清单并筛选返回
-- **WHEN** 用户点击列表中的某条法规进入第二页，按所属管控组别、管控模式或 CAS/物质名称关键词筛选，或切换视图并点击 `← 返回法规库`
-- **THEN** 页面顶部展示当前法规抬头与返回按钮，既支持按管控组别折叠/展开查阅，也支持切至平铺表格展示完整字段（序号、管控组别、CAS 号、物质名称、管控模式、限值/单位、适用范围/豁免说明），且点击返回可立即回到第一页法规列表视图。
+- **WHEN** 用户点击列表中的某条法规进入第二页，展开或收起标准化法规说明卡片、按所属管控组别/管控模式或 CAS/物质名称关键词筛选、或切换视图并点击 `← 返回法规库`
+- **THEN** 页面顶部展示结构化的法规身份抬头与五要素说明（缺省时优雅降级不留空框）及返回按钮，既支持按管控组别折叠/展开查阅，也支持切至平铺表格展示完整字段，且点击返回可立即回到第一页法规列表视图。
 
 ### Requirement: 按管控组别折叠展开与检索自动定位
 In grouped mode (the default view mode on entering the detail page), the detail view MUST group returned rules dynamically by `group_code` (placing ungrouped rules into a fallback group), MUST start collapsed by default with `全部展开` / `全部收起` controls, and MUST automatically expand matched groups whenever a group, mode, or keyword filter is active.

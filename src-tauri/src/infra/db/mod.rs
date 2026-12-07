@@ -20,19 +20,21 @@ const SCHEMA_SQL: &str = include_str!("schema.sql");
 /// Applies the idempotent 5-table database schema, column migrations, and triggers.
 pub fn init_schema(conn: &Connection) -> DbResult<()> {
     conn.execute_batch(SCHEMA_SQL)?;
-    migrate_regulations_updated_at(conn)?;
+    migrate_regulations_columns(conn)?;
     ensure_regulation_triggers(conn)?;
     Ok(())
 }
 
-fn migrate_regulations_updated_at(conn: &Connection) -> DbResult<()> {
+fn migrate_regulations_columns(conn: &Connection) -> DbResult<()> {
     let mut stmt = conn.prepare("PRAGMA table_info(regulations)")?;
     let columns = stmt.query_map([], |row| row.get::<_, String>(1))?;
     let mut has_updated_at = false;
+    let mut has_profile_json = false;
     for col in columns {
-        if col? == "updated_at" {
-            has_updated_at = true;
-            break;
+        match col?.as_str() {
+            "updated_at" => has_updated_at = true,
+            "profile_json" => has_profile_json = true,
+            _ => {}
         }
     }
 
@@ -50,6 +52,10 @@ fn migrate_regulations_updated_at(conn: &Connection) -> DbResult<()> {
              WHERE TRIM(updated_at) = ''",
             [],
         )?;
+    }
+
+    if !has_profile_json {
+        conn.execute("ALTER TABLE regulations ADD COLUMN profile_json TEXT", [])?;
     }
     Ok(())
 }

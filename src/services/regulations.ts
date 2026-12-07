@@ -1,5 +1,17 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 
+export interface RegulationProfile {
+  authority?: string | null;
+  status?: string | null;
+  effective_date?: string | null;
+  source_ref?: string | null;
+  applicable_scenarios?: string | null;
+  controlled_objects?: string | null;
+  core_requirements?: string | null;
+  exemption_rules?: string | null;
+  calculation_method?: string | null;
+}
+
 export interface RegulationSummary {
   id: string;
   code: string;
@@ -9,6 +21,7 @@ export interface RegulationSummary {
   industry: string;
   version: string;
   updated_at: string;
+  profile: RegulationProfile | null;
   rule_count: number;
 }
 

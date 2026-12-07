@@ -21,6 +21,43 @@ pub struct EvaluationResultRecord {
     pub evaluated_at: String,
 }
 
+/// Standardized cross-regulation profile overview metadata (`L1` structured fields).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RegulationProfile {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub authority: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub effective_date: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_ref: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub applicable_scenarios: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub controlled_objects: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub core_requirements: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub exemption_rules: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub calculation_method: Option<String>,
+}
+
+impl RegulationProfile {
+    pub fn is_empty(&self) -> bool {
+        self.authority.is_none()
+            && self.status.is_none()
+            && self.effective_date.is_none()
+            && self.source_ref.is_none()
+            && self.applicable_scenarios.is_none()
+            && self.controlled_objects.is_none()
+            && self.core_requirements.is_none()
+            && self.exemption_rules.is_none()
+            && self.calculation_method.is_none()
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RegulationRecord {
     pub id: String,
@@ -30,6 +67,8 @@ pub struct RegulationRecord {
     pub country_region: String,
     pub industry: String,
     pub version: String,
+    #[serde(default)]
+    pub profile: Option<RegulationProfile>,
 }
 
 /// Summary projection of a regulation paired with its total rule count (`L1` read model).
@@ -43,6 +82,7 @@ pub struct RegulationSummaryRecord {
     pub industry: String,
     pub version: String,
     pub updated_at: String,
+    pub profile: Option<RegulationProfile>,
     pub rule_count: usize,
 }
 
@@ -204,9 +244,10 @@ pub fn list_evaluation_results(
 }
 
 pub fn upsert_regulation(conn: &Connection, regulation: &RegulationRecord) -> DbResult<()> {
+    let profile_json = serialize_profile(regulation.profile.as_ref());
     conn.execute(
-        "INSERT INTO regulations (id, code, name_zh, name_en, country_region, industry, version, updated_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'))
+        "INSERT INTO regulations (id, code, name_zh, name_en, country_region, industry, version, updated_at, profile_json)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'), ?8)
          ON CONFLICT(id) DO UPDATE SET
            code = excluded.code,
            name_zh = excluded.name_zh,
@@ -214,7 +255,8 @@ pub fn upsert_regulation(conn: &Connection, regulation: &RegulationRecord) -> Db
            country_region = excluded.country_region,
            industry = excluded.industry,
            version = excluded.version,
-           updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')",
+           updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'),
+           profile_json = excluded.profile_json",
         params![
             regulation.id,
             regulation.code,
@@ -223,6 +265,7 @@ pub fn upsert_regulation(conn: &Connection, regulation: &RegulationRecord) -> Db
             regulation.country_region,
             regulation.industry,
             regulation.version,
+            profile_json,
         ],
     )?;
     Ok(())
@@ -233,16 +276,18 @@ pub fn upsert_regulation_by_code(
     conn: &Connection,
     regulation: &RegulationRecord,
 ) -> DbResult<String> {
+    let profile_json = serialize_profile(regulation.profile.as_ref());
     let persisted_id: String = conn.query_row(
-        "INSERT INTO regulations (id, code, name_zh, name_en, country_region, industry, version, updated_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'))
+        "INSERT INTO regulations (id, code, name_zh, name_en, country_region, industry, version, updated_at, profile_json)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'), ?8)
          ON CONFLICT(code) DO UPDATE SET
            name_zh = excluded.name_zh,
            name_en = excluded.name_en,
            country_region = excluded.country_region,
            industry = excluded.industry,
            version = excluded.version,
-           updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')
+           updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'),
+           profile_json = excluded.profile_json
          RETURNING id",
         params![
             regulation.id,
@@ -252,6 +297,7 @@ pub fn upsert_regulation_by_code(
             regulation.country_region,
             regulation.industry,
             regulation.version,
+            profile_json,
         ],
         |row| row.get(0),
     )?;
@@ -266,13 +312,14 @@ pub fn query_regulations(
     let (where_sql, values) =
         build_regulation_where_clause("regulations", countries, industries, None);
     let sql = format!(
-        "SELECT id, code, name_zh, name_en, country_region, industry, version
+        "SELECT id, code, name_zh, name_en, country_region, industry, version, profile_json
          FROM regulations{where_sql}
          ORDER BY code ASC"
     );
 
     let mut stmt = conn.prepare(&sql)?;
     collect_rows(&mut stmt, rusqlite::params_from_iter(values), |row| {
+        let profile_raw: Option<String> = row.get(7)?;
         Ok(RegulationRecord {
             id: row.get(0)?,
             code: row.get(1)?,
@@ -281,6 +328,7 @@ pub fn query_regulations(
             country_region: row.get(4)?,
             industry: row.get(5)?,
             version: row.get(6)?,
+            profile: parse_profile_json(profile_raw),
         })
     })
 }
@@ -296,7 +344,7 @@ pub fn query_regulation_summaries(
         build_regulation_where_clause("r", countries, industries, keyword);
     let sql = format!(
         "SELECT r.id, r.code, r.name_zh, r.name_en, r.country_region, r.industry, r.version,
-                r.updated_at, COUNT(rr.id) AS rule_count
+                r.updated_at, r.profile_json, COUNT(rr.id) AS rule_count
          FROM regulations r
          LEFT JOIN regulation_rules rr ON rr.regulation_id = r.id{where_sql}
          GROUP BY r.id
@@ -308,7 +356,8 @@ pub fn query_regulation_summaries(
 }
 
 fn map_regulation_summary_row(row: &Row<'_>) -> rusqlite::Result<RegulationSummaryRecord> {
-    let raw_count: i64 = row.get(8)?;
+    let profile_raw: Option<String> = row.get(8)?;
+    let raw_count: i64 = row.get(9)?;
     Ok(RegulationSummaryRecord {
         id: row.get(0)?,
         code: row.get(1)?,
@@ -318,8 +367,20 @@ fn map_regulation_summary_row(row: &Row<'_>) -> rusqlite::Result<RegulationSumma
         industry: row.get(5)?,
         version: row.get(6)?,
         updated_at: row.get(7)?,
+        profile: parse_profile_json(profile_raw),
         rule_count: usize::try_from(raw_count).unwrap_or(0),
     })
+}
+
+fn serialize_profile(profile: Option<&RegulationProfile>) -> Option<String> {
+    profile
+        .filter(|p| !p.is_empty())
+        .and_then(|p| serde_json::to_string(p).ok())
+}
+
+fn parse_profile_json(raw: Option<String>) -> Option<RegulationProfile> {
+    raw.and_then(|json| serde_json::from_str::<RegulationProfile>(&json).ok())
+        .filter(|p| !p.is_empty())
 }
 
 /// Extracts distinct country/region and industry tokens dynamically from persisted regulations.
@@ -505,7 +566,7 @@ pub fn query_regulation_detail(
 ) -> DbResult<Option<RegulationDetailResult>> {
     let mut reg_stmt = conn.prepare(
         "SELECT r.id, r.code, r.name_zh, r.name_en, r.country_region, r.industry, r.version,
-                r.updated_at, COUNT(rr.id) AS rule_count
+                r.updated_at, r.profile_json, COUNT(rr.id) AS rule_count
          FROM regulations r
          LEFT JOIN regulation_rules rr ON rr.regulation_id = r.id
          WHERE r.id = ?1

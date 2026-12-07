@@ -20,8 +20,9 @@
 
 1. **`regulation`（法规主信息）**
    - `code`：全库唯一法规代码（如 `EU_ROHS`、`CN_ROHS`、`CN_GB_33372_2020`）。
-   - `country_region` / `industry`：单值或逗号分隔标签（如 `电子电气,涂料,胶粘剂,通用`），用于多国 × 多行业精准令牌过滤。
-   - `version`：明确写明生效法规号、修订号与关键实施节点（报告溯源直接读取）。
+   - `country_region` / `industry`：单值或逗号分隔标签（如 `电子电器`、`胶粘剂`、`涂料`），用于多国 × 多行业精准令牌过滤。
+   - `version`：只写纯净标准号/指令号与关键修订版次（如 `2011/65/EU & (EU) 2015/863`、`GB/T 26572-2011 第1号修改单 / GB 26572-2025`）。
+   - `profile` *(可选标准法规说明结构)*：包含身份补充（`authority`、`status`、`effective_date`、`source_ref`）与合规说明五要素（`applicable_scenarios` 适用情形、`controlled_objects` 管控对象与范围、`core_requirements` 核心判定基准、`exemption_rules` 豁免与例外机制、`calculation_method` 核算与检测口径）。
 2. **`groups`（组别 / 单质定义）**
    - 按“报告需要汇总声明不含哪些物质组别/单质”的粒度建组。
    - 跨法规可共享同一 `code`（例如 `EU_ROHS` 与 `CN_ROHS` 共用 `ELM_PB`、`GRP_PBB` 等 10 个组别），导入器按 `code` 幂等合并。

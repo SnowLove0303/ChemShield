@@ -6,7 +6,18 @@
     "name_en": "EU RoHS Directive 2011/65/EU & (EU) 2015/863",
     "country_region": "EU",
     "industry": "电子电器",
-    "version": "2011/65/EU & (EU) 2015/863 (现行10项; 2024-12撤销MCCPs/TBBP-A; 豁免见2025/1802,2025/2363,2025/2364)"
+    "version": "2011/65/EU & (EU) 2015/863",
+    "profile": {
+      "authority": "European Commission (欧盟委员会)",
+      "status": "现行有效",
+      "effective_date": "2019-07-22 全面实施 10 项；2024-12 撤销 MCCPs/TBBP-A 提案",
+      "source_ref": "Directive 2011/65/EU、Delegated Directive (EU) 2015/863；豁免修订见 (EU) 2025/1802 / 2025/2363 / 2025/2364",
+      "applicable_scenarios": "产品出口或投放欧盟/EEA 市场且属于电子电气设备（EEE），或作为配套涂层、胶粘剂、塑胶与金属均质材料供货给下游欧盟出口整机客户时适用。",
+      "controlled_objects": "指令 Annex I 覆盖的 11 类电子电气设备（含线缆、备件及零部件），按最低层级机械拆分的均质材料（Homogeneous Material）逐一管控。",
+      "core_requirements": "受控 10 项有害物质须低于均质材料质量分数限量（Cd ≤ 100 ppm / 0.01%，Pb/Hg/Cr(VI)/PBBs/PBDEs 及 DEHP/BBP/DBP/DIBP ≤ 1000 ppm / 0.1%），为贴附 CE 标志及合规声明的强制前提。",
+      "exemption_rules": "特定不可替代技术用途可适用指令 Annex III 与 Annex IV 豁免清单（部分玻璃/陶瓷/高铅焊料等豁免按 (EU) 2025/1802 等最新委派指令有效期执行）。",
+      "calculation_method": "Pb、Hg、Cd、Cr(VI) 按均质材料中对应元素（如以 Pb 计）质量分数核算，PBBs/PBDEs 按多溴家族加和核算，邻苯二甲酸酯按单一物质质量分数核算；检测依据 IEC 62321 与 EN IEC 63000。"
+    }
   },
   "groups": [
     { "code": "ELM_PB", "name_zh": "铅及其化合物 (Pb)", "name_en": "Lead and its compounds", "kind": "ELEMENT" },

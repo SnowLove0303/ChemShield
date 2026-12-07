@@ -9,7 +9,7 @@ use crate::core::cas::{validate_rule_subject, CasError};
 use crate::infra::db::{
     repo::{
         get_substance_group_by_code, replace_rules_for_regulation, upsert_regulation_by_code,
-        upsert_substance_group_by_code, RegulationRecord, RegulationRuleRecord,
+        upsert_substance_group_by_code, RegulationProfile, RegulationRecord, RegulationRuleRecord,
         SubstanceGroupRecord,
     },
     DbError,
@@ -51,6 +51,8 @@ pub struct PackRegulation {
     pub country_region: String,
     pub industry: String,
     pub version: String,
+    #[serde(default)]
+    pub profile: Option<RegulationProfile>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -191,6 +193,7 @@ pub fn import_regulation_pack_str(
             country_region: pack.regulation.country_region.trim().to_owned(),
             industry: pack.regulation.industry.trim().to_owned(),
             version: pack.regulation.version.trim().to_owned(),
+            profile: normalize_profile(pack.regulation.profile.as_ref()),
         },
     )?;
 
@@ -279,4 +282,24 @@ fn normalize_opt(value: &Option<String>) -> Option<String> {
         .map(str::trim)
         .filter(|s| !s.is_empty())
         .map(ToOwned::to_owned)
+}
+
+fn normalize_profile(raw: Option<&RegulationProfile>) -> Option<RegulationProfile> {
+    let src = raw?;
+    let normalized = RegulationProfile {
+        authority: normalize_opt(&src.authority),
+        status: normalize_opt(&src.status),
+        effective_date: normalize_opt(&src.effective_date),
+        source_ref: normalize_opt(&src.source_ref),
+        applicable_scenarios: normalize_opt(&src.applicable_scenarios),
+        controlled_objects: normalize_opt(&src.controlled_objects),
+        core_requirements: normalize_opt(&src.core_requirements),
+        exemption_rules: normalize_opt(&src.exemption_rules),
+        calculation_method: normalize_opt(&src.calculation_method),
+    };
+    if normalized.is_empty() {
+        None
+    } else {
+        Some(normalized)
+    }
 }

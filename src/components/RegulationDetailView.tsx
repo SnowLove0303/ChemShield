@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ChevronRight, RotateCcw, Search, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight, RotateCcw, Search, X } from "lucide-react";
 import {
   fetchRegulationDetail,
   type RegulationDetailResponse,
+  type RegulationProfile,
   type RegulationRuleDetail,
 } from "../services/regulations";
 
@@ -23,6 +24,30 @@ interface RuleGroupSection {
 }
 
 const UNGROUPED_KEY = "__UNGROUPED__";
+
+const PROFILE_GRID_FIELDS: ReadonlyArray<{
+  key: keyof Pick<
+    RegulationProfile,
+    "controlled_objects" | "core_requirements" | "exemption_rules" | "calculation_method"
+  >;
+  label: string;
+}> = [
+  { key: "controlled_objects", label: "管控对象与范围" },
+  { key: "core_requirements", label: "核心判定基准" },
+  { key: "exemption_rules", label: "豁免与例外机制" },
+  { key: "calculation_method", label: "核算与检测口径" },
+];
+
+function buildProfileSubmeta(
+  nameEn: string | null,
+  version: string,
+  profile: RegulationProfile | null,
+): string {
+  const parts = [nameEn, version, profile?.authority, profile?.effective_date]
+    .map((item) => item?.trim() ?? "")
+    .filter((item) => item.length > 0);
+  return parts.join(" · ");
+}
 
 const RULE_MODE_LABELS: Record<string, string> = {
   BLACKLIST: "禁用/限量",
@@ -129,6 +154,7 @@ export function RegulationDetailView({
   const [keyword, setKeyword] = useState<string>("");
   const [viewMode, setViewMode] = useState<DetailViewMode>("grouped");
   const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
+  const [profileExpanded, setProfileExpanded] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(initialDetail === undefined);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState<number>(0);
@@ -186,6 +212,21 @@ export function RegulationDetailView({
     () => groupRulesByCategory(detail?.rules ?? []),
     [detail?.rules],
   );
+
+  const profile = detail?.regulation.profile ?? null;
+  const profileGridEntries = useMemo(
+    () =>
+      PROFILE_GRID_FIELDS.map((field) => ({
+        key: field.key,
+        label: field.label,
+        value: profile?.[field.key]?.trim() ?? "",
+      })).filter((entry) => entry.value.length > 0),
+    [profile],
+  );
+  const applicableScenarios = profile?.applicable_scenarios?.trim() ?? "";
+  const sourceRef = profile?.source_ref?.trim() ?? "";
+  const hasProfileDetails =
+    applicableScenarios.length > 0 || profileGridEntries.length > 0 || sourceRef.length > 0;
 
   const hasActiveFilter =
     groupCode !== "" || ruleMode !== "" || keyword.trim().length > 0;
@@ -249,11 +290,61 @@ export function RegulationDetailView({
       </div>
 
       {detail && (
-        <div className="reg-detail-headcard">
-          <h2 className="reg-detail-title">{detail.regulation.name_zh}</h2>
-          <div className="reg-detail-version" title={detail.regulation.version}>
-            {detail.regulation.version}
+        <div className="reg-detail-headcard" data-profile-open={profileExpanded ? "true" : "false"}>
+          <div className="reg-profile-head">
+            <div className="reg-profile-title-row">
+              <h2 className="reg-detail-title">{detail.regulation.name_zh}</h2>
+              {profile?.status && (
+                <span className="reg-status-pill">{profile.status}</span>
+              )}
+            </div>
+            {hasProfileDetails && (
+              <button
+                type="button"
+                className="reg-profile-toggle"
+                aria-expanded={profileExpanded}
+                onClick={() => setProfileExpanded((prev) => !prev)}
+              >
+                <span>{profileExpanded ? "收起说明" : "展开说明"}</span>
+                <ChevronDown
+                  className="reg-profile-toggle-icon"
+                  size={14}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </button>
+            )}
           </div>
+          <div className="reg-detail-version">
+            {buildProfileSubmeta(
+              detail.regulation.name_en,
+              detail.regulation.version,
+              profile,
+            )}
+          </div>
+          {profileExpanded && hasProfileDetails && (
+            <div className="reg-profile-body">
+              {applicableScenarios.length > 0 && (
+                <div className="reg-profile-scenario">
+                  <span className="reg-profile-label">适用情形（何时适用）</span>
+                  <span className="reg-profile-text">{applicableScenarios}</span>
+                </div>
+              )}
+              {profileGridEntries.length > 0 && (
+                <div className="reg-profile-grid">
+                  {profileGridEntries.map((entry) => (
+                    <div key={entry.key} className="reg-profile-item">
+                      <span className="reg-profile-label">{entry.label}</span>
+                      <span className="reg-profile-text">{entry.value}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {sourceRef.length > 0 && (
+                <div className="reg-profile-source">权威依据：{sourceRef}</div>
+              )}
+            </div>
+          )}
         </div>
       )}
 

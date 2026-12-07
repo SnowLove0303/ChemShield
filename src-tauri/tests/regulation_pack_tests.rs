@@ -31,10 +31,20 @@ fn imports_eu_and_cn_rohs_benchmark_packs_idempotently() {
     let eu_regs = query_regulations(&conn, &["EU"], &["电子电器"]).expect("query EU electronics");
     assert_eq!(eu_regs.len(), 1);
     assert_eq!(eu_regs[0].code, "EU_ROHS");
+    assert!(eu_regs[0]
+        .profile
+        .as_ref()
+        .and_then(|p| p.applicable_scenarios.as_deref())
+        .is_some());
 
     let cn_regs = query_regulations(&conn, &["CN"], &["电子电器"]).expect("query CN electronics");
     assert_eq!(cn_regs.len(), 1);
     assert_eq!(cn_regs[0].code, "CN_ROHS");
+    assert!(cn_regs[0]
+        .profile
+        .as_ref()
+        .and_then(|p| p.core_requirements.as_deref())
+        .is_some());
 
     let eu_rules = list_rules_by_regulation(&conn, &eu_regs[0].id).expect("EU rules");
     assert_eq!(eu_rules.len(), 111);
