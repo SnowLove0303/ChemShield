@@ -322,7 +322,7 @@ export function CasCheckView({
               disabled={!canOpenPicker}
               onClick={() => setPickerOpen(true)}
             >
-              <span>下一步：选择法律法规</span>
+              <span>下一步</span>
               <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
@@ -466,7 +466,7 @@ export function CasCheckView({
             <div className="cas-modal-header">
               <div className="cas-modal-title-group">
                 <h2 id="cas-picker-modal-title" className="cas-section-title">
-                  选择比对法律法规
+                  选择比对法规
                 </h2>
                 <span className="cas-target-count">
                   已选 {selectedRegIds.length} / {allRegulations.length} 部
@@ -475,7 +475,7 @@ export function CasCheckView({
               <button
                 type="button"
                 className="cas-modal-close"
-                aria-label="关闭选择法律法规弹窗"
+                aria-label="关闭选择比对法规弹窗"
                 onClick={() => setPickerOpen(false)}
               >
                 <X size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -576,7 +576,7 @@ export function CasCheckView({
 
             <div className="cas-modal-footer">
               <span className="cas-muted-hint">
-                已勾选 {selectedRegIds.length} 部法规，取消返回修改 CAS 不会丢失勾选
+                返回修改 CAS 仍保留当前勾选
               </span>
               <div className="cas-modal-footer-actions">
                 <button
@@ -593,7 +593,7 @@ export function CasCheckView({
                   onClick={handleConfirmValidationReady}
                 >
                   <CheckCircle2 size={15} strokeWidth={1.75} aria-hidden="true" />
-                  <span>确认并开始检测</span>
+                  <span>开始检测</span>
                 </button>
               </div>
             </div>
