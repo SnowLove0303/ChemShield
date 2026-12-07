@@ -206,6 +206,8 @@ fn save_cas_catalog_entry(
     cas_no: String,
     name_zh: Option<String>,
     name_en: Option<String>,
+    #[allow(non_snake_case)]
+    aliases_zh: Option<String>,
     source: String,
 ) -> Result<CasNameMetadata, String> {
     let catalog_conn =
@@ -215,6 +217,7 @@ fn save_cas_catalog_entry(
         &cas_no,
         name_zh.as_deref(),
         name_en.as_deref(),
+        aliases_zh.as_deref(),
         &source,
     )
 }

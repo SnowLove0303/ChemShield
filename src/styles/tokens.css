@@ -1865,8 +1865,8 @@ body,
 }
 
 .cas-col-zhname {
-  min-width: 150px;
-  max-width: 220px;
+  min-width: 175px;
+  max-width: 260px;
 }
 
 .cas-col-status {
@@ -2519,8 +2519,31 @@ body,
 }
 
 .rpt-table tbody tr:hover .rpt-hover-edit,
+.cas-input-table tbody tr:hover .rpt-hover-edit,
 .rpt-hover-edit:focus-visible {
   opacity: 1;
+}
+
+.zhname-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.zhname-primary {
+  color: var(--color-fg-primary);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.zhname-aliases {
+  color: var(--color-fg-muted);
+  font-size: 11px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .rpt-zhname-cell {

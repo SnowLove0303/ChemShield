@@ -26,6 +26,7 @@ import {
   type ComplianceReport,
 } from "../services/report";
 import { ComplianceReportView } from "./ComplianceReportView";
+import { SubstanceNameCell } from "./SubstanceNameCell";
 
 export interface CasCheckViewProps {
   initialRegulations?: RegulationSummary[];
@@ -440,6 +441,7 @@ export function CasCheckView({
                 ...r,
                 substance_name_zh: meta.name_zh ?? r.substance_name_zh,
                 substance_name_en: meta.name_en ?? r.substance_name_en,
+                substance_aliases_zh: meta.aliases_zh ?? r.substance_aliases_zh,
                 substance_name_source: meta.source,
               }
             : r,
@@ -452,6 +454,7 @@ export function CasCheckView({
                   ...item,
                   substance_name_zh: meta.name_zh ?? item.substance_name_zh,
                   substance_name_en: meta.name_en ?? item.substance_name_en,
+                  substance_aliases_zh: meta.aliases_zh ?? item.substance_aliases_zh,
                   substance_name_source: meta.source,
                 }
               : item,
@@ -618,16 +621,17 @@ export function CasCheckView({
                         aria-label={`第 ${idx + 1} 行备注`}
                       />
                     </td>
-                    <td
-                      className="cas-col-zhname"
-                      title={
-                        casMeta?.name_en
-                          ? `${casMeta.name_zh ?? ""} (${casMeta.name_en})`
-                          : casMeta?.name_zh ?? undefined
-                      }
-                    >
-                      {casMeta?.name_zh ? (
-                        <span className="cas-zhname-text">{casMeta.name_zh}</span>
+                    <td className="cas-col-zhname">
+                      {validated?.normalized_cas ? (
+                        <SubstanceNameCell
+                          casNo={validated.normalized_cas}
+                          nameZh={casMeta?.name_zh ?? null}
+                          nameEn={casMeta?.name_en ?? null}
+                          aliasesZh={casMeta?.aliases_zh ?? null}
+                          source={casMeta?.source ?? null}
+                          emptyText="—"
+                          onCatalogUpdated={handleCatalogUpdated}
+                        />
                       ) : (
                         <span className="cas-muted-hint">—</span>
                       )}

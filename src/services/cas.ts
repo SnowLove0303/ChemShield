@@ -45,6 +45,7 @@ export interface ValidatedCasRow {
 export interface CasNameMetadata {
   name_zh: string | null;
   name_en: string | null;
+  aliases_zh?: string | null;
   source: string;
 }
 
@@ -104,15 +105,17 @@ export async function saveCasCatalogEntry(
   casNo: string,
   nameZh: string | null,
   nameEn: string | null,
-  source: string,
+  aliasesZh: string | null = null,
+  source = "MANUAL",
 ): Promise<CasNameMetadata> {
   if (!isTauri()) {
-    return { name_zh: nameZh, name_en: nameEn, source };
+    return { name_zh: nameZh, name_en: nameEn, aliases_zh: aliasesZh, source };
   }
   return invoke<CasNameMetadata>("save_cas_catalog_entry", {
     casNo,
     nameZh,
     nameEn,
+    aliasesZh,
     source,
   });
 }
@@ -121,7 +124,7 @@ export async function lookupCasOnlineFallback(
   casNo: string,
 ): Promise<CasNameMetadata> {
   const cleanCas = casNo.trim();
-  const sparql = `SELECT ?label WHERE { ?item wdt:P231 "${cleanCas}". ?item rdfs:label ?label. FILTER(LANG(?label) IN ("zh-cn","zh-hans","zh")) } LIMIT 3`;
+  const sparql = `SELECT ?label ?alt WHERE { ?item wdt:P231 "${cleanCas}". OPTIONAL { ?item rdfs:label ?label. FILTER(LANG(?label) IN ("zh-cn","zh-hans","zh")) } OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) IN ("zh-cn","zh-hans","zh")) } } LIMIT 15`;
   const wikidataUrl = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`;
   const pubchemUrl = `https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/${encodeURIComponent(cleanCas)}/property/Title/JSON`;
 
@@ -130,10 +133,31 @@ export async function lookupCasOnlineFallback(
       async (resp) => {
         if (!resp.ok) return null;
         const json = (await resp.json()) as {
-          results?: { bindings?: Array<{ label?: { value?: string } }> };
+          results?: {
+            bindings?: Array<{
+              label?: { value?: string };
+              alt?: { value?: string };
+            }>;
+          };
         };
-        const value = json.results?.bindings?.[0]?.label?.value?.trim() ?? "";
-        return value.length > 0 ? value : null;
+        const bindings = json.results?.bindings ?? [];
+        const labels: string[] = [];
+        const alts: string[] = [];
+        for (const row of bindings) {
+          const lbl = row.label?.value?.trim();
+          if (lbl && !labels.includes(lbl)) labels.push(lbl);
+          const alt = row.alt?.value?.trim();
+          if (alt && !alts.includes(alt)) alts.push(alt);
+        }
+        const primary = labels[0] ?? alts[0] ?? null;
+        if (!primary) return null;
+        const extraAliases = [...labels.slice(1), ...alts].filter(
+          (item, idx, arr) => item !== primary && arr.indexOf(item) === idx,
+        );
+        return {
+          nameZh: primary,
+          aliasesZh: extraAliases.length > 0 ? extraAliases.join("；") : null,
+        };
       },
     ),
     fetch(pubchemUrl).then(async (resp) => {
@@ -146,7 +170,9 @@ export async function lookupCasOnlineFallback(
     }),
   ]);
 
-  const nameZh = wdRes.status === "fulfilled" ? wdRes.value : null;
+  const wdData = wdRes.status === "fulfilled" ? wdRes.value : null;
+  const nameZh = wdData?.nameZh ?? null;
+  const aliasesZh = wdData?.aliasesZh ?? null;
   const nameEn = pcRes.status === "fulfilled" ? pcRes.value : null;
 
   if (!nameZh && !nameEn) {
@@ -154,5 +180,5 @@ export async function lookupCasOnlineFallback(
   }
 
   const source = nameZh && nameEn ? "WIKIDATA_PUBCHEM" : nameZh ? "WIKIDATA" : "PUBCHEM";
-  return saveCasCatalogEntry(cleanCas, nameZh, nameEn, source);
+  return saveCasCatalogEntry(cleanCas, nameZh, nameEn, aliasesZh, source);
 }

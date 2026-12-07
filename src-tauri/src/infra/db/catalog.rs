@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS cas_catalog (
     cas_no TEXT PRIMARY KEY NOT NULL,
     name_zh TEXT,
     name_en TEXT,
+    aliases_zh TEXT,
     source TEXT NOT NULL,
     updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'))
 );
@@ -29,29 +30,50 @@ pub fn open_and_init_catalog(path: &Path) -> DbResult<Connection> {
 /// Applies the idempotent schema for `cas_catalog.db`.
 pub fn init_catalog_schema(conn: &Connection) -> DbResult<()> {
     conn.execute_batch(CATALOG_SCHEMA_SQL)?;
+    migrate_catalog_columns(conn)?;
     Ok(())
 }
 
-/// Seeds the companion catalog from a `cas_no\tname_zh\tname_en` TSV file if no IECSC entries exist yet.
+fn migrate_catalog_columns(conn: &Connection) -> DbResult<()> {
+    let mut stmt = conn.prepare("PRAGMA table_info(cas_catalog)")?;
+    let cols = stmt
+        .query_map([], |row| row.get::<_, String>(1))?
+        .collect::<Result<HashSet<String>, _>>()?;
+    if !cols.contains("aliases_zh") {
+        conn.execute("ALTER TABLE cas_catalog ADD COLUMN aliases_zh TEXT", [])?;
+    }
+    Ok(())
+}
+
+/// Seeds or backfills common aliases into `cas_catalog.db` from a TSV file without overriding curated entries.
 pub fn seed_catalog_from_tsv_if_empty(conn: &mut Connection, tsv_path: &Path) -> DbResult<usize> {
     let existing_count: i64 = conn.query_row(
         "SELECT COUNT(*) FROM cas_catalog WHERE source = 'IECSC'",
         [],
         |row| row.get(0),
     )?;
-    if existing_count > 0 {
+    let alias_count: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM cas_catalog WHERE aliases_zh IS NOT NULL AND TRIM(aliases_zh) != ''",
+        [],
+        |row| row.get(0),
+    )?;
+    if existing_count > 0 && alias_count > 0 {
         return Ok(0);
     }
 
     let file = File::open(tsv_path)?;
     let reader = BufReader::new(file);
     let tx = conn.transaction()?;
-    let mut inserted = 0usize;
+    let mut changed = 0usize;
 
     {
         let mut stmt = tx.prepare(
-            "INSERT OR IGNORE INTO cas_catalog (cas_no, name_zh, name_en, source)
-             VALUES (?1, ?2, ?3, 'IECSC')",
+            "INSERT INTO cas_catalog (cas_no, name_zh, name_en, aliases_zh, source)
+             VALUES (?1, ?2, ?3, ?4, ?5)
+             ON CONFLICT(cas_no) DO UPDATE SET
+               aliases_zh = COALESCE(NULLIF(TRIM(cas_catalog.aliases_zh), ''), excluded.aliases_zh),
+               name_zh = COALESCE(cas_catalog.name_zh, excluded.name_zh),
+               name_en = COALESCE(cas_catalog.name_en, excluded.name_en)",
         )?;
 
         for line_res in reader.lines() {
@@ -60,10 +82,12 @@ pub fn seed_catalog_from_tsv_if_empty(conn: &mut Connection, tsv_path: &Path) ->
             if trimmed.is_empty() {
                 continue;
             }
-            let mut cols = trimmed.splitn(3, '\t');
+            let mut cols = trimmed.split('\t');
             let raw_cas = cols.next().unwrap_or("").trim();
             let raw_zh = cols.next().unwrap_or("").trim();
             let raw_en = cols.next().unwrap_or("").trim();
+            let raw_aliases = cols.next().unwrap_or("").trim();
+            let raw_source = cols.next().unwrap_or("").trim();
             if raw_cas.is_empty() || (raw_zh.is_empty() && raw_en.is_empty()) {
                 continue;
             }
@@ -72,12 +96,17 @@ pub fn seed_catalog_from_tsv_if_empty(conn: &mut Connection, tsv_path: &Path) ->
             };
             let name_zh = (!raw_zh.is_empty()).then_some(raw_zh);
             let name_en = (!raw_en.is_empty()).then_some(raw_en);
-            inserted += stmt.execute(params![canonical_cas, name_zh, name_en])?;
+            let aliases_zh = (!raw_aliases.is_empty()).then_some(raw_aliases);
+            let source = match raw_source.to_ascii_uppercase().as_str() {
+                "WIKIDATA" => "WIKIDATA",
+                _ => "IECSC",
+            };
+            changed += stmt.execute(params![canonical_cas, name_zh, name_en, aliases_zh, source])?;
         }
     }
 
     tx.commit()?;
-    Ok(inserted)
+    Ok(changed)
 }
 
 /// Inserts or updates a user-curated or online-cached CAS name entry after canonical validation.
@@ -86,11 +115,13 @@ pub fn upsert_catalog_entry(
     raw_cas: &str,
     name_zh: Option<&str>,
     name_en: Option<&str>,
+    aliases_zh: Option<&str>,
     source: &str,
 ) -> Result<CasNameMetadata, String> {
     let canonical_cas = normalize_cas(raw_cas).map_err(|err| err.to_string())?;
     let clean_zh = name_zh.map(str::trim).filter(|s| !s.is_empty()).map(ToOwned::to_owned);
     let clean_en = name_en.map(str::trim).filter(|s| !s.is_empty()).map(ToOwned::to_owned);
+    let clean_aliases = aliases_zh.map(str::trim).filter(|s| !s.is_empty()).map(ToOwned::to_owned);
     if clean_zh.is_none() && clean_en.is_none() {
         return Err("请至少填写中文名称或英文名称".to_owned());
     }
@@ -104,20 +135,21 @@ pub fn upsert_catalog_entry(
     };
 
     conn.execute(
-        "INSERT INTO cas_catalog (cas_no, name_zh, name_en, source)
-         VALUES (?1, ?2, ?3, ?4)
+        "INSERT INTO cas_catalog (cas_no, name_zh, name_en, aliases_zh, source)
+         VALUES (?1, ?2, ?3, ?4, ?5)
          ON CONFLICT(cas_no) DO UPDATE SET
            name_zh = CASE
              WHEN excluded.source = 'MANUAL' THEN COALESCE(excluded.name_zh, cas_catalog.name_zh)
              ELSE COALESCE(cas_catalog.name_zh, excluded.name_zh)
            END,
            name_en = COALESCE(excluded.name_en, cas_catalog.name_en),
+           aliases_zh = COALESCE(excluded.aliases_zh, cas_catalog.aliases_zh),
            source = CASE
              WHEN cas_catalog.source = 'MANUAL' AND excluded.source != 'MANUAL' THEN cas_catalog.source
              ELSE excluded.source
            END,
            updated_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')",
-        params![canonical_cas, clean_zh, clean_en, clean_source],
+        params![canonical_cas, clean_zh, clean_en, clean_aliases, clean_source],
     )
     .map_err(|err| err.to_string())?;
 
@@ -126,6 +158,7 @@ pub fn upsert_catalog_entry(
     Ok(out.remove(&canonical_cas).unwrap_or(CasNameMetadata {
         name_zh: clean_zh,
         name_en: clean_en,
+        aliases_zh: clean_aliases,
         source: clean_source.to_owned(),
     }))
 }
@@ -144,7 +177,7 @@ pub fn lookup_catalog_batch(
     for chunk in unique.chunks(400) {
         let placeholders = vec!["?"; chunk.len()].join(", ");
         let sql = format!(
-            "SELECT cas_no, name_zh, name_en, source
+            "SELECT cas_no, name_zh, name_en, aliases_zh, source
              FROM cas_catalog
              WHERE cas_no IN ({placeholders})"
         );
@@ -155,16 +188,18 @@ pub fn lookup_catalog_batch(
                 row.get::<_, String>(0)?,
                 row.get::<_, Option<String>>(1)?,
                 row.get::<_, Option<String>>(2)?,
-                row.get::<_, String>(3)?,
+                row.get::<_, Option<String>>(3)?,
+                row.get::<_, String>(4)?,
             ))
         })?;
         for row_res in rows {
-            let (cas_no, name_zh, name_en, source) = row_res?;
+            let (cas_no, name_zh, name_en, aliases_zh, source) = row_res?;
             map.insert(
                 cas_no,
                 CasNameMetadata {
                     name_zh,
                     name_en,
+                    aliases_zh,
                     source,
                 },
             );
@@ -209,6 +244,7 @@ pub fn lookup_names_in_regulations(
             let entry = map.entry(cas_no).or_insert_with(|| CasNameMetadata {
                 name_zh: has_zh.then(|| clean.clone()),
                 name_en: (!has_zh).then(|| clean.clone()),
+                aliases_zh: None,
                 source: "REGULATION_LIBRARY".to_owned(),
             });
             if has_zh && entry.name_zh.is_none() {
@@ -243,6 +279,7 @@ pub fn resolve_cas_metadata_combined(
             (Some(c), r_opt) if c.source == "MANUAL" => Some(CasNameMetadata {
                 name_zh: c.name_zh.clone().or_else(|| r_opt.and_then(|r| r.name_zh.clone())),
                 name_en: c.name_en.clone().or_else(|| r_opt.and_then(|r| r.name_en.clone())),
+                aliases_zh: c.aliases_zh.clone(),
                 source: "MANUAL".to_owned(),
             }),
             (Some(c), Some(r)) => {
@@ -257,6 +294,7 @@ pub fn resolve_cas_metadata_combined(
                 Some(CasNameMetadata {
                     name_zh,
                     name_en,
+                    aliases_zh: c.aliases_zh.clone(),
                     source: src,
                 })
             }
@@ -310,21 +348,23 @@ mod tests {
             let mut f = File::create(&tmp_tsv).unwrap();
             writeln!(f, "64742-95-6\t轻芳烃溶剂石脑油(石油)\tSolvent naphtha").unwrap();
             writeln!(f, "7732-18-5\t水\tWater").unwrap();
+            writeln!(f, "108-01-0\t2-(二甲氨基)乙醇\t2-(Dimethylamine)ethanol\tN,N-二甲基乙醇胺；二甲基乙醇胺").unwrap();
         }
 
         let count = seed_catalog_from_tsv_if_empty(&mut catalog, &tmp_tsv).unwrap();
         let _ = std::fs::remove_file(&tmp_tsv);
-        assert_eq!(count, 2);
+        assert_eq!(count, 3);
 
         let idempotent = seed_catalog_from_tsv_if_empty(&mut catalog, Path::new("nonexistent.tsv")).unwrap();
         assert_eq!(idempotent, 0);
 
-        upsert_catalog_entry(&catalog, "7732-18-5", Some("纯水（车间习惯）"), None, "MANUAL").unwrap();
+        upsert_catalog_entry(&catalog, "7732-18-5", Some("纯水（车间习惯）"), None, None, "MANUAL").unwrap();
+        upsert_catalog_entry(&catalog, "108-01-0", Some("二甲基乙醇胺"), None, None, "MANUAL").unwrap();
 
         let resolved = resolve_cas_metadata_combined(
             &compliance,
             Some(&catalog),
-            &["64742-95-6".into(), "7732-18-5".into()],
+            &["64742-95-6".into(), "7732-18-5".into(), "108-01-0".into()],
         )
         .unwrap();
 
@@ -338,5 +378,46 @@ mod tests {
             Some("纯水（车间习惯）")
         );
         assert_eq!(resolved.get("7732-18-5").map(|m| m.source.as_str()), Some("MANUAL"));
+        assert_eq!(
+            resolved.get("108-01-0").and_then(|m| m.aliases_zh.as_deref()),
+            Some("N,N-二甲基乙醇胺；二甲基乙醇胺")
+        );
+    }
+
+    #[test]
+    fn migrates_legacy_catalog_without_aliases_and_preserves_manual() {
+        let mut catalog = open_in_memory().unwrap();
+        catalog
+            .execute_batch(
+                "CREATE TABLE cas_catalog (
+                    cas_no TEXT PRIMARY KEY NOT NULL,
+                    name_zh TEXT,
+                    name_en TEXT,
+                    source TEXT NOT NULL
+                );
+                INSERT INTO cas_catalog (cas_no, name_zh, name_en, source)
+                VALUES ('108-01-0', '2-(二甲氨基)乙醇', '2-(Dimethylamine)ethanol', 'IECSC'),
+                       ('872-50-4', '我的NMP', 'N-methyl-2-pyrrolidone', 'MANUAL');",
+            )
+            .unwrap();
+        init_catalog_schema(&catalog).unwrap();
+
+        let tmp_tsv = std::env::temp_dir().join(format!("test_migrate_{}.tsv", std::process::id()));
+        {
+            let mut f = File::create(&tmp_tsv).unwrap();
+            writeln!(f, "108-01-0\t2-(二甲氨基)乙醇\t2-(Dimethylamine)ethanol\tN,N-二甲基乙醇胺；二甲基乙醇胺").unwrap();
+            writeln!(f, "872-50-4\t1-甲基-2-吡咯烷酮\tN-methyl-2-pyrrolidone\tNMP；N-甲基吡咯烷酮").unwrap();
+        }
+        let updated = seed_catalog_from_tsv_if_empty(&mut catalog, &tmp_tsv).unwrap();
+        let _ = std::fs::remove_file(&tmp_tsv);
+        assert_eq!(updated, 2);
+
+        let batch = lookup_catalog_batch(&catalog, &["108-01-0".into(), "872-50-4".into()]).unwrap();
+        assert_eq!(
+            batch.get("108-01-0").and_then(|m| m.aliases_zh.as_deref()),
+            Some("N,N-二甲基乙醇胺；二甲基乙醇胺")
+        );
+        assert_eq!(batch.get("872-50-4").and_then(|m| m.name_zh.as_deref()), Some("我的NMP"));
+        assert_eq!(batch.get("872-50-4").and_then(|m| m.aliases_zh.as_deref()), Some("NMP；N-甲基吡咯烷酮"));
     }
 }

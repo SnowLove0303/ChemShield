@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft, ChevronDown, SlidersHorizontal } from "lucide-react";
-import {
-  lookupCasOnlineFallback,
-  saveCasCatalogEntry,
-  type CasNameMetadata,
-} from "../services/cas";
+import type { CasNameMetadata } from "../services/cas";
 import type { CheckOutcome, ComplianceCheckItem, ComplianceReport } from "../services/report";
+import {
+  SubstanceNameCell,
+  buildSubstanceTooltip,
+  parseDistinctAliases,
+} from "./SubstanceNameCell";
 
 export interface ComplianceReportViewProps {
   report: ComplianceReport;
@@ -23,21 +24,6 @@ const RULE_MODE_LABELS: Record<string, string> = {
   WHITELIST: "准用白名单",
   CONDITIONAL: "条件限制",
 };
-
-const NAME_SOURCE_LABELS: Record<string, string> = {
-  IECSC: "IECSC 名录",
-  REGULATION_LIBRARY: "全库法规",
-  MATCHED_RULE: "命中法规",
-  WIKIDATA: "Wikidata",
-  WIKIDATA_PUBCHEM: "Wikidata",
-  PUBCHEM: "PubChem",
-  MANUAL: "手工补充",
-};
-
-function formatNameSource(source: string | null): string | null {
-  if (!source) return null;
-  return NAME_SOURCE_LABELS[source] ?? source;
-}
 
 function isIssueOutcome(outcome: CheckOutcome): boolean {
   return (
@@ -67,11 +53,6 @@ export function ComplianceReportView({
 }: ComplianceReportViewProps) {
   const [filterMode, setFilterMode] = useState<ReportFilterMode>("all");
   const [groupMode, setGroupMode] = useState<ReportGroupMode>("by-regulation");
-  const [lookingUpCas, setLookingUpCas] = useState<Record<string, boolean>>({});
-  const [lookupErrorByCas, setLookupErrorByCas] = useState<Record<string, string>>({});
-  const [editingCas, setEditingCas] = useState<string | null>(null);
-  const [editingDraft, setEditingDraft] = useState<string>("");
-  const [savingCas, setSavingCas] = useState<boolean>(false);
   const [collapsedRegIds, setCollapsedRegIds] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
     if (report.sections.length > 3) {
@@ -93,150 +74,6 @@ export function ComplianceReportView({
       ...prev,
       [regId]: !prev[regId],
     }));
-  };
-
-  const handleOnlineLookup = async (casNo: string) => {
-    setLookupErrorByCas((prev) => {
-      const next = { ...prev };
-      delete next[casNo];
-      return next;
-    });
-    setLookingUpCas((prev) => ({ ...prev, [casNo]: true }));
-    try {
-      const meta = await lookupCasOnlineFallback(casNo);
-      onCatalogUpdated(casNo, meta);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err ?? "联网查询失败");
-      setLookupErrorByCas((prev) => ({ ...prev, [casNo]: msg }));
-    } finally {
-      setLookingUpCas((prev) => ({ ...prev, [casNo]: false }));
-    }
-  };
-
-  const startEditName = (casNo: string, currentZh: string | null) => {
-    setEditingCas(casNo);
-    setEditingDraft(currentZh ?? "");
-    setLookupErrorByCas((prev) => {
-      const next = { ...prev };
-      delete next[casNo];
-      return next;
-    });
-  };
-
-  const handleSaveManualName = async (casNo: string, currentEn: string | null) => {
-    const clean = editingDraft.trim();
-    if (!clean || savingCas) return;
-    setSavingCas(true);
-    try {
-      const meta = await saveCasCatalogEntry(casNo, clean, currentEn, "MANUAL");
-      onCatalogUpdated(casNo, meta);
-      setEditingCas(null);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err ?? "保存失败");
-      setLookupErrorByCas((prev) => ({ ...prev, [casNo]: msg }));
-    } finally {
-      setSavingCas(false);
-    }
-  };
-
-  const renderSubstanceNameBlock = (
-    casNo: string,
-    nameZh: string | null,
-    nameEn: string | null,
-    source: string | null,
-  ) => {
-    const isBusy = Boolean(lookingUpCas[casNo]);
-    const isEditing = editingCas === casNo;
-    const errText = lookupErrorByCas[casNo];
-    const sourceLabel = formatNameSource(source);
-    const tooltip = [nameZh, nameEn, sourceLabel ? `来源：${sourceLabel}` : null]
-      .filter(Boolean)
-      .join(" · ");
-
-    if (isEditing) {
-      return (
-        <div className="rpt-inline-edit">
-          <input
-            type="text"
-            className="cas-cell-input rpt-inline-input"
-            value={editingDraft}
-            onChange={(event) => setEditingDraft(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") {
-                void handleSaveManualName(casNo, nameEn);
-              } else if (event.key === "Escape") {
-                setEditingCas(null);
-              }
-            }}
-            placeholder="输入中文名称"
-            aria-label={`编辑 ${casNo} 中文名称`}
-          />
-          <div className="rpt-inline-actions">
-            <button
-              type="button"
-              className="rpt-inline-link"
-              disabled={!editingDraft.trim() || savingCas}
-              onClick={() => void handleSaveManualName(casNo, nameEn)}
-            >
-              保存
-            </button>
-            <button
-              type="button"
-              className="rpt-inline-link rpt-inline-muted"
-              onClick={() => setEditingCas(null)}
-            >
-              取消
-            </button>
-          </div>
-        </div>
-      );
-    }
-
-    if (nameZh) {
-      return (
-        <div className="rpt-zhname-row" title={tooltip || undefined}>
-          <span className="rpt-cell-main">{nameZh}</span>
-          <button
-            type="button"
-            className="rpt-inline-link rpt-inline-muted rpt-hover-edit"
-            onClick={() => startEditName(casNo, nameZh)}
-          >
-            改名
-          </button>
-        </div>
-      );
-    }
-
-    return (
-      <div className="rpt-zhname-cell">
-        <div className="rpt-cell-main">
-          <span className="rpt-muted">暂未收录</span>
-        </div>
-        {nameEn && (
-          <div className="rpt-cell-sub" title={nameEn}>
-            {nameEn}
-          </div>
-        )}
-        <div className="rpt-inline-actions">
-          <button
-            type="button"
-            className="rpt-inline-link"
-            disabled={isBusy}
-            onClick={() => void handleOnlineLookup(casNo)}
-          >
-            {isBusy ? "查询中…" : "联网查名称"}
-          </button>
-          <button
-            type="button"
-            className="rpt-inline-link rpt-inline-muted"
-            onClick={() => startEditName(casNo, nameZh)}
-          >
-            补充中文名
-          </button>
-        </div>
-        {errText && <div className="rpt-inline-err">{errText}</div>}
-      </div>
-    );
   };
 
   const itemsByRowId = useMemo(() => {
@@ -486,12 +323,15 @@ export function ComplianceReportView({
                                 </td>
                                 <td className="rpt-col-cas rpt-mono">{item.cas_no}</td>
                                 <td className="rpt-col-zhname">
-                                  {renderSubstanceNameBlock(
-                                    item.cas_no,
-                                    item.substance_name_zh,
-                                    item.substance_name_en,
-                                    item.substance_name_source,
-                                  )}
+                                  <SubstanceNameCell
+                                    casNo={item.cas_no}
+                                    nameZh={item.substance_name_zh}
+                                    nameEn={item.substance_name_en}
+                                    aliasesZh={item.substance_aliases_zh}
+                                    source={item.substance_name_source}
+                                    allowOnlineLookup
+                                    onCatalogUpdated={onCatalogUpdated}
+                                  />
                                 </td>
                                 <td className="rpt-col-note">{item.material_note ?? "—"}</td>
                                 <td className="rpt-col-input">
@@ -560,16 +400,28 @@ export function ComplianceReportView({
                 return null;
               }
 
+              const aliasesPreview = parseDistinctAliases(
+                inputRow.substance_name_zh,
+                inputRow.substance_aliases_zh,
+              ).slice(0, 2);
+              const headerTooltip = buildSubstanceTooltip(
+                inputRow.substance_name_zh,
+                inputRow.substance_name_en,
+                inputRow.substance_aliases_zh,
+                inputRow.substance_name_source,
+              );
+
               return (
                 <article key={inputRow.row_id} className="rpt-group">
-                  <div className="rpt-group-head rpt-group-head-static">
+                  <div className="rpt-group-head rpt-group-head-static" title={headerTooltip || undefined}>
                     <div className="rpt-group-title-wrap">
                       <span className="rpt-group-title">
                         #{String(inputRow.row_number).padStart(2, "0")}{" "}
                         <span className="rpt-mono">{inputRow.cas_no}</span>
                         {inputRow.substance_name_zh ? ` · ${inputRow.substance_name_zh}` : ""}
                       </span>
-                      <span className="rpt-group-meta" title={inputRow.substance_name_en ?? undefined}>
+                      <span className="rpt-group-meta">
+                        {aliasesPreview.length > 0 ? `常用名：${aliasesPreview.join(" / ")} · ` : ""}
                         {inputRow.material_note ? `${inputRow.material_note} · ` : ""}
                         {inputRow.input_display}
                         {inputRow.converted_ppm_display &&
@@ -580,16 +432,15 @@ export function ComplianceReportView({
                       </span>
                     </div>
                     {!inputRow.substance_name_zh && (
-                      <div className="rpt-inline-actions">
-                        <button
-                          type="button"
-                          className="rpt-inline-link"
-                          disabled={Boolean(lookingUpCas[inputRow.cas_no])}
-                          onClick={() => void handleOnlineLookup(inputRow.cas_no)}
-                        >
-                          {lookingUpCas[inputRow.cas_no] ? "查询中…" : "联网查名称"}
-                        </button>
-                      </div>
+                      <SubstanceNameCell
+                        casNo={inputRow.cas_no}
+                        nameZh={inputRow.substance_name_zh}
+                        nameEn={inputRow.substance_name_en}
+                        aliasesZh={inputRow.substance_aliases_zh}
+                        source={inputRow.substance_name_source}
+                        allowOnlineLookup
+                        onCatalogUpdated={onCatalogUpdated}
+                      />
                     )}
                   </div>
                   <div className="rpt-table-wrap">

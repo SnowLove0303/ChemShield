@@ -30,6 +30,7 @@ export interface ComplianceCheckItem {
   cas_no: string;
   substance_name_zh: string | null;
   substance_name_en: string | null;
+  substance_aliases_zh?: string | null;
   substance_name_source: string | null;
   material_note: string | null;
   input_display: string;
@@ -91,6 +92,7 @@ export interface ReportInputRowSummary {
   cas_no: string;
   substance_name_zh: string | null;
   substance_name_en: string | null;
+  substance_aliases_zh?: string | null;
   substance_name_source: string | null;
   material_note: string | null;
   input_display: string;

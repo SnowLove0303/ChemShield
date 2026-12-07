@@ -95,10 +95,12 @@ pub struct MatchedRuleSummary {
     pub explanation: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub struct CasNameMetadata {
     pub name_zh: Option<String>,
     pub name_en: Option<String>,
+    #[serde(default)]
+    pub aliases_zh: Option<String>,
     pub source: String,
 }
 
@@ -109,6 +111,8 @@ pub struct ComplianceCheckItem {
     pub cas_no: String,
     pub substance_name_zh: Option<String>,
     pub substance_name_en: Option<String>,
+    #[serde(default)]
+    pub substance_aliases_zh: Option<String>,
     pub substance_name_source: Option<String>,
     pub material_note: Option<String>,
     pub input_display: String,
@@ -174,6 +178,8 @@ pub struct ReportInputRowSummary {
     pub cas_no: String,
     pub substance_name_zh: Option<String>,
     pub substance_name_en: Option<String>,
+    #[serde(default)]
+    pub substance_aliases_zh: Option<String>,
     pub substance_name_source: Option<String>,
     pub material_note: Option<String>,
     pub input_display: String,
@@ -211,6 +217,7 @@ struct PreparedInputRow<'a> {
     cas_no: String,
     substance_name_zh: Option<String>,
     substance_name_en: Option<String>,
+    substance_aliases_zh: Option<String>,
     substance_name_source: Option<String>,
     mode: AssessmentMode,
     input_display: String,
@@ -271,6 +278,7 @@ pub fn evaluate_compliance_report_with_catalog(
             let substance_name_en = cat_meta
                 .and_then(|m| m.name_en.clone())
                 .or_else(|| fallback_rule_name.filter(|s| !s.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c))).map(ToOwned::to_owned));
+            let substance_aliases_zh = cat_meta.and_then(|m| m.aliases_zh.clone());
             let substance_name_source = cat_meta
                 .map(|m| m.source.clone())
                 .or_else(|| fallback_rule_name.map(|_| "MATCHED_RULE".to_owned()));
@@ -280,6 +288,7 @@ pub fn evaluate_compliance_report_with_catalog(
                 cas_no,
                 substance_name_zh,
                 substance_name_en,
+                substance_aliases_zh,
                 substance_name_source,
                 mode,
                 input_display,
@@ -300,6 +309,7 @@ pub fn evaluate_compliance_report_with_catalog(
             cas_no: entry.cas_no.clone(),
             substance_name_zh: entry.substance_name_zh.clone(),
             substance_name_en: entry.substance_name_en.clone(),
+            substance_aliases_zh: entry.substance_aliases_zh.clone(),
             substance_name_source: entry.substance_name_source.clone(),
             material_note: entry.raw.material_note.clone(),
             input_display: entry.input_display.clone(),
@@ -378,6 +388,7 @@ pub fn evaluate_compliance_report_with_catalog(
                     cas_no: entry.cas_no.clone(),
                     substance_name_zh: entry.substance_name_zh.clone(),
                     substance_name_en: entry.substance_name_en.clone(),
+                    substance_aliases_zh: entry.substance_aliases_zh.clone(),
                     substance_name_source: entry.substance_name_source.clone(),
                     material_note: entry.raw.material_note.clone(),
                     input_display: entry.input_display.clone(),
@@ -428,6 +439,7 @@ pub fn evaluate_compliance_report_with_catalog(
                     cas_no: entry.cas_no.clone(),
                     substance_name_zh: entry.substance_name_zh.clone(),
                     substance_name_en: entry.substance_name_en.clone(),
+                    substance_aliases_zh: entry.substance_aliases_zh.clone(),
                     substance_name_source: entry.substance_name_source.clone(),
                     material_note: entry.raw.material_note.clone(),
                     input_display: entry.input_display.clone(),
@@ -1025,6 +1037,7 @@ mod tests {
             CasNameMetadata {
                 name_zh: Some("轻芳烃溶剂石脑油(石油)".to_owned()),
                 name_en: Some("Solvent naphtha, petroleum, light arom.".to_owned()),
+                aliases_zh: Some("溶剂石脑油".to_owned()),
                 source: "IECSC".to_owned(),
             },
         );
@@ -1033,6 +1046,7 @@ mod tests {
             CasNameMetadata {
                 name_zh: Some("水".to_owned()),
                 name_en: Some("Water".to_owned()),
+                aliases_zh: None,
                 source: "IECSC".to_owned(),
             },
         );
@@ -1043,14 +1057,23 @@ mod tests {
             report.input_rows[0].substance_name_zh.as_deref(),
             Some("轻芳烃溶剂石脑油(石油)")
         );
+        assert_eq!(
+            report.input_rows[0].substance_aliases_zh.as_deref(),
+            Some("溶剂石脑油")
+        );
         assert_eq!(report.sections[0].items[0].outcome, CheckOutcome::NotListed);
         assert_eq!(
             report.sections[0].items[0].substance_name_zh.as_deref(),
             Some("轻芳烃溶剂石脑油(石油)")
         );
         assert_eq!(
+            report.sections[0].items[0].substance_aliases_zh.as_deref(),
+            Some("溶剂石脑油")
+        );
+        assert_eq!(
             report.sections[0].items[1].substance_name_zh.as_deref(),
             Some("水")
         );
+        assert_eq!(report.sections[0].items[1].substance_aliases_zh, None);
     }
 }
