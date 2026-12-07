@@ -25,7 +25,7 @@ The L2 report engine (`core::report`) MUST provide `evaluate_compliance_report` 
 - **THEN** `7439-92-1` 判为 `RESTRICTED_WARN`（`受限警示`）且返回含当前浓度与限值依据的精简管控说明，批次数 `warn_count` 递增且整体结论提示 `含受限物质（暂未超限）`；`108-01-0` 保持 `NOT_LISTED`（`未受控`）。
 
 ### Requirement: 互动式基础核查报告工作台与无损往返修改
-The frontend report workspace (`ComplianceReportView`) MUST render three clear layers after clicking `开始检测` in `CasCheckView`: a compact top summary strip with concise controls (`返回`, `重选法规`, `全部`/`仅警示/超标`/`仅受控`, `按法规`/`按物质`, and tight KPI labels including `受限警示` counts without decorative dots), a distilled same-group/duplicate aggregation warning panel, and expandable per-regulation or per-CAS tables (`table-layout: fixed` proportional column allocation scaling cleanly without decorative `#` prefixes or inline `●` dots) displaying resolved primary Chinese substance names, compact secondary common-alias hints (`常用名：...`), hover tooltips, inline online lookup, hover-reveal `改名`/`补充中文名`, and—for every restricted-list or alert row (`FAIL`, `RISK`, `REVIEW_REQUIRED`, `NOT_WHITELISTED`, `CONTROLLED_QUALITATIVE`, `RESTRICTED_WARN`)—an explicit amber/red highlight plus one concise inline warning explanation visible directly in the cell while leaving `未受控` rows quiet, without dropping user rows or checked regulations upon returning to the input stage.
+The frontend report workspace (`ComplianceReportView`) MUST render three clear layers after clicking `开始检测` in `CasCheckView`: a compact top summary strip with concise controls (`返回`, `重选法规`, `全部`/`仅警示/超标`/`仅受控`, `按法规`/`按物质`, and tight KPI labels including `受限警示` counts without decorative dots), a distilled same-group/duplicate aggregation warning panel, and expandable per-regulation or per-CAS tables (`table-layout: fixed` proportional column allocation scaling cleanly without decorative `#` prefixes or inline `●` dots, vertically centered rows via `vertical-align: middle`, and horizontally centered short fields/headers—`序号`, `CAS 号`, `原料 / 备注`, `录入含量`, `法规限值`, `国家 · 行业`—while keeping multi-line substance names, matched group names, and outcome notes left-aligned) displaying resolved primary Chinese substance names, compact secondary common-alias hints (`常用名：...`), hover tooltips, inline online lookup, hover-reveal `改名`/`补充中文名`, and—for every restricted-list or alert row (`FAIL`, `RISK`, `REVIEW_REQUIRED`, `NOT_WHITELISTED`, `CONTROLLED_QUALITATIVE`, `RESTRICTED_WARN`)—an explicit amber/red highlight plus one concise inline warning explanation visible directly in the cell while leaving `未受控` rows quiet, without dropping user rows or checked regulations upon returning to the input stage.
 
 #### Scenario: 生成报告、切换双视角、过滤问题项并返回保留修改
 - **WHEN** 用户点击弹窗 `开始检测` 生成基础核查报告后，分别切换 `仅警示/超标` 过滤、切换 `按物质` 视角，随后点击 `返回`
@@ -46,3 +46,7 @@ The frontend report workspace (`ComplianceReportView`) MUST render three clear l
 #### Scenario: 报告对受限清单命中行直接呈现警示底色与精简说明
 - **WHEN** 报告中同时出现 `RESTRICTED_WARN`（受限未超限）、`RISK`（待核实）与 `NOT_LISTED`（未受控）行
 - **THEN** `RESTRICTED_WARN` 与 `RISK` 行均显示琥珀色左竖线警示底色并在结论下方直接显示一行简明说明，`NOT_LISTED` 行保持安静单行 `未受控`。
+
+#### Scenario: 方案 A 垂直居中与短列水平居中保持多行行重心均衡
+- **WHEN** 报告行右侧 `核查结论` 包含多行管控说明与条件文本
+- **THEN** 整行单元格垂直居中对齐，`序号`、`CAS 号`、`原料 / 备注`、`录入含量` 与 `法规限值` 列连同表头水平居中，而 `中文名称`、`命中物质` 与 `核查结论` 多行文本维持左对齐。

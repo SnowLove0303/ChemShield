@@ -1173,15 +1173,16 @@ body,
   border-bottom: 1px solid var(--color-border-default);
   color: var(--color-fg-secondary);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
+  vertical-align: middle;
 }
 
 .reg-detail-table tbody td {
   padding: 9px 12px;
   border-bottom: 1px solid var(--color-border-subtle);
   color: var(--color-fg-primary);
-  vertical-align: top;
+  vertical-align: middle;
 }
 
 .reg-detail-table tbody tr:hover {
@@ -1190,6 +1191,7 @@ body,
 
 .reg-detail-table .col-idx {
   width: 52px;
+  text-align: center;
   color: var(--color-fg-muted);
   font-weight: 600;
 }
@@ -1202,6 +1204,7 @@ body,
 
 .reg-detail-table .col-cas {
   width: 112px;
+  text-align: center;
   font-family: var(--font-mono);
   font-size: 12px;
   white-space: nowrap;
@@ -1214,6 +1217,7 @@ body,
 
 .reg-detail-table .col-mode {
   width: 96px;
+  text-align: center;
   white-space: nowrap;
 }
 
@@ -1229,6 +1233,7 @@ body,
 
 .reg-detail-table .col-limit {
   width: 104px;
+  text-align: center;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -2302,6 +2307,7 @@ body,
   font-size: clamp(11px, 0.9vw, 11.5px);
   font-weight: 500;
   white-space: nowrap;
+  vertical-align: middle;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -2309,7 +2315,7 @@ body,
 .rpt-table td {
   padding: clamp(7px, 0.75vw, 9px) clamp(6px, 0.8vw, 12px);
   border-bottom: 1px solid var(--color-border-subtle);
-  vertical-align: top;
+  vertical-align: middle;
   overflow-wrap: break-word;
   word-break: break-word;
 }
@@ -2346,16 +2352,19 @@ body,
 
 .rpt-col-cas {
   width: 12%;
+  text-align: center;
   white-space: nowrap;
 }
 
 .rpt-col-note {
   width: 10.5%;
+  text-align: center;
   color: var(--color-fg-secondary);
 }
 
 .rpt-col-input {
   width: 12%;
+  text-align: center;
 }
 
 .rpt-col-reg {
@@ -2365,6 +2374,7 @@ body,
 
 .rpt-col-region {
   width: 14%;
+  text-align: center;
   color: var(--color-fg-secondary);
 }
 
@@ -2374,6 +2384,7 @@ body,
 
 .rpt-col-limit {
   width: 12%;
+  text-align: center;
 }
 
 .rpt-col-outcome {
