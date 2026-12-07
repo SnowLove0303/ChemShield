@@ -13,8 +13,8 @@ The L2 core module (`core::cas`) MUST provide `validate_cas_batch` accepting str
 - **THEN** 合法行规范化为 `7439-92-1` 并折算为 `500 ppm`（`QUANTITATIVE`）；无浓度合法行判为 `QUALITATIVE`（后续仅返回限值要求）；错位行判为 `ERROR`；重复行标记 `is_duplicate = true`（`WARNING`）且全流程零持久化写入。
 
 ### Requirement: 结构化 CAS 输入工作台与多法规多选准备区
-The `CAS输入与核查报告` secondary tab MUST render a multi-regulation checkbox selector bar driven dynamically by `list_regulations` (with country/industry filtering and select-all/clear actions) paired with a structured editable CAS input table (`序号`, `CAS 号`, `含量(选填)`, `单位`, `备注(选填)`, `输入检测状态`, `操作`) backed by `validate_cas_inputs`, displaying clear plain-language validation diagnostics per row without persisting raw formula inputs.
+The `CAS输入与核查报告` secondary tab MUST keep the main stage focused strictly on the structured editable CAS input table (`序号`, `CAS 号`, `含量(选填)`, `单位`, `备注(选填)`, `输入检测状态`, `操作`) backed by `validate_cas_inputs` and its primary action button (`下一步：选择法律法规`), MUST open a modal regulation-selection dialog driven dynamically by `list_regulations` (supporting country/industry filtering, multi-select checkboxes, select-all/clear, Esc/cancel without losing input state, and a pending CAS check summary) only when clicking that next-step button after CAS validation passes, and MUST require at least one selected regulation before clicking `确认并开始检测` without persisting raw formula inputs.
 
 #### Scenario: 逐行结构化录入、实时校验反馈与多法规勾选联动
-- **WHEN** 用户在 `CAS输入与核查报告` 页增删编辑行、输入合法或异常 CAS 及选填含量并勾选多部目标法规
-- **THEN** 每行实时反馈对应定性/定量就绪态、重复提示或校验位错误说明，汇总条精确显示总行数、有效数、异常数与重复数，多法规勾选状态清晰受控。
+- **WHEN** 用户在 `CAS输入与核查报告` 页增删编辑行、输入合法或异常 CAS 及选填含量，再点击 `下一步：选择法律法规` 打开弹窗筛选并多选勾选目标法规后点击 `确认并开始检测`
+- **THEN** 主页保持纯净全高录表且不常驻法规选择面板，每行实时反馈清晰体检状态；当存在报错或无有效 CAS 时无法推进；弹窗支持按国家/行业多选法规及 `Esc`/取消返回并保留数据，勾选并确认后正式提交进入检测阶段。

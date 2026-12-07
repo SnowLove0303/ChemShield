@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CheckCircle2, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Plus, Trash2, X } from "lucide-react";
 import {
   validateCasInputs,
   type CasBatchValidation,
@@ -53,6 +53,7 @@ export function CasCheckView({
   const [regsLoading, setRegsLoading] = useState<boolean>(
     initialRegulations === undefined,
   );
+  const [pickerOpen, setPickerOpen] = useState<boolean>(false);
 
   const [rows, setRows] = useState<CasInputRow[]>(() =>
     initialRows && initialRows.length > 0
@@ -114,6 +115,19 @@ export function CasCheckView({
       cancelled = true;
     };
   }, [rows]);
+
+  useEffect(() => {
+    if (!pickerOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setPickerOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [pickerOpen]);
 
   const filteredRegulations = useMemo(() => {
     return allRegulations.filter((reg) => {
@@ -233,125 +247,38 @@ export function CasCheckView({
     }
   };
 
+  const validCount = validation?.valid_count ?? 0;
+  const errorCount = validation?.error_count ?? 0;
+  const duplicateCount = validation?.duplicate_count ?? 0;
+  const qualCount = (validation?.rows ?? []).filter(
+    (r) =>
+      (r.status === "VALID" || r.status === "WARNING") &&
+      r.assessment_mode === "QUALITATIVE",
+  ).length;
+  const quantCount = (validation?.rows ?? []).filter(
+    (r) =>
+      (r.status === "VALID" || r.status === "WARNING") &&
+      r.assessment_mode === "QUANTITATIVE",
+  ).length;
+  const canOpenPicker = Boolean(validation?.can_run_check);
+  const canConfirmCheck = canOpenPicker && selectedRegIds.length > 0;
+
   const handleConfirmValidationReady = () => {
     if (!validation || !validation.can_run_check || selectedRegIds.length === 0) {
       return;
     }
-    const qualCount = validation.rows.filter(
-      (r) => r.assessment_mode === "QUALITATIVE",
-    ).length;
-    const quantCount = validation.rows.filter(
-      (r) => r.assessment_mode === "QUANTITATIVE",
-    ).length;
     const dupText =
       validation.duplicate_count > 0
         ? `（含 ${validation.duplicate_count} 行重复提醒）`
         : "";
     setReadyNotice(
-      `输入检测通过：共 ${validation.valid_count} 条有效 CAS（仅查限值 ${qualCount} 条 · 带含量判定 ${quantCount} 条）${dupText}，已选 ${selectedRegIds.length} 部比对法规，已就绪对接下一步「基础核查报告」。`,
+      `已确认检测条件：共 ${validation.valid_count} 条有效 CAS（仅查限值 ${qualCount} 条 · 带含量判定 ${quantCount} 条）${dupText}，已选 ${selectedRegIds.length} 部比对法规，已就绪对接下一步「基础核查报告」。`,
     );
+    setPickerOpen(false);
   };
-
-  const validCount = validation?.valid_count ?? 0;
-  const errorCount = validation?.error_count ?? 0;
-  const duplicateCount = validation?.duplicate_count ?? 0;
-  const canProceed = Boolean(validation?.can_run_check) && selectedRegIds.length > 0;
 
   return (
     <section className="cas-check" aria-label="CAS输入与核查报告">
-      <div className="cas-target-panel">
-        <div className="cas-target-head">
-          <div className="cas-target-title-group">
-            <h2 className="cas-section-title">比对法规（多选）</h2>
-            <span className="cas-target-count">
-              已选 {selectedRegIds.length} / {allRegulations.length} 部
-            </span>
-          </div>
-
-          <div className="cas-target-actions">
-            <label className="reg-select-field">
-              <span>国家</span>
-              <select
-                className="reg-select-control"
-                value={countryFilter}
-                onChange={(event) => setCountryFilter(event.target.value)}
-              >
-                <option value="">全部国家</option>
-                {facets.countries.map((country) => (
-                  <option key={country} value={country}>
-                    {country}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="reg-select-field">
-              <span>行业</span>
-              <select
-                className="reg-select-control"
-                value={industryFilter}
-                onChange={(event) => setIndustryFilter(event.target.value)}
-              >
-                <option value="">全部行业</option>
-                {facets.industries.map((industry) => (
-                  <option key={industry} value={industry}>
-                    {industry}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <button
-              type="button"
-              className="cas-mini-btn"
-              disabled={filteredRegulations.length === 0}
-              onClick={handleSelectVisibleRegs}
-            >
-              全选当前
-            </button>
-            <button
-              type="button"
-              className="cas-mini-btn"
-              disabled={selectedRegIds.length === 0}
-              onClick={handleClearSelectedRegs}
-            >
-              清空选择
-            </button>
-          </div>
-        </div>
-
-        <div className="cas-target-grid">
-          {regsLoading && allRegulations.length === 0 ? (
-            <span className="cas-muted-hint">正在读取法规库…</span>
-          ) : filteredRegulations.length === 0 ? (
-            <span className="cas-muted-hint">当前筛选条件下暂无可选法规</span>
-          ) : (
-            filteredRegulations.map((reg) => {
-              const checked = selectedRegIds.includes(reg.id);
-              return (
-                <label
-                  key={reg.id}
-                  className="cas-reg-option"
-                  data-checked={checked ? "true" : "false"}
-                >
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() => handleToggleRegulation(reg.id)}
-                  />
-                  <span className="cas-reg-name" title={reg.name_zh}>
-                    {reg.name_zh}
-                  </span>
-                  <span className="cas-reg-meta">
-                    {reg.country_region} · {reg.industry}
-                  </span>
-                </label>
-              );
-            })
-          )}
-        </div>
-      </div>
-
       <div className="cas-editor-panel">
         <div className="cas-editor-toolbar">
           <div className="cas-editor-actions">
@@ -392,11 +319,11 @@ export function CasCheckView({
             <button
               type="button"
               className="cas-primary-btn"
-              disabled={!canProceed}
-              onClick={handleConfirmValidationReady}
+              disabled={!canOpenPicker}
+              onClick={() => setPickerOpen(true)}
             >
-              <CheckCircle2 size={15} strokeWidth={1.75} aria-hidden="true" />
-              <span>完成输入检测</span>
+              <span>下一步：选择法律法规</span>
+              <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -519,6 +446,160 @@ export function CasCheckView({
           </table>
         </div>
       </div>
+
+      {pickerOpen && (
+        <div
+          className="cas-modal-backdrop"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setPickerOpen(false);
+            }
+          }}
+        >
+          <div
+            className="cas-modal-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cas-picker-modal-title"
+          >
+            <div className="cas-modal-header">
+              <div className="cas-modal-title-group">
+                <h2 id="cas-picker-modal-title" className="cas-section-title">
+                  选择比对法律法规
+                </h2>
+                <span className="cas-target-count">
+                  已选 {selectedRegIds.length} / {allRegulations.length} 部
+                </span>
+              </div>
+              <button
+                type="button"
+                className="cas-modal-close"
+                aria-label="关闭选择法律法规弹窗"
+                onClick={() => setPickerOpen(false)}
+              >
+                <X size={16} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="cas-modal-summary">
+              待核查清单：共 <strong>{validCount}</strong> 条有效 CAS（仅查限值{" "}
+              {qualCount} 条 · 带含量判定 {quantCount} 条）
+              {duplicateCount > 0 ? `，含 ${duplicateCount} 行重复提醒` : ""}
+            </div>
+
+            <div className="cas-modal-filters">
+              <label className="reg-select-field">
+                <span>国家</span>
+                <select
+                  className="reg-select-control"
+                  value={countryFilter}
+                  onChange={(event) => setCountryFilter(event.target.value)}
+                >
+                  <option value="">全部国家</option>
+                  {facets.countries.map((country) => (
+                    <option key={country} value={country}>
+                      {country}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="reg-select-field">
+                <span>行业</span>
+                <select
+                  className="reg-select-control"
+                  value={industryFilter}
+                  onChange={(event) => setIndustryFilter(event.target.value)}
+                >
+                  <option value="">全部行业</option>
+                  {facets.industries.map((industry) => (
+                    <option key={industry} value={industry}>
+                      {industry}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <div className="cas-modal-filter-actions">
+                <button
+                  type="button"
+                  className="cas-mini-btn"
+                  disabled={filteredRegulations.length === 0}
+                  onClick={handleSelectVisibleRegs}
+                >
+                  全选当前
+                </button>
+                <button
+                  type="button"
+                  className="cas-mini-btn"
+                  disabled={selectedRegIds.length === 0}
+                  onClick={handleClearSelectedRegs}
+                >
+                  清空选择
+                </button>
+              </div>
+            </div>
+
+            <div className="cas-modal-body">
+              <div className="cas-target-grid">
+                {regsLoading && allRegulations.length === 0 ? (
+                  <span className="cas-muted-hint">正在读取法规库…</span>
+                ) : filteredRegulations.length === 0 ? (
+                  <span className="cas-muted-hint">当前筛选条件下暂无可选法规</span>
+                ) : (
+                  filteredRegulations.map((reg) => {
+                    const checked = selectedRegIds.includes(reg.id);
+                    return (
+                      <label
+                        key={reg.id}
+                        className="cas-reg-option"
+                        data-checked={checked ? "true" : "false"}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => handleToggleRegulation(reg.id)}
+                        />
+                        <span className="cas-reg-name" title={reg.name_zh}>
+                          {reg.name_zh}
+                        </span>
+                        <span className="cas-reg-meta">
+                          {reg.country_region} · {reg.industry}
+                        </span>
+                      </label>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+
+            <div className="cas-modal-footer">
+              <span className="cas-muted-hint">
+                已勾选 {selectedRegIds.length} 部法规，取消返回修改 CAS 不会丢失勾选
+              </span>
+              <div className="cas-modal-footer-actions">
+                <button
+                  type="button"
+                  className="cas-secondary-btn"
+                  onClick={() => setPickerOpen(false)}
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  className="cas-primary-btn"
+                  disabled={!canConfirmCheck}
+                  onClick={handleConfirmValidationReady}
+                >
+                  <CheckCircle2 size={15} strokeWidth={1.75} aria-hidden="true" />
+                  <span>确认并开始检测</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
