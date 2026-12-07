@@ -565,34 +565,36 @@ fn normalize_concentration_expr(raw: &str) -> String {
 }
 
 fn format_concentration_summary(bounds: &NormalizedConcentration) -> String {
-    match (bounds.kind, bounds.upper_ppm) {
-        (ConcentrationInputKind::Exact, Some(ppm)) => {
-            format!("校验通过（按定量核查，折算 {} ppm）", format_ppm(ppm))
+    let ppm_expr = format_bounds_ppm(bounds);
+    match bounds.kind {
+        ConcentrationInputKind::Exact => format!("校验通过（按定量核查，折算 {ppm_expr}）"),
+        ConcentrationInputKind::Range => format!("校验通过（按区间定量核查，{ppm_expr}）"),
+        ConcentrationInputKind::GreaterThan | ConcentrationInputKind::GreaterOrEqual => {
+            format!("校验通过（按下界定量核查，{ppm_expr}）")
         }
-        (ConcentrationInputKind::Range, Some(upper)) => {
-            format!(
-                "校验通过（按区间定量核查，{} ~ {} ppm）",
-                format_ppm(bounds.lower_ppm),
-                format_ppm(upper)
-            )
+        ConcentrationInputKind::LessThan | ConcentrationInputKind::LessOrEqual => {
+            format!("校验通过（按上界定量核查，{ppm_expr}）")
         }
-        (ConcentrationInputKind::GreaterThan, _) => {
-            format!("校验通过（按下界定量核查，> {} ppm）", format_ppm(bounds.lower_ppm))
-        }
-        (ConcentrationInputKind::GreaterOrEqual, _) => {
-            format!("校验通过（按下界定量核查，≥ {} ppm）", format_ppm(bounds.lower_ppm))
-        }
-        (ConcentrationInputKind::LessThan, Some(upper)) => {
-            format!("校验通过（按上界定量核查，< {} ppm）", format_ppm(upper))
-        }
-        (ConcentrationInputKind::LessOrEqual, Some(upper)) => {
-            format!("校验通过（按上界定量核查，≤ {} ppm）", format_ppm(upper))
-        }
-        _ => "校验通过（按定量核查）".to_owned(),
     }
 }
 
-fn unit_scale_to_ppm(unit: &str) -> Option<f64> {
+pub(crate) fn format_bounds_ppm(bounds: &NormalizedConcentration) -> String {
+    match (bounds.kind, bounds.upper_ppm) {
+        (ConcentrationInputKind::Exact, Some(ppm)) => format!("{} ppm", format_ppm(ppm)),
+        (ConcentrationInputKind::Range, Some(upper)) => {
+            format!("{} ~ {} ppm", format_ppm(bounds.lower_ppm), format_ppm(upper))
+        }
+        (ConcentrationInputKind::GreaterThan, _) => format!("> {} ppm", format_ppm(bounds.lower_ppm)),
+        (ConcentrationInputKind::GreaterOrEqual, _) => {
+            format!("≥ {} ppm", format_ppm(bounds.lower_ppm))
+        }
+        (ConcentrationInputKind::LessThan, Some(upper)) => format!("< {} ppm", format_ppm(upper)),
+        (ConcentrationInputKind::LessOrEqual, Some(upper)) => format!("≤ {} ppm", format_ppm(upper)),
+        _ => format!("≥ {} ppm", format_ppm(bounds.lower_ppm)),
+    }
+}
+
+pub(crate) fn unit_scale_to_ppm(unit: &str) -> Option<f64> {
     match unit.trim().to_ascii_lowercase().as_str() {
         "" | "%" => Some(10_000.0),
         "ppm" | "mg/kg" => Some(1.0),
@@ -600,7 +602,7 @@ fn unit_scale_to_ppm(unit: &str) -> Option<f64> {
     }
 }
 
-fn format_ppm(ppm: f64) -> String {
+pub(crate) fn format_ppm(ppm: f64) -> String {
     if (ppm - ppm.round()).abs() < 1e-6 {
         format!("{:.0}", ppm.round())
     } else {

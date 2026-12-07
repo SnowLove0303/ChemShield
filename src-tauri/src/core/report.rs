@@ -1,0 +1,946 @@
+/// Pure L2 multi-regulation compliance report evaluator.
+/// Zero SQLite imports, zero persistence, and zero hardcoded regulation identifiers.
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+
+use serde::{Deserialize, Serialize};
+
+use super::cas::{
+    evaluate_concentration_limit, format_bounds_ppm, format_ppm, unit_scale_to_ppm,
+    validate_cas_batch, AssessmentMode, CasInputRow, ConcentrationInputKind,
+    LimitComplianceOutcome, NormalizedConcentration, ValidatedCasRow,
+};
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ReportRuleSpec {
+    pub rule_id: String,
+    pub group_code: Option<String>,
+    pub group_name_zh: Option<String>,
+    pub cas_no: String,
+    pub substance_name: Option<String>,
+    pub rule_mode: String,
+    pub limit_value: Option<f64>,
+    pub limit_unit: String,
+    pub scope: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ReportRegulationSpec {
+    pub id: String,
+    pub code: String,
+    pub name_zh: String,
+    pub name_en: Option<String>,
+    pub country_region: String,
+    pub industry: String,
+    pub version: String,
+    pub rules: Vec<ReportRuleSpec>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum CheckOutcome {
+    Fail,
+    Risk,
+    ReviewRequired,
+    NotWhitelisted,
+    ControlledQualitative,
+    Pass,
+    NotListed,
+}
+
+impl CheckOutcome {
+    fn severity_rank(self) -> u8 {
+        match self {
+            Self::Fail => 6,
+            Self::Risk => 5,
+            Self::NotWhitelisted => 4,
+            Self::ReviewRequired => 3,
+            Self::ControlledQualitative => 2,
+            Self::Pass => 1,
+            Self::NotListed => 0,
+        }
+    }
+
+    fn label_zh(self) -> &'static str {
+        match self {
+            Self::Fail => "明确超标",
+            Self::Risk => "存在超标风险",
+            Self::ReviewRequired => "需核实条件",
+            Self::NotWhitelisted => "未纳入白名单",
+            Self::ControlledQualitative => "受控 · 仅查限值",
+            Self::Pass => "合规（未超标）",
+            Self::NotListed => "未列入受控清单",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum OverallVerdict {
+    Fail,
+    Risk,
+    QualitativeOnly,
+    Pass,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MatchedRuleSummary {
+    pub rule_id: String,
+    pub group_code: Option<String>,
+    pub group_name_zh: Option<String>,
+    pub substance_name: Option<String>,
+    pub rule_mode: String,
+    pub limit_display: String,
+    pub scope: Option<String>,
+    pub outcome: CheckOutcome,
+    pub explanation: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ComplianceCheckItem {
+    pub row_id: String,
+    pub row_number: usize,
+    pub cas_no: String,
+    pub material_note: Option<String>,
+    pub input_display: String,
+    pub converted_ppm_display: Option<String>,
+    pub assessment_mode: AssessmentMode,
+    pub matched_rule_count: usize,
+    pub primary_substance_name: Option<String>,
+    pub primary_group_name: Option<String>,
+    pub primary_rule_mode: Option<String>,
+    pub limit_display: String,
+    pub scope_note: Option<String>,
+    pub outcome: CheckOutcome,
+    pub outcome_label: String,
+    pub explanation: String,
+    pub matched_rules: Vec<MatchedRuleSummary>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct GroupAggregationWarning {
+    pub regulation_id: String,
+    pub regulation_name_zh: String,
+    pub aggregation_key: String,
+    pub label: String,
+    pub row_numbers: Vec<usize>,
+    pub cas_list: Vec<String>,
+    pub combined_ppm_display: String,
+    pub limit_display: String,
+    pub qualitative_row_count: usize,
+    pub outcome: CheckOutcome,
+    pub message: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RegulationSectionSummary {
+    pub total_cas_count: usize,
+    pub fail_count: usize,
+    pub risk_count: usize,
+    pub review_count: usize,
+    pub not_whitelisted_count: usize,
+    pub qualitative_count: usize,
+    pub pass_count: usize,
+    pub not_listed_count: usize,
+    pub has_findings: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RegulationReportSection {
+    pub regulation_id: String,
+    pub regulation_code: String,
+    pub regulation_name_zh: String,
+    pub regulation_name_en: Option<String>,
+    pub country_region: String,
+    pub industry: String,
+    pub version: String,
+    pub summary: RegulationSectionSummary,
+    pub items: Vec<ComplianceCheckItem>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ReportInputRowSummary {
+    pub row_id: String,
+    pub row_number: usize,
+    pub cas_no: String,
+    pub material_note: Option<String>,
+    pub input_display: String,
+    pub converted_ppm_display: Option<String>,
+    pub assessment_mode: AssessmentMode,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ComplianceReportSummary {
+    pub overall_verdict: OverallVerdict,
+    pub verdict_label: String,
+    pub regulation_count: usize,
+    pub cas_count: usize,
+    pub fail_count: usize,
+    pub risk_count: usize,
+    pub review_count: usize,
+    pub not_whitelisted_count: usize,
+    pub qualitative_count: usize,
+    pub pass_count: usize,
+    pub not_listed_count: usize,
+    pub group_warning_count: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ComplianceReport {
+    pub summary: ComplianceReportSummary,
+    pub input_rows: Vec<ReportInputRowSummary>,
+    pub sections: Vec<RegulationReportSection>,
+    pub group_warnings: Vec<GroupAggregationWarning>,
+}
+
+struct PreparedInputRow<'a> {
+    raw: &'a CasInputRow,
+    validated: &'a ValidatedCasRow,
+    cas_no: String,
+    mode: AssessmentMode,
+    input_display: String,
+    converted_ppm_display: Option<String>,
+}
+
+/// Evaluates validated CAS rows against IoC-injected regulation rule sets purely in memory.
+pub fn evaluate_compliance_report(
+    rows: &[CasInputRow],
+    regulations: &[ReportRegulationSpec],
+) -> Result<ComplianceReport, String> {
+    if regulations.is_empty() {
+        return Err("请至少选择 1 部比对法律法规".to_owned());
+    }
+
+    let validation = validate_cas_batch(rows);
+    if !validation.can_run_check {
+        return Err("CAS 输入存在异常或尚未录入有效 CAS 号，请先修正后再检测".to_owned());
+    }
+
+    let prepared_rows: Vec<PreparedInputRow<'_>> = rows
+        .iter()
+        .zip(validation.rows.iter())
+        .filter_map(|(raw, validated)| {
+            let cas_no = validated.normalized_cas.clone()?;
+            let mode = validated.assessment_mode?;
+            let input_display = match raw.content_raw.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+                Some(c) => format!("{c} {}", raw.unit.trim()),
+                None => "留空（查限值）".to_owned(),
+            };
+            let converted_ppm_display = validated
+                .concentration_bounds
+                .as_ref()
+                .map(format_bounds_ppm);
+            Some(PreparedInputRow {
+                raw,
+                validated,
+                cas_no,
+                mode,
+                input_display,
+                converted_ppm_display,
+            })
+        })
+        .collect();
+
+    if prepared_rows.is_empty() {
+        return Err("未找到有效 CAS 录入行，无法生成核查报告".to_owned());
+    }
+
+    let input_rows: Vec<ReportInputRowSummary> = prepared_rows
+        .iter()
+        .map(|entry| ReportInputRowSummary {
+            row_id: entry.raw.row_id.clone(),
+            row_number: entry.validated.row_number,
+            cas_no: entry.cas_no.clone(),
+            material_note: entry.raw.material_note.clone(),
+            input_display: entry.input_display.clone(),
+            converted_ppm_display: entry.converted_ppm_display.clone(),
+            assessment_mode: entry.mode,
+        })
+        .collect();
+
+    let mut sections = Vec::with_capacity(regulations.len());
+    let mut group_warnings = Vec::new();
+    let mut batch_summary = ComplianceReportSummary {
+        overall_verdict: OverallVerdict::Pass,
+        verdict_label: String::new(),
+        regulation_count: regulations.len(),
+        cas_count: prepared_rows.len(),
+        fail_count: 0,
+        risk_count: 0,
+        review_count: 0,
+        not_whitelisted_count: 0,
+        qualitative_count: 0,
+        pass_count: 0,
+        not_listed_count: 0,
+        group_warning_count: 0,
+    };
+
+    for reg in regulations {
+        let mut rules_by_cas: HashMap<&str, Vec<&ReportRuleSpec>> = HashMap::new();
+        for rule in &reg.rules {
+            rules_by_cas
+                .entry(rule.cas_no.trim())
+                .or_default()
+                .push(rule);
+        }
+
+        let is_whitelist_only =
+            !reg.rules.is_empty() && reg.rules.iter().all(|r| r.rule_mode == "WHITELIST");
+
+        let mut sec_summary = RegulationSectionSummary {
+            total_cas_count: prepared_rows.len(),
+            fail_count: 0,
+            risk_count: 0,
+            review_count: 0,
+            not_whitelisted_count: 0,
+            qualitative_count: 0,
+            pass_count: 0,
+            not_listed_count: 0,
+            has_findings: false,
+        };
+
+        let mut items = Vec::with_capacity(prepared_rows.len());
+        let mut group_hits: BTreeMap<String, Vec<(usize, &PreparedInputRow<'_>, &ReportRuleSpec)>> =
+            BTreeMap::new();
+        let mut duplicate_cas_hits: BTreeMap<String, Vec<(usize, &PreparedInputRow<'_>, &ReportRuleSpec)>> =
+            BTreeMap::new();
+
+        for (p_idx, entry) in prepared_rows.iter().enumerate() {
+            let matched = rules_by_cas
+                .get(entry.cas_no.as_str())
+                .cloned()
+                .unwrap_or_default();
+
+            let item = if matched.is_empty() {
+                let outcome = if is_whitelist_only {
+                    CheckOutcome::NotWhitelisted
+                } else {
+                    CheckOutcome::NotListed
+                };
+                let explanation = if is_whitelist_only {
+                    "该物质未纳入此白名单准用清单，请确认适用性。".to_owned()
+                } else {
+                    "该物质未列入此法规受控物质清单。".to_owned()
+                };
+                ComplianceCheckItem {
+                    row_id: entry.raw.row_id.clone(),
+                    row_number: entry.validated.row_number,
+                    cas_no: entry.cas_no.clone(),
+                    material_note: entry.raw.material_note.clone(),
+                    input_display: entry.input_display.clone(),
+                    converted_ppm_display: entry.converted_ppm_display.clone(),
+                    assessment_mode: entry.mode,
+                    matched_rule_count: 0,
+                    primary_substance_name: None,
+                    primary_group_name: None,
+                    primary_rule_mode: None,
+                    limit_display: "—".to_owned(),
+                    scope_note: None,
+                    outcome,
+                    outcome_label: outcome.label_zh().to_owned(),
+                    explanation,
+                    matched_rules: Vec::new(),
+                }
+            } else {
+                let mut rule_summaries = Vec::with_capacity(matched.len());
+                for rule in &matched {
+                    if let Some(group_code) = rule.group_code.as_deref() {
+                        group_hits
+                            .entry(group_code.to_owned())
+                            .or_default()
+                            .push((p_idx, entry, *rule));
+                    } else {
+                        duplicate_cas_hits
+                            .entry(entry.cas_no.clone())
+                            .or_default()
+                            .push((p_idx, entry, *rule));
+                    }
+                    rule_summaries.push(evaluate_single_rule(entry, rule));
+                }
+
+                let primary = rule_summaries
+                    .iter()
+                    .max_by_key(|r| r.outcome.severity_rank())
+                    .expect("matched is non-empty");
+                let scope_note = matched
+                    .iter()
+                    .filter_map(|r| r.scope.as_deref().map(str::trim).filter(|s| !s.is_empty()))
+                    .collect::<BTreeSet<_>>()
+                    .into_iter()
+                    .collect::<Vec<_>>();
+
+                ComplianceCheckItem {
+                    row_id: entry.raw.row_id.clone(),
+                    row_number: entry.validated.row_number,
+                    cas_no: entry.cas_no.clone(),
+                    material_note: entry.raw.material_note.clone(),
+                    input_display: entry.input_display.clone(),
+                    converted_ppm_display: entry.converted_ppm_display.clone(),
+                    assessment_mode: entry.mode,
+                    matched_rule_count: rule_summaries.len(),
+                    primary_substance_name: primary.substance_name.clone(),
+                    primary_group_name: primary.group_name_zh.clone(),
+                    primary_rule_mode: Some(primary.rule_mode.clone()),
+                    limit_display: primary.limit_display.clone(),
+                    scope_note: if scope_note.is_empty() {
+                        None
+                    } else {
+                        Some(scope_note.join("；"))
+                    },
+                    outcome: primary.outcome,
+                    outcome_label: primary.outcome.label_zh().to_owned(),
+                    explanation: primary.explanation.clone(),
+                    matched_rules: rule_summaries,
+                }
+            };
+
+            tally_outcome(&mut sec_summary, &mut batch_summary, item.outcome);
+            items.push(item);
+        }
+
+        collect_aggregation_warnings(reg, &group_hits, false, &mut group_warnings);
+        collect_aggregation_warnings(reg, &duplicate_cas_hits, true, &mut group_warnings);
+
+        sections.push(RegulationReportSection {
+            regulation_id: reg.id.clone(),
+            regulation_code: reg.code.clone(),
+            regulation_name_zh: reg.name_zh.clone(),
+            regulation_name_en: reg.name_en.clone(),
+            country_region: reg.country_region.clone(),
+            industry: reg.industry.clone(),
+            version: reg.version.clone(),
+            summary: sec_summary,
+            items,
+        });
+    }
+
+    batch_summary.group_warning_count = group_warnings.len();
+    let (verdict, label) = compute_overall_verdict(&batch_summary, &group_warnings);
+    batch_summary.overall_verdict = verdict;
+    batch_summary.verdict_label = label;
+
+    Ok(ComplianceReport {
+        summary: batch_summary,
+        input_rows,
+        sections,
+        group_warnings,
+    })
+}
+
+fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> MatchedRuleSummary {
+    let limit_ppm_opt = rule
+        .limit_value
+        .and_then(|val| unit_scale_to_ppm(&rule.limit_unit).map(|f| (val, val * f)));
+    let limit_display = format_rule_limit(rule.limit_value, &rule.limit_unit, &rule.rule_mode);
+    let is_conditional = rule.rule_mode == "CONDITIONAL";
+    let is_whitelist = rule.rule_mode == "WHITELIST";
+
+    let (outcome, explanation) = match (entry.validated.concentration_bounds.as_ref(), limit_ppm_opt) {
+        (None, Some(_)) => {
+            if is_conditional {
+                (
+                    CheckOutcome::ReviewRequired,
+                    format!("受条件条款管控，限值 {limit_display}；当前未填含量，请结合条件核实。"),
+                )
+            } else {
+                (
+                    CheckOutcome::ControlledQualitative,
+                    format!("列入受控清单，限值要求：{limit_display}。"),
+                )
+            }
+        }
+        (None, None) => {
+            if is_whitelist {
+                (
+                    CheckOutcome::Pass,
+                    "已列入准用白名单，当前条款未设额外含量上限。".to_owned(),
+                )
+            } else if is_conditional {
+                (
+                    CheckOutcome::ReviewRequired,
+                    "列入条件管控条款，未填含量；请核实适用范围说明。".to_owned(),
+                )
+            } else {
+                (
+                    CheckOutcome::ControlledQualitative,
+                    "列入受控禁用条款（未设定量豁免限值），未填含量。".to_owned(),
+                )
+            }
+        }
+        (Some(bounds), Some((_raw_val, limit_ppm))) => {
+            match evaluate_concentration_limit(bounds, limit_ppm, true) {
+                LimitComplianceOutcome::Fail => (
+                    CheckOutcome::Fail,
+                    format!(
+                        "输入含量（{}）已超过法规限值 {limit_display}。",
+                        format_bounds_ppm(bounds)
+                    ),
+                ),
+                LimitComplianceOutcome::PossibleExceedance => (
+                    CheckOutcome::Risk,
+                    format!(
+                        "输入范围/边界（{}）可能超过法规限值 {limit_display}，请核实精确含量。",
+                        format_bounds_ppm(bounds)
+                    ),
+                ),
+                LimitComplianceOutcome::Pass => {
+                    if is_conditional {
+                        (
+                            CheckOutcome::ReviewRequired,
+                            format!(
+                                "数值（{}）未超 {limit_display}，但属条件限制条款，请核实适用范围。",
+                                format_bounds_ppm(bounds)
+                            ),
+                        )
+                    } else {
+                        (
+                            CheckOutcome::Pass,
+                            format!(
+                                "输入含量（{}）符合限值要求（{limit_display}）。",
+                                format_bounds_ppm(bounds)
+                            ),
+                        )
+                    }
+                }
+            }
+        }
+        (Some(bounds), None) => {
+            if is_whitelist {
+                (
+                    CheckOutcome::Pass,
+                    "已列入准用白名单且未设附加含量上限。".to_owned(),
+                )
+            } else {
+                match evaluate_concentration_limit(bounds, 0.0, true) {
+                    LimitComplianceOutcome::Fail => (
+                        CheckOutcome::Fail,
+                        format!(
+                            "当前条款未设定豁免限值（禁用/零限值），但录入含 {}。",
+                            format_bounds_ppm(bounds)
+                        ),
+                    ),
+                    LimitComplianceOutcome::PossibleExceedance => (
+                        CheckOutcome::Risk,
+                        format!(
+                            "当前条款未设定豁免限值，录入 {} 无法排除检出风险。",
+                            format_bounds_ppm(bounds)
+                        ),
+                    ),
+                    LimitComplianceOutcome::Pass => {
+                        if is_conditional {
+                            (
+                                CheckOutcome::ReviewRequired,
+                                "未检测到含量添加，请确认是否满足条款适用条件。".to_owned(),
+                            )
+                        } else {
+                            (CheckOutcome::Pass, "未含该受控禁用物质（0 ppm）。".to_owned())
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    MatchedRuleSummary {
+        rule_id: rule.rule_id.clone(),
+        group_code: rule.group_code.clone(),
+        group_name_zh: rule.group_name_zh.clone(),
+        substance_name: rule.substance_name.clone(),
+        rule_mode: rule.rule_mode.clone(),
+        limit_display,
+        scope: rule.scope.clone(),
+        outcome,
+        explanation,
+    }
+}
+
+fn collect_aggregation_warnings(
+    reg: &ReportRegulationSpec,
+    buckets: &BTreeMap<String, Vec<(usize, &PreparedInputRow<'_>, &ReportRuleSpec)>>,
+    is_same_cas_fallback: bool,
+    out: &mut Vec<GroupAggregationWarning>,
+) {
+    for (key, hits) in buckets {
+        // Deduplicate by prepared row index so multiple rules in the same group for 1 input row don't double-count.
+        let mut by_row: BTreeMap<usize, (&PreparedInputRow<'_>, &ReportRuleSpec)> = BTreeMap::new();
+        for (p_idx, entry, rule) in hits {
+            by_row.entry(*p_idx).or_insert((*entry, *rule));
+        }
+
+        if by_row.len() < 2 {
+            continue;
+        }
+
+        let strictest_rule_limit = hits
+            .iter()
+            .filter_map(|(_, _, r)| {
+                r.limit_value
+                    .and_then(|v| unit_scale_to_ppm(&r.limit_unit).map(|f| (v, v * f, r)))
+            })
+            .min_by(|a, b| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal));
+
+        let Some((_raw_val, limit_ppm, sample_rule)) = strictest_rule_limit else {
+            continue;
+        };
+
+        let mut sum_low = 0.0_f64;
+        let mut sum_high: Option<f64> = Some(0.0);
+        let mut any_strict_low = false;
+        let mut any_strict_high = false;
+        let mut quant_rows = 0usize;
+        let mut qual_rows = 0usize;
+        let mut row_numbers = Vec::with_capacity(by_row.len());
+        let mut cas_set = BTreeSet::new();
+
+        for (entry, _rule) in by_row.values() {
+            row_numbers.push(entry.validated.row_number);
+            cas_set.insert(entry.cas_no.clone());
+            if let Some(bounds) = entry.validated.concentration_bounds.as_ref() {
+                quant_rows += 1;
+                sum_low += bounds.lower_ppm;
+                if !bounds.lower_inclusive {
+                    any_strict_low = true;
+                }
+                sum_high = match (sum_high, bounds.upper_ppm) {
+                    (Some(acc), Some(u)) => {
+                        if !bounds.upper_inclusive {
+                            any_strict_high = true;
+                        }
+                        Some(acc + u)
+                    }
+                    _ => None,
+                };
+            } else {
+                qual_rows += 1;
+                sum_high = None;
+            }
+        }
+
+        if quant_rows == 0 {
+            continue;
+        }
+
+        let combined_kind = match (sum_high, any_strict_low, any_strict_high) {
+            (None, true, _) => ConcentrationInputKind::GreaterThan,
+            (None, false, _) => ConcentrationInputKind::GreaterOrEqual,
+            (Some(u), false, false) if (u - sum_low).abs() <= 1e-9 => ConcentrationInputKind::Exact,
+            (Some(_), _, _) => ConcentrationInputKind::Range,
+        };
+        let combined_bounds = NormalizedConcentration {
+            kind: combined_kind,
+            lower_ppm: sum_low,
+            lower_inclusive: !any_strict_low,
+            upper_ppm: sum_high,
+            upper_inclusive: !any_strict_high,
+        };
+
+        let combined_outcome = match evaluate_concentration_limit(&combined_bounds, limit_ppm, true) {
+            LimitComplianceOutcome::Fail => CheckOutcome::Fail,
+            LimitComplianceOutcome::PossibleExceedance => CheckOutcome::Risk,
+            LimitComplianceOutcome::Pass => continue,
+        };
+
+        let combined_ppm_display = format_bounds_ppm(&combined_bounds);
+        let limit_display = format_rule_limit(
+            sample_rule.limit_value,
+            &sample_rule.limit_unit,
+            &sample_rule.rule_mode,
+        );
+        let label = if is_same_cas_fallback {
+            format!("同 CAS 重复累加（{key}）")
+        } else {
+            sample_rule
+                .group_name_zh
+                .clone()
+                .unwrap_or_else(|| key.clone())
+        };
+        let row_desc = row_numbers
+            .iter()
+            .map(|n| format!("第 {n} 行"))
+            .collect::<Vec<_>>()
+            .join("、");
+        let qual_suffix = if qual_rows > 0 {
+            format!("（另有 {qual_rows} 行未填含量）")
+        } else {
+            String::new()
+        };
+        let action_hint = if combined_outcome == CheckOutcome::Fail {
+            "合并已超过限值；若同属单一均质材料或同一配方，整体判定超标。"
+        } else {
+            "合并存在超限风险；若同属单一均质材料或同一配方，请核实精确用量。"
+        };
+
+        out.push(GroupAggregationWarning {
+            regulation_id: reg.id.clone(),
+            regulation_name_zh: reg.name_zh.clone(),
+            aggregation_key: key.clone(),
+            label: label.clone(),
+            row_numbers,
+            cas_list: cas_set.into_iter().collect(),
+            combined_ppm_display: combined_ppm_display.clone(),
+            limit_display: limit_display.clone(),
+            qualitative_row_count: qual_rows,
+            outcome: combined_outcome,
+            message: format!(
+                "{row_desc}命中「{label}」，合并含量约 {combined_ppm_display}{qual_suffix}，对比限值 {limit_display}：{action_hint}"
+            ),
+        });
+    }
+}
+
+fn tally_outcome(
+    sec: &mut RegulationSectionSummary,
+    batch: &mut ComplianceReportSummary,
+    outcome: CheckOutcome,
+) {
+    match outcome {
+        CheckOutcome::Fail => {
+            sec.fail_count += 1;
+            sec.has_findings = true;
+            batch.fail_count += 1;
+        }
+        CheckOutcome::Risk => {
+            sec.risk_count += 1;
+            sec.has_findings = true;
+            batch.risk_count += 1;
+        }
+        CheckOutcome::ReviewRequired => {
+            sec.review_count += 1;
+            sec.has_findings = true;
+            batch.review_count += 1;
+        }
+        CheckOutcome::NotWhitelisted => {
+            sec.not_whitelisted_count += 1;
+            sec.has_findings = true;
+            batch.not_whitelisted_count += 1;
+        }
+        CheckOutcome::ControlledQualitative => {
+            sec.qualitative_count += 1;
+            sec.has_findings = true;
+            batch.qualitative_count += 1;
+        }
+        CheckOutcome::Pass => {
+            sec.pass_count += 1;
+            batch.pass_count += 1;
+        }
+        CheckOutcome::NotListed => {
+            sec.not_listed_count += 1;
+            batch.not_listed_count += 1;
+        }
+    }
+}
+
+fn compute_overall_verdict(
+    summary: &ComplianceReportSummary,
+    warnings: &[GroupAggregationWarning],
+) -> (OverallVerdict, String) {
+    if summary.fail_count > 0 || warnings.iter().any(|w| w.outcome == CheckOutcome::Fail) {
+        (OverallVerdict::Fail, "存在超标或不合规项".to_owned())
+    } else if summary.risk_count > 0
+        || summary.review_count > 0
+        || summary.not_whitelisted_count > 0
+        || warnings.iter().any(|w| w.outcome == CheckOutcome::Risk)
+    {
+        (OverallVerdict::Risk, "存在待核实风险项".to_owned())
+    } else if summary.qualitative_count > 0 {
+        (
+            OverallVerdict::QualitativeOnly,
+            "受控限值已查出（待补含量确认）".to_owned(),
+        )
+    } else {
+        (OverallVerdict::Pass, "暂未发现受控超标".to_owned())
+    }
+}
+
+fn format_rule_limit(limit_value: Option<f64>, limit_unit: &str, rule_mode: &str) -> String {
+    let Some(val) = limit_value else {
+        return match rule_mode {
+            "WHITELIST" => "准用（无额外上限）".to_owned(),
+            "CONDITIONAL" => "按适用条件判定".to_owned(),
+            _ => "禁止使用（无豁免限值）".to_owned(),
+        };
+    };
+
+    let unit_trimmed = limit_unit.trim();
+    if let Some(scale) = unit_scale_to_ppm(unit_trimmed) {
+        let ppm = val * scale;
+        if unit_trimmed.eq_ignore_ascii_case("ppm") || unit_trimmed.is_empty() {
+            format!("≤ {} ppm", format_ppm(ppm))
+        } else {
+            format!("≤ {val} {unit_trimmed} ({} ppm)", format_ppm(ppm))
+        }
+    } else {
+        format!("≤ {val} {unit_trimmed}")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn sample_regulations() -> Vec<ReportRegulationSpec> {
+        vec![
+            ReportRegulationSpec {
+                id: "reg-rohs".into(),
+                code: "TEST_ROHS".into(),
+                name_zh: "电子电器有害物质限制测试标准".into(),
+                name_en: None,
+                country_region: "EU".into(),
+                industry: "电子电器".into(),
+                version: "2026".into(),
+                rules: vec![
+                    ReportRuleSpec {
+                        rule_id: "r-pb".into(),
+                        group_code: Some("ELM_PB".into()),
+                        group_name_zh: Some("铅及其化合物".into()),
+                        cas_no: "7439-92-1".into(),
+                        substance_name: Some("铅".into()),
+                        rule_mode: "BLACKLIST".into(),
+                        limit_value: Some(1000.0),
+                        limit_unit: "ppm".into(),
+                        scope: Some("均质材料".into()),
+                    },
+                    ReportRuleSpec {
+                        rule_id: "r-dehp".into(),
+                        group_code: Some("SUB_DEHP".into()),
+                        group_name_zh: Some("邻苯二甲酸二(2-乙基己基)酯".into()),
+                        cas_no: "117-81-7".into(),
+                        substance_name: Some("DEHP".into()),
+                        rule_mode: "BLACKLIST".into(),
+                        limit_value: Some(0.1),
+                        limit_unit: "%".into(),
+                        scope: Some("增塑材料".into()),
+                    },
+                    ReportRuleSpec {
+                        rule_id: "r-pbb-1".into(),
+                        group_code: Some("GRP_PBBS".into()),
+                        group_name_zh: Some("多溴联苯 (PBBs)".into()),
+                        cas_no: "59536-65-1".into(),
+                        substance_name: Some("PBB 混合物".into()),
+                        rule_mode: "GROUP_SUM".into(),
+                        limit_value: Some(1000.0),
+                        limit_unit: "ppm".into(),
+                        scope: None,
+                    },
+                    ReportRuleSpec {
+                        rule_id: "r-pbb-2".into(),
+                        group_code: Some("GRP_PBBS".into()),
+                        group_name_zh: Some("多溴联苯 (PBBs)".into()),
+                        cas_no: "13654-09-6".into(),
+                        substance_name: Some("十溴联苯".into()),
+                        rule_mode: "GROUP_SUM".into(),
+                        limit_value: Some(1000.0),
+                        limit_unit: "ppm".into(),
+                        scope: None,
+                    },
+                ],
+            },
+            ReportRegulationSpec {
+                id: "reg-whitelist".into(),
+                code: "TEST_WL".into(),
+                name_zh: "准用添加剂白名单测试".into(),
+                name_en: None,
+                country_region: "CN".into(),
+                industry: "食品接触".into(),
+                version: "2026".into(),
+                rules: vec![ReportRuleSpec {
+                    rule_id: "wl-1".into(),
+                    group_code: None,
+                    group_name_zh: None,
+                    cas_no: "7732-18-5".into(),
+                    substance_name: Some("纯水".into()),
+                    rule_mode: "WHITELIST".into(),
+                    limit_value: None,
+                    limit_unit: "ppm".into(),
+                    scope: None,
+                }],
+            },
+        ]
+    }
+
+    #[test]
+    fn evaluates_qualitative_range_risk_group_sum_and_whitelist() {
+        let rows = vec![
+            CasInputRow {
+                row_id: "row-pb".into(),
+                cas_no: "7439-92-1".into(),
+                content_raw: None,
+                unit: "%".into(),
+                material_note: Some("焊料".into()),
+            },
+            CasInputRow {
+                row_id: "row-dehp".into(),
+                cas_no: "117-81-7".into(),
+                content_raw: Some("0.05-0.2".into()),
+                unit: "%".into(),
+                material_note: Some("增塑剂".into()),
+            },
+            CasInputRow {
+                row_id: "row-pbb1".into(),
+                cas_no: "59536-65-1".into(),
+                content_raw: Some("0.06".into()),
+                unit: "%".into(),
+                material_note: Some("阻燃剂A".into()),
+            },
+            CasInputRow {
+                row_id: "row-pbb2".into(),
+                cas_no: "13654-09-6".into(),
+                content_raw: Some("0.06".into()),
+                unit: "%".into(),
+                material_note: Some("阻燃剂B".into()),
+            },
+            CasInputRow {
+                row_id: "row-water".into(),
+                cas_no: "7732-18-5".into(),
+                content_raw: Some("＞40".into()),
+                unit: "%".into(),
+                material_note: Some("溶剂".into()),
+            },
+        ];
+
+        let regs = sample_regulations();
+        let report = evaluate_compliance_report(&rows, &regs).expect("valid report");
+
+        assert_eq!(report.summary.overall_verdict, OverallVerdict::Fail);
+        assert_eq!(report.summary.cas_count, 5);
+        assert_eq!(report.summary.regulation_count, 2);
+
+        let rohs_items = &report.sections[0].items;
+        assert_eq!(rohs_items[0].outcome, CheckOutcome::ControlledQualitative);
+        assert_eq!(rohs_items[0].limit_display, "≤ 1000 ppm");
+        assert_eq!(rohs_items[1].outcome, CheckOutcome::Risk);
+        assert_eq!(rohs_items[2].outcome, CheckOutcome::Pass);
+        assert_eq!(rohs_items[3].outcome, CheckOutcome::Pass);
+        assert_eq!(rohs_items[4].outcome, CheckOutcome::NotListed);
+
+        assert_eq!(report.group_warnings.len(), 1);
+        assert_eq!(report.group_warnings[0].aggregation_key, "GRP_PBBS");
+        assert_eq!(report.group_warnings[0].outcome, CheckOutcome::Fail);
+        assert_eq!(report.group_warnings[0].combined_ppm_display, "1200 ppm");
+
+        let wl_items = &report.sections[1].items;
+        assert_eq!(wl_items[0].outcome, CheckOutcome::NotWhitelisted);
+        assert_eq!(wl_items[4].outcome, CheckOutcome::Pass);
+    }
+
+    #[test]
+    fn rejects_empty_regulations_or_invalid_cas_batch() {
+        let rows = vec![CasInputRow {
+            row_id: "bad".into(),
+            cas_no: "7439-92-2".into(),
+            content_raw: None,
+            unit: "%".into(),
+            material_note: None,
+        }];
+        let regs = sample_regulations();
+        assert!(evaluate_compliance_report(&rows, &regs).is_err());
+
+        let valid_rows = vec![CasInputRow {
+            row_id: "ok".into(),
+            cas_no: "7439-92-1".into(),
+            content_raw: None,
+            unit: "%".into(),
+            material_note: None,
+        }];
+        assert!(evaluate_compliance_report(&valid_rows, &[]).is_err());
+    }
+}

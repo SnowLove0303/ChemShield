@@ -2,12 +2,16 @@ pub mod core;
 pub mod domain;
 pub mod infra;
 
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 use serde::Serialize;
 use tauri::Manager;
 
 use crate::core::cas::{validate_cas_batch, CasBatchValidation, CasInputRow};
+use crate::core::report::{
+    evaluate_compliance_report, ComplianceReport, ReportRegulationSpec, ReportRuleSpec,
+};
 use crate::domain::regulation_pack::import_regulation_pack_file;
 use crate::infra::db::open_and_init;
 use crate::infra::db::repo::{
@@ -152,6 +156,60 @@ fn validate_cas_inputs(rows: Vec<CasInputRow>) -> CasBatchValidation {
     validate_cas_batch(&rows)
 }
 
+#[tauri::command]
+fn generate_compliance_report(
+    state: tauri::State<'_, AppDbState>,
+    rows: Vec<CasInputRow>,
+    regulation_ids: Vec<String>,
+) -> Result<ComplianceReport, String> {
+    let mut seen = HashSet::new();
+    let ordered_ids: Vec<String> = regulation_ids
+        .into_iter()
+        .map(|id| id.trim().to_owned())
+        .filter(|id| !id.is_empty() && seen.insert(id.clone()))
+        .collect();
+
+    if ordered_ids.is_empty() {
+        return Err("请至少选择 1 部比对法律法规".to_owned());
+    }
+
+    let conn = open_and_init(&state.db_path).map_err(|err| err.to_string())?;
+    let mut specs = Vec::with_capacity(ordered_ids.len());
+
+    for reg_id in ordered_ids {
+        let detail = query_regulation_detail(&conn, &reg_id, None, None, None)
+            .map_err(|err| err.to_string())?
+            .ok_or_else(|| format!("未找到编号为 '{reg_id}' 的法律法规"))?;
+
+        specs.push(ReportRegulationSpec {
+            id: detail.regulation.id,
+            code: detail.regulation.code,
+            name_zh: detail.regulation.name_zh,
+            name_en: detail.regulation.name_en,
+            country_region: detail.regulation.country_region,
+            industry: detail.regulation.industry,
+            version: detail.regulation.version,
+            rules: detail
+                .rules
+                .into_iter()
+                .map(|r| ReportRuleSpec {
+                    rule_id: r.id,
+                    group_code: r.group_code,
+                    group_name_zh: r.group_name_zh,
+                    cas_no: r.cas_no,
+                    substance_name: r.substance_name,
+                    rule_mode: r.rule_mode,
+                    limit_value: r.limit_value,
+                    limit_unit: r.limit_unit,
+                    scope: r.scope,
+                })
+                .collect(),
+        });
+    }
+
+    evaluate_compliance_report(&rows, &specs)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -164,7 +222,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             list_regulations,
             get_regulation_detail,
-            validate_cas_inputs
+            validate_cas_inputs,
+            generate_compliance_report
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -19,6 +19,11 @@ import {
   type RegulationFacets,
   type RegulationSummary,
 } from "../services/regulations";
+import {
+  generateComplianceReport,
+  type ComplianceReport,
+} from "../services/report";
+import { ComplianceReportView } from "./ComplianceReportView";
 
 export interface CasCheckViewProps {
   initialRegulations?: RegulationSummary[];
@@ -85,7 +90,10 @@ export function CasCheckView({
       : [createEmptyRow(1), createEmptyRow(2), createEmptyRow(3)],
   );
   const [validation, setValidation] = useState<CasBatchValidation | null>(null);
-  const [readyNotice, setReadyNotice] = useState<string | null>(null);
+  const [activeStage, setActiveStage] = useState<"input" | "report">("input");
+  const [reportData, setReportData] = useState<ComplianceReport | null>(null);
+  const [reportLoading, setReportLoading] = useState<boolean>(false);
+  const [reportError, setReportError] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialRegulations !== undefined) {
@@ -215,14 +223,14 @@ export function CasCheckView({
   }, [validation]);
 
   const handleToggleRegulation = (regId: string) => {
-    setReadyNotice(null);
+    setReportError(null);
     setSelectedRegIds((prev) =>
       prev.includes(regId) ? prev.filter((id) => id !== regId) : [...prev, regId],
     );
   };
 
   const handleSelectVisibleRegs = () => {
-    setReadyNotice(null);
+    setReportError(null);
     setSelectedRegIds((prev) => {
       const next = new Set(prev);
       for (const reg of filteredRegulations) {
@@ -233,7 +241,7 @@ export function CasCheckView({
   };
 
   const handleClearSelectedRegs = () => {
-    setReadyNotice(null);
+    setReportError(null);
     setSelectedRegIds([]);
   };
 
@@ -241,7 +249,7 @@ export function CasCheckView({
     rowId: string,
     patch: Partial<Pick<CasInputRow, "cas_no" | "content_raw" | "unit" | "material_note">>,
   ) => {
-    setReadyNotice(null);
+    setReportError(null);
     setRows((prev) =>
       prev.map((row) => (row.row_id === rowId ? { ...row, ...patch } : row)),
     );
@@ -261,7 +269,7 @@ export function CasCheckView({
   };
 
   const handleAddRow = (focusNew = true) => {
-    setReadyNotice(null);
+    setReportError(null);
     const seq = nextRowSeqRef.current++;
     const newRow = createEmptyRow(seq);
     setRows((prev) => [...prev, newRow]);
@@ -273,7 +281,7 @@ export function CasCheckView({
   };
 
   const handleDeleteRow = (rowId: string) => {
-    setReadyNotice(null);
+    setReportError(null);
     setRows((prev) => {
       if (prev.length <= 1) {
         return [createEmptyRow(nextRowSeqRef.current++)];
@@ -283,7 +291,7 @@ export function CasCheckView({
   };
 
   const handleRemoveEmptyRows = () => {
-    setReadyNotice(null);
+    setReportError(null);
     setRows((prev) => {
       const kept = prev.filter(
         (row) =>
@@ -296,7 +304,7 @@ export function CasCheckView({
   };
 
   const handleClearAllRows = () => {
-    setReadyNotice(null);
+    setReportError(null);
     setRows([createEmptyRow(nextRowSeqRef.current++)]);
   };
 
@@ -327,6 +335,7 @@ export function CasCheckView({
   const canConfirmCheck = canOpenPicker && selectedRegIds.length > 0;
 
   const openPicker = () => {
+    setReportError(null);
     setDragOffset({ x: 0, y: 0 });
     setIsDragging(false);
     dragStartRef.current = null;
@@ -365,23 +374,41 @@ export function CasCheckView({
     event.preventDefault();
   };
 
-  const handleConfirmValidationReady = () => {
-    if (!validation || !validation.can_run_check || selectedRegIds.length === 0) {
+  const handleConfirmValidationReady = async () => {
+    if (
+      !validation ||
+      !validation.can_run_check ||
+      selectedRegIds.length === 0 ||
+      reportLoading
+    ) {
       return;
     }
-    const dupText =
-      validation.duplicate_count > 0
-        ? `（含 ${validation.duplicate_count} 行重复提醒）`
-        : "";
-    setReadyNotice(
-      `已确认检测条件：共 ${validation.valid_count} 条有效 CAS（仅查限值 ${qualCount} 条 · 带含量判定 ${quantCount} 条）${dupText}，已选 ${selectedRegIds.length} 部比对法规，已就绪对接下一步「基础核查报告」。`,
-    );
-    closePicker();
+    setReportError(null);
+    setReportLoading(true);
+    try {
+      const report = await generateComplianceReport(rows, selectedRegIds);
+      setReportData(report);
+      setActiveStage("report");
+      closePicker();
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : String(err ?? "生成核查报告失败");
+      setReportError(message);
+    } finally {
+      setReportLoading(false);
+    }
   };
 
   return (
     <section className="cas-check" aria-label="CAS输入与核查报告">
-      <div className="cas-editor-panel">
+      {activeStage === "report" && reportData ? (
+        <ComplianceReportView
+          report={reportData}
+          onBackToInput={() => setActiveStage("input")}
+          onReselectRegulations={openPicker}
+        />
+      ) : (
+        <div className="cas-editor-panel">
         <div className="cas-editor-toolbar">
           <div className="cas-editor-actions">
             <button
@@ -429,9 +456,9 @@ export function CasCheckView({
           </div>
         </div>
 
-        {readyNotice && (
-          <div className="cas-ready-notice" role="status">
-            {readyNotice}
+        {reportError && (
+          <div className="cas-error-notice" role="alert">
+            {reportError}
           </div>
         )}
 
@@ -546,6 +573,7 @@ export function CasCheckView({
           </table>
         </div>
       </div>
+      )}
 
       {pickerOpen && (
         <div
@@ -711,6 +739,12 @@ export function CasCheckView({
               </div>
             </div>
 
+            {reportError && (
+              <div className="cas-modal-error" role="alert">
+                {reportError}
+              </div>
+            )}
+
             <div className="cas-modal-footer">
               <span className="cas-muted-hint">
                 可拖动标题栏移动窗口 · 返回修改 CAS 仍保留当前勾选
@@ -726,11 +760,11 @@ export function CasCheckView({
                 <button
                   type="button"
                   className="cas-primary-btn"
-                  disabled={!canConfirmCheck}
-                  onClick={handleConfirmValidationReady}
+                  disabled={!canConfirmCheck || reportLoading}
+                  onClick={() => void handleConfirmValidationReady()}
                 >
                   <CheckCircle2 size={15} strokeWidth={1.75} aria-hidden="true" />
-                  <span>开始检测</span>
+                  <span>{reportLoading ? "正在检测…" : "开始检测"}</span>
                 </button>
               </div>
             </div>

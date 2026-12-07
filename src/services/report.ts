@@ -1,0 +1,129 @@
+import { invoke, isTauri } from "@tauri-apps/api/core";
+import type { AssessmentMode, CasInputRow } from "./cas";
+
+export type CheckOutcome =
+  | "FAIL"
+  | "RISK"
+  | "REVIEW_REQUIRED"
+  | "NOT_WHITELISTED"
+  | "CONTROLLED_QUALITATIVE"
+  | "PASS"
+  | "NOT_LISTED";
+
+export type OverallVerdict = "FAIL" | "RISK" | "QUALITATIVE_ONLY" | "PASS";
+
+export interface MatchedRuleSummary {
+  rule_id: string;
+  group_code: string | null;
+  group_name_zh: string | null;
+  substance_name: string | null;
+  rule_mode: string;
+  limit_display: string;
+  scope: string | null;
+  outcome: CheckOutcome;
+  explanation: string;
+}
+
+export interface ComplianceCheckItem {
+  row_id: string;
+  row_number: number;
+  cas_no: string;
+  material_note: string | null;
+  input_display: string;
+  converted_ppm_display: string | null;
+  assessment_mode: AssessmentMode;
+  matched_rule_count: number;
+  primary_substance_name: string | null;
+  primary_group_name: string | null;
+  primary_rule_mode: string | null;
+  limit_display: string;
+  scope_note: string | null;
+  outcome: CheckOutcome;
+  outcome_label: string;
+  explanation: string;
+  matched_rules: MatchedRuleSummary[];
+}
+
+export interface GroupAggregationWarning {
+  regulation_id: string;
+  regulation_name_zh: string;
+  aggregation_key: string;
+  label: string;
+  row_numbers: number[];
+  cas_list: string[];
+  combined_ppm_display: string;
+  limit_display: string;
+  qualitative_row_count: number;
+  outcome: CheckOutcome;
+  message: string;
+}
+
+export interface RegulationSectionSummary {
+  total_cas_count: number;
+  fail_count: number;
+  risk_count: number;
+  review_count: number;
+  not_whitelisted_count: number;
+  qualitative_count: number;
+  pass_count: number;
+  not_listed_count: number;
+  has_findings: boolean;
+}
+
+export interface RegulationReportSection {
+  regulation_id: string;
+  regulation_code: string;
+  regulation_name_zh: string;
+  regulation_name_en: string | null;
+  country_region: string;
+  industry: string;
+  version: string;
+  summary: RegulationSectionSummary;
+  items: ComplianceCheckItem[];
+}
+
+export interface ReportInputRowSummary {
+  row_id: string;
+  row_number: number;
+  cas_no: string;
+  material_note: string | null;
+  input_display: string;
+  converted_ppm_display: string | null;
+  assessment_mode: AssessmentMode;
+}
+
+export interface ComplianceReportSummary {
+  overall_verdict: OverallVerdict;
+  verdict_label: string;
+  regulation_count: number;
+  cas_count: number;
+  fail_count: number;
+  risk_count: number;
+  review_count: number;
+  not_whitelisted_count: number;
+  qualitative_count: number;
+  pass_count: number;
+  not_listed_count: number;
+  group_warning_count: number;
+}
+
+export interface ComplianceReport {
+  summary: ComplianceReportSummary;
+  input_rows: ReportInputRowSummary[];
+  sections: RegulationReportSection[];
+  group_warnings: GroupAggregationWarning[];
+}
+
+export async function generateComplianceReport(
+  rows: CasInputRow[],
+  regulationIds: string[],
+): Promise<ComplianceReport> {
+  if (!isTauri()) {
+    throw new Error("Tauri desktop runtime is required to generate compliance reports.");
+  }
+
+  return invoke<ComplianceReport>("generate_compliance_report", {
+    rows,
+    regulationIds,
+  });
+}
