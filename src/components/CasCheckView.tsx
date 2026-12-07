@@ -477,7 +477,6 @@ export function CasCheckView({
                     <td className="cas-col-val">
                       <input
                         type="text"
-                        inputMode="decimal"
                         className="cas-cell-input"
                         value={row.content_raw ?? ""}
                         onChange={(event) =>
@@ -486,7 +485,7 @@ export function CasCheckView({
                           })
                         }
                         onKeyDown={(event) => handleRowKeyDown(event, idx)}
-                        placeholder="留空只查限值"
+                        placeholder="如 1-5 / ＞40"
                         aria-label={`第 ${idx + 1} 行含量`}
                       />
                     </td>

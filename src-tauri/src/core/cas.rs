@@ -6,6 +6,7 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 
 const MAX_PPM_SCALE: f64 = 1_000_000.0;
+const PPM_EPS: f64 = 1e-9;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CasError {
@@ -54,12 +55,41 @@ pub struct CasInputRow {
     pub material_note: Option<String>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum ConcentrationInputKind {
+    Exact,
+    Range,
+    GreaterThan,
+    GreaterOrEqual,
+    LessThan,
+    LessOrEqual,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct NormalizedConcentration {
+    pub kind: ConcentrationInputKind,
+    pub lower_ppm: f64,
+    pub lower_inclusive: bool,
+    pub upper_ppm: Option<f64>,
+    pub upper_inclusive: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum LimitComplianceOutcome {
+    Pass,
+    Fail,
+    PossibleExceedance,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ValidatedCasRow {
     pub row_id: String,
     pub row_number: usize,
     pub normalized_cas: Option<String>,
     pub normalized_ppm: Option<f64>,
+    pub concentration_bounds: Option<NormalizedConcentration>,
     pub assessment_mode: Option<AssessmentMode>,
     pub status: ValidationSeverity,
     pub is_duplicate: bool,
@@ -183,6 +213,7 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
                     row_number: row_num,
                     normalized_cas: None,
                     normalized_ppm: None,
+                    concentration_bounds: None,
                     assessment_mode: None,
                     status: ValidationSeverity::Error,
                     is_duplicate: false,
@@ -195,6 +226,7 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
                     row_number: row_num,
                     normalized_cas: None,
                     normalized_ppm: None,
+                    concentration_bounds: None,
                     assessment_mode: None,
                     status: ValidationSeverity::Empty,
                     is_duplicate: false,
@@ -222,18 +254,19 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
             Err(CasError::Empty) => unreachable!(),
         };
 
-        let (normalized_ppm, assessment_mode) = match parse_optional_concentration(
-            content_trimmed,
-            &row.unit,
-        ) {
-            Ok(Some(ppm)) => (Some(ppm), Some(AssessmentMode::Quantitative)),
-            Ok(None) => (None, Some(AssessmentMode::Qualitative)),
-            Err(msg) => {
-                has_error = true;
-                messages.push(msg);
-                (None, None)
-            }
-        };
+        let (concentration_bounds, normalized_ppm, assessment_mode) =
+            match parse_optional_concentration_bounds(content_trimmed, &row.unit) {
+                Ok(Some(bounds)) => {
+                    let upper = bounds.upper_ppm;
+                    (Some(bounds), upper, Some(AssessmentMode::Quantitative))
+                }
+                Ok(None) => (None, None, Some(AssessmentMode::Qualitative)),
+                Err(msg) => {
+                    has_error = true;
+                    messages.push(msg);
+                    (None, None, None)
+                }
+            };
 
         let duplicate_rows: Vec<usize> = canonical_cas
             .as_ref()
@@ -263,12 +296,9 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
             ValidationSeverity::Warning
         } else {
             valid_count += 1;
-            match (assessment_mode, normalized_ppm) {
-                (Some(AssessmentMode::Quantitative), Some(ppm)) => {
-                    messages.push(format!(
-                        "校验通过（按定量核查，折算 {} ppm）",
-                        format_ppm(ppm)
-                    ));
+            match (assessment_mode, concentration_bounds.as_ref()) {
+                (Some(AssessmentMode::Quantitative), Some(bounds)) => {
+                    messages.push(format_concentration_summary(bounds));
                 }
                 _ => {
                     messages.push("校验通过（未填含量，将仅返回限值要求）".to_owned());
@@ -282,6 +312,7 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
             row_number: row_num,
             normalized_cas: canonical_cas,
             normalized_ppm,
+            concentration_bounds: if has_error { None } else { concentration_bounds },
             assessment_mode: if has_error { None } else { assessment_mode },
             status,
             is_duplicate,
@@ -301,41 +332,264 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
     }
 }
 
-fn parse_optional_concentration(
+/// Evaluates normalized concentration bounds against a regulatory upper threshold (`ppm`).
+pub fn evaluate_concentration_limit(
+    concentration: &NormalizedConcentration,
+    limit_ppm: f64,
+    limit_inclusive: bool,
+) -> LimitComplianceOutcome {
+    let lower_definitely_exceeds = if concentration.lower_ppm > limit_ppm + PPM_EPS {
+        true
+    } else if (concentration.lower_ppm - limit_ppm).abs() <= PPM_EPS {
+        !concentration.lower_inclusive || !limit_inclusive
+    } else {
+        false
+    };
+
+    if lower_definitely_exceeds {
+        return LimitComplianceOutcome::Fail;
+    }
+
+    if let Some(upper_ppm) = concentration.upper_ppm {
+        let upper_definitely_compliant = if upper_ppm < limit_ppm - PPM_EPS {
+            true
+        } else if (upper_ppm - limit_ppm).abs() <= PPM_EPS {
+            !concentration.upper_inclusive || limit_inclusive
+        } else {
+            false
+        };
+        if upper_definitely_compliant {
+            return LimitComplianceOutcome::Pass;
+        }
+    }
+
+    LimitComplianceOutcome::PossibleExceedance
+}
+
+fn parse_optional_concentration_bounds(
     content_trimmed: Option<&str>,
     unit: &str,
-) -> Result<Option<f64>, String> {
+) -> Result<Option<NormalizedConcentration>, String> {
     let Some(raw) = content_trimmed else {
         return Ok(None);
     };
 
-    let normalized_num = normalize_fullwidth_number(raw);
-    let value: f64 = normalized_num
+    let factor = unit_scale_to_ppm(unit)
+        .ok_or_else(|| format!("不支持的含量单位 '{}'", unit.trim()))?;
+    let expr = normalize_concentration_expr(raw);
+    let trimmed = expr.trim();
+
+    if let Some(rest) = trimmed.strip_prefix(">=") {
+        let low = parse_scaled_nonneg(rest, factor)?;
+        ensure_within_max(low)?;
+        return Ok(Some(NormalizedConcentration {
+            kind: ConcentrationInputKind::GreaterOrEqual,
+            lower_ppm: low,
+            lower_inclusive: true,
+            upper_ppm: None,
+            upper_inclusive: false,
+        }));
+    }
+
+    if let Some(rest) = trimmed.strip_prefix("<=") {
+        let high = parse_scaled_nonneg(rest, factor)?;
+        ensure_within_max(high)?;
+        return Ok(Some(NormalizedConcentration {
+            kind: ConcentrationInputKind::LessOrEqual,
+            lower_ppm: 0.0,
+            lower_inclusive: true,
+            upper_ppm: Some(high),
+            upper_inclusive: true,
+        }));
+    }
+
+    if let Some(rest) = trimmed.strip_prefix('>') {
+        let low = parse_scaled_nonneg(rest, factor)?;
+        if low >= MAX_PPM_SCALE - PPM_EPS {
+            return Err("大于上限 100% (1,000,000 ppm) 无合法取值，请核对".to_owned());
+        }
+        return Ok(Some(NormalizedConcentration {
+            kind: ConcentrationInputKind::GreaterThan,
+            lower_ppm: low,
+            lower_inclusive: false,
+            upper_ppm: None,
+            upper_inclusive: false,
+        }));
+    }
+
+    if let Some(rest) = trimmed.strip_prefix('<') {
+        let high = parse_scaled_nonneg(rest, factor)?;
+        if high <= PPM_EPS {
+            return Err("严格小于 0 的含量不合法，请核对数值".to_owned());
+        }
+        ensure_within_max(high)?;
+        return Ok(Some(NormalizedConcentration {
+            kind: ConcentrationInputKind::LessThan,
+            lower_ppm: 0.0,
+            lower_inclusive: true,
+            upper_ppm: Some(high),
+            upper_inclusive: false,
+        }));
+    }
+
+    if trimmed.contains('±') {
+        let parts: Vec<&str> = trimmed.split('±').collect();
+        if parts.len() != 2 {
+            return Err("容差表达式格式有误（如 5±1）".to_owned());
+        }
+        let center = parse_scaled_nonneg(parts[0], factor)?;
+        let delta = parse_scaled_nonneg(parts[1], factor)?;
+        let low = center - delta;
+        let high = center + delta;
+        if low < -PPM_EPS {
+            return Err("容差下限不能小于 0，请核对数值或偏差范围".to_owned());
+        }
+        let low = low.max(0.0);
+        ensure_within_max(high)?;
+        return Ok(Some(NormalizedConcentration {
+            kind: ConcentrationInputKind::Range,
+            lower_ppm: low,
+            lower_inclusive: true,
+            upper_ppm: Some(high.min(MAX_PPM_SCALE)),
+            upper_inclusive: true,
+        }));
+    }
+
+    if trimmed.contains('~') {
+        let parts: Vec<&str> = trimmed.split('~').collect();
+        if parts.len() != 2 {
+            return Err("区间只能包含起止两个数值（如 1~5）".to_owned());
+        }
+        return build_closed_range(parts[0], parts[1], factor);
+    }
+
+    let dash_positions = find_binary_dash_positions(trimmed);
+    if dash_positions.len() > 1 {
+        return Err("区间只能包含起止两个数值（如 1-5）".to_owned());
+    }
+    if let Some(&pos) = dash_positions.first() {
+        return build_closed_range(&trimmed[..pos], &trimmed[pos + 1..], factor);
+    }
+
+    let exact = parse_scaled_nonneg(trimmed, factor)?;
+    ensure_within_max(exact)?;
+    let clamped = exact.min(MAX_PPM_SCALE);
+    Ok(Some(NormalizedConcentration {
+        kind: ConcentrationInputKind::Exact,
+        lower_ppm: clamped,
+        lower_inclusive: true,
+        upper_ppm: Some(clamped),
+        upper_inclusive: true,
+    }))
+}
+
+fn build_closed_range(
+    low_str: &str,
+    high_str: &str,
+    factor: f64,
+) -> Result<Option<NormalizedConcentration>, String> {
+    let low = parse_scaled_nonneg(low_str, factor)?;
+    let high = parse_scaled_nonneg(high_str, factor)?;
+    if low > high + PPM_EPS {
+        return Err("含量区间下限不能大于上限（如 1-5）".to_owned());
+    }
+    ensure_within_max(high)?;
+    let clamped_high = high.min(MAX_PPM_SCALE);
+    let clamped_low = low.min(clamped_high);
+    Ok(Some(NormalizedConcentration {
+        kind: ConcentrationInputKind::Range,
+        lower_ppm: clamped_low,
+        lower_inclusive: true,
+        upper_ppm: Some(clamped_high),
+        upper_inclusive: true,
+    }))
+}
+
+fn find_binary_dash_positions(expr: &str) -> Vec<usize> {
+    let bytes = expr.as_bytes();
+    let mut positions = Vec::new();
+    for (idx, &b) in bytes.iter().enumerate() {
+        if b == b'-' && idx > 0 {
+            let prev = bytes[idx - 1];
+            if prev != b'e' && prev != b'E' {
+                positions.push(idx);
+            }
+        }
+    }
+    positions
+}
+
+fn parse_scaled_nonneg(token: &str, factor: f64) -> Result<f64, String> {
+    let clean = token.trim();
+    if clean.is_empty() {
+        return Err("请填写完整的含量数值，如 0.05、1-5 或 ＞40".to_owned());
+    }
+    let value: f64 = clean
         .parse()
-        .map_err(|_| "含量须为有效数字".to_owned())?;
+        .map_err(|_| "含量格式有误，支持数值、区间（如 1-5）或比较符（如 ＞40、≤0.1）".to_owned())?;
     if !value.is_finite() || value < 0.0 {
         return Err("含量须为非负有效数值".to_owned());
     }
-
-    let factor = unit_scale_to_ppm(unit)
-        .ok_or_else(|| format!("不支持的含量单位 '{}'", unit.trim()))?;
     let ppm = value * factor;
-    if !ppm.is_finite() || ppm > MAX_PPM_SCALE {
-        return Err("换算含量超过 100% (1,000,000 ppm)，请核对数值或单位".to_owned());
+    if !ppm.is_finite() {
+        return Err("含量数值超出可计算范围".to_owned());
     }
-
-    Ok(Some(ppm))
+    Ok(ppm)
 }
 
-fn normalize_fullwidth_number(raw: &str) -> String {
-    raw.trim()
-        .chars()
-        .map(|c| match c {
-            '０'..='９' => char::from_u32(('0' as u32) + (c as u32 - '０' as u32)).unwrap_or(c),
-            '．' => '.',
-            other => other,
-        })
-        .collect()
+fn ensure_within_max(ppm: f64) -> Result<(), String> {
+    if ppm > MAX_PPM_SCALE + PPM_EPS {
+        return Err("换算含量超过 100% (1,000,000 ppm)，请核对数值或单位".to_owned());
+    }
+    Ok(())
+}
+
+fn normalize_concentration_expr(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    for c in raw.trim().chars() {
+        match c {
+            '０'..='９' => {
+                out.push(char::from_u32(('0' as u32) + (c as u32 - '０' as u32)).unwrap_or(c));
+            }
+            '．' => out.push('.'),
+            '＞' => out.push('>'),
+            '＜' => out.push('<'),
+            '≥' => out.push_str(">="),
+            '≤' => out.push_str("<="),
+            '－' | '—' | '–' | '−' => out.push('-'),
+            '～' => out.push('~'),
+            other => out.push(other),
+        }
+    }
+    out
+}
+
+fn format_concentration_summary(bounds: &NormalizedConcentration) -> String {
+    match (bounds.kind, bounds.upper_ppm) {
+        (ConcentrationInputKind::Exact, Some(ppm)) => {
+            format!("校验通过（按定量核查，折算 {} ppm）", format_ppm(ppm))
+        }
+        (ConcentrationInputKind::Range, Some(upper)) => {
+            format!(
+                "校验通过（按区间定量核查，{} ~ {} ppm）",
+                format_ppm(bounds.lower_ppm),
+                format_ppm(upper)
+            )
+        }
+        (ConcentrationInputKind::GreaterThan, _) => {
+            format!("校验通过（按下界定量核查，> {} ppm）", format_ppm(bounds.lower_ppm))
+        }
+        (ConcentrationInputKind::GreaterOrEqual, _) => {
+            format!("校验通过（按下界定量核查，≥ {} ppm）", format_ppm(bounds.lower_ppm))
+        }
+        (ConcentrationInputKind::LessThan, Some(upper)) => {
+            format!("校验通过（按上界定量核查，< {} ppm）", format_ppm(upper))
+        }
+        (ConcentrationInputKind::LessOrEqual, Some(upper)) => {
+            format!("校验通过（按上界定量核查，≤ {} ppm）", format_ppm(upper))
+        }
+        _ => "校验通过（按定量核查）".to_owned(),
+    }
 }
 
 fn unit_scale_to_ppm(unit: &str) -> Option<f64> {
@@ -468,5 +722,162 @@ mod tests {
         assert!(!res.can_run_check);
         assert_eq!(res.rows[0].status, ValidationSeverity::Error);
         assert_eq!(res.rows[1].status, ValidationSeverity::Error);
+    }
+
+    #[test]
+    fn parses_ranges_tolerances_and_fullwidth_operators() {
+        let rows = vec![
+            CasInputRow {
+                row_id: "range-dash".into(),
+                cas_no: "7439-92-1".into(),
+                content_raw: Some("1-5".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "gt-fullwidth".into(),
+                cas_no: "7440-43-9".into(),
+                content_raw: Some("＞40".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "lte-fullwidth".into(),
+                cas_no: "117-81-7".into(),
+                content_raw: Some("≤ 0.05".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "tol".into(),
+                cas_no: "84-74-2".into(),
+                content_raw: Some("5 ± 1".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "sci".into(),
+                cas_no: "50-32-8".into(),
+                content_raw: Some("1e-3".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+        ];
+
+        let res = validate_cas_batch(&rows);
+        assert_eq!(res.error_count, 0);
+        assert_eq!(res.valid_count, 5);
+        assert!(res.can_run_check);
+
+        let b0 = res.rows[0].concentration_bounds.as_ref().unwrap();
+        assert_eq!(b0.kind, ConcentrationInputKind::Range);
+        assert_eq!(b0.lower_ppm, 10_000.0);
+        assert_eq!(b0.upper_ppm, Some(50_000.0));
+        assert_eq!(res.rows[0].normalized_ppm, Some(50_000.0));
+
+        let b1 = res.rows[1].concentration_bounds.as_ref().unwrap();
+        assert_eq!(b1.kind, ConcentrationInputKind::GreaterThan);
+        assert_eq!(b1.lower_ppm, 400_000.0);
+        assert!(!b1.lower_inclusive);
+        assert_eq!(b1.upper_ppm, None);
+        assert_eq!(res.rows[1].normalized_ppm, None);
+
+        let b2 = res.rows[2].concentration_bounds.as_ref().unwrap();
+        assert_eq!(b2.kind, ConcentrationInputKind::LessOrEqual);
+        assert_eq!(b2.upper_ppm, Some(500.0));
+
+        let b3 = res.rows[3].concentration_bounds.as_ref().unwrap();
+        assert_eq!(b3.lower_ppm, 40_000.0);
+        assert_eq!(b3.upper_ppm, Some(60_000.0));
+
+        let b4 = res.rows[4].concentration_bounds.as_ref().unwrap();
+        assert_eq!(b4.kind, ConcentrationInputKind::Exact);
+        assert!((b4.lower_ppm - 10.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn evaluates_interval_compliance_conservatively_and_rejects_bad_bounds() {
+        let bad_rows = vec![
+            CasInputRow {
+                row_id: "inverted".into(),
+                cas_no: "7439-92-1".into(),
+                content_raw: Some("5-1".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "gt100".into(),
+                cas_no: "7440-43-9".into(),
+                content_raw: Some(">100".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "lt0".into(),
+                cas_no: "117-81-7".into(),
+                content_raw: Some("<0".into()),
+                unit: "ppm".into(),
+                material_note: None,
+            },
+        ];
+        let bad_res = validate_cas_batch(&bad_rows);
+        assert_eq!(bad_res.error_count, 3);
+        assert!(!bad_res.can_run_check);
+
+        let range_1_to_5 = NormalizedConcentration {
+            kind: ConcentrationInputKind::Range,
+            lower_ppm: 10_000.0,
+            lower_inclusive: true,
+            upper_ppm: Some(50_000.0),
+            upper_inclusive: true,
+        };
+        assert_eq!(
+            evaluate_concentration_limit(&range_1_to_5, 1_000.0, true),
+            LimitComplianceOutcome::Fail
+        );
+        assert_eq!(
+            evaluate_concentration_limit(&range_1_to_5, 20_000.0, true),
+            LimitComplianceOutcome::PossibleExceedance
+        );
+        assert_eq!(
+            evaluate_concentration_limit(&range_1_to_5, 100_000.0, true),
+            LimitComplianceOutcome::Pass
+        );
+
+        let gt_40 = NormalizedConcentration {
+            kind: ConcentrationInputKind::GreaterThan,
+            lower_ppm: 400_000.0,
+            lower_inclusive: false,
+            upper_ppm: None,
+            upper_inclusive: false,
+        };
+        assert_eq!(
+            evaluate_concentration_limit(&gt_40, 100_000.0, true),
+            LimitComplianceOutcome::Fail
+        );
+        assert_eq!(
+            evaluate_concentration_limit(&gt_40, 400_000.0, true),
+            LimitComplianceOutcome::Fail
+        );
+        assert_eq!(
+            evaluate_concentration_limit(&gt_40, 500_000.0, true),
+            LimitComplianceOutcome::PossibleExceedance
+        );
+
+        let lt_01 = NormalizedConcentration {
+            kind: ConcentrationInputKind::LessThan,
+            lower_ppm: 0.0,
+            lower_inclusive: true,
+            upper_ppm: Some(1_000.0),
+            upper_inclusive: false,
+        };
+        assert_eq!(
+            evaluate_concentration_limit(&lt_01, 1_000.0, true),
+            LimitComplianceOutcome::Pass
+        );
+        assert_eq!(
+            evaluate_concentration_limit(&lt_01, 500.0, true),
+            LimitComplianceOutcome::PossibleExceedance
+        );
     }
 }
