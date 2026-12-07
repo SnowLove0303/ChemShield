@@ -14,6 +14,7 @@ use universal_compliance_shell_lib::infra::db::{
 const EU_ROHS_JSON: &str = include_str!("../../schemas/regulations/eu_rohs.json");
 const CN_ROHS_JSON: &str = include_str!("../../schemas/regulations/cn_rohs.json");
 const EU_REACH_SVHC_JSON: &str = include_str!("../../schemas/regulations/eu_reach_svhc.json");
+const BSBL_JSON: &str = include_str!("../../schemas/regulations/bsbl.json");
 
 #[test]
 fn imports_eu_and_cn_rohs_benchmark_packs_idempotently() {
@@ -330,4 +331,165 @@ fn imports_eu_reach_svhc_pack_idempotently_with_rohs_and_evaluates_batch36() {
         .items
         .iter()
         .all(|item| item.outcome == CheckOutcome::Fail));
+}
+
+#[test]
+fn imports_bsbl_pack_idempotently_with_all_regulations_and_evaluates_scenarios() {
+    let mut conn = open_in_memory().expect("open sqlite");
+    init_schema(&conn).expect("init schema");
+
+    import_regulation_pack_str(&mut conn, EU_ROHS_JSON).expect("import EU RoHS");
+    import_regulation_pack_str(&mut conn, CN_ROHS_JSON).expect("import CN RoHS");
+    import_regulation_pack_str(&mut conn, EU_REACH_SVHC_JSON).expect("import EU REACH SVHC");
+
+    let bsbl_summary = import_regulation_pack_str(&mut conn, BSBL_JSON).expect("import BSBL");
+    assert_eq!(bsbl_summary.regulation_code, "BSBL");
+    assert_eq!(bsbl_summary.groups_upserted, 35);
+    assert_eq!(bsbl_summary.rules_written, 1402);
+
+    // Re-importing BSBL must remain idempotent and keep all 49 shared groups across 4 regulations.
+    let bsbl_reimport = import_regulation_pack_str(&mut conn, BSBL_JSON).expect("re-import BSBL");
+    assert_eq!(bsbl_reimport.rules_written, 1402);
+    assert_eq!(list_substance_groups(&conn).expect("groups").len(), 49);
+
+    let bsbl_regs = query_regulations(&conn, &["GLOBAL"], &["纺织皮革"]).expect("query BSBL");
+    assert_eq!(bsbl_regs.len(), 1);
+    assert_eq!(bsbl_regs[0].code, "BSBL");
+
+    let detail = query_regulation_detail(&conn, &bsbl_regs[0].id, None, None, None)
+        .expect("query bsbl detail")
+        .expect("bsbl detail present");
+    assert_eq!(detail.groups.len(), 35);
+    assert_eq!(detail.rules.len(), 1402);
+    assert!(detail
+        .groups
+        .iter()
+        .all(|g| !g.name_zh.contains("(续)") && !g.name_zh.contains("（续）") && !g.name_zh.contains("开始")));
+    assert!(detail
+        .rules
+        .iter()
+        .all(|r| !r.cas_no.starts_with("METRIC:") && r.limit_unit == "ppm"));
+
+    let profile = detail
+        .regulation
+        .profile
+        .as_ref()
+        .expect("bsbl profile present");
+    assert!(profile
+        .controlled_objects
+        .as_deref()
+        .is_some_and(|s| s.contains("466-490-7")));
+
+    // Multi-scenario preservation: AEEA (111-41-1) has both 10 ppm monomer and 100 ppm condensation rules.
+    let aeea_limits: Vec<f64> = detail
+        .rules
+        .iter()
+        .filter(|r| r.cas_no == "111-41-1")
+        .filter_map(|r| r.limit_value)
+        .collect();
+    assert_eq!(aeea_limits.len(), 2);
+    assert!(aeea_limits.contains(&10.0));
+    assert!(aeea_limits.contains(&100.0));
+
+    // Excel date-corrupted CAS repairs & EC exclusion check.
+    assert!(detail.rules.iter().any(|r| r.cas_no == "60-11-7"));
+    assert!(detail.rules.iter().any(|r| r.cas_no == "75-12-7"));
+    assert!(detail.rules.iter().any(|r| r.cas_no == "68-12-2"));
+    assert!(!detail.rules.iter().any(|r| r.cas_no == "466-490-7"));
+
+    // ug/kg -> ppm conversion check (250 ug/kg -> 0.25 ppm, 1.0 ug/kg -> 0.001 ppm).
+    let tcdd = detail
+        .rules
+        .iter()
+        .filter(|r| r.cas_no == "1746-01-6")
+        .filter_map(|r| r.limit_value)
+        .collect::<Vec<_>>();
+    assert!(tcdd.contains(&0.001));
+    assert!(tcdd.contains(&0.005));
+
+    let pfba = detail
+        .rules
+        .iter()
+        .find(|r| r.cas_no == "375-22-4")
+        .expect("PFBA rule");
+    assert_eq!(pfba.limit_value, Some(0.25));
+
+    // Monitoring rule (EDTA 60-00-4) mapped to CONDITIONAL with 1000.0 ppm.
+    let edta = detail
+        .rules
+        .iter()
+        .find(|r| r.cas_no == "60-00-4")
+        .expect("EDTA rule");
+    assert_eq!(edta.rule_mode, "CONDITIONAL");
+    assert_eq!(edta.limit_value, Some(1000.0));
+
+    let spec = ReportRegulationSpec {
+        id: detail.regulation.id,
+        code: detail.regulation.code,
+        name_zh: detail.regulation.name_zh,
+        name_en: detail.regulation.name_en,
+        country_region: detail.regulation.country_region,
+        industry: detail.regulation.industry,
+        version: detail.regulation.version,
+        rules: detail
+            .rules
+            .into_iter()
+            .map(|r| ReportRuleSpec {
+                rule_id: r.id,
+                group_code: r.group_code,
+                group_name_zh: r.group_name_zh,
+                cas_no: r.cas_no,
+                substance_name: r.substance_name,
+                rule_mode: r.rule_mode,
+                limit_value: r.limit_value,
+                limit_unit: r.limit_unit,
+                scope: r.scope,
+            })
+            .collect(),
+    };
+
+    let low_report = evaluate_compliance_report(
+        &[
+            CasInputRow {
+                row_id: "r1".into(),
+                cas_no: "60-00-4".into(),
+                content_raw: Some("500".into()),
+                unit: "ppm".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "r2".into(),
+                cas_no: "375-22-4".into(),
+                content_raw: Some("0.1".into()),
+                unit: "ppm".into(),
+                material_note: None,
+            },
+        ],
+        std::slice::from_ref(&spec),
+    )
+    .expect("evaluate low report");
+    assert_eq!(low_report.sections[0].items[0].outcome, CheckOutcome::ReviewRequired);
+    assert_eq!(low_report.sections[0].items[1].outcome, CheckOutcome::RestrictedWarn);
+
+    let high_report = evaluate_compliance_report(
+        &[
+            CasInputRow {
+                row_id: "r1".into(),
+                cas_no: "60-00-4".into(),
+                content_raw: Some("0.2".into()),
+                unit: "%".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "r2".into(),
+                cas_no: "375-22-4".into(),
+                content_raw: Some("0.5".into()),
+                unit: "ppm".into(),
+                material_note: None,
+            },
+        ],
+        &[spec],
+    )
+    .expect("evaluate high report");
+    assert_eq!(high_report.sections[0].summary.fail_count, 2);
 }

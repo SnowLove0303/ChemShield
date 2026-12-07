@@ -1,0 +1,419 @@
+{
+  "source_file": "D:\\应用研究\\统一启动器\\法律法规物质限制清单_CSV导出\\05_BSBL_01_受限物质总表(1726条_已修复日期并全量补全CAS).csv",
+  "source_total_rows": 1726,
+  "main_list_rows": 642,
+  "annex_i_rows": 1084,
+  "date_cas_repairs": [
+    {
+      "row_id": 141,
+      "raw": "1960-11-7",
+      "fixed": "60-11-7",
+      "reason": "溶剂黄2 (Solvent Yellow 2), 源表Excel错期 1960/11/7"
+    },
+    {
+      "row_id": 359,
+      "raw": "1975-12-7",
+      "fixed": "75-12-7",
+      "reason": "甲酰胺 (Formamide), 源表Excel错期 1975/12/7"
+    },
+    {
+      "row_id": 558,
+      "raw": "1968-12-2",
+      "fixed": "68-12-2",
+      "reason": "N,N-二甲基甲酰胺 (DMF), 源表Excel错期 1968/12/2"
+    },
+    {
+      "row_id": 1090,
+      "raw": "1975-10-5",
+      "fixed": "75-10-5",
+      "reason": "二氟甲烷 (HFC-32), 源表Excel错期 1975/10/5"
+    },
+    {
+      "row_id": 1401,
+      "raw": "1976-11-9",
+      "fixed": "76-11-9",
+      "reason": "1,1,1,2-四氯二氟乙烷 (CFC-112a), 源表Excel错期 1976/11/9"
+    }
+  ],
+  "main_header_rows_skipped": 44,
+  "annex_header_rows_skipped": 7,
+  "excluded_non_cas_count": 33,
+  "excluded_non_cas_entries": [
+    {
+      "row_id": 125,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_COLORANTS",
+      "zh": "具有致癌潜力的着色剂",
+      "en": "Colorants with carcinogenic potential",
+      "raw_cas": "致癌染料大类管控 (C.I. Direct Black 38等)",
+      "limit": "200*",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 147,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_COLORANTS",
+      "zh": "具有致敏潜力的着色剂",
+      "en": "Colorants with allergenic potential",
+      "raw_cas": "致敏分散染料大类管控 (C.I. Disperse Blue 1等)",
+      "limit": "200*",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 173,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_COLORANTS",
+      "zh": "因其他原因禁用的着色剂",
+      "en": "Colorants banned for other reasons",
+      "raw_cas": "环境与健康禁用着色剂大类管控",
+      "limit": "200*",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 186,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_COLORANTS",
+      "zh": "活性棕51",
+      "en": "Reactive Brown 51",
+      "raw_cas": "466-490-7",
+      "limit": "1000",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 194,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_COLORANTS",
+      "zh": "可裂解产生致癌胺的着色剂",
+      "en": "Colorants which can cleave in carcinogenic amines",
+      "raw_cas": "可裂解致癌芳香胺偶氮染料组 (REACH附录XVII第43条)",
+      "limit": "200*",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 201,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_FLAME_RETARDANTS",
+      "zh": "阻燃剂",
+      "en": "Flame retardants",
+      "raw_cas": "阻燃剂大类管控 (含卤素/有机磷系)",
+      "limit": "1000",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 256,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_GREENHOUSE_GASES",
+      "zh": "含氟温室气体",
+      "en": "Greenhouse Gases, fluorinated",
+      "raw_cas": "(EU) No 517/2014 含氟温室气体管控组 (HFCs/PFCs/SF6)",
+      "limit": "10*",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 269,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_HALOGENATED_BTNS",
+      "zh": "多溴萘",
+      "en": "Polybrominated Naphthalenes",
+      "raw_cas": "27410-13-7 (PBNs类别基准CAS)",
+      "limit": "10",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 423,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_ODS",
+      "zh": "消耗臭氧层物质",
+      "en": "Ozone Depleting Substances (according to Regulation (EU) 2024/590)",
+      "raw_cas": "蒙特利尔议定书 / (EU) 2024/590 管控组",
+      "limit": "100",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 424,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_ODS",
+      "zh": "I类消耗臭氧层物质（CFCs）",
+      "en": "Ozone depleting substances (CFCs) class I",
+      "raw_cas": "蒙特利尔议定书附件A组I (CFC-11/12等)",
+      "limit": "—",
+      "unit": "—",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 425,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_ODS",
+      "zh": "II类消耗臭氧层物质（CFCs）",
+      "en": "Ozone depleting substances (CFCs) class II",
+      "raw_cas": "蒙特利尔议定书附件B组I (CFC-13/114等)",
+      "limit": "—",
+      "unit": "—",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 426,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_PFAS_PFSAS",
+      "zh": "PFAS（多氟和全氟烷基物质）",
+      "en": "PFAS (Poly- and perfluoroalkyl substances)",
+      "raw_cas": "PFAS全氟和多氟烷基物质大类管控",
+      "limit": "50",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 427,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_PFAS_DYES",
+      "zh": "PFAS 染料",
+      "en": "PFAS dyes",
+      "raw_cas": "含全氟烷基链功能性染料类目管控",
+      "limit": "250",
+      "unit": "μg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 443,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_PFAS_POLYMERS",
+      "zh": "PFAS 聚合物",
+      "en": "PFAS Polymers",
+      "raw_cas": "含氟聚合物 (PTFE/PVDF等) 类目管控",
+      "limit": "50*",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 455,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_PFAS_PFSAS",
+      "zh": "非聚合物和非染料 PFAS",
+      "en": "非聚合物和非染料 PFAS",
+      "raw_cas": "PFAS非聚合物小分子化合物类目管控",
+      "limit": "250",
+      "unit": "μg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 456,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_PFAS_PFSAS",
+      "zh": "非聚合物和非染料 PFAS",
+      "en": "非聚合物和非染料 PFAS",
+      "raw_cas": "PFAS非聚合物小分子化合物类目管控",
+      "limit": "250",
+      "unit": "μg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 474,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_PFAS_PFSAS",
+      "zh": "支链全氟烷基化合物",
+      "en": "Perfluoroalkyl compounds, branched",
+      "raw_cas": "支链全氟烷基化合物类目管控",
+      "limit": "250",
+      "unit": "μg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 475,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_PFAS_PFSAS",
+      "zh": "支链全氟烷基化合物",
+      "en": "Perfluoroalkyl compounds, branched",
+      "raw_cas": "支链全氟烷基化合物类目管控",
+      "limit": "250",
+      "unit": "μg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 524,
+      "section": "BSBL 主清单",
+      "group": "GRP_BSBL_PAHS",
+      "zh": "多环芳烃（PAHs）",
+      "en": "Polyaromatic hydrocarbons (PAHs)",
+      "raw_cas": "50-32-8 (苯并[a]芘基准) 等16项PAHs",
+      "limit": "100",
+      "unit": "mg/kg",
+      "reason": "无单一合法CAS/纯大类或EC号/校验位异常"
+    },
+    {
+      "row_id": 882,
+      "section": "Annex I",
+      "group": "GRP_BSBL_COLORANTS",
+      "zh": "因其他原因禁用的着色剂",
+      "en": "Colorants banned for other reasons",
+      "raw_cas": "环境与健康禁用着色剂大类管控",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 885,
+      "section": "Annex I",
+      "group": "GRP_BSBL_COLORANTS",
+      "zh": "可裂解产生致癌胺的着色剂",
+      "en": "Colorants which can cleave in carcinogenic amines",
+      "raw_cas": "可裂解致癌芳香胺偶氮染料组 (REACH附录XVII第43条)",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 891,
+      "section": "Annex I",
+      "group": "GRP_BSBL_COLORANTS",
+      "zh": "酸性黑232",
+      "en": "Acid Black 232",
+      "raw_cas": "C.I. 30334 (释放联苯胺 92-87-5)",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 912,
+      "section": "Annex I",
+      "group": "GRP_BSBL_COLORANTS",
+      "zh": "酸性红420",
+      "en": "Acid Red 420",
+      "raw_cas": "受限偶氮染料组 (无单一CAS)",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 943,
+      "section": "Annex I",
+      "group": "GRP_BSBL_COLORANTS",
+      "zh": "直接蓝306",
+      "en": "Direct Blue 306",
+      "raw_cas": "C.I. 24203 (释放邻联茴香胺 119-90-4)",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 1078,
+      "section": "Annex I",
+      "group": "GRP_BSBL_GREENHOUSE_GASES",
+      "zh": "全氟碳化合物",
+      "en": "Perfluorocarbons",
+      "raw_cas": "PFCs完全氟化烷烃类目管控",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 1088,
+      "section": "Annex I",
+      "group": "GRP_BSBL_GREENHOUSE_GASES",
+      "zh": "氢氟碳化物",
+      "en": "Hydrofluorocarbons",
+      "raw_cas": "HFCs氢氟烃类目管控",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 1387,
+      "section": "Annex I",
+      "group": "GRP_BSBL_ODS",
+      "zh": "I类消耗臭氧层物质",
+      "en": "Ozone depleting substances (CFCs) class I",
+      "raw_cas": "蒙特利尔议定书附件A组I (CFC-11/12等)",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 1447,
+      "section": "Annex I",
+      "group": "GRP_BSBL_ODS",
+      "zh": "II类消耗臭氧层物质",
+      "en": "Ozone depleting substances (CFCs) class II",
+      "raw_cas": "蒙特利尔议定书附件B组I (CFC-13/114等)",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 1506,
+      "section": "Annex I",
+      "group": "GRP_BSBL_PFAS_PFSAS",
+      "zh": "非聚合物和非染料PFAS",
+      "en": "PFAS other than polymers and dyes",
+      "raw_cas": "PFAS非聚合物小分子化合物类目管控",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 1507,
+      "section": "Annex I",
+      "group": "GRP_BSBL_PFAS_PFSAS",
+      "zh": "PFAS反应混合物",
+      "en": "Reaction mass of … fluorinated morpholines",
+      "raw_cas": "全氟氟化吗啉等反应混合物 (EC 473-390-7)",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 1580,
+      "section": "Annex I",
+      "group": "GRP_BSBL_PFAS_PFSAS",
+      "zh": "支链全氟烷基化合物",
+      "en": "Perfluoroalkyl compounds, branched",
+      "raw_cas": "支链全氟烷基化合物类目管控",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 1667,
+      "section": "Annex I",
+      "group": "GRP_BSBL_PFAS_PFSAS",
+      "zh": "长链全氟烷基磺酰胺乙醇类",
+      "en": "Perfluoroalkyl sulfon amidoethanols - F(CF2)n [n>8]",
+      "raw_cas": "34455-03-3衍生",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    },
+    {
+      "row_id": 1669,
+      "section": "Annex I",
+      "group": "GRP_BSBL_PFAS_PFSAS",
+      "zh": "长链全氟烷基磺酰卤",
+      "en": "Perfluoroalkyl sulfon halides - F(CF2)n [n>8]",
+      "raw_cas": "307-35-7同系物",
+      "limit": "",
+      "unit": "",
+      "reason": "无单一合法CAS/EC号或衍生物通配"
+    }
+  ],
+  "unit_conversions_ug_to_ppm_count": 53,
+  "relative_expansions_count": 109,
+  "annex_i_covered_by_main_list_cas": 320,
+  "annex_i_expanded_unique_rules": 818,
+  "exact_duplicates_removed": 120,
+  "multi_scenario_scope_disambiguated": 0,
+  "final_groups_count": 35,
+  "final_rules_count": 1402,
+  "final_unique_cas_count": 1355,
+  "rule_mode_distribution": {
+    "BLACKLIST": 1383,
+    "CONDITIONAL": 19
+  }
+}
