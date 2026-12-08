@@ -25,11 +25,12 @@ use crate::domain::project_service::{
 use crate::domain::regulation_pack::import_regulation_pack_file;
 use crate::domain::report_service::{execute_compliance_check, RegulationSelection};
 use crate::domain::sync::{
-    build_updater_endpoints, diff_manifest_against_local, download_pending_assets,
-    fetch_remote_manifest, load_bundled_manifest, load_default_sources, load_sync_state,
-    normalize_custom_base_url, reconcile_sync_state_with_bundled_manifest, save_sync_state,
-    unix_timestamp_iso_like, verify_and_apply_downloaded_payload, RuleUpdateApplyResult,
-    RuleUpdateCheckResult, SyncStatusSummary,
+    build_download_candidates, build_streaming_http_client, build_updater_endpoints,
+    diff_manifest_against_local, download_pending_assets, fetch_remote_manifest,
+    load_bundled_manifest, load_default_sources, load_sync_state, normalize_custom_base_url,
+    reconcile_sync_state_with_bundled_manifest, save_sync_state, unix_timestamp_iso_like,
+    verify_and_apply_downloaded_payload, RuleUpdateApplyResult, RuleUpdateCheckResult,
+    SyncStatusSummary,
 };
 use crate::infra::db::catalog::{
     open_and_init_catalog, resolve_cas_metadata_combined, seed_catalog_from_tsv_if_empty,
@@ -79,6 +80,7 @@ pub struct AppUpdateCheckResult {
     pub runtime_mode: String,
     pub available: bool,
     pub latest_version: Option<String>,
+    pub download_url: Option<String>,
     pub notes: Option<String>,
     pub pub_date: Option<String>,
     pub offline_reason: Option<String>,
@@ -140,14 +142,33 @@ fn parse_optional_tokens(raw: Option<&str>) -> Vec<String> {
         .collect()
 }
 
+fn detect_install_runtime_mode() -> String {
+    #[cfg(debug_assertions)]
+    {
+        "portable".to_owned()
+    }
+    #[cfg(not(debug_assertions))]
+    {
+        if let Ok(exe_path) = std::env::current_exe() {
+            if let Some(exe_dir) = exe_path.parent() {
+                if exe_dir.join("uninstall.exe").is_file() {
+                    return "installed".to_owned();
+                }
+            }
+        }
+        "portable".to_owned()
+    }
+}
+
 fn resolve_base_data_dir(
     app: &tauri::AppHandle,
 ) -> Result<(PathBuf, String), Box<dyn std::error::Error>> {
+    let runtime_mode = detect_install_runtime_mode();
     if let Some(custom_dir) = std::env::var_os("CHEMSHIELD_DATA_DIR") {
         let dir = PathBuf::from(custom_dir);
         if !dir.as_os_str().is_empty() {
             std::fs::create_dir_all(&dir)?;
-            return Ok((dir, "isolated-env".to_owned()));
+            return Ok((dir, runtime_mode));
         }
     }
 
@@ -156,7 +177,7 @@ fn resolve_base_data_dir(
         for candidate in [cwd.join("compliance.db"), cwd.join("output").join("compliance.db")] {
             if candidate.is_file() {
                 if let Some(dir) = candidate.parent() {
-                    return Ok((dir.to_path_buf(), "dev-workspace".to_owned()));
+                    return Ok((dir.to_path_buf(), runtime_mode.clone()));
                 }
             }
         }
@@ -164,7 +185,7 @@ fn resolve_base_data_dir(
             let dev_candidate = parent.join("output").join("compliance.db");
             if dev_candidate.is_file() {
                 if let Some(dir) = dev_candidate.parent() {
-                    return Ok((dir.to_path_buf(), "dev-workspace".to_owned()));
+                    return Ok((dir.to_path_buf(), runtime_mode.clone()));
                 }
             }
         }
@@ -172,7 +193,7 @@ fn resolve_base_data_dir(
 
     let app_dir = app.path().app_local_data_dir()?;
     std::fs::create_dir_all(&app_dir)?;
-    Ok((app_dir, "isolated-user".to_owned()))
+    Ok((app_dir, runtime_mode))
 }
 
 fn initialize_workspace_paths(
@@ -502,6 +523,56 @@ fn parse_updater_urls(
     Ok(parsed)
 }
 
+async fn download_installer_bytes_with_fallback(
+    app: &tauri::AppHandle,
+    urls: &[String],
+) -> Result<Vec<u8>, String> {
+    let client = build_streaming_http_client(180)?;
+    let mut errors = Vec::new();
+
+    for url in urls {
+        match client.get(url).send().await {
+            Ok(mut resp) if resp.status().is_success() => {
+                let total = resp.content_length();
+                let mut downloaded: u64 = 0;
+                let mut bytes = Vec::with_capacity(total.unwrap_or(16 * 1024 * 1024) as usize);
+                let mut read_err = None;
+
+                loop {
+                    match resp.chunk().await {
+                        Ok(Some(chunk)) => {
+                            downloaded += chunk.len() as u64;
+                            bytes.extend_from_slice(&chunk);
+                            let _ = app.emit(
+                                "app-update-progress",
+                                serde_json::json!({
+                                    "downloaded": downloaded,
+                                    "total": total,
+                                }),
+                            );
+                        }
+                        Ok(None) => break,
+                        Err(err) => {
+                            read_err = Some(err.to_string());
+                            break;
+                        }
+                    }
+                }
+
+                if let Some(err) = read_err {
+                    errors.push(format!("{url}: 下载中断 ({err})"));
+                } else {
+                    return Ok(bytes);
+                }
+            }
+            Ok(resp) => errors.push(format!("{url}: HTTP {}", resp.status())),
+            Err(err) => errors.push(format!("{url}: {err}")),
+        }
+    }
+
+    Err(format!("下载更新包失败: {}", errors.join("；")))
+}
+
 #[tauri::command]
 async fn check_app_update(
     app: tauri::AppHandle,
@@ -510,27 +581,19 @@ async fn check_app_update(
     let paths = active_paths(&state)?;
     let current_version = app.package_info().version.to_string();
     let urls = parse_updater_urls(&paths.sync_state_path)?;
-    let updater = match app.updater_builder().endpoints(urls) {
-        Ok(builder) => match builder.build() {
-            Ok(up) => up,
-            Err(err) => {
-                return Ok(AppUpdateCheckResult {
-                    current_version,
-                    runtime_mode: paths.runtime_mode.clone(),
-                    available: false,
-                    latest_version: None,
-                    notes: None,
-                    pub_date: None,
-                    offline_reason: Some(err.to_string()),
-                });
-            }
-        },
+    let updater = match app
+        .updater_builder()
+        .endpoints(urls)
+        .and_then(|builder| builder.timeout(std::time::Duration::from_secs(10)).build())
+    {
+        Ok(up) => up,
         Err(err) => {
             return Ok(AppUpdateCheckResult {
                 current_version,
                 runtime_mode: paths.runtime_mode.clone(),
                 available: false,
                 latest_version: None,
+                download_url: None,
                 notes: None,
                 pub_date: None,
                 offline_reason: Some(err.to_string()),
@@ -544,6 +607,7 @@ async fn check_app_update(
             runtime_mode: paths.runtime_mode,
             available: true,
             latest_version: Some(update.version),
+            download_url: Some(update.download_url.to_string()),
             notes: update.body,
             pub_date: update.date.map(|d| d.to_string()),
             offline_reason: None,
@@ -553,6 +617,7 @@ async fn check_app_update(
             runtime_mode: paths.runtime_mode,
             available: false,
             latest_version: None,
+            download_url: None,
             notes: None,
             pub_date: None,
             offline_reason: None,
@@ -562,6 +627,7 @@ async fn check_app_update(
             runtime_mode: paths.runtime_mode,
             available: false,
             latest_version: None,
+            download_url: None,
             notes: None,
             pub_date: None,
             offline_reason: Some(err.to_string()),
@@ -580,6 +646,7 @@ async fn install_app_update(
         .updater_builder()
         .endpoints(urls)
         .map_err(|err| err.to_string())?
+        .timeout(std::time::Duration::from_secs(10))
         .build()
         .map_err(|err| err.to_string())?;
 
@@ -587,24 +654,17 @@ async fn install_app_update(
         return Ok(false);
     };
 
-    let app_handle = app.clone();
-    let mut downloaded = 0u64;
+    let sync_state = load_sync_state(&paths.sync_state_path);
+    let sources = load_default_sources();
+    let download_urls = build_download_candidates(
+        update.download_url.as_str(),
+        sync_state.custom_source_base_url.as_deref(),
+        &sources,
+    );
+    let bytes = download_installer_bytes_with_fallback(&app, &download_urls).await?;
     update
-        .download_and_install(
-            move |chunk_length, content_length| {
-                downloaded += chunk_length as u64;
-                let _ = app_handle.emit(
-                    "app-update-progress",
-                    serde_json::json!({
-                        "downloaded": downloaded,
-                        "total": content_length,
-                    }),
-                );
-            },
-            || {},
-        )
-        .await
-        .map_err(|err| err.to_string())?;
+        .install(&bytes)
+        .map_err(|err| format!("安装更新包失败（签名校验或执行错误）: {err}"))?;
 
     app.restart();
 }

@@ -48,6 +48,7 @@ export interface AppUpdateCheckResult {
   runtime_mode: "installed" | "portable" | string;
   available: boolean;
   latest_version: string | null;
+  download_url: string | null;
   notes: string | null;
   pub_date: string | null;
   offline_reason: string | null;
@@ -62,16 +63,16 @@ export const GITHUB_RELEASES_URL =
   "https://github.com/SnowLove0303/ChemShield/releases/latest";
 
 const PREVIEW_STATUS: SyncStatusSummary = {
-  app_version: "1.0.0",
+  app_version: "1.0.6",
   runtime_mode: "portable",
   data_dir: "",
   last_checked_at: null,
   last_synced_at: null,
-  auto_sync_rules: false,
+  auto_sync_rules: true,
   custom_source_base_url: null,
   default_sources: [],
   updater_endpoints: [],
-  local_pack_count: 4,
+  local_pack_count: 12,
 };
 
 export async function getSyncStatus(): Promise<SyncStatusSummary> {
@@ -124,10 +125,11 @@ export async function applyRuleUpdates(): Promise<RuleUpdateApplyResult> {
 export async function checkAppUpdate(): Promise<AppUpdateCheckResult> {
   if (!isTauri()) {
     return {
-      current_version: "1.0.0",
+      current_version: "1.0.6",
       runtime_mode: "portable",
       available: false,
       latest_version: null,
+      download_url: null,
       notes: null,
       pub_date: null,
       offline_reason: "仅桌面应用支持检测软件升级",

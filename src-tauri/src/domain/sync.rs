@@ -46,7 +46,7 @@ pub struct SyncState {
 }
 
 fn default_auto_sync() -> bool {
-    false
+    true
 }
 
 impl Default for SyncState {
@@ -55,7 +55,7 @@ impl Default for SyncState {
             schema_version: "1.0".to_owned(),
             last_checked_at: None,
             last_synced_at: None,
-            auto_sync_rules: false,
+            auto_sync_rules: true,
             custom_source_base_url: None,
             applied_packs: BTreeMap::new(),
             catalog_sha256: None,
@@ -291,6 +291,62 @@ pub fn build_updater_endpoints(
         }
     }
     endpoints
+}
+
+/// Derives ordered download URLs for a release installer artifact from L1 `updater_endpoints`
+/// proxy prefixes and any user-configured custom mirror URL.
+pub fn build_download_candidates(
+    raw_url: &str,
+    custom_base_url: Option<&str>,
+    sources: &UpdateSourcesConfig,
+) -> Vec<String> {
+    let raw = raw_url.trim();
+    if raw.is_empty() {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    let file_name = raw.rsplit('/').next().unwrap_or("");
+
+    if let Some(custom) = normalize_custom_base_url(custom_base_url) {
+        if let Some(prefix_idx) = custom.find("/https://").or_else(|| custom.find("/http://")) {
+            let prefix = &custom[..=prefix_idx];
+            let candidate = format!("{prefix}{raw}");
+            if !out.contains(&candidate) {
+                out.push(candidate);
+            }
+        } else if !custom.ends_with(".json") && !file_name.is_empty() {
+            let candidate = format!("{custom}/{file_name}");
+            if !out.contains(&candidate) {
+                out.push(candidate);
+            }
+        }
+    }
+
+    let raw_owned = raw.to_owned();
+    if !out.contains(&raw_owned) {
+        out.push(raw_owned);
+    }
+
+    for ep in &sources.updater_endpoints {
+        let trimmed = ep.trim();
+        if let Some(prefix_idx) = trimmed.find("/https://").or_else(|| trimmed.find("/http://")) {
+            let prefix = &trimmed[..=prefix_idx];
+            let candidate = format!("{prefix}{raw}");
+            if !out.contains(&candidate) {
+                out.push(candidate);
+            }
+        }
+    }
+    out
+}
+
+pub fn build_streaming_http_client(timeout_secs: u64) -> Result<reqwest::Client, String> {
+    reqwest::Client::builder()
+        .connect_timeout(Duration::from_secs(5))
+        .timeout(Duration::from_secs(timeout_secs))
+        .user_agent("ChemShield/1.0")
+        .build()
+        .map_err(|e| format!("初始化 HTTP 客户端失败: {e}"))
 }
 
 pub fn build_resource_url(base_url: &str, rel_path: &str) -> String {
@@ -546,6 +602,22 @@ mod tests {
         );
         let endpoints = build_updater_endpoints(Some("https://mirror.example.com/chem/"), &sources);
         assert_eq!(endpoints[0], "https://mirror.example.com/chem/latest.json");
+        assert!(SyncState::default().auto_sync_rules);
+
+        let dl = build_download_candidates(
+            "https://github.com/SnowLove0303/ChemShield/releases/download/v1.0.6/ChemShield_1.0.6_x64-setup.exe",
+            Some("https://custom.example.com/chem"),
+            &sources,
+        );
+        assert_eq!(
+            dl[0],
+            "https://custom.example.com/chem/ChemShield_1.0.6_x64-setup.exe"
+        );
+        assert_eq!(
+            dl[1],
+            "https://github.com/SnowLove0303/ChemShield/releases/download/v1.0.6/ChemShield_1.0.6_x64-setup.exe"
+        );
+        assert!(dl.iter().any(|u| u.starts_with("https://gh-proxy.com/https://github.com/")));
     }
 
     #[test]

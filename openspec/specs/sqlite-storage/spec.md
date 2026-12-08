@@ -6,7 +6,7 @@
 ## Requirements
 
 ### Requirement: 精简 5 表 SQLite 结构与零配方明细持久化
-The storage layer MUST create and migrate exactly five core tables (`projects`, `evaluation_results`, `regulations`, `substance_groups`, `regulation_rules`), MUST include and idempotently migrate the `updated_at` and nullable `profile_json` columns on `regulations` for tracking modification timestamps and standardized regulation profile metadata, MUST automatically refresh `regulations.updated_at` via repository writes and SQLite triggers whenever regulation metadata or rules are added, updated, or deleted, and MUST initialize clean isolated per-OS-user / per-workspace SQLite databases on fresh installations from bundled read-only `schemas/` without sharing pre-populated user databases across machines or users, while persisting complete user-archived evaluation inputs solely in the user's own local database when explicitly enabled by the local archive toggle.
+The storage layer MUST create and migrate exactly five core tables (`projects`, `evaluation_results`, `regulations`, `substance_groups`, `regulation_rules`), MUST include and idempotently migrate the `updated_at` and nullable `profile_json` columns on `regulations` for tracking modification timestamps and standardized regulation profile metadata, MUST automatically refresh `regulations.updated_at` via repository writes and SQLite triggers whenever regulation metadata or rules are added, updated, or deleted, MUST initialize clean isolated per-OS-user / per-workspace SQLite databases on fresh installations from bundled read-only `schemas/` without sharing pre-populated user databases across machines or users, MUST enable `auto_sync_rules` (`true`) by default on newly initialized sync states while respecting user-saved overrides, and MUST persist complete user-archived evaluation inputs solely in the user's own local database when explicitly enabled by the local archive toggle.
 
 #### Scenario: 数据库初始化建表成功
 - **WHEN** 在空数据库文件、历史旧库或内存 SQLite 实例上执行初始化迁移，并增删改法规及其下属规则
@@ -15,6 +15,10 @@ The storage layer MUST create and migrate exactly five core tables (`projects`, 
 #### Scenario: 新环境首启自动初始化洁净库且同机多工作区严格隔离
 - **WHEN** 在全新环境首次启动应用，或在同机创建并切换至另一独立个人工作区库
 - **THEN** 新库自动从只读 `schemas/` 初始化全部 5 张表与法规规则，项目与检测历史严格为 `0` 且不同工作区之间的用户数据 100% 物理隔离互不可见。
+
+#### Scenario: 新初始化环境默认开启规则自动同步
+- **WHEN** 全新安装或新建隔离工作区首次生成同步状态
+- **THEN** 默认自动同步偏好设为开启，并在启动或切换工作区后自动检查并拉取远端新法规。
 
 ### Requirement: 项目文件夹归档与检测结果检索
 The storage layer MUST support creating/listing/renaming/cascade-deleting project folders in `projects` (cleaning linked `evaluation_results` atomically within a transaction on project removal), clearing ALL user project folders and evaluation history rows atomically followed by `VACUUM` while leaving `regulations`, `substance_groups`, and `regulation_rules` untouched, saving/querying/deleting full evaluation history snapshots (`EvaluationSnapshot` v2.0 with entered CAS inputs & concentrations while remaining backward-compatible with legacy v1.0 sanitized snapshots) in `evaluation_results` linked via `project_id`, and aggregating distinct `model_code` summaries per project without expanding beyond the 5-table SQLite schema.

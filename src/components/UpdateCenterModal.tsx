@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import {
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Copy,
   Download,
   ExternalLink,
   RefreshCw,
@@ -60,13 +62,14 @@ export function UpdateCenterModal({
   onInstallApp,
   onSavePreferences,
 }: UpdateCenterModalProps) {
-  const [autoSync, setAutoSync] = useState<boolean>(status?.auto_sync_rules ?? false);
+  const [autoSync, setAutoSync] = useState<boolean>(status?.auto_sync_rules ?? true);
   const [customSource, setCustomSource] = useState<string>(status?.custom_source_base_url ?? "");
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [downloadProgress, setDownloadProgress] = useState<AppUpdateProgress | null>(null);
+  const [copiedUrl, setCopiedUrl] = useState<boolean>(false);
 
   useEffect(() => {
-    setAutoSync(status?.auto_sync_rules ?? false);
+    setAutoSync(status?.auto_sync_rules ?? true);
     setCustomSource(status?.custom_source_base_url ?? "");
   }, [status?.auto_sync_rules, status?.custom_source_base_url, open]);
 
@@ -103,7 +106,19 @@ export function UpdateCenterModal({
     downloadProgress && downloadProgress.total && downloadProgress.total > 0
       ? Math.min(100, Math.round((downloadProgress.downloaded / downloadProgress.total) * 100))
       : null;
-  const currentVersion = appCheck?.current_version ?? status?.app_version ?? "1.0.3";
+  const currentVersion = appCheck?.current_version ?? status?.app_version ?? "1.0.6";
+  const portableDownloadUrl = GITHUB_RELEASES_URL;
+  const copyTargetUrl = appCheck?.download_url ?? GITHUB_RELEASES_URL;
+
+  const handleCopyDownloadUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(copyTargetUrl);
+      setCopiedUrl(true);
+      window.setTimeout(() => setCopiedUrl(false), 1800);
+    } catch {
+      // Clipboard write unavailable in restricted context
+    }
+  };
 
   return (
     <div
@@ -155,10 +170,13 @@ export function UpdateCenterModal({
             <div className="upd-section-head">
               <div className="upd-row-info">
                 <h3 className="upd-section-title">法规库</h3>
-                <span className="upd-meta-line">{status?.local_pack_count ?? 5} 部</span>
+                <span className="upd-meta-line">{status?.local_pack_count ?? 12} 部</span>
               </div>
               {ruleCheck && !ruleCheck.reachable ? (
-                <span className="upd-state-text upd-state-offline">
+                <span
+                  className="upd-state-text upd-state-offline"
+                  title={ruleCheck.offline_reason ?? "无法连接更新源"}
+                >
                   <WifiOff size={13} aria-hidden="true" />
                   <span>离线</span>
                 </span>
@@ -219,16 +237,35 @@ export function UpdateCenterModal({
                     <span>{installingApp ? "下载中…" : "更新并重启"}</span>
                   </button>
                 ) : (
-                  <a
-                    className="upd-btn upd-btn-secondary"
-                    href={GITHUB_RELEASES_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <ExternalLink size={13} aria-hidden="true" />
-                    <span>前往下载</span>
-                  </a>
+                  <div className="upd-header-actions">
+                    <button
+                      type="button"
+                      className="upd-btn upd-btn-secondary"
+                      title="复制新版安装包链接"
+                      onClick={() => void handleCopyDownloadUrl()}
+                    >
+                      {copiedUrl ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+                      <span>{copiedUrl ? "已复制" : "复制链接"}</span>
+                    </button>
+                    <a
+                      className="upd-btn upd-btn-primary"
+                      href={portableDownloadUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <ExternalLink size={13} aria-hidden="true" />
+                      <span>前往下载</span>
+                    </a>
+                  </div>
                 )
+              ) : appCheck?.offline_reason ? (
+                <span
+                  className="upd-state-text upd-state-offline"
+                  title={appCheck.offline_reason}
+                >
+                  <WifiOff size={13} aria-hidden="true" />
+                  <span>离线</span>
+                </span>
               ) : (
                 <span className="upd-state-text upd-state-ok">
                   <CheckCircle2 size={13} aria-hidden="true" />

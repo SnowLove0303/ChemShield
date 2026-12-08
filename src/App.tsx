@@ -136,6 +136,7 @@ export function App() {
     setLaunchContext(null);
     setDataRevision((n) => n + 1);
     setRecordsRevision((n) => n + 1);
+    void runUpdateCheck(true);
   };
 
   const handleCreateWorkspace = async (label: string) => {
@@ -215,6 +216,7 @@ export function App() {
   const pendingRuleCount =
     (ruleCheck?.pending_regulations.length ?? 0) + (ruleCheck?.catalog_update_available ? 1 : 0);
   const hasAppUpdate = Boolean(appCheck?.available);
+  const hasAppOffline = Boolean(appCheck && !appCheck.available && appCheck.offline_reason);
   const hasUpdates = pendingRuleCount > 0 || hasAppUpdate;
 
   const statusLabel = checkingUpdates
@@ -223,9 +225,9 @@ export function App() {
       ? hasAppUpdate && appCheck?.latest_version
         ? `新版 v${appCheck.latest_version}`
         : `法规更新 (${pendingRuleCount})`
-      : ruleCheck && !ruleCheck.reachable
-        ? `v${syncStatus?.app_version ?? "1.0.0"} · 离线`
-        : `v${syncStatus?.app_version ?? "1.0.0"} · 已同步`;
+      : (ruleCheck && !ruleCheck.reachable) || hasAppOffline
+        ? `v${syncStatus?.app_version ?? "1.0.6"} · 离线`
+        : `v${syncStatus?.app_version ?? "1.0.6"} · 已同步`;
 
   const handleSelectSub = (subId: string) => {
     setActiveSubByPrimary((prev) => ({
