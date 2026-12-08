@@ -230,14 +230,17 @@ def rebuild_sqlite_catalog(tsv_path: Path, db_path: Path) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--iecsc-zip", type=Path, required=True)
+    parser.add_argument("--iecsc-zip", type=Path)
     parser.add_argument("--wikidata-json", type=Path)
-    parser.add_argument("--out-tsv", type=Path, default=Path("schemas/catalogs/iecsc_cas_catalog.tsv"))
-    parser.add_argument("--out-db", type=Path)
+    parser.add_argument("--tsv", "--out-tsv", dest="out_tsv", type=Path, default=Path("schemas/catalogs/iecsc_cas_catalog.tsv"))
+    parser.add_argument("--db", "--out-db", dest="out_db", type=Path)
     args = parser.parse_args()
 
-    stats = build_tsv(args.iecsc_zip, args.wikidata_json, args.out_tsv)
-    print("TSV stats:", stats)
+    if args.iecsc_zip:
+        stats = build_tsv(args.iecsc_zip, args.wikidata_json, args.out_tsv)
+        print("TSV stats:", stats)
+    elif not args.out_db:
+        parser.error("either --iecsc-zip or --db/--out-db must be supplied")
     if args.out_db:
         seeded = rebuild_sqlite_catalog(args.out_tsv, args.out_db)
         print(f"DB updated ({args.out_db}): {seeded} rows synced")

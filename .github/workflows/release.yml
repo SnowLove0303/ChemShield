@@ -75,6 +75,7 @@ jobs:
             ChemShield ${{ github.ref_name }} 自动发行版，同时提供标准 Windows 安装器（支持应用内静默更新）与绿色便携压缩包。
           releaseDraft: false
           prerelease: false
+          includeUpdaterJson: true
 
       - name: Package and upload portable Windows x64 zip
         shell: pwsh
