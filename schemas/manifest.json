@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-08T02:53:33Z",
+  "generated_at": "2026-12-08T03:06:57Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
     "sha256": "d383c6d94be776f7bd028eb477491d1962fe1e7cf34cf194b2e1880921c8a7ed",
@@ -13,7 +13,7 @@
       "version": "v8.0 (2026-08-27)",
       "rule_count": 1403,
       "path": "schemas/regulations/bsbl.json",
-      "sha256": "5a916c0eb27852cfd9bf9f64053a89c54ec4cc7e4c7d7bff22e23782e7c4ce5b"
+      "sha256": "24f74b2a912a6c8e70468ab08e8a79fb21667dc6e426d10c0186ec9841a2a08e"
     },
     {
       "code": "CN_ROHS",
@@ -21,7 +21,7 @@
       "version": "GB/T 26572-2011 第1号修改单 / GB 26572-2025",
       "rule_count": 111,
       "path": "schemas/regulations/cn_rohs.json",
-      "sha256": "a3825f809a7b3ff7e9ef09189a42f437f63569823222d2a53cd483ca52fb2cf7"
+      "sha256": "c7fc855ece1ae5b7e0962597ff74162914079fae9f3c8cead37cb97b0a76a9b8"
     },
     {
       "code": "EU_REACH_ANNEX_XVII",
@@ -29,7 +29,7 @@
       "version": "EC 1907/2006 (截至 2026-11 (EU) 2026/2593 · Entry 01–83 现行79项)",
       "rule_count": 3755,
       "path": "schemas/regulations/eu_reach_annex_xvii.json",
-      "sha256": "8e815a920048f6e11273c04e141578289c2b95df02b1823ba897a35865af3cc2"
+      "sha256": "c3ca9fe2d443c520673f2982eef547fcc6e9596b8778f33fc20a852b33f2bd66"
     },
     {
       "code": "EU_REACH_SVHC",
@@ -37,7 +37,7 @@
       "version": "EC 1907/2006 (2026-02 第36批 · 253项)",
       "rule_count": 344,
       "path": "schemas/regulations/eu_reach_svhc.json",
-      "sha256": "e2992957dbb2648ce26c3123c2e3b12153c2ce46d83eab3afb99b2b5c97466bd"
+      "sha256": "cebdaa9d5fec1ff1ab6bc43189cc6e67287bf68d01782218d3a80d753e734ab9"
     },
     {
       "code": "EU_ROHS",
@@ -45,7 +45,7 @@
       "version": "2011/65/EU & (EU) 2015/863",
       "rule_count": 111,
       "path": "schemas/regulations/eu_rohs.json",
-      "sha256": "310b6445c15befbdb67cd12b4b19a4e18cc4cc33a06cbe10f3526f863163c340"
+      "sha256": "9e4a0c9b0d0a0cdb3abcc94711e092790867b62b367cfb808eb621581172faed"
     }
   ]
 }

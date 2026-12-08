@@ -8,39 +8,39 @@
     "industry": "通用",
     "version": "EC 1907/2006 (2026-02 第36批 · 253项)",
     "profile": {
-      "authority": "欧洲化学品管理局 (ECHA)",
-      "status": "现行有效（第 36 批 · 253 项）",
-      "effective_date": "第 36 批于 2026-02-04 生效",
-      "source_ref": "欧盟 REACH 第 59 条授权候选清单（第 33 条、第 7(2) 条及 SCIP 通报）",
-      "applicable_scenarios": "产品或原料、涂料、胶粘剂销往欧盟，或供货给出口欧盟的制造商时适用。",
-      "controlled_objects": "涵盖出口欧盟物品及工业原料中的 253 项高关注物质；其中 18 项为无单一编号的家族或反应产物条目，本库已纳入常见代表 CAS 协助筛查。",
-      "core_requirements": "不是直接禁售黑名单，而是强制告知与通报门槛：单个小部件中任一物质含量超 0.1%（1000 ppm），须按 REACH 第 33 条向下游告知安全使用信息并完成 SCIP 通报；年出口总量超 1 吨还须向官方通报。",
-      "exemption_rules": "供应链告知与 SCIP 通报原则上无行业豁免；仅年超 1 吨的官方通报在能完全排除暴露或该用途已完成 REACH 注册时可免除。",
-      "calculation_method": "按「先拆后算」对成品拆解出的每一种最小独立部件分别计算质量百分比；涉及家族或盐类反应产物时，如使用未列出的其他盐或异构体需人工复核。"
+      "authority": "欧洲化学品管理局",
+      "status": "现行有效（第36批，共253项）",
+      "effective_date": "2026年2月4日更新生效",
+      "source_ref": "欧盟化学品高度关注物质候选清单（第36批，含欧盟通报义务）",
+      "applicable_scenarios": "产品、原材料、涂料或胶粘剂销往欧盟，或供货给出口欧盟的制造商时适用。",
+      "controlled_objects": "涵盖出口欧盟成品与原料中的253项高关注物质；其中 18 项为按化学家族整体纳入的盐类或反应产物，本系统已收录常见成员供筛查。",
+      "core_requirements": "不是直接禁售黑名单，而是信息告知与申报红线：单个零部件中任一物质含量超 0.1%，须按 REACH 第 33 条向下游提供安全使用说明并完成 SCIP 平台申报，年总量超 1 吨还须向官方备案。",
+      "exemption_rules": "供应链告知与官方备案义务没有行业豁免；仅年超 1 吨备案在可完全排除人员和环境接触或已完成注册时免除。",
+      "calculation_method": "把复杂成品拆解成最小独立零部件分别核算含量占比；若配方含家族类物质的未列出衍生盐或异构体，需结合安全说明书人工复核。"
     }
   },
   "groups": [
     {
       "code": "GRP_SVHC_CMR",
-      "name_zh": "致癌、致突变或生殖毒性物质 (CMR)",
+      "name_zh": "致癌、致突变或生殖毒性物质",
       "name_en": "Carcinogenic, Mutagenic or Toxic for Reproduction (CMR)",
       "kind": "GROUP"
     },
     {
       "code": "GRP_SVHC_PBT_VPVB",
-      "name_zh": "持久性、生物蓄积性与毒性物质 (PBT/vPvB)",
+      "name_zh": "持久有毒或高生物蓄积物质",
       "name_en": "PBT and vPvB substances",
       "kind": "GROUP"
     },
     {
       "code": "GRP_SVHC_ED",
-      "name_zh": "内分泌干扰物 (ED)",
+      "name_zh": "内分泌干扰物质",
       "name_en": "Endocrine-disrupting substances",
       "kind": "GROUP"
     },
     {
       "code": "GRP_SVHC_ELOC",
-      "name_zh": "同等关注水平物质 (ELOC：呼吸致敏/靶器官毒性等)",
+      "name_zh": "其他同等高关注危害物质（呼吸致敏或器官损伤）",
       "name_en": "Equivalent level of concern substances (ELOC)",
       "kind": "GROUP"
     }
@@ -53,7 +53,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #1 · 致癌性"
+      "scope": "致癌性（高关注第1项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -62,7 +62,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #2 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第2项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -71,7 +71,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #3 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第3项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -80,7 +80,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #4 · 持久/蓄积/毒性"
+      "scope": "持久有毒及生物蓄积（高关注第4项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -89,7 +89,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #5 · 生殖毒性；内分泌干扰-人体健康"
+      "scope": "生殖毒性；干扰人体内分泌（高关注第5项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -98,7 +98,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #6 · 生殖毒性；内分泌干扰-人体健康与环境"
+      "scope": "生殖毒性；干扰人体与环境内分泌（高关注第6项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -107,7 +107,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #7 · 持久/蓄积/毒性"
+      "scope": "持久有毒及生物蓄积（高关注第7项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -116,7 +116,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #8 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第8项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -125,7 +125,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #9 · 致癌性"
+      "scope": "致癌性（高关注第9项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -134,7 +134,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #10 · 致癌性"
+      "scope": "致癌性（高关注第10项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -143,7 +143,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #11 · 生殖毒性；内分泌干扰-人体健康"
+      "scope": "生殖毒性；干扰人体内分泌（高关注第11项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -152,7 +152,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #12 · 持久/蓄积/毒性"
+      "scope": "持久有毒及生物蓄积（高关注第12项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -161,7 +161,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #12 · 持久/蓄积/毒性"
+      "scope": "持久有毒及生物蓄积（高关注第12项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -170,7 +170,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #12 · 持久/蓄积/毒性"
+      "scope": "持久有毒及生物蓄积（高关注第12项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -179,7 +179,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #12 · 持久/蓄积/毒性"
+      "scope": "持久有毒及生物蓄积（高关注第12项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -188,7 +188,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #12 · 持久/蓄积/毒性"
+      "scope": "持久有毒及生物蓄积（高关注第12项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -197,7 +197,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #13 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第13项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -206,7 +206,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #14 · 致癌性；致突变性；生殖毒性"
+      "scope": "致癌性；致突变性；生殖毒性（高关注第14项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -215,7 +215,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #14 · 致癌性；致突变性；生殖毒性"
+      "scope": "致癌性；致突变性；生殖毒性（高关注第14项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -224,7 +224,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #15 · 致癌性"
+      "scope": "致癌性（高关注第15项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -233,7 +233,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #16 · 致癌性"
+      "scope": "致癌性（高关注第16项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -242,7 +242,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #17 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；持久有毒且高生物蓄积（高关注第17项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -251,7 +251,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #18 · 致癌性；致突变性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；致突变性；持久有毒且高生物蓄积（高关注第18项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -260,7 +260,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #19 · 致癌性；致突变性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；致突变性；持久有毒且高生物蓄积（高关注第19项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -269,7 +269,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #20 · 致癌性；致突变性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；致突变性；持久有毒且高生物蓄积（高关注第20项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -278,7 +278,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #21 · 致癌性；致突变性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；致突变性；持久有毒且高生物蓄积（高关注第21项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -287,7 +287,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #22 · 生殖毒性；内分泌干扰-人体健康"
+      "scope": "生殖毒性；干扰人体内分泌（高关注第22项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -296,7 +296,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #23 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第23项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -305,7 +305,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #24 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第24项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -314,7 +314,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #25 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第25项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -323,7 +323,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #26 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；持久有毒且高生物蓄积（高关注第26项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -332,7 +332,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #27 · 生殖毒性"
+      "scope": "生殖毒性（高关注第27项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -341,7 +341,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #28 · 致癌性；致突变性"
+      "scope": "致癌性；致突变性（高关注第28项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -350,7 +350,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #29 · 致癌性；致突变性；生殖毒性"
+      "scope": "致癌性；致突变性；生殖毒性（高关注第29项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -359,7 +359,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #30 · 生殖毒性"
+      "scope": "生殖毒性（高关注第30项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -368,7 +368,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #30 · 生殖毒性"
+      "scope": "生殖毒性（高关注第30项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -377,7 +377,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #31 · 生殖毒性"
+      "scope": "生殖毒性（高关注第31项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -386,7 +386,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #31 · 生殖毒性"
+      "scope": "生殖毒性（高关注第31项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -395,7 +395,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #31 · 生殖毒性"
+      "scope": "生殖毒性（高关注第31项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -404,7 +404,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #32 · 致癌性；致突变性"
+      "scope": "致癌性；致突变性（高关注第32项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -413,7 +413,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #33 · 致癌性；致突变性；生殖毒性"
+      "scope": "致癌性；致突变性；生殖毒性（高关注第33项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -422,7 +422,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #34 · 致癌性；致突变性；生殖毒性"
+      "scope": "致癌性；致突变性；生殖毒性（高关注第34项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -431,7 +431,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #35 · 生殖毒性"
+      "scope": "生殖毒性（高关注第35项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -440,7 +440,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #36 · 致癌性"
+      "scope": "致癌性（高关注第36项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -449,7 +449,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #37 · 生殖毒性"
+      "scope": "生殖毒性（高关注第37项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -458,7 +458,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #38 · 生殖毒性"
+      "scope": "生殖毒性（高关注第38项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -467,7 +467,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #39 · 致癌性"
+      "scope": "致癌性（高关注第39项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -476,7 +476,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #39 · 致癌性"
+      "scope": "致癌性（高关注第39项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -485,7 +485,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #40 · 致癌性；致突变性"
+      "scope": "致癌性；致突变性（高关注第40项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -494,7 +494,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #41 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第41项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -503,7 +503,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #42 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第42项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -512,7 +512,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #43 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第43项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -521,7 +521,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #44 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第44项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -530,7 +530,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #45 · 生殖毒性"
+      "scope": "生殖毒性（高关注第45项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -539,7 +539,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #46 · 生殖毒性"
+      "scope": "生殖毒性（高关注第46项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -548,7 +548,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #47 · 生殖毒性"
+      "scope": "生殖毒性（高关注第47项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -557,7 +557,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #48 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第48项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -566,7 +566,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #49 · 生殖毒性"
+      "scope": "生殖毒性（高关注第49项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -575,7 +575,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #50 · 致癌性"
+      "scope": "致癌性（高关注第50项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -584,7 +584,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #50 · 致癌性"
+      "scope": "致癌性（高关注第50项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -593,7 +593,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #51 · 致癌性"
+      "scope": "致癌性（高关注第51项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -602,7 +602,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #52 · 致癌性"
+      "scope": "致癌性（高关注第52项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -611,7 +611,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #53 · 致癌性"
+      "scope": "致癌性（高关注第53项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -620,7 +620,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #54 · 致癌性"
+      "scope": "致癌性（高关注第54项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -629,7 +629,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #55 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第55项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -638,7 +638,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #57 · 致癌性"
+      "scope": "致癌性（高关注第57项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -647,7 +647,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #58 · 生殖毒性"
+      "scope": "生殖毒性（高关注第58项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -656,7 +656,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #59 · 生殖毒性"
+      "scope": "生殖毒性（高关注第59项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -665,7 +665,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #60 · 致癌性"
+      "scope": "致癌性（高关注第60项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -674,7 +674,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #61 · 致癌性"
+      "scope": "致癌性（高关注第61项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -683,7 +683,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #62 · 致癌性"
+      "scope": "致癌性（高关注第62项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -692,7 +692,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #63 · 生殖毒性"
+      "scope": "生殖毒性（高关注第63项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -701,7 +701,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #64 · 生殖毒性"
+      "scope": "生殖毒性（高关注第64项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -710,7 +710,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #65 · 生殖毒性"
+      "scope": "生殖毒性（高关注第65项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -719,7 +719,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #66 · 生殖毒性"
+      "scope": "生殖毒性（高关注第66项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -728,7 +728,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #67 · 致癌性"
+      "scope": "致癌性（高关注第67项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -737,7 +737,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #68 · 致癌性"
+      "scope": "致癌性（高关注第68项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -746,7 +746,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #69 · 致癌性"
+      "scope": "致癌性（高关注第69项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -755,7 +755,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #70 · 致癌性；生殖毒性"
+      "scope": "致癌性；生殖毒性（高关注第70项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -764,7 +764,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #72 · 致癌性"
+      "scope": "致癌性（高关注第72项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -773,7 +773,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #73 · 致癌性"
+      "scope": "致癌性（高关注第73项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -782,7 +782,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #74 · 生殖毒性"
+      "scope": "生殖毒性（高关注第74项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -791,7 +791,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #75 · 生殖毒性"
+      "scope": "生殖毒性（高关注第75项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -800,7 +800,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #76 · 致突变性"
+      "scope": "致突变性（高关注第76项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -809,7 +809,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #77 · 致突变性"
+      "scope": "致突变性（高关注第77项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -818,7 +818,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #78 · 致癌性"
+      "scope": "致癌性（高关注第78项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -827,7 +827,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #79 · 致癌性"
+      "scope": "致癌性（高关注第79项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -836,7 +836,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #80 · 生殖毒性"
+      "scope": "生殖毒性（高关注第80项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -845,7 +845,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #81 · 生殖毒性"
+      "scope": "生殖毒性（高关注第81项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -854,7 +854,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #82 · 生殖毒性"
+      "scope": "生殖毒性（高关注第82项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -863,7 +863,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #83 · 致癌性"
+      "scope": "致癌性（高关注第83项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -872,7 +872,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #84 · 致癌性"
+      "scope": "致癌性（高关注第84项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -881,7 +881,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #85 · 生殖毒性"
+      "scope": "生殖毒性（高关注第85项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -890,7 +890,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #86 · 生殖毒性"
+      "scope": "生殖毒性（高关注第86项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -899,7 +899,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #87 · 生殖毒性"
+      "scope": "生殖毒性（高关注第87项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -908,7 +908,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #88 · 生殖毒性"
+      "scope": "生殖毒性（高关注第88项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -917,7 +917,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #89 · 生殖毒性"
+      "scope": "生殖毒性（高关注第89项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -926,7 +926,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #91 · 致癌性"
+      "scope": "致癌性（高关注第91项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -935,7 +935,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #92 · 致癌性"
+      "scope": "致癌性（高关注第92项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -944,7 +944,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #94 · 致癌性"
+      "scope": "致癌性（高关注第94项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -953,7 +953,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #95 · 致癌性；致突变性"
+      "scope": "致癌性；致突变性（高关注第95项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -962,7 +962,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #96 · 致癌性"
+      "scope": "致癌性（高关注第96项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -971,7 +971,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #97 · 生殖毒性"
+      "scope": "生殖毒性（高关注第97项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -980,7 +980,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #98 · 致癌性"
+      "scope": "致癌性（高关注第98项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -989,7 +989,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #99 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第99项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -998,7 +998,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #100 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第100项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1007,7 +1007,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #100 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第100项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1016,7 +1016,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #100 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第100项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1025,7 +1025,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #101 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第101项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1034,7 +1034,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #102 · 生殖毒性"
+      "scope": "生殖毒性（高关注第102项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1043,7 +1043,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #103 · 致癌性；致突变性"
+      "scope": "致癌性；致突变性（高关注第103项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1052,7 +1052,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #104 · 生殖毒性"
+      "scope": "生殖毒性（高关注第104项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1061,7 +1061,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #105 · 致癌性"
+      "scope": "致癌性（高关注第105项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1070,7 +1070,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #106 · 生殖毒性"
+      "scope": "生殖毒性（高关注第106项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1079,7 +1079,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #107 · 生殖毒性"
+      "scope": "生殖毒性（高关注第107项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1088,7 +1088,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #108 · 生殖毒性"
+      "scope": "生殖毒性（高关注第108项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1097,7 +1097,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #109 · 致癌性"
+      "scope": "致癌性（高关注第109项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1106,7 +1106,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #110 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第110项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1115,7 +1115,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #111 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第111项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1124,7 +1124,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #112 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第112项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1133,7 +1133,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #112 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第112项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1142,7 +1142,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #112 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第112项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1151,7 +1151,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #112 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第112项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1160,7 +1160,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #113 · 生殖毒性"
+      "scope": "生殖毒性（高关注第113项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1169,7 +1169,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #114 · 生殖毒性"
+      "scope": "生殖毒性（高关注第114项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1178,7 +1178,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #115 · 生殖毒性"
+      "scope": "生殖毒性（高关注第115项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1187,7 +1187,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #116 · 生殖毒性"
+      "scope": "生殖毒性（高关注第116项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1196,7 +1196,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #117 · 生殖毒性"
+      "scope": "生殖毒性（高关注第117项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1205,7 +1205,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #118 · 生殖毒性"
+      "scope": "生殖毒性（高关注第118项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1214,7 +1214,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #119 · 生殖毒性"
+      "scope": "生殖毒性（高关注第119项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1223,7 +1223,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #120 · 生殖毒性"
+      "scope": "生殖毒性（高关注第120项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1232,7 +1232,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #121 · 致癌性；致突变性"
+      "scope": "致癌性；致突变性（高关注第121项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1241,7 +1241,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #122 · 生殖毒性"
+      "scope": "生殖毒性（高关注第122项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1250,7 +1250,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #123 · 生殖毒性"
+      "scope": "生殖毒性（高关注第123项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1259,7 +1259,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #124 · 生殖毒性"
+      "scope": "生殖毒性（高关注第124项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1268,7 +1268,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #125 · 致癌性"
+      "scope": "致癌性（高关注第125项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1277,7 +1277,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #126 · 致癌性"
+      "scope": "致癌性（高关注第126项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1286,7 +1286,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #127 · 生殖毒性"
+      "scope": "生殖毒性（高关注第127项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1295,7 +1295,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #128 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第128项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1304,7 +1304,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #129 · 生殖毒性"
+      "scope": "生殖毒性（高关注第129项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1313,7 +1313,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #130 · 生殖毒性"
+      "scope": "生殖毒性（高关注第130项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1322,7 +1322,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #131 · 生殖毒性"
+      "scope": "生殖毒性（高关注第131项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1331,7 +1331,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #132 · 生殖毒性"
+      "scope": "生殖毒性（高关注第132项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1340,7 +1340,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #133 · 生殖毒性"
+      "scope": "生殖毒性（高关注第133项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1349,7 +1349,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #134 · 生殖毒性"
+      "scope": "生殖毒性（高关注第134项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1358,7 +1358,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #135 · 生殖毒性"
+      "scope": "生殖毒性（高关注第135项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1367,7 +1367,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #136 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第136项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1376,7 +1376,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #137 · 生殖毒性"
+      "scope": "生殖毒性（高关注第137项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1385,7 +1385,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #138 · 生殖毒性"
+      "scope": "生殖毒性（高关注第138项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1394,7 +1394,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #140 · 生殖毒性；持久/蓄积/毒性"
+      "scope": "生殖毒性；持久有毒及生物蓄积（高关注第140项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1403,7 +1403,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #141 · 致癌性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；长期损伤特定器官或神经毒性（高关注第141项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1412,7 +1412,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #142 · 致癌性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；长期损伤特定器官或神经毒性（高关注第142项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1421,7 +1421,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #143 · 生殖毒性"
+      "scope": "生殖毒性（高关注第143项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1430,7 +1430,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #144 · 生殖毒性；持久/蓄积/毒性"
+      "scope": "生殖毒性；持久有毒及生物蓄积（高关注第144项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1439,7 +1439,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #145 · 致癌性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；长期损伤特定器官或神经毒性（高关注第145项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1448,7 +1448,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #146 · 生殖毒性"
+      "scope": "生殖毒性（高关注第146项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1457,7 +1457,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #147 · 致癌性"
+      "scope": "致癌性（高关注第147项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1466,7 +1466,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #148 · 致癌性"
+      "scope": "致癌性（高关注第148项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1475,7 +1475,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #149 · 生殖毒性"
+      "scope": "生殖毒性（高关注第149项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1484,7 +1484,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #150 · 生殖毒性"
+      "scope": "生殖毒性（高关注第150项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1493,7 +1493,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #151 · 生殖毒性"
+      "scope": "生殖毒性（高关注第151项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1502,7 +1502,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #152 · 生殖毒性"
+      "scope": "生殖毒性（高关注第152项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1511,7 +1511,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #153 · 致癌性；致突变性；生殖毒性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；致突变性；生殖毒性；长期损伤特定器官或神经毒性（高关注第153项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1520,7 +1520,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #155 · 生殖毒性"
+      "scope": "生殖毒性（高关注第155项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1529,7 +1529,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #156 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第156项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1538,7 +1538,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #157 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第157项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1547,7 +1547,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #158 · 生殖毒性"
+      "scope": "生殖毒性（高关注第158项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1556,7 +1556,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #159 · 致癌性；致突变性；生殖毒性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；致突变性；生殖毒性；长期损伤特定器官或神经毒性（高关注第159项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1565,7 +1565,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #160 · 致癌性；致突变性；生殖毒性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；致突变性；生殖毒性；长期损伤特定器官或神经毒性（高关注第160项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1574,7 +1574,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #160 · 致癌性；致突变性；生殖毒性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；致突变性；生殖毒性；长期损伤特定器官或神经毒性（高关注第160项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1583,7 +1583,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #162 · 生殖毒性"
+      "scope": "生殖毒性（高关注第162项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1592,7 +1592,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #162 · 生殖毒性"
+      "scope": "生殖毒性（高关注第162项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1601,7 +1601,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1610,7 +1610,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1619,7 +1619,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1628,7 +1628,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1637,7 +1637,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1646,7 +1646,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1655,7 +1655,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1664,7 +1664,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1673,7 +1673,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1682,7 +1682,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1691,7 +1691,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1700,7 +1700,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第163项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1709,7 +1709,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #164 · 致癌性"
+      "scope": "致癌性（高关注第164项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1718,7 +1718,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #165 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第165项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1727,7 +1727,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #166 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第166项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1736,7 +1736,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #167 · 生殖毒性"
+      "scope": "生殖毒性（高关注第167项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1745,7 +1745,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #168 · 生殖毒性；持久/蓄积/毒性"
+      "scope": "生殖毒性；持久有毒及生物蓄积（高关注第168项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1754,7 +1754,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #168 · 生殖毒性；持久/蓄积/毒性"
+      "scope": "生殖毒性；持久有毒及生物蓄积（高关注第168项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1763,7 +1763,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #168 · 生殖毒性；持久/蓄积/毒性"
+      "scope": "生殖毒性；持久有毒及生物蓄积（高关注第168项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1772,7 +1772,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #169 · 致癌性；致突变性；生殖毒性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；致突变性；生殖毒性；持久有毒且高生物蓄积（高关注第169项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1781,7 +1781,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1790,7 +1790,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1799,7 +1799,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1808,7 +1808,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1817,7 +1817,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1826,7 +1826,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1835,7 +1835,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1844,7 +1844,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1853,7 +1853,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1862,7 +1862,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1871,7 +1871,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1880,7 +1880,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1889,7 +1889,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1898,7 +1898,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1907,7 +1907,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1916,7 +1916,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1925,7 +1925,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1934,7 +1934,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1943,7 +1943,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1952,7 +1952,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1961,7 +1961,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1970,7 +1970,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1979,7 +1979,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第170项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1988,7 +1988,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #171 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第171项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1997,7 +1997,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #172 · 生殖毒性；内分泌干扰-人体健康与环境"
+      "scope": "生殖毒性；干扰人体与环境内分泌（高关注第172项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2006,7 +2006,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #173 · 生殖毒性；持久/蓄积/毒性"
+      "scope": "生殖毒性；持久有毒及生物蓄积（高关注第173项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2015,7 +2015,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #173 · 生殖毒性；持久/蓄积/毒性"
+      "scope": "生殖毒性；持久有毒及生物蓄积（高关注第173项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2024,7 +2024,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #173 · 生殖毒性；持久/蓄积/毒性"
+      "scope": "生殖毒性；持久有毒及生物蓄积（高关注第173项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2033,7 +2033,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #174 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第174项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2042,7 +2042,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #175 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；持久有毒且高生物蓄积（高关注第175项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2051,7 +2051,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #175 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；持久有毒且高生物蓄积（高关注第175项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2060,7 +2060,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #176 · 致癌性；致突变性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；致突变性；长期损伤特定器官或神经毒性（高关注第176项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2069,7 +2069,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #177 · 致癌性；致突变性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；致突变性；长期损伤特定器官或神经毒性（高关注第177项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2078,7 +2078,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #178 · 致癌性；致突变性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；致突变性；长期损伤特定器官或神经毒性（高关注第178项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2087,7 +2087,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #178 · 致癌性；致突变性；特定靶器官毒性-反复接触/神经毒性"
+      "scope": "致癌性；致突变性；长期损伤特定器官或神经毒性（高关注第178项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2096,7 +2096,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #179 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；持久有毒且高生物蓄积（高关注第179项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2105,7 +2105,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #179 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；持久有毒且高生物蓄积（高关注第179项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -2114,7 +2114,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #182 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第182项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2123,7 +2123,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #183 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第183项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2132,7 +2132,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #184 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第184项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2141,7 +2141,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #185 · 生殖毒性；内分泌干扰-人体健康"
+      "scope": "生殖毒性；干扰人体内分泌（高关注第185项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2150,7 +2150,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #186 · 生殖毒性"
+      "scope": "生殖毒性（高关注第186项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2159,7 +2159,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #187 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第187项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -2168,7 +2168,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #188 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第188项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2177,7 +2177,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #189 · 生殖毒性"
+      "scope": "生殖毒性（高关注第189项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2186,7 +2186,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #190 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第190项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2195,7 +2195,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #191 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第191项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2204,7 +2204,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #192 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第192项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2213,7 +2213,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #193 · 生殖毒性"
+      "scope": "生殖毒性（高关注第193项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2222,7 +2222,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #194 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "致癌性；持久有毒且高生物蓄积（高关注第194项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2231,7 +2231,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #195 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第195项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2240,7 +2240,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #195 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第195项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2249,7 +2249,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #196 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第196项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2258,7 +2258,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #197 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第197项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2267,7 +2267,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #197 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第197项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2276,7 +2276,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #198 · 生殖毒性"
+      "scope": "生殖毒性（高关注第198项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2285,7 +2285,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #200 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第200项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2294,7 +2294,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #202 · 生殖毒性"
+      "scope": "生殖毒性（高关注第202项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2303,7 +2303,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #203 · 生殖毒性"
+      "scope": "生殖毒性（高关注第203项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2312,7 +2312,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #204 · 生殖毒性"
+      "scope": "生殖毒性（高关注第204项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2321,7 +2321,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #206 · 生殖毒性"
+      "scope": "生殖毒性（高关注第206项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2330,7 +2330,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #207 · 生殖毒性"
+      "scope": "生殖毒性（高关注第207项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2339,7 +2339,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #208 · 内分泌干扰-人体健康"
+      "scope": "干扰人体内分泌（高关注第208项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2348,7 +2348,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #209 · 生殖毒性"
+      "scope": "生殖毒性（高关注第209项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2357,7 +2357,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #210 · 生殖毒性"
+      "scope": "生殖毒性（高关注第210项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2366,7 +2366,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #211 · 生殖毒性"
+      "scope": "生殖毒性（高关注第211项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2375,7 +2375,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #212 · 致癌性；同等关注水平危害 ELOC"
+      "scope": "致癌性；同级高关注危害（高关注第212项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2384,7 +2384,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #213 · 生殖毒性"
+      "scope": "生殖毒性（高关注第213项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2393,7 +2393,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #213 · 生殖毒性"
+      "scope": "生殖毒性（高关注第213项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2402,7 +2402,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #213 · 生殖毒性"
+      "scope": "生殖毒性（高关注第213项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2411,7 +2411,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #214 · 致癌性"
+      "scope": "致癌性（高关注第214项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2420,7 +2420,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #214 · 致癌性"
+      "scope": "致癌性（高关注第214项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2429,7 +2429,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #214 · 致癌性"
+      "scope": "致癌性（高关注第214项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2438,7 +2438,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #214 · 致癌性"
+      "scope": "致癌性（高关注第214项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2447,7 +2447,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #215 · 内分泌干扰-人体健康与环境"
+      "scope": "干扰人体与环境内分泌（高关注第215项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -2456,7 +2456,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #216 · 呼吸道致敏性"
+      "scope": "呼吸道致敏性（高关注第216项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2465,7 +2465,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #217 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第217项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2474,7 +2474,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #217 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第217项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2483,7 +2483,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #217 · 持久/蓄积/毒性；高持久/高蓄积"
+      "scope": "持久有毒且高生物蓄积（高关注第217项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2492,7 +2492,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 · 生殖毒性"
+      "scope": "生殖毒性（高关注第218项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2501,7 +2501,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 · 生殖毒性"
+      "scope": "生殖毒性（高关注第218项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2510,7 +2510,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 · 生殖毒性"
+      "scope": "生殖毒性（高关注第218项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2519,7 +2519,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 · 生殖毒性"
+      "scope": "生殖毒性（高关注第218项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2528,7 +2528,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 · 生殖毒性"
+      "scope": "生殖毒性（高关注第218项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2537,7 +2537,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 · 生殖毒性"
+      "scope": "生殖毒性（高关注第218项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2546,7 +2546,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
+      "scope": "生殖毒性；干扰人体与环境内分泌（高关注第219项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2555,7 +2555,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
+      "scope": "生殖毒性；干扰人体与环境内分泌（高关注第219项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2564,7 +2564,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
+      "scope": "生殖毒性；干扰人体与环境内分泌（高关注第219项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2573,7 +2573,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
+      "scope": "生殖毒性；干扰人体与环境内分泌（高关注第219项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2582,7 +2582,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
+      "scope": "生殖毒性；干扰人体与环境内分泌（高关注第219项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2591,7 +2591,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
+      "scope": "生殖毒性；干扰人体与环境内分泌（高关注第219项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2600,7 +2600,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 · 内分泌干扰-人体健康"
+      "scope": "干扰人体内分泌（高关注第220项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2609,7 +2609,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 · 内分泌干扰-人体健康"
+      "scope": "干扰人体内分泌（高关注第220项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2618,7 +2618,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 · 内分泌干扰-人体健康"
+      "scope": "干扰人体内分泌（高关注第220项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2627,7 +2627,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 · 内分泌干扰-人体健康"
+      "scope": "干扰人体内分泌（高关注第220项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2636,7 +2636,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 · 内分泌干扰-人体健康"
+      "scope": "干扰人体内分泌（高关注第220项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2645,7 +2645,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 · 内分泌干扰-人体健康"
+      "scope": "干扰人体内分泌（高关注第220项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2654,7 +2654,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 · 内分泌干扰-人体健康"
+      "scope": "干扰人体内分泌（高关注第220项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2663,7 +2663,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #221 · 生殖毒性"
+      "scope": "生殖毒性（高关注第221项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2672,7 +2672,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #222 · 持久/蓄积/毒性"
+      "scope": "持久有毒及生物蓄积（高关注第222项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2681,7 +2681,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #223 · 生殖毒性"
+      "scope": "生殖毒性（高关注第223项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2690,7 +2690,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #224 · 致癌性；致突变性"
+      "scope": "致癌性；致突变性（高关注第224项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2699,7 +2699,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #225 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第225项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2708,7 +2708,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #226 · 致癌性"
+      "scope": "致癌性（高关注第226项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2717,7 +2717,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #227 · 生殖毒性；内分泌干扰-人体健康与环境"
+      "scope": "生殖毒性；干扰人体与环境内分泌（高关注第227项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2726,7 +2726,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #228 · 生殖毒性"
+      "scope": "生殖毒性（高关注第228项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2735,7 +2735,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #230 · 内分泌干扰-人体健康"
+      "scope": "干扰人体内分泌（高关注第230项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -2744,7 +2744,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #231 · 同等关注水平危害 ELOC"
+      "scope": "同级高关注危害（高关注第231项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2753,7 +2753,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #234 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第234项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2762,7 +2762,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #235 · 生殖毒性"
+      "scope": "生殖毒性（高关注第235项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2771,7 +2771,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #236 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第236项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2780,7 +2780,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #237 · 生殖毒性"
+      "scope": "生殖毒性（高关注第237项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2789,7 +2789,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #238 · 生殖毒性；持久/蓄积/毒性"
+      "scope": "生殖毒性；持久有毒及生物蓄积（高关注第238项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2798,7 +2798,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #239 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第239项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2807,7 +2807,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #241 · 生殖毒性"
+      "scope": "生殖毒性（高关注第241项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2816,7 +2816,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #242 · 内分泌干扰-环境"
+      "scope": "干扰环境内分泌（高关注第242项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2825,7 +2825,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #243 · 生殖毒性"
+      "scope": "生殖毒性（高关注第243项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2834,7 +2834,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #244 · 持久/蓄积/毒性"
+      "scope": "持久有毒及生物蓄积（高关注第244项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2843,7 +2843,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #245 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第245项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2852,7 +2852,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #246 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第246项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2861,7 +2861,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #247 · 持久/蓄积/毒性"
+      "scope": "持久有毒及生物蓄积（高关注第247项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2870,7 +2870,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #248 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第248项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2879,7 +2879,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #249 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第249项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2888,7 +2888,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #251 · 高持久/高蓄积"
+      "scope": "高持久高蓄积（高关注第251项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -2897,7 +2897,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #253 · 特定靶器官毒性-反复接触/神经毒性"
+      "scope": "长期损伤特定器官或神经毒性（高关注第253项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2906,7 +2906,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #56 · 致癌性（家族代表）"
+      "scope": "致癌性，属关联物质家族（高关注第56项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2915,7 +2915,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #90 · 内分泌干扰-环境（家族代表）"
+      "scope": "干扰环境内分泌，属关联物质家族（高关注第90项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2924,7 +2924,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #90 · 内分泌干扰-环境（家族代表）"
+      "scope": "干扰环境内分泌，属关联物质家族（高关注第90项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2933,7 +2933,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #93 · 内分泌干扰-环境（家族代表）"
+      "scope": "干扰环境内分泌，属关联物质家族（高关注第93项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2942,7 +2942,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #93 · 内分泌干扰-环境（家族代表）"
+      "scope": "干扰环境内分泌，属关联物质家族（高关注第93项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2951,7 +2951,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #93 · 内分泌干扰-环境（家族代表）"
+      "scope": "干扰环境内分泌，属关联物质家族（高关注第93项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2960,7 +2960,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #139 · 内分泌干扰-环境（家族代表）"
+      "scope": "干扰环境内分泌，属关联物质家族（高关注第139项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2969,7 +2969,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #139 · 内分泌干扰-环境（家族代表）"
+      "scope": "干扰环境内分泌，属关联物质家族（高关注第139项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2978,7 +2978,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #139 · 内分泌干扰-环境（家族代表）"
+      "scope": "干扰环境内分泌，属关联物质家族（高关注第139项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2987,7 +2987,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #139 · 内分泌干扰-环境（家族代表）"
+      "scope": "干扰环境内分泌，属关联物质家族（高关注第139项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2996,7 +2996,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #154 · 生殖毒性（家族代表）"
+      "scope": "生殖毒性，属关联物质家族（高关注第154项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3005,7 +3005,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #154 · 生殖毒性（家族代表）"
+      "scope": "生殖毒性，属关联物质家族（高关注第154项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3014,7 +3014,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #161 · 生殖毒性（家族代表）"
+      "scope": "生殖毒性，属关联物质家族（高关注第161项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -3023,7 +3023,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #180 · 高持久/高蓄积（家族代表）"
+      "scope": "高持久高蓄积，属关联物质家族（高关注第180项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -3032,7 +3032,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #180 · 高持久/高蓄积（家族代表）"
+      "scope": "高持久高蓄积，属关联物质家族（高关注第180项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -3041,7 +3041,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #180 · 高持久/高蓄积（家族代表）"
+      "scope": "高持久高蓄积，属关联物质家族（高关注第180项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -3050,7 +3050,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #199 · 同等关注水平危害 ELOC（家族代表）"
+      "scope": "同级高关注危害，属关联物质家族（高关注第199项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -3059,7 +3059,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #199 · 同等关注水平危害 ELOC（家族代表）"
+      "scope": "同级高关注危害，属关联物质家族（高关注第199项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -3068,7 +3068,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #199 · 同等关注水平危害 ELOC（家族代表）"
+      "scope": "同级高关注危害，属关联物质家族（高关注第199项）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -3077,7 +3077,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #201 · 内分泌干扰-环境（家族代表）"
+      "scope": "干扰环境内分泌，属关联物质家族（高关注第201项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -3086,7 +3086,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #205 · 同等关注水平危害 ELOC（家族代表）"
+      "scope": "同级高关注危害，属关联物质家族（高关注第205项）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -3095,7 +3095,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #205 · 同等关注水平危害 ELOC（家族代表）"
+      "scope": "同级高关注危害，属关联物质家族（高关注第205项）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -3104,7 +3104,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #229 · 高持久/高蓄积（家族代表）"
+      "scope": "高持久高蓄积，属关联物质家族（高关注第229项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3113,7 +3113,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #232 · 生殖毒性；同等关注水平危害 ELOC（家族代表）"
+      "scope": "生殖毒性；同级高关注危害，属关联物质家族（高关注第232项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3122,7 +3122,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #232 · 生殖毒性；同等关注水平危害 ELOC（家族代表）"
+      "scope": "生殖毒性；同级高关注危害，属关联物质家族（高关注第232项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3131,7 +3131,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #232 · 生殖毒性；同等关注水平危害 ELOC（家族代表）"
+      "scope": "生殖毒性；同级高关注危害，属关联物质家族（高关注第232项）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3140,7 +3140,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #252 · 生殖毒性（家族代表）"
+      "scope": "生殖毒性，属关联物质家族（高关注第252项）"
     }
   ]
 }

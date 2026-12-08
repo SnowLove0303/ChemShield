@@ -20,134 +20,1066 @@
     }
   },
   "groups": [
-    { "code": "ELM_PB", "name_zh": "铅及其化合物 (Pb)", "name_en": "Lead and its compounds", "kind": "ELEMENT" },
-    { "code": "ELM_HG", "name_zh": "汞及其化合物 (Hg)", "name_en": "Mercury and its compounds", "kind": "ELEMENT" },
-    { "code": "ELM_CD", "name_zh": "镉及其化合物 (Cd)", "name_en": "Cadmium and its compounds", "kind": "ELEMENT" },
-    { "code": "ELM_CR6", "name_zh": "六价铬及其化合物 (Cr(VI))", "name_en": "Hexavalent chromium and its compounds", "kind": "ELEMENT" },
-    { "code": "GRP_PBB", "name_zh": "多溴联苯 (PBBs)", "name_en": "Polybrominated biphenyls", "kind": "GROUP" },
-    { "code": "GRP_PBDE", "name_zh": "多溴二苯醚 (PBDEs)", "name_en": "Polybrominated diphenyl ethers", "kind": "GROUP" },
-    { "code": "SUB_DEHP", "name_zh": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)", "name_en": "Bis(2-ethylhexyl) phthalate (DEHP)", "kind": "ELEMENT" },
-    { "code": "SUB_BBP", "name_zh": "邻苯二甲酸丁苄酯 (BBP)", "name_en": "Benzyl butyl phthalate (BBP)", "kind": "ELEMENT" },
-    { "code": "SUB_DBP", "name_zh": "邻苯二甲酸二正丁酯 (DBP)", "name_en": "Dibutyl phthalate (DBP)", "kind": "ELEMENT" },
-    { "code": "SUB_DIBP", "name_zh": "邻苯二甲酸二异丁酯 (DIBP)", "name_en": "Diisobutyl phthalate (DIBP)", "kind": "ELEMENT" }
+    {
+      "code": "ELM_PB",
+      "name_zh": "铅及其化合物 (Pb)",
+      "name_en": "Lead and its compounds",
+      "kind": "ELEMENT"
+    },
+    {
+      "code": "ELM_HG",
+      "name_zh": "汞及其化合物 (Hg)",
+      "name_en": "Mercury and its compounds",
+      "kind": "ELEMENT"
+    },
+    {
+      "code": "ELM_CD",
+      "name_zh": "镉及其化合物 (Cd)",
+      "name_en": "Cadmium and its compounds",
+      "kind": "ELEMENT"
+    },
+    {
+      "code": "ELM_CR6",
+      "name_zh": "六价铬及其化合物 (Cr(VI))",
+      "name_en": "Hexavalent chromium and its compounds",
+      "kind": "ELEMENT"
+    },
+    {
+      "code": "GRP_PBB",
+      "name_zh": "多溴联苯 (PBBs)",
+      "name_en": "Polybrominated biphenyls",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_PBDE",
+      "name_zh": "多溴二苯醚 (PBDEs)",
+      "name_en": "Polybrominated diphenyl ethers",
+      "kind": "GROUP"
+    },
+    {
+      "code": "SUB_DEHP",
+      "name_zh": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)",
+      "name_en": "Bis(2-ethylhexyl) phthalate (DEHP)",
+      "kind": "ELEMENT"
+    },
+    {
+      "code": "SUB_BBP",
+      "name_zh": "邻苯二甲酸丁苄酯 (BBP)",
+      "name_en": "Benzyl butyl phthalate (BBP)",
+      "kind": "ELEMENT"
+    },
+    {
+      "code": "SUB_DBP",
+      "name_zh": "邻苯二甲酸二正丁酯 (DBP)",
+      "name_en": "Dibutyl phthalate (DBP)",
+      "kind": "ELEMENT"
+    },
+    {
+      "code": "SUB_DIBP",
+      "name_zh": "邻苯二甲酸二异丁酯 (DIBP)",
+      "name_en": "Diisobutyl phthalate (DIBP)",
+      "kind": "ELEMENT"
+    }
   ],
   "rules": [
-    { "group_code": "ELM_PB", "cas_no": "7439-92-1", "substance_name": "铅 (Lead)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Pb计; Annex III 6(a)-I/II,6(b),6(c),7(a)-I~VII,7(c)-I/II/V/VI见具体豁免" },
-    { "group_code": "ELM_PB", "cas_no": "1317-36-8", "substance_name": "一氧化铅 (Lead(II) oxide)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计; 玻璃/陶瓷等特定用途见Annex III 7(c)豁免" },
-    { "group_code": "ELM_PB", "cas_no": "1309-60-0", "substance_name": "二氧化铅 (Lead(IV) oxide)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "1314-41-6", "substance_name": "四氧化三铅 / 红丹 (Lead(II,IV) oxide)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "7446-14-2", "substance_name": "硫酸铅 (Lead(II) sulfate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "1319-46-6", "substance_name": "碱式碳酸铅 (Lead carbonate basic)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "598-63-0", "substance_name": "碳酸铅 (Lead(II) carbonate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "1072-35-1", "substance_name": "硬脂酸铅 (Lead(II) stearate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计; PVC热稳定剂/润滑剂常见" },
-    { "group_code": "ELM_PB", "cas_no": "301-04-2", "substance_name": "乙酸铅 (Lead(II) acetate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "301-08-6", "substance_name": "2-乙基己酸铅 / 异辛酸铅 (Lead bis(2-ethylhexanoate))", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计; 涂料催干剂常见" },
-    { "group_code": "ELM_PB", "cas_no": "10099-74-8", "substance_name": "硝酸铅 (Lead(II) nitrate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "7758-95-4", "substance_name": "氯化铅 (Lead(II) chloride)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "1344-37-2", "substance_name": "硫铬酸铅黄 / 颜料黄34 (Lead sulfochromate yellow)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "12656-85-8", "substance_name": "钼铬红 / 颜料红104 (Lead chromate molybdate sulfate red)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "7758-97-6", "substance_name": "铬酸铅 (Lead(II) chromate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计(同时受Cr(VI)限值管控)" },
-    { "group_code": "ELM_PB", "cas_no": "546-67-8", "substance_name": "四乙酸铅 (Lead tetraacetate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-    { "group_code": "ELM_PB", "cas_no": "12036-31-6", "substance_name": "三氧化铅锡 (Lead tin trioxide)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Pb计" },
-
-    { "group_code": "ELM_HG", "cas_no": "7439-97-6", "substance_name": "汞 (Mercury)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计; 特定灯具豁免见Annex III" },
-    { "group_code": "ELM_HG", "cas_no": "7487-94-7", "substance_name": "氯化汞 (Mercuric chloride)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-    { "group_code": "ELM_HG", "cas_no": "21908-53-2", "substance_name": "氧化汞 (Mercury(II) oxide)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-    { "group_code": "ELM_HG", "cas_no": "62-38-4", "substance_name": "乙酸苯汞 (Phenylmercuric acetate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计; 聚氨酯催化剂/防腐剂历史风险" },
-    { "group_code": "ELM_HG", "cas_no": "1344-48-5", "substance_name": "硫化汞 (Mercury(II) sulfide)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-    { "group_code": "ELM_HG", "cas_no": "7783-35-9", "substance_name": "硫酸汞 (Mercury(II) sulfate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-    { "group_code": "ELM_HG", "cas_no": "1600-27-7", "substance_name": "乙酸汞 (Mercury(II) acetate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-    { "group_code": "ELM_HG", "cas_no": "10045-94-0", "substance_name": "硝酸汞 (Mercury(II) nitrate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-    { "group_code": "ELM_HG", "cas_no": "592-04-1", "substance_name": "氰化汞 (Mercury(II) cyanide)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-    { "group_code": "ELM_HG", "cas_no": "1335-31-5", "substance_name": "碱式氰化汞 (Mercury oxycyanide)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-    { "group_code": "ELM_HG", "cas_no": "7616-83-3", "substance_name": "高氯酸汞 (Mercury diperchlorate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-    { "group_code": "ELM_HG", "cas_no": "1191-80-6", "substance_name": "油酸汞 (Mercury dioleate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-    { "group_code": "ELM_HG", "cas_no": "12344-40-0", "substance_name": "碘化汞银 (Mercury silver iodide)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以元素Hg计" },
-
-    { "group_code": "ELM_CD", "cas_no": "7440-43-9", "substance_name": "镉 (Cadmium)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-    { "group_code": "ELM_CD", "cas_no": "1306-19-0", "substance_name": "氧化镉 (Cadmium oxide)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-    { "group_code": "ELM_CD", "cas_no": "1306-23-6", "substance_name": "硫化镉 (Cadmium sulfide)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-    { "group_code": "ELM_CD", "cas_no": "10108-64-2", "substance_name": "氯化镉 (Cadmium chloride)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-    { "group_code": "ELM_CD", "cas_no": "7790-79-6", "substance_name": "氟化镉 (Cadmium fluoride)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-    { "group_code": "ELM_CD", "cas_no": "2223-93-0", "substance_name": "硬脂酸镉 (Cadmium stearate)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%); PVC稳定剂常见" },
-    { "group_code": "ELM_CD", "cas_no": "10124-36-4", "substance_name": "硫酸镉 (Cadmium sulfate)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-    { "group_code": "ELM_CD", "cas_no": "10325-94-7", "substance_name": "硝酸镉 (Cadmium nitrate)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-    { "group_code": "ELM_CD", "cas_no": "513-78-0", "substance_name": "碳酸镉 (Cadmium carbonate)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-    { "group_code": "ELM_CD", "cas_no": "543-90-8", "substance_name": "乙酸镉 (Cadmium acetate)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-    { "group_code": "ELM_CD", "cas_no": "68891-87-2", "substance_name": "铜铅掺杂硫化镉 (Cadmium sulfide, copper and lead-doped)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-    { "group_code": "ELM_CD", "cas_no": "29870-72-2", "substance_name": "碲化镉汞 (Cadmium mercury telluride)", "rule_mode": "BLACKLIST", "limit_value": 100.0, "limit_unit": "ppm", "scope": "均质材料以元素Cd计 (0.01%)" },
-
-    { "group_code": "ELM_CR6", "cas_no": "18540-29-9", "substance_name": "六价铬离子及总类 (Chromium(VI))", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计" },
-    { "group_code": "ELM_CR6", "cas_no": "1333-82-0", "substance_name": "三氧化铬 / 铬酸酐 (Chromium trioxide)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计" },
-    { "group_code": "ELM_CR6", "cas_no": "7778-50-9", "substance_name": "重铬酸钾 (Potassium dichromate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计" },
-    { "group_code": "ELM_CR6", "cas_no": "10588-01-9", "substance_name": "重铬酸钠 (Sodium dichromate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计" },
-    { "group_code": "ELM_CR6", "cas_no": "13765-19-0", "substance_name": "铬酸钙 (Calcium chromate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计" },
-    { "group_code": "ELM_CR6", "cas_no": "10294-40-3", "substance_name": "铬酸钡 (Barium chromate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计" },
-    { "group_code": "ELM_CR6", "cas_no": "7789-06-2", "substance_name": "铬酸锶 (Strontium chromate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计; 防腐底漆颜料常见" },
-    { "group_code": "ELM_CR6", "cas_no": "7789-00-6", "substance_name": "铬酸钾 (Potassium chromate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计" },
-    { "group_code": "ELM_CR6", "cas_no": "7789-09-5", "substance_name": "重铬酸铵 (Ammonium dichromate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计" },
-    { "group_code": "ELM_CR6", "cas_no": "13530-65-9", "substance_name": "铬酸锌 (Zinc chromate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计; 防锈颜料常见" },
-    { "group_code": "ELM_CR6", "cas_no": "7758-97-6", "substance_name": "铬酸铅 (Lead(II) chromate)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料以Cr(VI)计(同时受Pb限值管控)" },
-
-    { "group_code": "GRP_PBB", "cas_no": "59536-65-1", "substance_name": "多溴联苯总类 (Polybrominated biphenyls)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料PBB同系物总和<=0.1% (IEC 62321-6)" },
-    { "group_code": "GRP_PBB", "cas_no": "26264-10-8", "substance_name": "一溴联苯混异构体 (Monobromobiphenyl)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "2052-07-5", "substance_name": "2-溴联苯 (PBB-1)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "2113-57-7", "substance_name": "3-溴联苯 (PBB-2)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "92-66-0", "substance_name": "4-溴联苯 (PBB-3)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "92-86-4", "substance_name": "4,4'-二溴联苯 (Dibromobiphenyl)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "13029-09-9", "substance_name": "2,2'-二溴联苯 (PBB-4)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "59080-34-1", "substance_name": "三溴联苯同系物组 (Tribromobiphenyl)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "115245-07-3", "substance_name": "2,4,5-三溴联苯 (2,4,5-Tribromobiphenyl)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "40088-45-7", "substance_name": "四溴联苯同系物组 (Tetrabromobiphenyl)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "59080-37-4", "substance_name": "2,2',5,5'-四溴联苯 (PBB-52)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "56307-79-0", "substance_name": "五溴联苯同系物组 (Pentabromobiphenyl)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "67888-96-4", "substance_name": "2,2',4,5,5'-五溴联苯 (PBB-101)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "36355-01-8", "substance_name": "六溴联苯同系物组 (Hexabromobiphenyl)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "59080-40-9", "substance_name": "2,2',4,4',5,5'-六溴联苯 (PBB-153)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "67774-32-7", "substance_name": "商业六溴联苯混剂 (FireMaster FF-1)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "35194-78-6", "substance_name": "七溴联苯同系物组 (Heptabromobiphenyl)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "27858-07-7", "substance_name": "商业八溴联苯混剂 (Octabromobiphenyl)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "61288-13-9", "substance_name": "八溴联苯替代商业CAS (Octabromobiphenyl alt)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "27753-52-2", "substance_name": "九溴联苯同系物组 (Nonabromobiphenyl)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-    { "group_code": "GRP_PBB", "cas_no": "13654-09-6", "substance_name": "十溴联苯 (Decabromobiphenyl / PBB-209)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBB同系物总和" },
-
-    { "group_code": "GRP_PBDE", "cas_no": "90193-67-2", "substance_name": "多溴二苯醚总类 (Polybrominated diphenyl ethers)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料PBDE同系物总和<=0.1% (IEC 62321-6)" },
-    { "group_code": "GRP_PBDE", "cas_no": "7025-06-1", "substance_name": "2-溴二苯醚 (BDE-1)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "101-55-3", "substance_name": "4-溴二苯醚 (BDE-3)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "2050-47-7", "substance_name": "4,4'-二溴二苯醚 (BDE-15)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "51930-04-2", "substance_name": "2,6-二溴二苯醚 (2,6-Dibromodiphenyl ether)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "41318-75-6", "substance_name": "2,4,4'-三溴二苯醚 (BDE-28)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "147217-75-2", "substance_name": "2,2',4-三溴二苯醚 (BDE-17)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "40088-47-9", "substance_name": "四溴二苯醚同系物组 (Tetra-BDE)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "5436-43-1", "substance_name": "2,2',4,4'-四溴二苯醚 (BDE-47)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "243982-82-3", "substance_name": "2,2',4,5'-四溴二苯醚 (BDE-49)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "189084-61-5", "substance_name": "2,3',4,4'-四溴二苯醚 (BDE-66)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "189084-62-6", "substance_name": "2,3',4',6-四溴二苯醚 (BDE-71)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "93703-48-1", "substance_name": "3,3',4,4'-四溴二苯醚 (BDE-77)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "32534-81-9", "substance_name": "商业五溴二苯醚混剂 (Penta-BDE)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "60348-60-9", "substance_name": "2,2',4,4',5-五溴二苯醚 (BDE-99)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "189084-64-8", "substance_name": "2,2',4,4',6-五溴二苯醚 (BDE-100)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "182346-21-0", "substance_name": "2,2',3,4,4'-五溴二苯醚 (BDE-85)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "366791-32-4", "substance_name": "3,3',4,4',5-五溴二苯醚 (BDE-126)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "36483-60-0", "substance_name": "六溴二苯醚同系物组 (Hexa-BDE)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "68631-49-2", "substance_name": "2,2',4,4',5,5'-六溴二苯醚 (BDE-153)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "207122-15-4", "substance_name": "2,2',4,4',5,6'-六溴二苯醚 (BDE-154)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "182677-30-1", "substance_name": "2,2',3,4,4',5'-六溴二苯醚 (BDE-138)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "405237-85-6", "substance_name": "2,3,3',4,4',5-六溴二苯醚 (BDE-156)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "68928-80-3", "substance_name": "七溴二苯醚同系物组 (Hepta-BDE)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "207122-16-5", "substance_name": "2,2',3,4,4',5',6-七溴二苯醚 (BDE-183)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "189084-67-1", "substance_name": "2,2',3,4,4',5,6-七溴二苯醚 (BDE-181)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "32536-52-0", "substance_name": "商业八溴二苯醚混剂 (Octa-BDE)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "446255-39-6", "substance_name": "2,2',3,3',4,4',5,6'-八溴二苯醚 (BDE-196)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "117964-21-3", "substance_name": "2,2',3,3',4,4',6,6'-八溴二苯醚 (BDE-197)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "446255-56-7", "substance_name": "2,3,3',4,4',5,5',6-八溴二苯醚 (BDE-205)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "63936-56-1", "substance_name": "2,2',3,3',4,4',5,5',6-九溴二苯醚 (BDE-206)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "437701-79-6", "substance_name": "2,2',3,3',4,4',5,6,6'-九溴二苯醚 (BDE-207)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-    { "group_code": "GRP_PBDE", "cas_no": "1163-19-5", "substance_name": "十溴二苯醚 (Deca-BDE / BDE-209)", "rule_mode": "GROUP_SUM", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "PBDE同系物总和" },
-
-    { "group_code": "SUB_DEHP", "cas_no": "117-81-7", "substance_name": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料<=0.1% ((EU) 2015/863)" },
-    { "group_code": "SUB_BBP", "cas_no": "85-68-7", "substance_name": "邻苯二甲酸丁苄酯 (BBP)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料<=0.1% ((EU) 2015/863)" },
-    { "group_code": "SUB_DBP", "cas_no": "84-74-2", "substance_name": "邻苯二甲酸二正丁酯 (DBP)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料<=0.1% ((EU) 2015/863)" },
-    { "group_code": "SUB_DIBP", "cas_no": "84-69-5", "substance_name": "邻苯二甲酸二异丁酯 (DIBP)", "rule_mode": "BLACKLIST", "limit_value": 1000.0, "limit_unit": "ppm", "scope": "均质材料<=0.1% ((EU) 2015/863)" }
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅 (Lead)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以铅元素计，特定焊料/玻璃/陶瓷等适用欧盟豁免清单"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "1317-36-8",
+      "substance_name": "一氧化铅 (Lead(II) oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以铅元素计，特定玻璃或陶瓷用途适用豁免清单"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "1309-60-0",
+      "substance_name": "二氧化铅 (Lead(IV) oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "1314-41-6",
+      "substance_name": "四氧化三铅 / 红丹 (Lead(II,IV) oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "7446-14-2",
+      "substance_name": "硫酸铅 (Lead(II) sulfate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "1319-46-6",
+      "substance_name": "碱式碳酸铅 (Lead carbonate basic)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "598-63-0",
+      "substance_name": "碳酸铅 (Lead(II) carbonate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "1072-35-1",
+      "substance_name": "硬脂酸铅 (Lead(II) stearate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计; PVC热稳定剂/润滑剂常见"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "301-04-2",
+      "substance_name": "乙酸铅 (Lead(II) acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "301-08-6",
+      "substance_name": "2-乙基己酸铅 / 异辛酸铅 (Lead bis(2-ethylhexanoate))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计; 涂料催干剂常见"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "10099-74-8",
+      "substance_name": "硝酸铅 (Lead(II) nitrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "7758-95-4",
+      "substance_name": "氯化铅 (Lead(II) chloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "1344-37-2",
+      "substance_name": "硫铬酸铅黄 / 颜料黄34 (Lead sulfochromate yellow)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "12656-85-8",
+      "substance_name": "钼铬红 / 颜料红104 (Lead chromate molybdate sulfate red)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅 (Lead(II) chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计(同时受Cr(VI)限值管控)"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "546-67-8",
+      "substance_name": "四乙酸铅 (Lead tetraacetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_PB",
+      "cas_no": "12036-31-6",
+      "substance_name": "三氧化铅锡 (Lead tin trioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Pb计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞 (Mercury)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以汞元素计，特定灯具用途适用豁免清单"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "7487-94-7",
+      "substance_name": "氯化汞 (Mercuric chloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "21908-53-2",
+      "substance_name": "氧化汞 (Mercury(II) oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "62-38-4",
+      "substance_name": "乙酸苯汞 (Phenylmercuric acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计; 聚氨酯催化剂/防腐剂历史风险"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "1344-48-5",
+      "substance_name": "硫化汞 (Mercury(II) sulfide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "7783-35-9",
+      "substance_name": "硫酸汞 (Mercury(II) sulfate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "1600-27-7",
+      "substance_name": "乙酸汞 (Mercury(II) acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "10045-94-0",
+      "substance_name": "硝酸汞 (Mercury(II) nitrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "592-04-1",
+      "substance_name": "氰化汞 (Mercury(II) cyanide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "1335-31-5",
+      "substance_name": "碱式氰化汞 (Mercury oxycyanide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "7616-83-3",
+      "substance_name": "高氯酸汞 (Mercury diperchlorate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "1191-80-6",
+      "substance_name": "油酸汞 (Mercury dioleate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_HG",
+      "cas_no": "12344-40-0",
+      "substance_name": "碘化汞银 (Mercury silver iodide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Hg计"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉 (Cadmium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "1306-19-0",
+      "substance_name": "氧化镉 (Cadmium oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "1306-23-6",
+      "substance_name": "硫化镉 (Cadmium sulfide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "10108-64-2",
+      "substance_name": "氯化镉 (Cadmium chloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "7790-79-6",
+      "substance_name": "氟化镉 (Cadmium fluoride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "2223-93-0",
+      "substance_name": "硬脂酸镉 (Cadmium stearate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%); PVC稳定剂常见"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "10124-36-4",
+      "substance_name": "硫酸镉 (Cadmium sulfate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "10325-94-7",
+      "substance_name": "硝酸镉 (Cadmium nitrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "513-78-0",
+      "substance_name": "碳酸镉 (Cadmium carbonate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "543-90-8",
+      "substance_name": "乙酸镉 (Cadmium acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "68891-87-2",
+      "substance_name": "铜铅掺杂硫化镉 (Cadmium sulfide, copper and lead-doped)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CD",
+      "cas_no": "29870-72-2",
+      "substance_name": "碲化镉汞 (Cadmium mercury telluride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以元素Cd计 (0.01%)"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬离子及总类 (Chromium(VI))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "1333-82-0",
+      "substance_name": "三氧化铬 / 铬酸酐 (Chromium trioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "7778-50-9",
+      "substance_name": "重铬酸钾 (Potassium dichromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "10588-01-9",
+      "substance_name": "重铬酸钠 (Sodium dichromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "13765-19-0",
+      "substance_name": "铬酸钙 (Calcium chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "10294-40-3",
+      "substance_name": "铬酸钡 (Barium chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "7789-06-2",
+      "substance_name": "铬酸锶 (Strontium chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计; 防腐底漆颜料常见"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "7789-00-6",
+      "substance_name": "铬酸钾 (Potassium chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "7789-09-5",
+      "substance_name": "重铬酸铵 (Ammonium dichromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "13530-65-9",
+      "substance_name": "铬酸锌 (Zinc chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计; 防锈颜料常见"
+    },
+    {
+      "group_code": "ELM_CR6",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅 (Lead(II) chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料以Cr(VI)计(同时受Pb限值管控)"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "59536-65-1",
+      "substance_name": "多溴联苯总类 (Polybrominated biphenyls)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料同类物质总和不超过 0.1%"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "26264-10-8",
+      "substance_name": "一溴联苯混异构体 (Monobromobiphenyl)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "2052-07-5",
+      "substance_name": "2-溴联苯 (PBB-1)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "2113-57-7",
+      "substance_name": "3-溴联苯 (PBB-2)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "92-66-0",
+      "substance_name": "4-溴联苯 (PBB-3)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "92-86-4",
+      "substance_name": "4,4'-二溴联苯 (Dibromobiphenyl)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "13029-09-9",
+      "substance_name": "2,2'-二溴联苯 (PBB-4)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "59080-34-1",
+      "substance_name": "三溴联苯同系物组 (Tribromobiphenyl)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "115245-07-3",
+      "substance_name": "2,4,5-三溴联苯 (2,4,5-Tribromobiphenyl)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "40088-45-7",
+      "substance_name": "四溴联苯同系物组 (Tetrabromobiphenyl)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "59080-37-4",
+      "substance_name": "2,2',5,5'-四溴联苯 (PBB-52)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "56307-79-0",
+      "substance_name": "五溴联苯同系物组 (Pentabromobiphenyl)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "67888-96-4",
+      "substance_name": "2,2',4,5,5'-五溴联苯 (PBB-101)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "36355-01-8",
+      "substance_name": "六溴联苯同系物组 (Hexabromobiphenyl)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "59080-40-9",
+      "substance_name": "2,2',4,4',5,5'-六溴联苯 (PBB-153)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "67774-32-7",
+      "substance_name": "商业六溴联苯混剂 (FireMaster FF-1)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "35194-78-6",
+      "substance_name": "七溴联苯同系物组 (Heptabromobiphenyl)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "27858-07-7",
+      "substance_name": "商业八溴联苯混剂 (Octabromobiphenyl)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "61288-13-9",
+      "substance_name": "八溴联苯替代商业CAS (Octabromobiphenyl alt)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "27753-52-2",
+      "substance_name": "九溴联苯同系物组 (Nonabromobiphenyl)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBB",
+      "cas_no": "13654-09-6",
+      "substance_name": "十溴联苯 (Decabromobiphenyl / PBB-209)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴联苯同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "90193-67-2",
+      "substance_name": "多溴二苯醚总类 (Polybrominated diphenyl ethers)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料同类物质总和不超过 0.1%"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "7025-06-1",
+      "substance_name": "2-溴二苯醚 (BDE-1)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "101-55-3",
+      "substance_name": "4-溴二苯醚 (BDE-3)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "2050-47-7",
+      "substance_name": "4,4'-二溴二苯醚 (BDE-15)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "51930-04-2",
+      "substance_name": "2,6-二溴二苯醚 (2,6-Dibromodiphenyl ether)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "41318-75-6",
+      "substance_name": "2,4,4'-三溴二苯醚 (BDE-28)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "147217-75-2",
+      "substance_name": "2,2',4-三溴二苯醚 (BDE-17)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "40088-47-9",
+      "substance_name": "四溴二苯醚同系物组 (Tetra-BDE)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "5436-43-1",
+      "substance_name": "2,2',4,4'-四溴二苯醚 (BDE-47)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "243982-82-3",
+      "substance_name": "2,2',4,5'-四溴二苯醚 (BDE-49)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "189084-61-5",
+      "substance_name": "2,3',4,4'-四溴二苯醚 (BDE-66)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "189084-62-6",
+      "substance_name": "2,3',4',6-四溴二苯醚 (BDE-71)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "93703-48-1",
+      "substance_name": "3,3',4,4'-四溴二苯醚 (BDE-77)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "32534-81-9",
+      "substance_name": "商业五溴二苯醚混剂 (Penta-BDE)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "60348-60-9",
+      "substance_name": "2,2',4,4',5-五溴二苯醚 (BDE-99)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "189084-64-8",
+      "substance_name": "2,2',4,4',6-五溴二苯醚 (BDE-100)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "182346-21-0",
+      "substance_name": "2,2',3,4,4'-五溴二苯醚 (BDE-85)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "366791-32-4",
+      "substance_name": "3,3',4,4',5-五溴二苯醚 (BDE-126)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "36483-60-0",
+      "substance_name": "六溴二苯醚同系物组 (Hexa-BDE)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "68631-49-2",
+      "substance_name": "2,2',4,4',5,5'-六溴二苯醚 (BDE-153)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "207122-15-4",
+      "substance_name": "2,2',4,4',5,6'-六溴二苯醚 (BDE-154)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "182677-30-1",
+      "substance_name": "2,2',3,4,4',5'-六溴二苯醚 (BDE-138)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "405237-85-6",
+      "substance_name": "2,3,3',4,4',5-六溴二苯醚 (BDE-156)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "68928-80-3",
+      "substance_name": "七溴二苯醚同系物组 (Hepta-BDE)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "207122-16-5",
+      "substance_name": "2,2',3,4,4',5',6-七溴二苯醚 (BDE-183)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "189084-67-1",
+      "substance_name": "2,2',3,4,4',5,6-七溴二苯醚 (BDE-181)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "32536-52-0",
+      "substance_name": "商业八溴二苯醚混剂 (Octa-BDE)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "446255-39-6",
+      "substance_name": "2,2',3,3',4,4',5,6'-八溴二苯醚 (BDE-196)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "117964-21-3",
+      "substance_name": "2,2',3,3',4,4',6,6'-八溴二苯醚 (BDE-197)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "446255-56-7",
+      "substance_name": "2,3,3',4,4',5,5',6-八溴二苯醚 (BDE-205)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "63936-56-1",
+      "substance_name": "2,2',3,3',4,4',5,5',6-九溴二苯醚 (BDE-206)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "437701-79-6",
+      "substance_name": "2,2',3,3',4,4',5,6,6'-九溴二苯醚 (BDE-207)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "GRP_PBDE",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴二苯醚 (Deca-BDE / BDE-209)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "多溴二苯醚同类总和计算"
+    },
+    {
+      "group_code": "SUB_DEHP",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料<=0.1% ((EU) 2015/863)"
+    },
+    {
+      "group_code": "SUB_BBP",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯 (BBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料<=0.1% ((EU) 2015/863)"
+    },
+    {
+      "group_code": "SUB_DBP",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二正丁酯 (DBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料<=0.1% ((EU) 2015/863)"
+    },
+    {
+      "group_code": "SUB_DIBP",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯 (DIBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "均质材料<=0.1% ((EU) 2015/863)"
+    }
   ]
 }
