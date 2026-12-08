@@ -15,6 +15,8 @@ pub struct ReportRuleSpec {
     pub rule_id: String,
     pub group_code: Option<String>,
     pub group_name_zh: Option<String>,
+    #[serde(default)]
+    pub group_kind: Option<String>,
     pub cas_no: String,
     pub substance_name: Option<String>,
     pub rule_mode: String,
@@ -418,7 +420,11 @@ pub fn evaluate_compliance_report_with_catalog(
             } else {
                 let mut rule_summaries = Vec::with_capacity(matched.len());
                 for rule in &matched {
-                    if let Some(group_code) = rule.group_code.as_deref() {
+                    let group_bucket = (rule.rule_mode == "GROUP_SUM"
+                        || rule.group_kind.as_deref() == Some("ELEMENT"))
+                        .then_some(rule.group_code.as_deref())
+                        .flatten();
+                    if let Some(group_code) = group_bucket {
                         group_hits
                             .entry(group_code.to_owned())
                             .or_default()
@@ -596,6 +602,14 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
                     CheckOutcome::Pass,
                     "列入准用白名单，无附加含量上限".to_owned(),
                 )
+            } else if is_conditional {
+                (
+                    CheckOutcome::ReviewRequired,
+                    format!(
+                        "条件受限（实测 {} / 无单一质量限值），需核实适用条件",
+                        format_bounds_ppm(bounds)
+                    ),
+                )
             } else {
                 match evaluate_concentration_limit(bounds, 0.0, true) {
                     LimitComplianceOutcome::Fail => (
@@ -612,19 +626,10 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
                             format_bounds_ppm(bounds)
                         ),
                     ),
-                    LimitComplianceOutcome::Pass => {
-                        if is_conditional {
-                            (
-                                CheckOutcome::ReviewRequired,
-                                "列入条件受限清单（0 ppm），请核实条件".to_owned(),
-                            )
-                        } else {
-                            (
-                                CheckOutcome::RestrictedWarn,
-                                "列入受限禁用清单（0 ppm），注意不得刻意添加".to_owned(),
-                            )
-                        }
-                    }
+                    LimitComplianceOutcome::Pass => (
+                        CheckOutcome::RestrictedWarn,
+                        "列入受限禁用清单（0 ppm），注意不得刻意添加".to_owned(),
+                    ),
                 }
             }
         }
@@ -886,6 +891,7 @@ mod tests {
                         rule_id: "r-pb".into(),
                         group_code: Some("ELM_PB".into()),
                         group_name_zh: Some("铅及其化合物".into()),
+                        group_kind: Some("ELEMENT".into()),
                         cas_no: "7439-92-1".into(),
                         substance_name: Some("铅".into()),
                         rule_mode: "BLACKLIST".into(),
@@ -897,6 +903,7 @@ mod tests {
                         rule_id: "r-dehp".into(),
                         group_code: Some("SUB_DEHP".into()),
                         group_name_zh: Some("邻苯二甲酸二(2-乙基己基)酯".into()),
+                        group_kind: Some("ELEMENT".into()),
                         cas_no: "117-81-7".into(),
                         substance_name: Some("DEHP".into()),
                         rule_mode: "BLACKLIST".into(),
@@ -908,6 +915,7 @@ mod tests {
                         rule_id: "r-pbb-1".into(),
                         group_code: Some("GRP_PBBS".into()),
                         group_name_zh: Some("多溴联苯 (PBBs)".into()),
+                        group_kind: Some("GROUP".into()),
                         cas_no: "59536-65-1".into(),
                         substance_name: Some("PBB 混合物".into()),
                         rule_mode: "GROUP_SUM".into(),
@@ -919,6 +927,7 @@ mod tests {
                         rule_id: "r-pbb-2".into(),
                         group_code: Some("GRP_PBBS".into()),
                         group_name_zh: Some("多溴联苯 (PBBs)".into()),
+                        group_kind: Some("GROUP".into()),
                         cas_no: "13654-09-6".into(),
                         substance_name: Some("十溴联苯".into()),
                         rule_mode: "GROUP_SUM".into(),
@@ -940,6 +949,7 @@ mod tests {
                     rule_id: "wl-1".into(),
                     group_code: None,
                     group_name_zh: None,
+                    group_kind: None,
                     cas_no: "7732-18-5".into(),
                     substance_name: Some("纯水".into()),
                     rule_mode: "WHITELIST".into(),
@@ -1130,5 +1140,123 @@ mod tests {
             Some("水")
         );
         assert_eq!(report.sections[0].items[1].substance_aliases_zh, None);
+    }
+
+    #[test]
+    fn conditional_without_bulk_limit_returns_review_and_category_groups_do_not_cross_sum() {
+        let reg = ReportRegulationSpec {
+            id: "reg-cond-cat".into(),
+            code: "TEST_ORTHO_CAT".into(),
+            name_zh: "条件与分类分组正交测试".into(),
+            name_en: None,
+            country_region: "EU".into(),
+            industry: "通用".into(),
+            version: "2026".into(),
+            rules: vec![
+                ReportRuleSpec {
+                    rule_id: "cond-no-limit".into(),
+                    group_code: Some("GRP_COND_CAT".into()),
+                    group_name_zh: Some("非质量限值条件组".into()),
+                    group_kind: Some("GROUP".into()),
+                    cas_no: "7440-02-0".into(),
+                    substance_name: Some("镍".into()),
+                    rule_mode: "CONDITIONAL".into(),
+                    limit_value: None,
+                    limit_unit: "ppm".into(),
+                    scope: Some("释放量条件".into()),
+                },
+                ReportRuleSpec {
+                    rule_id: "cat-bl-strict".into(),
+                    group_code: Some("GRP_MIXED_CAT".into()),
+                    group_name_zh: Some("混合限值分类组".into()),
+                    group_kind: Some("GROUP".into()),
+                    cas_no: "7440-43-9".into(),
+                    substance_name: Some("镉".into()),
+                    rule_mode: "BLACKLIST".into(),
+                    limit_value: Some(1.0),
+                    limit_unit: "ppm".into(),
+                    scope: Some("子场景A".into()),
+                },
+                ReportRuleSpec {
+                    rule_id: "cat-bl-mild-1".into(),
+                    group_code: Some("GRP_MIXED_CAT".into()),
+                    group_name_zh: Some("混合限值分类组".into()),
+                    group_kind: Some("GROUP".into()),
+                    cas_no: "50-00-0".into(),
+                    substance_name: Some("甲醛".into()),
+                    rule_mode: "BLACKLIST".into(),
+                    limit_value: Some(75.0),
+                    limit_unit: "ppm".into(),
+                    scope: Some("子场景B".into()),
+                },
+                ReportRuleSpec {
+                    rule_id: "cat-bl-mild-2".into(),
+                    group_code: Some("GRP_MIXED_CAT".into()),
+                    group_name_zh: Some("混合限值分类组".into()),
+                    group_kind: Some("GROUP".into()),
+                    cas_no: "127-19-5".into(),
+                    substance_name: Some("N,N-二甲基乙酰胺".into()),
+                    rule_mode: "BLACKLIST".into(),
+                    limit_value: Some(3000.0),
+                    limit_unit: "ppm".into(),
+                    scope: Some("子场景C".into()),
+                },
+            ],
+        };
+
+        // Positive measurement on CONDITIONAL without limit -> ReviewRequired (not Fail);
+        // Two distinct chemicals in the same category GROUP (limits 75 & 3000 alongside a 1 ppm rule) -> no cross-CAS Fail!
+        let rows = vec![
+            CasInputRow {
+                row_id: "r-ni".into(),
+                cas_no: "7440-02-0".into(),
+                content_raw: Some("25".into()),
+                unit: "ppm".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "r-ch2o".into(),
+                cas_no: "50-00-0".into(),
+                content_raw: Some("20".into()),
+                unit: "ppm".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "r-dmac".into(),
+                cas_no: "127-19-5".into(),
+                content_raw: Some("50".into()),
+                unit: "ppm".into(),
+                material_note: None,
+            },
+        ];
+
+        let report = evaluate_compliance_report(&rows, std::slice::from_ref(&reg)).unwrap();
+        assert_eq!(report.sections[0].items[0].outcome, CheckOutcome::ReviewRequired);
+        assert_eq!(report.sections[0].items[1].outcome, CheckOutcome::RestrictedWarn);
+        assert_eq!(report.sections[0].items[2].outcome, CheckOutcome::RestrictedWarn);
+        assert!(report.group_warnings.is_empty());
+        assert_eq!(report.summary.overall_verdict, OverallVerdict::Risk);
+
+        // Same CAS split across two rows still triggers duplicate_cas_hits aggregation!
+        let dup_rows = vec![
+            CasInputRow {
+                row_id: "r-f1".into(),
+                cas_no: "50-00-0".into(),
+                content_raw: Some("50".into()),
+                unit: "ppm".into(),
+                material_note: Some("组分A".into()),
+            },
+            CasInputRow {
+                row_id: "r-f2".into(),
+                cas_no: "50-00-0".into(),
+                content_raw: Some("50".into()),
+                unit: "ppm".into(),
+                material_note: Some("组分B".into()),
+            },
+        ];
+        let dup_report = evaluate_compliance_report(&dup_rows, &[reg]).unwrap();
+        assert_eq!(dup_report.group_warnings.len(), 1);
+        assert_eq!(dup_report.group_warnings[0].aggregation_key, "50-00-0");
+        assert_eq!(dup_report.group_warnings[0].outcome, CheckOutcome::Fail);
     }
 }

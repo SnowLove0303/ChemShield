@@ -4,6 +4,7 @@ use universal_compliance_shell_lib::core::report::{
 };
 use universal_compliance_shell_lib::domain::regulation_pack::import_regulation_pack_str;
 use universal_compliance_shell_lib::infra::db::{
+    catalog::{init_catalog_schema, lookup_catalog_batch, sync_catalog_from_tsv_str},
     init_schema, open_in_memory,
     repo::{
         list_rules_by_regulation, list_substance_groups, query_regulation_detail,
@@ -15,6 +16,8 @@ const EU_ROHS_JSON: &str = include_str!("../../schemas/regulations/eu_rohs.json"
 const CN_ROHS_JSON: &str = include_str!("../../schemas/regulations/cn_rohs.json");
 const EU_REACH_SVHC_JSON: &str = include_str!("../../schemas/regulations/eu_reach_svhc.json");
 const BSBL_JSON: &str = include_str!("../../schemas/regulations/bsbl.json");
+const EU_REACH_ANNEX_XVII_JSON: &str = include_str!("../../schemas/regulations/eu_reach_annex_xvii.json");
+const CAS_CATALOG_TSV: &str = include_str!("../../schemas/catalogs/iecsc_cas_catalog.tsv");
 
 #[test]
 fn imports_eu_and_cn_rohs_benchmark_packs_idempotently() {
@@ -270,6 +273,7 @@ fn imports_eu_reach_svhc_pack_idempotently_with_rohs_and_evaluates_batch36() {
                 rule_id: r.id,
                 group_code: r.group_code,
                 group_name_zh: r.group_name_zh,
+                group_kind: None,
                 cas_no: r.cas_no,
                 substance_name: r.substance_name,
                 rule_mode: r.rule_mode,
@@ -439,6 +443,7 @@ fn imports_bsbl_pack_idempotently_with_all_regulations_and_evaluates_scenarios()
                 rule_id: r.id,
                 group_code: r.group_code,
                 group_name_zh: r.group_name_zh,
+                group_kind: None,
                 cas_no: r.cas_no,
                 substance_name: r.substance_name,
                 rule_mode: r.rule_mode,
@@ -493,4 +498,203 @@ fn imports_bsbl_pack_idempotently_with_all_regulations_and_evaluates_scenarios()
     )
     .expect("evaluate high report");
     assert_eq!(high_report.sections[0].summary.fail_count, 2);
+}
+
+#[test]
+fn imports_eu_reach_annex_xvii_pack_and_evaluates_waterborne_and_conditional_scenarios() {
+    use std::collections::{BTreeSet, HashMap};
+
+    let mut conn = open_in_memory().expect("open sqlite");
+    init_schema(&conn).expect("init schema");
+
+    // Import all 5 active L1 packs together to prove coexistence without group/key collisions.
+    for pack in [EU_ROHS_JSON, CN_ROHS_JSON, EU_REACH_SVHC_JSON, BSBL_JSON] {
+        import_regulation_pack_str(&mut conn, pack).expect("import baseline packs");
+    }
+
+    let summary =
+        import_regulation_pack_str(&mut conn, EU_REACH_ANNEX_XVII_JSON).expect("import Annex XVII");
+    assert_eq!(summary.regulation_code, "EU_REACH_ANNEX_XVII");
+    assert_eq!(summary.groups_upserted, 32);
+    assert_eq!(summary.rules_written, 3755);
+
+    // Re-importing must stay idempotent.
+    let reimport = import_regulation_pack_str(&mut conn, EU_REACH_ANNEX_XVII_JSON)
+        .expect("re-import Annex XVII");
+    assert_eq!(reimport.rules_written, 3755);
+
+    let regs = query_regulations(&conn, &["EU"], &["涂料油墨"]).expect("query EU coatings");
+    assert_eq!(regs.len(), 1);
+    assert_eq!(regs[0].code, "EU_REACH_ANNEX_XVII");
+    assert!(regs[0]
+        .profile
+        .as_ref()
+        .and_then(|p| p.source_ref.as_deref())
+        .is_some_and(|s| s.contains("2026/2593")));
+
+    let detail = query_regulation_detail(&conn, &regs[0].id, None, None, None)
+        .expect("query detail")
+        .expect("detail exists");
+    assert_eq!(detail.groups.len(), 32);
+    assert_eq!(detail.rules.len(), 3755);
+
+    let unique_cas: Vec<String> = detail
+        .rules
+        .iter()
+        .map(|r| r.cas_no.clone())
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect();
+    assert_eq!(unique_cas.len(), 2892);
+
+    // Verify all 2,892 unique CAS numbers resolve non-empty Chinese names in the offline catalog.
+    let mut cat_conn = open_in_memory().expect("open catalog");
+    init_catalog_schema(&cat_conn).expect("init catalog schema");
+    sync_catalog_from_tsv_str(&mut cat_conn, CAS_CATALOG_TSV).expect("sync catalog");
+    let resolved = lookup_catalog_batch(&cat_conn, &unique_cas).expect("lookup batch");
+    assert_eq!(resolved.len(), 2892);
+    assert!(resolved
+        .values()
+        .all(|meta| meta.name_zh.as_deref().is_some_and(|s| !s.trim().is_empty())));
+
+    let group_kinds: HashMap<String, String> = detail
+        .groups
+        .iter()
+        .map(|g| (g.code.clone(), g.kind.clone()))
+        .collect();
+
+    let spec = ReportRegulationSpec {
+        id: detail.regulation.id,
+        code: detail.regulation.code,
+        name_zh: detail.regulation.name_zh,
+        name_en: detail.regulation.name_en,
+        country_region: detail.regulation.country_region,
+        industry: detail.regulation.industry,
+        version: detail.regulation.version,
+        rules: detail
+            .rules
+            .into_iter()
+            .map(|r| {
+                let group_kind = r
+                    .group_code
+                    .as_deref()
+                    .and_then(|c| group_kinds.get(c))
+                    .cloned();
+                ReportRuleSpec {
+                    rule_id: r.id,
+                    group_code: r.group_code,
+                    group_name_zh: r.group_name_zh,
+                    group_kind,
+                    cas_no: r.cas_no,
+                    substance_name: r.substance_name,
+                    rule_mode: r.rule_mode,
+                    limit_value: r.limit_value,
+                    limit_unit: r.limit_unit,
+                    scope: r.scope,
+                }
+            })
+            .collect(),
+    };
+
+    // Scenario A: Waterborne formulation checks (CONDITIONAL without bulk limit, training/DNEL conditionals,
+    // and multi-substance category GROUP non-aggregation).
+    let low_rows = vec![
+        // Ammonium nitrate (Entry 58 CONDITIONAL, limit_value=None): must yield ReviewRequired, never Fail.
+        CasInputRow {
+            row_id: "an".into(),
+            cas_no: "6484-52-2".into(),
+            content_raw: Some("500".into()),
+            unit: "ppm".into(),
+            material_note: Some("防闪锈助剂".into()),
+        },
+        // HDI monomer (Entry 74 CONDITIONAL 1000 ppm): below 1000 ppm -> ReviewRequired.
+        CasInputRow {
+            row_id: "hdi".into(),
+            cas_no: "822-06-0".into(),
+            content_raw: Some("0.05".into()),
+            unit: "%".into(),
+            material_note: Some("水性聚氨酯固化剂单体".into()),
+        },
+        // NEP cosolvent (Entry 81 CONDITIONAL 3000 ppm): below 3000 ppm -> ReviewRequired.
+        CasInputRow {
+            row_id: "nep".into(),
+            cas_no: "2687-91-4".into(),
+            content_raw: Some("2000".into()),
+            unit: "ppm".into(),
+            material_note: Some("助溶剂".into()),
+        },
+        // Formaldehyde (Entry 28/72 75ppm/77 None): 50 ppm must not fail Entry 77 or cross-sum with DMAC.
+        CasInputRow {
+            row_id: "ch2o".into(),
+            cas_no: "50-00-0".into(),
+            content_raw: Some("50".into()),
+            unit: "ppm".into(),
+            material_note: None,
+        },
+        // DMAC (Entry 30/72/80 3000 ppm): shares Entry 72 GRP_AXVII_TEXTILE_CMR with Formaldehyde & 1 ppm Cd.
+        CasInputRow {
+            row_id: "dmac".into(),
+            cas_no: "127-19-5".into(),
+            content_raw: Some("50".into()),
+            unit: "ppm".into(),
+            material_note: None,
+        },
+    ];
+    let low_report = evaluate_compliance_report(&low_rows, std::slice::from_ref(&spec))
+        .expect("evaluate waterborne low report");
+    assert_eq!(low_report.sections[0].items[0].outcome, CheckOutcome::ReviewRequired);
+    assert_eq!(low_report.sections[0].items[1].outcome, CheckOutcome::ReviewRequired);
+    assert_eq!(low_report.sections[0].items[2].outcome, CheckOutcome::ReviewRequired);
+    assert_eq!(low_report.sections[0].items[3].outcome, CheckOutcome::ReviewRequired);
+    assert!(low_report.sections[0].items[3]
+        .matched_rules
+        .iter()
+        .all(|r| r.outcome != CheckOutcome::Fail));
+    assert_eq!(low_report.sections[0].items[4].outcome, CheckOutcome::ReviewRequired);
+    assert!(low_report.group_warnings.is_empty());
+
+    // Scenario B: Entry 51 phthalate GROUP_SUM (600 + 600 = 1200 > 1000 ppm) + 2024-2026 PFHxA & 2,4-DNT exceedances.
+    let exceed_rows = vec![
+        CasInputRow {
+            row_id: "dehp".into(),
+            cas_no: "117-81-7".into(),
+            content_raw: Some("600".into()),
+            unit: "ppm".into(),
+            material_note: None,
+        },
+        CasInputRow {
+            row_id: "dbp".into(),
+            cas_no: "84-74-2".into(),
+            content_raw: Some("600".into()),
+            unit: "ppm".into(),
+            material_note: None,
+        },
+        CasInputRow {
+            row_id: "pfhxa".into(),
+            cas_no: "307-24-4".into(),
+            content_raw: Some("0.05".into()),
+            unit: "ppm".into(),
+            material_note: None,
+        },
+        CasInputRow {
+            row_id: "dnt".into(),
+            cas_no: "121-14-2".into(),
+            content_raw: Some("1500".into()),
+            unit: "ppm".into(),
+            material_note: None,
+        },
+    ];
+    let exceed_report =
+        evaluate_compliance_report(&exceed_rows, &[spec]).expect("evaluate exceedances");
+    assert_eq!(exceed_report.sections[0].items[0].outcome, CheckOutcome::ReviewRequired);
+    assert_eq!(exceed_report.sections[0].items[1].outcome, CheckOutcome::ReviewRequired);
+    assert_eq!(exceed_report.sections[0].items[2].outcome, CheckOutcome::Fail);
+    assert_eq!(exceed_report.sections[0].items[3].outcome, CheckOutcome::Fail);
+    assert_eq!(exceed_report.group_warnings.len(), 1);
+    assert_eq!(
+        exceed_report.group_warnings[0].aggregation_key,
+        "GRP_AXVII_E51_PHTHALATES"
+    );
+    assert_eq!(exceed_report.group_warnings[0].outcome, CheckOutcome::Fail);
+    assert_eq!(exceed_report.group_warnings[0].combined_ppm_display, "1200 ppm");
 }

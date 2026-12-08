@@ -636,6 +636,12 @@ fn generate_compliance_report(
             .map_err(|err| err.to_string())?
             .ok_or_else(|| format!("未找到编号为 '{reg_id}' 的法律法规"))?;
 
+        let group_kinds: std::collections::HashMap<String, String> = detail
+            .groups
+            .iter()
+            .map(|g| (g.code.clone(), g.kind.clone()))
+            .collect();
+
         specs.push(ReportRegulationSpec {
             id: detail.regulation.id,
             code: detail.regulation.code,
@@ -647,16 +653,24 @@ fn generate_compliance_report(
             rules: detail
                 .rules
                 .into_iter()
-                .map(|r| ReportRuleSpec {
-                    rule_id: r.id,
-                    group_code: r.group_code,
-                    group_name_zh: r.group_name_zh,
-                    cas_no: r.cas_no,
-                    substance_name: r.substance_name,
-                    rule_mode: r.rule_mode,
-                    limit_value: r.limit_value,
-                    limit_unit: r.limit_unit,
-                    scope: r.scope,
+                .map(|r| {
+                    let group_kind = r
+                        .group_code
+                        .as_deref()
+                        .and_then(|c| group_kinds.get(c))
+                        .cloned();
+                    ReportRuleSpec {
+                        rule_id: r.id,
+                        group_code: r.group_code,
+                        group_name_zh: r.group_name_zh,
+                        group_kind,
+                        cas_no: r.cas_no,
+                        substance_name: r.substance_name,
+                        rule_mode: r.rule_mode,
+                        limit_value: r.limit_value,
+                        limit_unit: r.limit_unit,
+                        scope: r.scope,
+                    }
                 })
                 .collect(),
         });

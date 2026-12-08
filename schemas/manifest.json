@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-08T01:25:24Z",
+  "generated_at": "2026-12-08T02:04:03Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
-    "sha256": "37782c5ca8e9337a95c5731b4e2100fa4e4b1dccb5c0c995b343dc49a6c1c10e",
-    "line_count": 51486
+    "sha256": "6a9bba18f3321fa8cd031aac86bdebed01cf801c2b6d0bf02e5d12f4cddf0ccc",
+    "line_count": 53254
   },
   "regulations": [
     {
@@ -22,6 +22,14 @@
       "rule_count": 111,
       "path": "schemas/regulations/cn_rohs.json",
       "sha256": "8eda100c53677ae1016d4ef52ff7953974f4c75476ff7d7c67bd01584659c407"
+    },
+    {
+      "code": "EU_REACH_ANNEX_XVII",
+      "name_zh": "欧盟 REACH 法规限制物质清单 (附录 XVII)",
+      "version": "EC 1907/2006 (截至 2026-11 (EU) 2026/2593 · Entry 01–83 现行79项)",
+      "rule_count": 3755,
+      "path": "schemas/regulations/eu_reach_annex_xvii.json",
+      "sha256": "c6e0dc03f152852b8499b1480f5cb95a6d512d1d1815ebf87c3f8b34a52b38cf"
     },
     {
       "code": "EU_REACH_SVHC",
