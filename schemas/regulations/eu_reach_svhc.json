@@ -8,15 +8,15 @@
     "industry": "通用",
     "version": "EC 1907/2006 (2026-02 第36批 · 253项)",
     "profile": {
-      "authority": "欧洲化学品管理局 (ECHA) 及欧盟委员会",
-      "status": "现行有效（持续更新至第 36 批）",
-      "effective_date": "第 36 批于 2026-02-04 生效（共 253 项）",
-      "source_ref": "欧盟 REACH 法规 (EC) No 1907/2006 第 59 条授权候选清单、第 33 条、第 7(2) 条及废弃物框架指令 2008/98/EC SCIP 通报要求",
-      "applicable_scenarios": "产品（物品、配制品/混合物或材料）出口至欧盟/欧洲经济区市场，或作为上游原材料、涂料、胶粘剂、零部件供货给出口欧盟的制造商时均适用。",
-      "controlled_objects": "涵盖出口欧盟的各类物品（含复杂产品拆解后的单个子物品）、化学品原料及工业制品，共 253 项官方 SVHC 条目。其中 235 项含官方 CAS 号（拆分为 317 个合法 CAS）；另有 18 项官方未分配单一 CAS 的家族/UVCB 条目（含硅酸铝耐火陶瓷纤维、氧化锆硅酸铝耐火陶瓷纤维、4-叔辛基酚聚氧乙烯醚、4-壬基酚、4-壬基酚聚氧乙烯醚、过硼酸钠盐、DOTE/MOTE 反应混合物、得克隆 Dechlorane Plus、RP-HP 反应产物、HFPO-DA/GenX 及其盐和酰卤、TNPP 亚磷酸三壬基苯酯、PFBS 及其盐、TBPH 及其异构体、PFHpA 及其盐、八氟丙基吗啉反应混合物、OAPP 反应产物、活性棕 51 盐、双酚 AF/BPAF 及其盐），本库已将其 27 个不重复代表性母体/成员 CAS 一并纳入筛查（合计 344 条 CAS 规则）。",
-      "core_requirements": "SVHC 候选清单并非直接禁售黑名单，而是法定信息传递与官方通报门槛：任一物品中任意 SVHC 物质含量超过 0.1% w/w（1000 ppm）时，供应商须向 B 端下游接收方履行 REACH 第 33(1) 条安全使用信息传递义务，并向 ECHA 提交 SCIP 数据库通报；若消费者依第 33(2) 条询问，须在 45 日内免费答复。若单个生产商/进口商年出口物品中该 SVHC 总量超过 1 吨/年，还须在列入清单后 6 个月内依第 7(2) 条向 ECHA 通报。",
-      "exemption_rules": "仅第 7(2) 条通报义务存在两种法定豁免情形：(1) 在正常或可合理预见的使用及处置条件下可排除人类或环境暴露；(2) 该用途已被任何企业就同一用途完成 REACH 注册（第 7(6) 条）。第 33 条供应链告知与 SCIP 通报义务原则上无浓度以外的行业豁免；部分含杂质限定条件条目（如含 ≥0.1% 米氏酮、4-HPbl 或壬基酚等）须同步核查前体与杂质来源。",
-      "calculation_method": "按“先拆后算、每一独立物品分别判定”原则（欧盟法院 C-106/14 裁决）：对复杂成品拆解后的最小独立子物品分别计算单个 SVHC 物质的质量百分比（w/w % 或 ppm）；对 18 项无单一官方 CAS 的家族/盐类/UVCB 条目（如 HFPO-DA 及其盐和酰卤、PFBS 及其盐、PFHpA 及其盐、BPAF 及其盐、耐火陶瓷纤维等），如配方使用未列入本库代表性 CAS 的其他盐类、异构体或 UVCB 反应产物，须结合工艺物料名称与 SDS 第 3 节成分声明合并复核。"
+      "authority": "欧洲化学品管理局 (ECHA)",
+      "status": "现行有效（第 36 批 · 253 项）",
+      "effective_date": "第 36 批于 2026-02-04 生效",
+      "source_ref": "欧盟 REACH 第 59 条授权候选清单（第 33 条、第 7(2) 条及 SCIP 通报）",
+      "applicable_scenarios": "产品或原料、涂料、胶粘剂销往欧盟，或供货给出口欧盟的制造商时适用。",
+      "controlled_objects": "涵盖出口欧盟物品及工业原料中的 253 项高关注物质；其中 18 项为无单一编号的家族或反应产物条目，本库已纳入常见代表 CAS 协助筛查。",
+      "core_requirements": "不是直接禁售黑名单，而是强制告知与通报门槛：单个小部件中任一物质含量超 0.1%（1000 ppm），须按 REACH 第 33 条向下游告知安全使用信息并完成 SCIP 通报；年出口总量超 1 吨还须向官方通报。",
+      "exemption_rules": "供应链告知与 SCIP 通报原则上无行业豁免；仅年超 1 吨的官方通报在能完全排除暴露或该用途已完成 REACH 注册时可免除。",
+      "calculation_method": "按「先拆后算」对成品拆解出的每一种最小独立部件分别计算质量百分比；涉及家族或盐类反应产物时，如使用未列出的其他盐或异构体需人工复核。"
     }
   },
   "groups": [
@@ -53,7 +53,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #1 | 列入日期: 2008-10-28 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #1 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -62,7 +62,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #2 | 列入日期: 2008-10-28 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #2 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -71,7 +71,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #3 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #3 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -80,7 +80,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #4 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #4 · 持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -89,7 +89,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #5 | 列入日期: 2008-10-28 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #5 · 生殖毒性；内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -98,7 +98,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #6 | 列入日期: 2008-10-28 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #6 · 生殖毒性；内分泌干扰-人体健康与环境"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -107,7 +107,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #7 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #7 · 持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -116,7 +116,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #8 | 列入日期: 2008-10-28 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #8 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -125,7 +125,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #9 | 列入日期: 2008-10-28 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #9 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -134,7 +134,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #10 | 列入日期: 2008-10-28 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #10 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -143,7 +143,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #11 | 列入日期: 2008-10-28 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #11 · 生殖毒性；内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -152,7 +152,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #12 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #12 · 持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -161,7 +161,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #12 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #12 · 持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -170,7 +170,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #12 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #12 · 持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -179,7 +179,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #12 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #12 · 持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -188,7 +188,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #12 | 列入日期: 2008-10-28 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #12 · 持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -197,7 +197,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #13 | 列入日期: 2008-10-28 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #13 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -206,7 +206,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #14 | 列入日期: 2008-10-28 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #14 · 致癌性；致突变性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -215,7 +215,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #14 | 列入日期: 2008-10-28 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #14 · 致癌性；致突变性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -224,7 +224,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #15 | 列入日期: 2008-10-28 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #15 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -233,7 +233,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #16 | 列入日期: 2010-01-13 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #16 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -242,7 +242,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #17 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #17 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -251,7 +251,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #18 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；致突变性 (Article 57b)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #18 · 致癌性；致突变性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -260,7 +260,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #19 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；致突变性 (Article 57b)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #19 · 致癌性；致突变性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -269,7 +269,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #20 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；致突变性 (Article 57b)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #20 · 致癌性；致突变性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -278,7 +278,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #21 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；致突变性 (Article 57b)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #21 · 致癌性；致突变性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -287,7 +287,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #22 | 列入日期: 2010-01-13 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #22 · 生殖毒性；内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -296,7 +296,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #23 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #23 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -305,7 +305,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #24 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #24 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -314,7 +314,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #25 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #25 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -323,7 +323,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #26 | 列入日期: 2010-01-13 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #26 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -332,7 +332,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #27 | 列入日期: 2010-01-13 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #27 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -341,7 +341,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #28 | 列入日期: 2010-03-30 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #28 · 致癌性；致突变性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -350,7 +350,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #29 | 列入日期: 2010-06-18 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #29 · 致癌性；致突变性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -359,7 +359,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #30 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #30 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -368,7 +368,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #30 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #30 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -377,7 +377,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #31 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #31 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -386,7 +386,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #31 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #31 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -395,7 +395,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #31 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #31 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -404,7 +404,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #32 | 列入日期: 2010-06-18 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #32 · 致癌性；致突变性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -413,7 +413,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #33 | 列入日期: 2010-06-18 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #33 · 致癌性；致突变性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -422,7 +422,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #34 | 列入日期: 2010-06-18 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #34 · 致癌性；致突变性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -431,7 +431,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #35 | 列入日期: 2010-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #35 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -440,7 +440,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #36 | 列入日期: 2010-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #36 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -449,7 +449,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #37 | 列入日期: 2010-12-15 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #37 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -458,7 +458,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #38 | 列入日期: 2010-12-15 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #38 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -467,7 +467,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #39 | 列入日期: 2010-12-15 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #39 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -476,7 +476,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #39 | 列入日期: 2010-12-15 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #39 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -485,7 +485,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #40 | 列入日期: 2010-12-15 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #40 · 致癌性；致突变性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -494,7 +494,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #41 | 列入日期: 2010-12-15 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #41 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -503,7 +503,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #42 | 列入日期: 2010-12-15 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #42 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -512,7 +512,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #43 | 列入日期: 2010-12-15 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #43 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -521,7 +521,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #44 | 列入日期: 2010-12-15 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #44 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -530,7 +530,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #45 | 列入日期: 2011-06-20 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #45 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -539,7 +539,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #46 | 列入日期: 2011-06-20 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #46 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -548,7 +548,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #47 | 列入日期: 2011-06-20 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #47 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -557,7 +557,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #48 | 列入日期: 2011-06-20 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #48 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -566,7 +566,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #49 | 列入日期: 2011-06-20 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #49 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -575,7 +575,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #50 | 列入日期: 2011-06-20 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #50 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -584,7 +584,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #50 | 列入日期: 2011-06-20 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #50 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -593,7 +593,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #51 | 列入日期: 2011-06-20 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #51 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -602,7 +602,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #52 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #52 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -611,7 +611,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #53 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #53 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -620,7 +620,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #54 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #54 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -629,7 +629,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #55 | 列入日期: 2011-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #55 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -638,7 +638,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #57 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #57 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -647,7 +647,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #58 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #58 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -656,7 +656,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #59 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #59 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -665,7 +665,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #60 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #60 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -674,7 +674,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #61 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #61 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -683,7 +683,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #62 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #62 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -692,7 +692,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #63 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #63 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -701,7 +701,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #64 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #64 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -710,7 +710,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #65 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #65 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -719,7 +719,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #66 | 列入日期: 2011-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #66 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -728,7 +728,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #67 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #67 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -737,7 +737,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #68 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #68 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -746,7 +746,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #69 | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #69 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -755,7 +755,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #70 | 列入日期: 2011-12-19 | 致癌性 (Article 57a)；生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #70 · 致癌性；生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -764,7 +764,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #72 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #72 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -773,7 +773,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #73 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #73 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -782,7 +782,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #74 | 列入日期: 2012-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #74 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -791,7 +791,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #75 | 列入日期: 2012-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #75 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -800,7 +800,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #76 | 列入日期: 2012-06-18 | 致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #76 · 致突变性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -809,7 +809,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #77 | 列入日期: 2012-06-18 | 致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #77 · 致突变性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -818,7 +818,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #78 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #78 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -827,7 +827,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #79 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #79 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -836,7 +836,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #80 | 列入日期: 2012-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #80 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -845,7 +845,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #81 | 列入日期: 2012-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #81 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -854,7 +854,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #82 | 列入日期: 2012-06-18 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #82 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -863,7 +863,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #83 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #83 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -872,7 +872,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #84 | 列入日期: 2012-06-18 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #84 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -881,7 +881,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #85 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #85 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -890,7 +890,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #86 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #86 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -899,7 +899,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #87 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #87 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -908,7 +908,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #88 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #88 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -917,7 +917,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #89 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #89 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -926,7 +926,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #91 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #91 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -935,7 +935,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #92 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #92 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -944,7 +944,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #94 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #94 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -953,7 +953,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #95 | 列入日期: 2012-12-19 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #95 · 致癌性；致突变性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -962,7 +962,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #96 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #96 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -971,7 +971,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #97 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #97 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -980,7 +980,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #98 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #98 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -989,7 +989,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #99 | 列入日期: 2012-12-19 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #99 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -998,7 +998,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #100 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #100 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1007,7 +1007,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #100 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #100 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1016,7 +1016,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #100 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #100 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1025,7 +1025,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #101 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #101 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1034,7 +1034,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #102 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #102 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1043,7 +1043,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #103 | 列入日期: 2012-12-19 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #103 · 致癌性；致突变性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1052,7 +1052,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #104 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #104 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1061,7 +1061,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #105 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #105 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1070,7 +1070,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #106 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #106 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1079,7 +1079,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #107 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #107 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1088,7 +1088,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #108 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #108 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1097,7 +1097,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #109 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #109 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1106,7 +1106,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #110 | 列入日期: 2012-12-19 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #110 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1115,7 +1115,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #111 | 列入日期: 2012-12-19 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #111 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1124,7 +1124,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #112 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #112 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1133,7 +1133,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #112 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #112 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1142,7 +1142,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #112 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #112 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -1151,7 +1151,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #112 | 列入日期: 2012-12-19 | 呼吸道致敏性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #112 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1160,7 +1160,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #113 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #113 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1169,7 +1169,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #114 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #114 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1178,7 +1178,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #115 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #115 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1187,7 +1187,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #116 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #116 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1196,7 +1196,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #117 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #117 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1205,7 +1205,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #118 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #118 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1214,7 +1214,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #119 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #119 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1223,7 +1223,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #120 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #120 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1232,7 +1232,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #121 | 列入日期: 2012-12-19 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #121 · 致癌性；致突变性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1241,7 +1241,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #122 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #122 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1250,7 +1250,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #123 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #123 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1259,7 +1259,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #124 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #124 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1268,7 +1268,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #125 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #125 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1277,7 +1277,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #126 | 列入日期: 2012-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #126 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1286,7 +1286,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #127 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #127 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1295,7 +1295,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #128 | 列入日期: 2012-12-19 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #128 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1304,7 +1304,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #129 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #129 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1313,7 +1313,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #130 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #130 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1322,7 +1322,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #131 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #131 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1331,7 +1331,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #132 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #132 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1340,7 +1340,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #133 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #133 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1349,7 +1349,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #134 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #134 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1358,7 +1358,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #135 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #135 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1367,7 +1367,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #136 | 列入日期: 2012-12-19 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #136 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1376,7 +1376,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #137 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #137 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1385,7 +1385,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #138 | 列入日期: 2012-12-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #138 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1394,7 +1394,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #140 | 列入日期: 2013-06-20 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #140 · 生殖毒性；持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1403,7 +1403,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #141 | 列入日期: 2013-06-20 | 致癌性 (Article 57a)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #141 · 致癌性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1412,7 +1412,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #142 | 列入日期: 2013-06-20 | 致癌性 (Article 57a)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #142 · 致癌性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1421,7 +1421,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #143 | 列入日期: 2013-06-20 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #143 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1430,7 +1430,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #144 | 列入日期: 2013-06-20 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #144 · 生殖毒性；持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1439,7 +1439,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #145 | 列入日期: 2013-12-16 | 致癌性 (Article 57a)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #145 · 致癌性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1448,7 +1448,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #146 | 列入日期: 2013-12-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #146 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1457,7 +1457,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #147 | 列入日期: 2013-12-16 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #147 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1466,7 +1466,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #148 | 列入日期: 2013-12-16 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #148 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1475,7 +1475,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #149 | 列入日期: 2013-12-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #149 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1484,7 +1484,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #150 | 列入日期: 2013-12-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #150 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1493,7 +1493,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #151 | 列入日期: 2013-12-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #151 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1502,7 +1502,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #152 | 列入日期: 2014-06-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #152 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1511,7 +1511,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #153 | 列入日期: 2014-06-16 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #153 · 致癌性；致突变性；生殖毒性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1520,7 +1520,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #155 | 列入日期: 2014-06-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #155 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1529,7 +1529,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #156 | 列入日期: 2014-12-17 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #156 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1538,7 +1538,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #157 | 列入日期: 2014-12-17 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #157 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1547,7 +1547,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #158 | 列入日期: 2014-12-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #158 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1556,7 +1556,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #159 | 列入日期: 2014-12-17 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #159 · 致癌性；致突变性；生殖毒性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1565,7 +1565,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #160 | 列入日期: 2014-12-17 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #160 · 致癌性；致突变性；生殖毒性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1574,7 +1574,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #160 | 列入日期: 2014-12-17 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #160 · 致癌性；致突变性；生殖毒性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1583,7 +1583,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #162 | 列入日期: 2015-06-15 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #162 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1592,7 +1592,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #162 | 列入日期: 2015-06-15 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #162 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1601,7 +1601,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1610,7 +1610,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1619,7 +1619,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1628,7 +1628,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1637,7 +1637,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1646,7 +1646,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1655,7 +1655,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1664,7 +1664,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1673,7 +1673,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1682,7 +1682,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1691,7 +1691,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1700,7 +1700,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #163 | 列入日期: 2015-06-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #163 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1709,7 +1709,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #164 | 列入日期: 2015-12-17 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #164 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1718,7 +1718,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #165 | 列入日期: 2015-12-17 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #165 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -1727,7 +1727,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #166 | 列入日期: 2015-12-17 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #166 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1736,7 +1736,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #167 | 列入日期: 2015-12-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #167 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1745,7 +1745,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #168 | 列入日期: 2015-12-17 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #168 · 生殖毒性；持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1754,7 +1754,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #168 | 列入日期: 2015-12-17 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #168 · 生殖毒性；持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1763,7 +1763,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #168 | 列入日期: 2015-12-17 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #168 · 生殖毒性；持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1772,7 +1772,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #169 | 列入日期: 2016-06-20 | 致癌性 (Article 57a)；致突变性 (Article 57b)；生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #169 · 致癌性；致突变性；生殖毒性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1781,7 +1781,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1790,7 +1790,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1799,7 +1799,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1808,7 +1808,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1817,7 +1817,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1826,7 +1826,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1835,7 +1835,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1844,7 +1844,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1853,7 +1853,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1862,7 +1862,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1871,7 +1871,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1880,7 +1880,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1889,7 +1889,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1898,7 +1898,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1907,7 +1907,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1916,7 +1916,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1925,7 +1925,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1934,7 +1934,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1943,7 +1943,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1952,7 +1952,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1961,7 +1961,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1970,7 +1970,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1979,7 +1979,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #170 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #170 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -1988,7 +1988,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #171 | 列入日期: 2017-01-12 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #171 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -1997,7 +1997,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #172 | 列入日期: 2017-01-12 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #172 · 生殖毒性；内分泌干扰-人体健康与环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2006,7 +2006,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #173 | 列入日期: 2017-01-12 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #173 · 生殖毒性；持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2015,7 +2015,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #173 | 列入日期: 2017-01-12 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #173 · 生殖毒性；持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2024,7 +2024,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #173 | 列入日期: 2017-01-12 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #173 · 生殖毒性；持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2033,7 +2033,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #174 | 列入日期: 2017-07-07 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #174 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2042,7 +2042,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #175 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #175 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2051,7 +2051,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #175 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #175 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2060,7 +2060,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #176 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；致突变性 (Article 57b)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #176 · 致癌性；致突变性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2069,7 +2069,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #177 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；致突变性 (Article 57b)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #177 · 致癌性；致突变性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2078,7 +2078,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #178 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；致突变性 (Article 57b)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #178 · 致癌性；致突变性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2087,7 +2087,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #178 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；致突变性 (Article 57b)；特定靶器官毒性-反复接触/神经毒性 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #178 · 致癌性；致突变性；特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2096,7 +2096,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #179 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #179 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2105,7 +2105,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #179 | 列入日期: 2018-01-15 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #179 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -2114,7 +2114,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #182 | 列入日期: 2018-06-27 | 呼吸道致敏性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #182 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2123,7 +2123,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #183 | 列入日期: 2018-06-27 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #183 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2132,7 +2132,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #184 | 列入日期: 2018-06-27 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #184 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2141,7 +2141,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #185 | 列入日期: 2018-06-27 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #185 · 生殖毒性；内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2150,7 +2150,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #186 | 列入日期: 2018-06-27 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #186 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2159,7 +2159,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #187 | 列入日期: 2018-06-27 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #187 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -2168,7 +2168,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #188 | 列入日期: 2018-06-27 | 呼吸道致敏性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #188 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2177,7 +2177,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #189 | 列入日期: 2018-06-27 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #189 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2186,7 +2186,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #190 | 列入日期: 2018-06-27 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #190 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2195,7 +2195,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #191 | 列入日期: 2018-06-27 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #191 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2204,7 +2204,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #192 | 列入日期: 2019-01-15 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #192 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2213,7 +2213,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #193 | 列入日期: 2019-01-15 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #193 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2222,7 +2222,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #194 | 列入日期: 2019-01-15 | 致癌性 (Article 57a)；持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #194 · 致癌性；持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2231,7 +2231,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #195 | 列入日期: 2019-01-15 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #195 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2240,7 +2240,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #195 | 列入日期: 2019-01-15 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #195 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2249,7 +2249,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #196 | 列入日期: 2019-01-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #196 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2258,7 +2258,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #197 | 列入日期: 2019-01-15 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #197 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2267,7 +2267,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #197 | 列入日期: 2019-01-15 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #197 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2276,7 +2276,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #198 | 列入日期: 2019-07-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #198 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2285,7 +2285,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #200 | 列入日期: 2019-07-16 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #200 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2294,7 +2294,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #202 | 列入日期: 2020-01-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #202 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2303,7 +2303,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #203 | 列入日期: 2020-01-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #203 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2312,7 +2312,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #204 | 列入日期: 2020-01-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #204 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2321,7 +2321,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #206 | 列入日期: 2020-06-25 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #206 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2330,7 +2330,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #207 | 列入日期: 2020-06-25 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #207 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2339,7 +2339,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #208 | 列入日期: 2020-06-25 | 内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #208 · 内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2348,7 +2348,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #209 | 列入日期: 2020-06-25 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #209 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2357,7 +2357,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #210 | 列入日期: 2021-01-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #210 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2366,7 +2366,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #211 | 列入日期: 2021-01-19 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #211 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2375,7 +2375,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #212 | 列入日期: 2021-07-08 | 致癌性 (Article 57a)；同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #212 · 致癌性；同等关注水平危害 ELOC"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2384,7 +2384,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #213 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #213 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2393,7 +2393,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #213 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #213 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2402,7 +2402,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #213 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #213 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2411,7 +2411,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #214 | 列入日期: 2021-07-08 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #214 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2420,7 +2420,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #214 | 列入日期: 2021-07-08 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #214 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2429,7 +2429,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #214 | 列入日期: 2021-07-08 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #214 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2438,7 +2438,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #214 | 列入日期: 2021-07-08 | 致癌性 (Article 57a) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #214 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2447,7 +2447,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #215 | 列入日期: 2021-07-08 | 内分泌干扰特性-人体健康与环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #215 · 内分泌干扰-人体健康与环境"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -2456,7 +2456,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #216 | 列入日期: 2021-07-08 | 呼吸道致敏性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #216 · 呼吸道致敏性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2465,7 +2465,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #217 | 列入日期: 2021-07-08 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #217 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2474,7 +2474,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #217 | 列入日期: 2021-07-08 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #217 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2483,7 +2483,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #217 | 列入日期: 2021-07-08 | 持久性、生物蓄积性和毒性 PBT (Article 57d)；高持久性、高生物蓄积性 vPvB (Article 57e) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #217 · 持久/蓄积/毒性；高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2492,7 +2492,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #218 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2501,7 +2501,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #218 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2510,7 +2510,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #218 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2519,7 +2519,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #218 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2528,7 +2528,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #218 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2537,7 +2537,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #218 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #218 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2546,7 +2546,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2555,7 +2555,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2564,7 +2564,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2573,7 +2573,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2582,7 +2582,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2591,7 +2591,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #219 | 列入日期: 2021-07-08 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #219 · 生殖毒性；内分泌干扰-人体健康与环境"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2600,7 +2600,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #220 · 内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2609,7 +2609,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #220 · 内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2618,7 +2618,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #220 · 内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2627,7 +2627,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #220 · 内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2636,7 +2636,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #220 · 内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2645,7 +2645,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #220 · 内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2654,7 +2654,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #220 | 列入日期: 2022-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | 官方多CAS条目成员 | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #220 · 内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2663,7 +2663,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #221 | 列入日期: 2022-01-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #221 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2672,7 +2672,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #222 | 列入日期: 2022-01-17 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #222 · 持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2681,7 +2681,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #223 | 列入日期: 2022-01-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #223 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2690,7 +2690,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #224 | 列入日期: 2022-06-10 | 致癌性 (Article 57a)；致突变性 (Article 57b) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #224 · 致癌性；致突变性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2699,7 +2699,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #225 | 列入日期: 2023-01-17 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #225 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2708,7 +2708,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #226 | 列入日期: 2023-01-17 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #226 · 致癌性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2717,7 +2717,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #227 | 列入日期: 2023-01-17 | 生殖毒性 (Article 57c)；内分泌干扰特性-人体健康与环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #227 · 生殖毒性；内分泌干扰-人体健康与环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2726,7 +2726,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #228 | 列入日期: 2023-01-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #228 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2735,7 +2735,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #230 | 列入日期: 2023-01-17 | 内分泌干扰特性-人体健康 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #230 · 内分泌干扰-人体健康"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -2744,7 +2744,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #231 | 列入日期: 2023-01-17 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #231 · 同等关注水平危害 ELOC"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2753,7 +2753,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #234 | 列入日期: 2023-06-14 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #234 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2762,7 +2762,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #235 | 列入日期: 2023-06-14 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #235 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2771,7 +2771,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #236 | 列入日期: 2024-01-23 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #236 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2780,7 +2780,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #237 | 列入日期: 2024-01-23 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #237 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2789,7 +2789,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #238 | 列入日期: 2024-01-23 | 生殖毒性 (Article 57c)；持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #238 · 生殖毒性；持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2798,7 +2798,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #239 | 列入日期: 2024-01-23 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #239 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2807,7 +2807,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #241 | 列入日期: 2024-06-27 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #241 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2816,7 +2816,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #242 | 列入日期: 2024-11-07 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #242 · 内分泌干扰-环境"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2825,7 +2825,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #243 | 列入日期: 2025-01-21 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #243 · 生殖毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2834,7 +2834,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #244 | 列入日期: 2025-01-21 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #244 · 持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2843,7 +2843,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #245 | 列入日期: 2025-01-21 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #245 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2852,7 +2852,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #246 | 列入日期: 2025-01-21 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #246 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2861,7 +2861,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #247 | 列入日期: 2025-01-21 | 持久性、生物蓄积性和毒性 PBT (Article 57d) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #247 · 持久/蓄积/毒性"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2870,7 +2870,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #248 | 列入日期: 2025-06-25 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #248 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2879,7 +2879,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #249 | 列入日期: 2025-06-25 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #249 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -2888,7 +2888,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #251 | 列入日期: 2025-11-05 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #251 · 高持久/高蓄积"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -2897,7 +2897,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #253 | 列入日期: 2026-02-04 | 特定靶器官毒性-反复接触/神经毒性 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #253 · 特定靶器官毒性-反复接触/神经毒性"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2906,7 +2906,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #56 (无单一官方CAS家族代表物质: 硅酸铝耐火陶瓷纤维 (Aluminosilicate RCF)) | 列入日期: 2011-12-19 | 致癌性 (Article 57a) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #56 · 致癌性（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2915,7 +2915,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #90 (无单一官方CAS家族代表物质: 4-(1,1,3,3-四甲基丁基)苯酚乙氧基化物 (4-叔辛基酚聚氧乙烯醚, 4-tert-OPnEO)) | 列入日期: 2012-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #90 · 内分泌干扰-环境（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2924,7 +2924,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #90 (无单一官方CAS家族代表物质: 4-(1,1,3,3-四甲基丁基)苯酚乙氧基化物 (4-叔辛基酚聚氧乙烯醚, 4-tert-OPnEO)) | 列入日期: 2012-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #90 · 内分泌干扰-环境（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2933,7 +2933,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #93 (无单一官方CAS家族代表物质: 4-壬基酚，支链和线性 (4-NP)) | 列入日期: 2012-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #93 · 内分泌干扰-环境（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2942,7 +2942,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #93 (无单一官方CAS家族代表物质: 4-壬基酚，支链和线性 (4-NP)) | 列入日期: 2012-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #93 · 内分泌干扰-环境（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2951,7 +2951,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #93 (无单一官方CAS家族代表物质: 4-壬基酚，支链和线性 (4-NP)) | 列入日期: 2012-12-19 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #93 · 内分泌干扰-环境（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2960,7 +2960,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #139 (无单一官方CAS家族代表物质: 4-壬基酚聚氧乙烯醚，支链和线性 (4-NPnEO)) | 列入日期: 2013-06-20 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #139 · 内分泌干扰-环境（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2969,7 +2969,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #139 (无单一官方CAS家族代表物质: 4-壬基酚聚氧乙烯醚，支链和线性 (4-NPnEO)) | 列入日期: 2013-06-20 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #139 · 内分泌干扰-环境（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2978,7 +2978,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #139 (无单一官方CAS家族代表物质: 4-壬基酚聚氧乙烯醚，支链和线性 (4-NPnEO)) | 列入日期: 2013-06-20 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #139 · 内分泌干扰-环境（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -2987,7 +2987,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #139 (无单一官方CAS家族代表物质: 4-壬基酚聚氧乙烯醚，支链和线性 (4-NPnEO)) | 列入日期: 2013-06-20 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #139 · 内分泌干扰-环境（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -2996,7 +2996,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #154 (无单一官方CAS家族代表物质: 过硼酸钠；过硼酸钠盐) | 列入日期: 2014-06-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #154 · 生殖毒性（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3005,7 +3005,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #154 (无单一官方CAS家族代表物质: 过硼酸钠；过硼酸钠盐) | 列入日期: 2014-06-16 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #154 · 生殖毒性（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3014,7 +3014,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #161 (无单一官方CAS家族代表物质: 10-乙基-4,4-二辛基-7-氧代-8-氧杂-3,5-二硫杂-4-锡杂十四烷酸-2-乙基己酯与单辛基锡酯的反应质量 (DOTE 与 MOTE 反应混合物)) | 列入日期: 2014-12-17 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #161 · 生殖毒性（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -3023,7 +3023,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #180 (无单一官方CAS家族代表物质: 双(六氯环戊二烯)环辛烷 (得克隆 / Dechlorane Plus 及其顺反异构体)) | 列入日期: 2018-01-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #180 · 高持久/高蓄积（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -3032,7 +3032,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #180 (无单一官方CAS家族代表物质: 双(六氯环戊二烯)环辛烷 (得克隆 / Dechlorane Plus 及其顺反异构体)) | 列入日期: 2018-01-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #180 · 高持久/高蓄积（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -3041,7 +3041,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #180 (无单一官方CAS家族代表物质: 双(六氯环戊二烯)环辛烷 (得克隆 / Dechlorane Plus 及其顺反异构体)) | 列入日期: 2018-01-15 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #180 · 高持久/高蓄积（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -3050,7 +3050,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #199 (无单一官方CAS家族代表物质: 2,3,3,3-四氟-2-(七氟丙氧基)丙酸及其盐和酰卤 (HFPO-DA / GenX)) | 列入日期: 2019-07-16 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #199 · 同等关注水平危害 ELOC（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -3059,7 +3059,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #199 (无单一官方CAS家族代表物质: 2,3,3,3-四氟-2-(七氟丙氧基)丙酸及其盐和酰卤 (HFPO-DA / GenX)) | 列入日期: 2019-07-16 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #199 · 同等关注水平危害 ELOC（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -3068,7 +3068,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #199 (无单一官方CAS家族代表物质: 2,3,3,3-四氟-2-(七氟丙氧基)丙酸及其盐和酰卤 (HFPO-DA / GenX)) | 列入日期: 2019-07-16 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #199 · 同等关注水平危害 ELOC（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ED",
@@ -3077,7 +3077,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #201 (无单一官方CAS家族代表物质: 亚磷酸三(4-壬基苯基，支链和线性)酯 (TNPP，含 ≥0.1% w/w 4-壬基酚)) | 列入日期: 2019-07-16 | 内分泌干扰特性-环境 (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #201 · 内分泌干扰-环境（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -3086,7 +3086,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #205 (无单一官方CAS家族代表物质: 全氟丁烷磺酸及其盐 (PFBS 及其盐)) | 列入日期: 2020-01-16 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #205 · 同等关注水平危害 ELOC（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_ELOC",
@@ -3095,7 +3095,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #205 (无单一官方CAS家族代表物质: 全氟丁烷磺酸及其盐 (PFBS 及其盐)) | 列入日期: 2020-01-16 | 同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #205 · 同等关注水平危害 ELOC（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_PBT_VPVB",
@@ -3104,7 +3104,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #229 (无单一官方CAS家族代表物质: 四溴邻苯二甲酸双(2-乙基己基)酯 (TBPH，涵盖任何单个异构体及其组合)) | 列入日期: 2023-01-17 | 高持久性、高生物蓄积性 vPvB (Article 57e) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #229 · 高持久/高蓄积（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3113,7 +3113,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #232 (无单一官方CAS家族代表物质: 全氟庚酸及其盐 (PFHpA 及其盐)) | 列入日期: 2023-01-17 | 生殖毒性 (Article 57c)；同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #232 · 生殖毒性；同等关注水平危害 ELOC（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3122,7 +3122,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #232 (无单一官方CAS家族代表物质: 全氟庚酸及其盐 (PFHpA 及其盐)) | 列入日期: 2023-01-17 | 生殖毒性 (Article 57c)；同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #232 · 生殖毒性；同等关注水平危害 ELOC（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3131,7 +3131,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #232 (无单一官方CAS家族代表物质: 全氟庚酸及其盐 (PFHpA 及其盐)) | 列入日期: 2023-01-17 | 生殖毒性 (Article 57c)；同等关注水平危害 ELOC (Article 57f) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #232 · 生殖毒性；同等关注水平危害 ELOC（家族代表）"
     },
     {
       "group_code": "GRP_SVHC_CMR",
@@ -3140,7 +3140,7 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "SVHC #252 (无单一官方CAS家族代表物质: 4,4'-[2,2,2-三氟-1-(三氟甲基)亚乙基]双酚及其盐 (双酚 AF / BPAF 及其盐)) | 列入日期: 2026-02-04 | 生殖毒性 (Article 57c) | >0.1% w/w (1000 ppm) 触发 Art.33/SCIP 义务"
+      "scope": "SVHC #252 · 生殖毒性（家族代表）"
     }
   ]
 }

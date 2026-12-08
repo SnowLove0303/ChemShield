@@ -154,7 +154,7 @@ export function RegulationDetailView({
   const [keyword, setKeyword] = useState<string>("");
   const [viewMode, setViewMode] = useState<DetailViewMode>("grouped");
   const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
-  const [profileExpanded, setProfileExpanded] = useState<boolean>(true);
+  const [profileExpanded, setProfileExpanded] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(initialDetail === undefined);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState<number>(0);
@@ -164,6 +164,7 @@ export function RegulationDetailView({
     setRuleMode("");
     setKeyword("");
     setExpandedKeys({});
+    setProfileExpanded(false);
   }, [regulationId]);
 
   useEffect(() => {
