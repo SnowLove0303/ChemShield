@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  clearAllProjectRecords,
   compareProjectEvaluations,
   createProjectRecord,
   deleteProjectEvaluation,
@@ -25,11 +26,38 @@ import {
   type ProjectRecordsDetail,
   type ProjectSummaryRecord,
   type SnapshotDiffResult,
+  type StoredInputRow,
+  type WorkspaceStateSummary,
 } from "../services/projects";
+import type { CasInputRow, ConcentrationUnit } from "../services/cas";
 
 export interface ProjectRecordsViewProps {
   initialProjectId?: string | null;
+  storageStatus?: WorkspaceStateSummary | null;
+  onToggleArchiveEnabled?: (enabled: boolean) => Promise<void> | void;
+  onCreateWorkspace?: (label: string) => Promise<void>;
+  onSwitchWorkspace?: (workspaceId: string) => Promise<void>;
+  onDeleteWorkspace?: (workspaceId: string) => Promise<void>;
+  onClearedAll?: () => void;
   onLaunchModelCheck: (ctx: Omit<ProjectCheckLaunchContext, "launchNonce">) => void;
+}
+
+function toConcentrationUnit(unit: string): ConcentrationUnit {
+  if (unit === "ppm" || unit === "mg/kg" || unit === "%") {
+    return unit;
+  }
+  return "%";
+}
+
+function toCasInputRows(rows: StoredInputRow[] | undefined): CasInputRow[] | undefined {
+  if (!rows || rows.length === 0) return undefined;
+  return rows.map((row, idx) => ({
+    row_id: row.row_id || `cas-row-${idx + 1}`,
+    cas_no: row.cas_no,
+    content_raw: row.content_raw,
+    unit: toConcentrationUnit(row.unit),
+    material_note: row.material_note,
+  }));
 }
 
 function diffChangeLabel(kind: string): string {
@@ -57,6 +85,12 @@ function diffChangeLabel(kind: string): string {
 
 export function ProjectRecordsView({
   initialProjectId,
+  storageStatus,
+  onToggleArchiveEnabled,
+  onCreateWorkspace,
+  onSwitchWorkspace,
+  onDeleteWorkspace,
+  onClearedAll,
   onLaunchModelCheck,
 }: ProjectRecordsViewProps) {
   const [projects, setProjects] = useState<ProjectSummaryRecord[]>([]);
@@ -85,6 +119,13 @@ export function ProjectRecordsView({
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [diffResult, setDiffResult] = useState<SnapshotDiffResult | null>(null);
   const [submitting, setSubmitting] = useState<boolean>(false);
+
+  const [newWsOpen, setNewWsOpen] = useState<boolean>(false);
+  const [newWsLabel, setNewWsLabel] = useState<string>("");
+  const [confirmDeleteWsId, setConfirmDeleteWsId] = useState<string | null>(null);
+  const [clearAllOpen, setClearAllOpen] = useState<boolean>(false);
+  const [clearConfirmed, setClearConfirmed] = useState<boolean>(false);
+  const [clearFeedback, setClearFeedback] = useState<string | null>(null);
 
   const refreshProjects = useCallback(
     async (preferSelectId?: string | null) => {
@@ -256,7 +297,11 @@ export function ProjectRecordsView({
     }
   };
 
-  const handleLaunchForModel = (modelCode: string, regIds: string[]) => {
+  const handleLaunchForModel = (
+    modelCode: string,
+    regIds: string[],
+    initialRows?: CasInputRow[],
+  ) => {
     if (!detail) return;
     const cleanModel = modelCode.trim();
     if (!cleanModel) return;
@@ -266,7 +311,81 @@ export function ProjectRecordsView({
       customerName: detail.project.customer_name,
       modelCode: cleanModel,
       preferredRegIds: regIds,
+      initialRows,
     });
+  };
+
+  const handleSubmitNewWorkspace = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const clean = newWsLabel.trim();
+    if (!clean || !onCreateWorkspace || submitting) return;
+    setSubmitting(true);
+    setErrorMsg(null);
+    setClearFeedback(null);
+    try {
+      await onCreateWorkspace(clean);
+      setNewWsLabel("");
+      setNewWsOpen(false);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleConfirmSwitchWorkspace = async (workspaceId: string) => {
+    if (!onSwitchWorkspace || submitting) return;
+    setSubmitting(true);
+    setErrorMsg(null);
+    setClearFeedback(null);
+    setConfirmDeleteWsId(null);
+    try {
+      await onSwitchWorkspace(workspaceId);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleConfirmDeleteWorkspace = async (workspaceId: string) => {
+    if (!onDeleteWorkspace || submitting) return;
+    setSubmitting(true);
+    setErrorMsg(null);
+    try {
+      await onDeleteWorkspace(workspaceId);
+      setConfirmDeleteWsId(null);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleConfirmClearAll = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!clearConfirmed || submitting) return;
+    setSubmitting(true);
+    setErrorMsg(null);
+    try {
+      const res = await clearAllProjectRecords();
+      setClearAllOpen(false);
+      setClearConfirmed(false);
+      setDetail(null);
+      setInspectedEval(null);
+      setDiffResult(null);
+      setSelectedProjectId(null);
+      setProjects([]);
+      setClearFeedback(
+        `已彻底清空 ${res.deleted_projects} 个项目与 ${res.deleted_evaluations} 条检测记录并回收空间`,
+      );
+      onClearedAll?.();
+      await refreshProjects(null);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const filteredHistory = useMemo(() => {
@@ -282,8 +401,142 @@ export function ProjectRecordsView({
     setQuickModelCode("");
   };
 
+  const activeWorkspace =
+    storageStatus?.workspaces.find((w) => w.id === storageStatus.active_workspace_id) ?? null;
+
   return (
-    <section className="prj-layout" aria-label="项目记录与检测历史">
+    <div className="prj-page">
+      <div className="prj-storage-strip" aria-label="本地数据隔离与留档控制">
+        <div className="prj-ws-controls">
+          <label className="cas-bind-label">
+            <span>个人数据工作区</span>
+            <select
+              className="reg-select-control"
+              value={storageStatus?.active_workspace_id ?? "default"}
+              disabled={!storageStatus || submitting}
+              onChange={(e) => void handleConfirmSwitchWorkspace(e.target.value)}
+            >
+              {(storageStatus?.workspaces ?? []).length === 0 ? (
+                <option value="default">
+                  {storageStatus?.active_workspace_label ?? "当前系统默认私有库"}
+                </option>
+              ) : (
+                storageStatus?.workspaces.map((ws) => (
+                  <option key={ws.id} value={ws.id}>
+                    {ws.label}（{ws.project_count} 项目 / {ws.evaluation_count} 记录）
+                  </option>
+                ))
+              )}
+            </select>
+          </label>
+
+          {newWsOpen ? (
+            <form className="cas-bind-quick" onSubmit={(e) => void handleSubmitNewWorkspace(e)}>
+              <input
+                type="text"
+                className="prj-input cas-bind-model-input"
+                value={newWsLabel}
+                onChange={(e) => setNewWsLabel(e.target.value)}
+                placeholder="输入使用人或独立库名称"
+                aria-label="新建隔离工作区名称"
+              />
+              <button
+                type="submit"
+                className="cas-mini-btn"
+                disabled={!newWsLabel.trim() || submitting}
+              >
+                创建
+              </button>
+              <button
+                type="button"
+                className="cas-mini-btn"
+                onClick={() => {
+                  setNewWsOpen(false);
+                  setNewWsLabel("");
+                }}
+              >
+                取消
+              </button>
+            </form>
+          ) : (
+            <button
+              type="button"
+              className="cas-mini-btn"
+              disabled={!onCreateWorkspace || submitting}
+              onClick={() => setNewWsOpen(true)}
+            >
+              + 新建隔离库
+            </button>
+          )}
+
+          {activeWorkspace && !activeWorkspace.is_default && (
+            confirmDeleteWsId === activeWorkspace.id ? (
+              <span className="cas-bind-quick">
+                <button
+                  type="button"
+                  className="prj-danger-btn"
+                  disabled={submitting}
+                  onClick={() => void handleConfirmDeleteWorkspace(activeWorkspace.id)}
+                >
+                  确认移除此工作区
+                </button>
+                <button
+                  type="button"
+                  className="cas-mini-btn"
+                  onClick={() => setConfirmDeleteWsId(null)}
+                >
+                  取消
+                </button>
+              </span>
+            ) : (
+              <button
+                type="button"
+                className="cas-mini-btn"
+                onClick={() => setConfirmDeleteWsId(activeWorkspace.id)}
+              >
+                移除当前工作区
+              </button>
+            )
+          )}
+
+          {storageStatus?.active_data_dir && (
+            <span className="prj-ws-path cas-mono" title={storageStatus.active_data_dir}>
+              本地隔离目录：{storageStatus.active_data_dir}
+            </span>
+          )}
+        </div>
+
+        <div className="prj-ws-controls">
+          <label className="cas-archive-toggle">
+            <input
+              type="checkbox"
+              checked={storageStatus?.archive_enabled ?? true}
+              disabled={submitting}
+              onChange={(e) => void onToggleArchiveEnabled?.(e.target.checked)}
+            />
+            <span>检测后留档记录</span>
+          </label>
+          <button
+            type="button"
+            className="prj-danger-btn"
+            disabled={submitting}
+            onClick={() => {
+              setClearConfirmed(false);
+              setClearAllOpen(true);
+            }}
+          >
+            彻底清空记录
+          </button>
+        </div>
+      </div>
+
+      {clearFeedback && (
+        <div className="prj-sanitized-banner" role="status">
+          {clearFeedback}
+        </div>
+      )}
+
+      <section className="prj-layout" aria-label="项目记录与检测历史">
       <aside className="prj-sidebar" aria-label="项目列表">
         <div className="prj-sidebar-head">
           <label className="reg-search-box prj-search">
@@ -522,16 +775,23 @@ export function ProjectRecordsView({
                   handleLaunchForModel(
                     inspectedEval.model_code,
                     inspectedEval.snapshot.regulations.map((r) => r.regulation_id),
+                    toCasInputRows(inspectedEval.snapshot.input_rows),
                   )
                 }
               >
                 <Play size={13} strokeWidth={1.75} aria-hidden="true" />
-                <span>带此型号重测</span>
+                <span>
+                  {inspectedEval.snapshot.input_rows && inspectedEval.snapshot.input_rows.length > 0
+                    ? "载入本次物质重测"
+                    : "带此型号重测"}
+                </span>
               </button>
             </div>
 
             <div className="prj-sanitized-banner">
-              脱敏历史快照（仅留存法规结论与命中依据，未存储原始配方含量配比）
+              {inspectedEval.snapshot.sanitized
+                ? "脱敏历史快照（仅留存法规结论与命中依据，未存储原始配方含量配比）"
+                : "完整留档快照（保留输入 CAS、含量数值及完整判定依据，仅存于当前隔离工作区本地库）"}
             </div>
 
             <div className="prj-reg-strip-list">
@@ -596,6 +856,9 @@ export function ProjectRecordsView({
                   <tr>
                     <th className="prj-col-cas">CAS 号</th>
                     <th className="prj-col-name">物质名称</th>
+                    {!inspectedEval.snapshot.sanitized && (
+                      <th className="prj-col-input">输入含量</th>
+                    )}
                     <th className="prj-col-worst">综合状态</th>
                     <th>各法规核查判定详情</th>
                   </tr>
@@ -610,6 +873,14 @@ export function ProjectRecordsView({
                           <div className="prj-subnote">{item.material_note}</div>
                         )}
                       </td>
+                      {!inspectedEval.snapshot.sanitized && (
+                        <td className="prj-col-input cas-mono">
+                          <div>{item.input_display ?? "定性核查"}</div>
+                          {item.converted_ppm_display && (
+                            <div className="prj-subnote">折算 {item.converted_ppm_display}</div>
+                          )}
+                        </td>
+                      )}
                       <td className="prj-col-worst">
                         <span className="rpt-outcome-text" data-outcome={item.worst_outcome}>
                           {item.worst_outcome_label}
@@ -629,6 +900,9 @@ export function ProjectRecordsView({
                               {v.limit_display !== "—" && <span> · {v.limit_display}</span>}
                               {v.matched_rules.length > 1 && (
                                 <span> · 共命中 {v.matched_rules.length} 组条款</span>
+                              )}
+                              {!inspectedEval.snapshot.sanitized && v.explanation && (
+                                <div className="prj-verdict-explain">{v.explanation}</div>
                               )}
                             </div>
                           ))}
@@ -971,6 +1245,76 @@ export function ProjectRecordsView({
           </div>
         )}
       </div>
-    </section>
+      </section>
+
+      {clearAllOpen && (
+        <div
+          className="cas-modal-backdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !submitting) {
+              setClearAllOpen(false);
+            }
+          }}
+        >
+          <form
+            className="cas-modal-dialog prj-modal-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prj-clear-all-title"
+            onSubmit={(e) => void handleConfirmClearAll(e)}
+          >
+            <div className="cas-modal-header">
+              <h2 id="prj-clear-all-title" className="cas-section-title">
+                彻底清空项目与检测记录
+              </h2>
+              <button
+                type="button"
+                className="cas-modal-close"
+                aria-label="关闭清空确认窗口"
+                disabled={submitting}
+                onClick={() => setClearAllOpen(false)}
+              >
+                <X size={16} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+            <div className="prj-modal-body">
+              <div className="prj-clear-confirm-box">
+                将删除当前工作区（{storageStatus?.active_workspace_label ?? "默认库"}）中的全部项目与检测记录并执行
+                SQLite VACUUM 回收磁盘空闲页。已导入的法律法规与 CAS 物质词典保留不受影响。
+              </div>
+              <label className="cas-archive-toggle">
+                <input
+                  type="checkbox"
+                  checked={clearConfirmed}
+                  disabled={submitting}
+                  onChange={(e) => setClearConfirmed(e.target.checked)}
+                />
+                <span>我已确认：清空后当前工作区的项目与检测记录不可恢复</span>
+              </label>
+            </div>
+            <div className="cas-modal-footer cas-modal-footer-end">
+              <div className="cas-modal-footer-actions">
+                <button
+                  type="button"
+                  className="cas-secondary-btn"
+                  disabled={submitting}
+                  onClick={() => setClearAllOpen(false)}
+                >
+                  取消
+                </button>
+                <button
+                  type="submit"
+                  className="prj-danger-btn"
+                  disabled={!clearConfirmed || submitting}
+                >
+                  {submitting ? "正在清空…" : "确认彻底清空"}
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      )}
+    </div>
   );
 }

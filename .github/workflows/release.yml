@@ -48,7 +48,7 @@ jobs:
           cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
           cargo test --manifest-path src-tauri/Cargo.toml
 
-      - name: Prebuild portable databases
+      - name: Build CLI API binary and verify portable seeds
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path output/schemas/regulations | Out-Null
@@ -58,9 +58,7 @@ jobs:
           Copy-Item schemas/update-sources.json output/schemas/ -Force
           Copy-Item schemas/regulations/*.json output/schemas/regulations/ -Force
           Copy-Item schemas/catalogs/iecsc_cas_catalog.tsv output/schemas/catalogs/ -Force
-          python scripts/build_cas_catalog.py --tsv schemas/catalogs/iecsc_cas_catalog.tsv --db output/cas_catalog.db
-          $packs = Get-ChildItem schemas/regulations/*.json | Sort-Object Name | ForEach-Object { $_.FullName }
-          cargo run --manifest-path src-tauri/Cargo.toml --bin import_packs -- output/compliance.db @packs
+          cargo build --manifest-path src-tauri/Cargo.toml --release --bin chemshield_api
 
       - name: Build Tauri NSIS installer and updater artifacts
         uses: tauri-apps/tauri-action@v0
@@ -72,7 +70,7 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: ChemShield ${{ github.ref_name }}
           releaseBody: |
-            ChemShield ${{ github.ref_name }} 自动发行版，同时提供标准 Windows 安装器（支持应用内静默更新）与绿色便携压缩包。
+            ChemShield ${{ github.ref_name }} 自动发行版：内置 12 部法律法规与项目检测工作台，每个新环境安装或系统用户首次启动自动初始化独立本地数据库，严防多人跨环境数据泄露。
           releaseDraft: false
           prerelease: false
           includeUpdaterJson: true
@@ -86,8 +84,7 @@ jobs:
           if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
           Copy-Item src-tauri/target/release/ChemShield.exe (Join-Path $stage "ChemShield.exe") -Force
-          Copy-Item output/compliance.db (Join-Path $stage "compliance.db") -Force
-          Copy-Item output/cas_catalog.db (Join-Path $stage "cas_catalog.db") -Force
+          Copy-Item src-tauri/target/release/chemshield_api.exe (Join-Path $stage "chemshield_api.exe") -Force
           Copy-Item output/schemas (Join-Path $stage "schemas") -Recurse -Force
           $zipPath = "ChemShield-$tag-win-x64.zip"
           Compress-Archive -Path $stage -DestinationPath $zipPath -Force

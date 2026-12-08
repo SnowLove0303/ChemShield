@@ -195,6 +195,20 @@ pub fn delete_project_cascade(conn: &mut Connection, id: &str) -> DbResult<usize
     Ok(changed)
 }
 
+/// Atomically clears all evaluation history and project records, then executes `VACUUM`
+/// to purge leftover SQLite page fragments while leaving regulation tables intact.
+pub fn clear_all_project_records(conn: &mut Connection) -> DbResult<(usize, usize)> {
+    let (deleted_evals, deleted_projects) = {
+        let tx = conn.transaction()?;
+        let deleted_evals = tx.execute("DELETE FROM evaluation_results", [])?;
+        let deleted_projects = tx.execute("DELETE FROM projects", [])?;
+        tx.commit()?;
+        (deleted_evals, deleted_projects)
+    };
+    conn.execute_batch("VACUUM;")?;
+    Ok((deleted_projects, deleted_evals))
+}
+
 pub fn get_project_by_id(conn: &Connection, id: &str) -> DbResult<Option<ProjectRecord>> {
     let mut stmt =
         conn.prepare("SELECT id, name, customer_name FROM projects WHERE id = ?1")?;

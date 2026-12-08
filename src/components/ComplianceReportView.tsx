@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Archive, ArrowLeft, Check, ChevronDown, SlidersHorizontal, X } from "lucide-react";
-import type { CasNameMetadata } from "../services/cas";
+import type { CasInputRow, CasNameMetadata } from "../services/cas";
 import {
   archiveProjectEvaluation,
   createProjectRecord,
@@ -21,8 +21,13 @@ export interface ReportProjectBinding {
 
 export interface ComplianceReportViewProps {
   report: ComplianceReport;
+  rawRows?: CasInputRow[];
   projectBinding?: ReportProjectBinding | null;
   availableProjects?: ProjectSummaryRecord[];
+  archiveEnabled?: boolean;
+  onToggleArchiveEnabled?: (enabled: boolean) => Promise<void> | void;
+  initialArchivedInfo?: { projectId: string; modelCode: string } | null;
+  initialArchiveError?: string | null;
   onProjectsChanged?: () => void;
   onArchived?: (projectId: string, modelCode: string) => void;
   onJumpToRecords?: (projectId: string) => void;
@@ -64,8 +69,13 @@ function formatRuleMode(mode: string | null): string {
 
 export function ComplianceReportView({
   report,
+  rawRows,
   projectBinding,
   availableProjects = [],
+  archiveEnabled = true,
+  onToggleArchiveEnabled,
+  initialArchivedInfo = null,
+  initialArchiveError = null,
   onProjectsChanged,
   onArchived,
   onJumpToRecords,
@@ -84,11 +94,11 @@ export function ComplianceReportView({
   );
   const [newProjName, setNewProjName] = useState<string>("");
   const [archiving, setArchiving] = useState<boolean>(false);
-  const [archiveError, setArchiveError] = useState<string | null>(null);
+  const [archiveError, setArchiveError] = useState<string | null>(initialArchiveError);
   const [archivedInfo, setArchivedInfo] = useState<{
     projectId: string;
     modelCode: string;
-  } | null>(null);
+  } | null>(initialArchivedInfo);
   const [collapsedRegIds, setCollapsedRegIds] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
     if (report.sections.length > 3) {
@@ -115,6 +125,10 @@ export function ComplianceReportView({
 
   const handleOpenOrQuickArchive = async () => {
     setArchiveError(null);
+    if (!archiveEnabled) {
+      setArchiveError("当前已关闭「检测后留档记录」，请先开启留档开关后再归档");
+      return;
+    }
     if (projectBinding?.projectId && projectBinding.modelCode.trim()) {
       setArchiving(true);
       try {
@@ -122,6 +136,7 @@ export function ComplianceReportView({
           projectBinding.projectId,
           projectBinding.modelCode.trim(),
           report,
+          rawRows,
         );
         setArchivedInfo({
           projectId: projectBinding.projectId,
@@ -160,7 +175,11 @@ export function ComplianceReportView({
         setArchiveError("请填写配方 / 型号编号");
         return;
       }
-      await archiveProjectEvaluation(targetPid, archiveModelCode.trim(), report);
+      if (!archiveEnabled) {
+        setArchiveError("当前已关闭「检测后留档记录」，请先开启留档开关后再归档");
+        return;
+      }
+      await archiveProjectEvaluation(targetPid, archiveModelCode.trim(), report, rawRows);
       setArchivedInfo({
         projectId: targetPid,
         modelCode: archiveModelCode.trim(),
@@ -218,18 +237,29 @@ export function ComplianceReportView({
           <button
             type="button"
             className="cas-mini-btn"
-            disabled={archiving}
+            disabled={archiving || !archiveEnabled}
+            title={!archiveEnabled ? "当前已关闭留档记录开关" : undefined}
             onClick={() => void handleOpenOrQuickArchive()}
           >
             <Archive size={13} strokeWidth={1.75} aria-hidden="true" />
             <span>
-              {archiving
-                ? "归档中…"
-                : projectBinding?.projectId && projectBinding.modelCode.trim()
-                  ? `归档至 ${projectBinding.modelCode}`
-                  : "归档到项目"}
+              {!archiveEnabled
+                ? "留档已关闭"
+                : archiving
+                  ? "归档中…"
+                  : projectBinding?.projectId && projectBinding.modelCode.trim()
+                    ? `归档至 ${projectBinding.modelCode}`
+                    : "归档到项目"}
             </span>
           </button>
+          <label className="cas-archive-toggle">
+            <input
+              type="checkbox"
+              checked={archiveEnabled}
+              onChange={(e) => void onToggleArchiveEnabled?.(e.target.checked)}
+            />
+            <span>留档记录</span>
+          </label>
           {archivedInfo && (
             <button
               type="button"
@@ -237,7 +267,7 @@ export function ComplianceReportView({
               onClick={() => onJumpToRecords?.(archivedInfo.projectId)}
             >
               <Check size={12} strokeWidth={2} aria-hidden="true" />
-              <span>已脱敏归档 · 查看历史</span>
+              <span>已完整归档 · 查看历史</span>
             </button>
           )}
         </div>
@@ -669,7 +699,7 @@ export function ComplianceReportView({
           >
             <div className="cas-modal-header">
               <h2 id="prj-archive-title" className="cas-section-title">
-                脱敏归档至项目历史
+                归档至项目历史
               </h2>
               <button
                 type="button"
@@ -724,7 +754,7 @@ export function ComplianceReportView({
               </label>
 
               <div className="prj-sanitized-banner">
-                仅保存合规判定与命中依据，不保存原始配方浓度数值
+                完整留档本次输入 CAS、含量数值与合规判定依据至当前隔离工作区
               </div>
 
               {archiveError && (

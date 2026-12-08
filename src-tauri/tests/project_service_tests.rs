@@ -4,10 +4,14 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use universal_compliance_shell_lib::core::cas::CasInputRow;
 use universal_compliance_shell_lib::core::report::OverallVerdict;
 use universal_compliance_shell_lib::domain::project_service::{
-    archive_compliance_evaluation, compare_evaluation_history, create_project,
+    archive_compliance_evaluation, archive_compliance_evaluation_with_options,
+    clear_all_user_project_records, compare_evaluation_history, create_project,
     get_evaluation_history_detail, get_project_records_detail, list_project_overviews,
-    remove_evaluation_history, remove_project, update_project,
+    list_workspace_state, load_user_preferences, register_user_workspace,
+    remove_evaluation_history, remove_project, remove_user_workspace,
+    sanitize_report_to_snapshot, save_user_preferences, update_project, UserPreferences,
 };
+use universal_compliance_shell_lib::infra::db::repo::query_regulation_summaries;
 use universal_compliance_shell_lib::domain::regulation_pack::import_regulation_pack_str;
 use universal_compliance_shell_lib::domain::report_service::{
     execute_compliance_check, RegulationSelection,
@@ -71,22 +75,28 @@ fn project_records_archive_sanitized_snapshots_diff_and_cascade_delete() {
         .expect("check v1");
     assert_eq!(v1_report.summary.overall_verdict, OverallVerdict::Fail);
 
-    let v1_saved = archive_compliance_evaluation(&tmp.db_path, &created.id, "WP-101", &v1_report)
-        .expect("archive v1");
+    let v1_saved = archive_compliance_evaluation_with_options(
+        &tmp.db_path,
+        None,
+        &created.id,
+        "WP-101",
+        Some(&v1_rows),
+        &v1_report,
+    )
+    .expect("archive v1");
     assert_eq!(v1_saved.overall_verdict, Some(OverallVerdict::Fail));
 
-    // Verify Option B zero raw concentration persisted in SQLite
+    // Verify full v2.0 snapshot preserves concentrations while helper v1.0 still sanitizes cleanly
     let conn = open_and_init(&tmp.db_path).expect("reopen");
     let raw_record = get_evaluation_result_by_id(&conn, &v1_saved.id)
         .expect("query raw record")
         .expect("record exists");
-    assert!(
-        !raw_record.result_json.contains("150 ppm")
-            && !raw_record.result_json.contains("converted_ppm_display")
-            && !raw_record.result_json.contains("input_display"),
-        "Option B sanitized snapshot leaked concentration fields: {}",
-        raw_record.result_json
-    );
+    assert!(raw_record.result_json.contains("150 ppm"));
+    let legacy_sanitized = sanitize_report_to_snapshot(&renamed, "WP-101", "2026-12-08", &v1_report);
+    assert!(legacy_sanitized.sanitized);
+    assert!(!serde_json::to_string(&legacy_sanitized)
+        .expect("serialize sanitized")
+        .contains("150 ppm"));
     drop(conn);
 
     // 3. Re-check updated formulation without regulated metals (clean solvent 7732-18-5)
@@ -110,7 +120,8 @@ fn project_records_archive_sanitized_snapshots_diff_and_cascade_delete() {
     assert_eq!(detail.history.len(), 2);
 
     let v2_detail = get_evaluation_history_detail(&tmp.db_path, &v2_saved.id).expect("v2 detail");
-    assert!(v2_detail.snapshot.sanitized);
+    assert!(!v2_detail.snapshot.sanitized);
+    assert_eq!(v2_detail.snapshot.snapshot_version, "2.0");
 
     let diff = compare_evaluation_history(&tmp.db_path, &v1_saved.id, &v2_saved.id).expect("diff");
     assert_eq!(diff.older_verdict, OverallVerdict::Fail);
@@ -322,4 +333,94 @@ fn snapshot_diff_keeps_strictest_duplicate_cas_verdict_and_skips_unchanged_pass(
             .any(|f| f.cas_no == "7732-18-5" && f.change_kind == "UNCHANGED"),
         "Pass->Pass should be filtered out from finding_changes"
     );
+}
+
+#[test]
+fn archive_toggle_blocks_writes_clear_all_purges_projects_and_workspaces_stay_isolated() {
+    let tmp = TempProjectDb::create("isolation_controls");
+    let prefs_path = tmp.dir.join("user_preferences.json");
+
+    // 1. Archive toggle persisted & blocks saving when disabled
+    save_user_preferences(&prefs_path, &UserPreferences { archive_enabled: false })
+        .expect("disable archive");
+    assert!(!load_user_preferences(&prefs_path).archive_enabled);
+
+    let proj = create_project(&tmp.db_path, "Private Formula", Some("User A")).expect("create");
+    let rows = vec![CasInputRow {
+        row_id: "r1".into(),
+        cas_no: "7440-43-9".into(),
+        content_raw: Some("250".into()),
+        unit: "ppm".into(),
+        material_note: Some("Cd sample".into()),
+    }];
+    let report =
+        execute_compliance_check(&tmp.db_path, None, &rows, RegulationSelection::All).expect("run");
+    let blocked = archive_compliance_evaluation_with_options(
+        &tmp.db_path,
+        Some(&prefs_path),
+        &proj.id,
+        "M-OFF",
+        Some(&rows),
+        &report,
+    );
+    assert!(blocked.is_err());
+
+    // Re-enable toggle & save full record with raw input rows
+    save_user_preferences(&prefs_path, &UserPreferences { archive_enabled: true })
+        .expect("enable archive");
+    let saved = archive_compliance_evaluation_with_options(
+        &tmp.db_path,
+        Some(&prefs_path),
+        &proj.id,
+        "M-ON",
+        Some(&rows),
+        &report,
+    )
+    .expect("archive when enabled");
+    let detail = get_evaluation_history_detail(&tmp.db_path, &saved.id).expect("detail");
+    assert_eq!(detail.snapshot.input_rows.len(), 1);
+    assert_eq!(detail.snapshot.input_rows[0].content_raw.as_deref(), Some("250"));
+
+    // 2. Clear all project records removes all user data while leaving regulations intact
+    let cleared = clear_all_user_project_records(&tmp.db_path).expect("clear all");
+    assert_eq!(cleared.deleted_projects, 1);
+    assert_eq!(cleared.deleted_evaluations, 1);
+    assert!(list_project_overviews(&tmp.db_path, None).expect("empty").is_empty());
+
+    let conn = open_and_init(&tmp.db_path).expect("check regs");
+    assert_eq!(
+        query_regulation_summaries(&conn, &[], &[], None)
+            .expect("regs intact")
+            .len(),
+        1
+    );
+    drop(conn);
+
+    // 3. Separate workspaces maintain strict physical DB isolation
+    let _p_default = create_project(&tmp.db_path, "User A Only", None).expect("create in default");
+    let (ws_id, ws_label, ws_dir) =
+        register_user_workspace(&tmp.dir, "User B Isolated").expect("register ws_b");
+    let ws_db = ws_dir.join("compliance.db");
+    let mut ws_conn = open_and_init(&ws_db).expect("init ws_b db");
+    import_regulation_pack_str(&mut ws_conn, CN_ROHS_JSON).expect("seed ws_b");
+    drop(ws_conn);
+
+    assert!(list_project_overviews(&ws_db, None)
+        .expect("ws_b empty")
+        .is_empty());
+    let state = list_workspace_state(
+        &tmp.dir,
+        &ws_id,
+        &ws_label,
+        &ws_dir,
+        &ws_dir.join("user_preferences.json"),
+        "isolated-user",
+    );
+    assert_eq!(state.workspaces.len(), 2);
+    assert_eq!(state.workspaces[0].project_count, 1);
+    assert_eq!(state.workspaces[1].project_count, 0);
+
+    let switched = remove_user_workspace(&tmp.dir, &ws_id).expect("remove ws_b");
+    assert!(switched);
+    assert!(!ws_dir.exists());
 }

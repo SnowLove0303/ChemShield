@@ -4,6 +4,7 @@ pub mod infra;
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::sync::RwLock;
 
 use serde::Serialize;
 use tauri::{Emitter, Manager};
@@ -12,10 +13,14 @@ use tauri_plugin_updater::UpdaterExt;
 use crate::core::cas::{validate_cas_batch, CasBatchValidation, CasInputRow};
 use crate::core::report::{CasNameMetadata, ComplianceReport};
 use crate::domain::project_service::{
-    archive_compliance_evaluation, compare_evaluation_history, create_project,
-    get_evaluation_history_detail, get_project_records_detail, list_project_overviews,
-    remove_evaluation_history, remove_project, update_project, EvaluationHistoryDetail,
-    EvaluationHistoryItem, ProjectRecordsDetail, SnapshotDiffResult,
+    archive_compliance_evaluation_with_options, clear_all_user_project_records,
+    compare_evaluation_history, create_project, get_evaluation_history_detail,
+    get_project_records_detail, list_project_overviews, list_workspace_state,
+    load_user_preferences, register_user_workspace, remove_evaluation_history, remove_project,
+    remove_user_workspace, resolve_active_workspace_paths, resolve_workspace_by_id,
+    save_user_preferences, set_active_workspace_id, update_project, ClearProjectsResult,
+    EvaluationHistoryDetail, EvaluationHistoryItem, ProjectRecordsDetail, SnapshotDiffResult,
+    WorkspaceStateSummary,
 };
 use crate::domain::regulation_pack::import_regulation_pack_file;
 use crate::domain::report_service::{execute_compliance_check, RegulationSelection};
@@ -37,11 +42,29 @@ use crate::infra::db::repo::{
     RegulationSummaryRecord,
 };
 
-struct AppDbState {
+#[derive(Clone)]
+struct ActivePaths {
+    workspace_id: String,
+    workspace_label: String,
+    base_data_dir: PathBuf,
+    data_dir: PathBuf,
     db_path: PathBuf,
     catalog_db_path: PathBuf,
     sync_state_path: PathBuf,
+    prefs_path: PathBuf,
     runtime_mode: String,
+}
+
+struct AppDbState {
+    active: RwLock<ActivePaths>,
+}
+
+fn active_paths(state: &AppDbState) -> Result<ActivePaths, String> {
+    state
+        .active
+        .read()
+        .map(|guard| guard.clone())
+        .map_err(|_| "本地数据路径状态读取失败".to_owned())
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -68,7 +91,8 @@ fn list_regulations(
     industry: Option<String>,
     keyword: Option<String>,
 ) -> Result<RegulationCatalogResponse, String> {
-    let conn = open_and_init(&state.db_path).map_err(|err| err.to_string())?;
+    let paths = active_paths(&state)?;
+    let conn = open_and_init(&paths.db_path).map_err(|err| err.to_string())?;
     let country_tokens = parse_optional_tokens(country.as_deref());
     let industry_tokens = parse_optional_tokens(industry.as_deref());
     let country_refs: Vec<&str> = country_tokens.iter().map(String::as_str).collect();
@@ -94,7 +118,8 @@ fn get_regulation_detail(
     rule_mode: Option<String>,
     keyword: Option<String>,
 ) -> Result<RegulationDetailResult, String> {
-    let conn = open_and_init(&state.db_path).map_err(|err| err.to_string())?;
+    let paths = active_paths(&state)?;
+    let conn = open_and_init(&paths.db_path).map_err(|err| err.to_string())?;
     query_regulation_detail(
         &conn,
         regulation_id.trim(),
@@ -115,75 +140,79 @@ fn parse_optional_tokens(raw: Option<&str>) -> Vec<String> {
         .collect()
 }
 
-fn dir_and_file_writable(dir: &Path, existing_file: &Path) -> bool {
-    let file_ok = std::fs::OpenOptions::new()
-        .write(true)
-        .open(existing_file)
-        .is_ok();
-    if !file_ok {
-        return false;
-    }
-    let probe = dir.join(format!(".chemshield_probe_{}", std::process::id()));
-    if std::fs::write(&probe, b"ok").is_ok() {
-        let _ = std::fs::remove_file(&probe);
-        true
-    } else {
-        false
-    }
-}
-
-fn try_portable_db_candidate(
-    candidate: PathBuf,
-) -> Option<(PathBuf, PathBuf, PathBuf, String)> {
-    if !candidate.is_file() {
-        return None;
-    }
-    let dir = candidate.parent()?.to_path_buf();
-    if !dir_and_file_writable(&dir, &candidate) {
-        return None;
-    }
-    Some((
-        candidate,
-        dir.join("cas_catalog.db"),
-        dir.join("sync_state.json"),
-        "portable".to_owned(),
-    ))
-}
-
-fn resolve_runtime_paths(
+fn resolve_base_data_dir(
     app: &tauri::AppHandle,
-) -> Result<(PathBuf, PathBuf, PathBuf, String), Box<dyn std::error::Error>> {
-    if let Ok(exe_path) = std::env::current_exe() {
-        if let Some(exe_dir) = exe_path.parent() {
-            if let Some(found) = try_portable_db_candidate(exe_dir.join("compliance.db")) {
-                return Ok(found);
-            }
+) -> Result<(PathBuf, String), Box<dyn std::error::Error>> {
+    if let Some(custom_dir) = std::env::var_os("CHEMSHIELD_DATA_DIR") {
+        let dir = PathBuf::from(custom_dir);
+        if !dir.as_os_str().is_empty() {
+            std::fs::create_dir_all(&dir)?;
+            return Ok((dir, "isolated-env".to_owned()));
         }
     }
 
+    #[cfg(debug_assertions)]
     if let Ok(cwd) = std::env::current_dir() {
         for candidate in [cwd.join("compliance.db"), cwd.join("output").join("compliance.db")] {
-            if let Some(found) = try_portable_db_candidate(candidate) {
-                return Ok(found);
+            if candidate.is_file() {
+                if let Some(dir) = candidate.parent() {
+                    return Ok((dir.to_path_buf(), "dev-workspace".to_owned()));
+                }
             }
         }
         if let Some(parent) = cwd.parent() {
-            if let Some(found) =
-                try_portable_db_candidate(parent.join("output").join("compliance.db"))
-            {
-                return Ok(found);
+            let dev_candidate = parent.join("output").join("compliance.db");
+            if dev_candidate.is_file() {
+                if let Some(dir) = dev_candidate.parent() {
+                    return Ok((dir.to_path_buf(), "dev-workspace".to_owned()));
+                }
             }
         }
     }
 
     let app_dir = app.path().app_local_data_dir()?;
     std::fs::create_dir_all(&app_dir)?;
-    Ok((
-        app_dir.join("compliance.db"),
-        app_dir.join("cas_catalog.db"),
-        app_dir.join("sync_state.json"),
-        "installed".to_owned(),
-    ))
+    Ok((app_dir, "isolated-user".to_owned()))
+}
+
+fn initialize_workspace_paths(
+    app: &tauri::AppHandle,
+    base_data_dir: PathBuf,
+    workspace_id: String,
+    workspace_label: String,
+    data_dir: PathBuf,
+    runtime_mode: String,
+) -> Result<ActivePaths, String> {
+    std::fs::create_dir_all(&data_dir).map_err(|e| format!("创建数据目录失败: {e}"))?;
+    let db_path = data_dir.join("compliance.db");
+    let catalog_db_path = data_dir.join("cas_catalog.db");
+    let sync_state_path = data_dir.join("sync_state.json");
+    let prefs_path = data_dir.join("user_preferences.json");
+
+    seed_regulations_if_empty(app, &db_path).map_err(|e| e.to_string())?;
+    seed_catalog_if_empty(app, &catalog_db_path).map_err(|e| e.to_string())?;
+    if let Ok(conn) = open_and_init(&db_path) {
+        let mut sync_state = load_sync_state(&sync_state_path);
+        if reconcile_sync_state_with_bundled_manifest(
+            &conn,
+            &mut sync_state,
+            load_bundled_manifest().as_ref(),
+        ) {
+            let _ = save_sync_state(&sync_state_path, &sync_state);
+        }
+    }
+
+    Ok(ActivePaths {
+        workspace_id,
+        workspace_label,
+        base_data_dir,
+        data_dir,
+        db_path,
+        catalog_db_path,
+        sync_state_path,
+        prefs_path,
+        runtime_mode,
+    })
 }
 
 fn push_schema_roots(app: &tauri::AppHandle, out: &mut Vec<PathBuf>) {
@@ -259,29 +288,25 @@ fn seed_catalog_if_empty(
     Ok(())
 }
 
-fn build_sync_status(app: &tauri::AppHandle, state: &AppDbState) -> Result<SyncStatusSummary, String> {
-    let conn = open_and_init(&state.db_path).map_err(|err| err.to_string())?;
+fn build_sync_status(app: &tauri::AppHandle, paths: &ActivePaths) -> Result<SyncStatusSummary, String> {
+    let conn = open_and_init(&paths.db_path).map_err(|err| err.to_string())?;
     let local_regs = query_regulation_summaries(&conn, &[], &[], None).map_err(|err| err.to_string())?;
-    let mut sync_state = load_sync_state(&state.sync_state_path);
+    let mut sync_state = load_sync_state(&paths.sync_state_path);
     if reconcile_sync_state_with_bundled_manifest(
         &conn,
         &mut sync_state,
         load_bundled_manifest().as_ref(),
     ) {
-        let _ = save_sync_state(&state.sync_state_path, &sync_state);
+        let _ = save_sync_state(&paths.sync_state_path, &sync_state);
     }
 
     let sources = load_default_sources();
     let updater_endpoints = build_updater_endpoints(sync_state.custom_source_base_url.as_deref(), &sources);
-    let data_dir = state
-        .db_path
-        .parent()
-        .map(|p| p.to_string_lossy().into_owned())
-        .unwrap_or_default();
+    let data_dir = paths.data_dir.to_string_lossy().into_owned();
 
     Ok(SyncStatusSummary {
         app_version: app.package_info().version.to_string(),
-        runtime_mode: state.runtime_mode.clone(),
+        runtime_mode: paths.runtime_mode.clone(),
         data_dir,
         last_checked_at: sync_state.last_checked_at,
         last_synced_at: sync_state.last_synced_at,
@@ -298,7 +323,8 @@ fn get_sync_status(
     app: tauri::AppHandle,
     state: tauri::State<'_, AppDbState>,
 ) -> Result<SyncStatusSummary, String> {
-    build_sync_status(&app, &state)
+    let paths = active_paths(&state)?;
+    build_sync_status(&app, &paths)
 }
 
 #[tauri::command]
@@ -308,25 +334,27 @@ fn save_sync_preferences(
     auto_sync_rules: bool,
     custom_source_base_url: Option<String>,
 ) -> Result<SyncStatusSummary, String> {
+    let paths = active_paths(&state)?;
     let normalized_url = normalize_custom_base_url(custom_source_base_url.as_deref());
     if let Some(url) = normalized_url.as_deref() {
         if !url.starts_with("https://") && !url.starts_with("http://") {
             return Err("自定义更新源必须以 http:// 或 https:// 开头".to_owned());
         }
     }
-    let mut sync_state = load_sync_state(&state.sync_state_path);
+    let mut sync_state = load_sync_state(&paths.sync_state_path);
     sync_state.auto_sync_rules = auto_sync_rules;
     sync_state.custom_source_base_url = normalized_url;
-    save_sync_state(&state.sync_state_path, &sync_state)?;
-    build_sync_status(&app, &state)
+    save_sync_state(&paths.sync_state_path, &sync_state)?;
+    build_sync_status(&app, &paths)
 }
 
 #[tauri::command]
 async fn check_rule_updates(
     state: tauri::State<'_, AppDbState>,
 ) -> Result<RuleUpdateCheckResult, String> {
-    let db_path = state.db_path.clone();
-    let sync_state_path = state.sync_state_path.clone();
+    let paths = active_paths(&state)?;
+    let db_path = paths.db_path;
+    let sync_state_path = paths.sync_state_path;
 
     let mut sync_state = load_sync_state(&sync_state_path);
     if let Ok(conn) = open_and_init(&db_path) {
@@ -379,9 +407,10 @@ async fn apply_rule_updates(
     app: tauri::AppHandle,
     state: tauri::State<'_, AppDbState>,
 ) -> Result<RuleUpdateApplyResult, String> {
-    let db_path = state.db_path.clone();
-    let catalog_db_path = state.catalog_db_path.clone();
-    let sync_state_path = state.sync_state_path.clone();
+    let paths = active_paths(&state)?;
+    let db_path = paths.db_path.clone();
+    let catalog_db_path = paths.catalog_db_path.clone();
+    let sync_state_path = paths.sync_state_path.clone();
 
     let mut sync_state = load_sync_state(&sync_state_path);
     {
@@ -409,7 +438,7 @@ async fn apply_rule_updates(
         let now = unix_timestamp_iso_like();
         sync_state.last_checked_at = Some(now.clone());
         save_sync_state(&sync_state_path, &sync_state)?;
-        let status = build_sync_status(&app, &state)?;
+        let status = build_sync_status(&app, &paths)?;
         return Ok(RuleUpdateApplyResult {
             applied_regulations: Vec::new(),
             catalog_rows_synced: 0,
@@ -445,7 +474,7 @@ async fn apply_rule_updates(
     sync_state.last_synced_at = Some(synced_at.clone());
     save_sync_state(&sync_state_path, &sync_state)?;
 
-    let status = build_sync_status(&app, &state)?;
+    let status = build_sync_status(&app, &paths)?;
     Ok(RuleUpdateApplyResult {
         applied_regulations,
         catalog_rows_synced,
@@ -478,15 +507,16 @@ async fn check_app_update(
     app: tauri::AppHandle,
     state: tauri::State<'_, AppDbState>,
 ) -> Result<AppUpdateCheckResult, String> {
+    let paths = active_paths(&state)?;
     let current_version = app.package_info().version.to_string();
-    let urls = parse_updater_urls(&state.sync_state_path)?;
+    let urls = parse_updater_urls(&paths.sync_state_path)?;
     let updater = match app.updater_builder().endpoints(urls) {
         Ok(builder) => match builder.build() {
             Ok(up) => up,
             Err(err) => {
                 return Ok(AppUpdateCheckResult {
                     current_version,
-                    runtime_mode: state.runtime_mode.clone(),
+                    runtime_mode: paths.runtime_mode.clone(),
                     available: false,
                     latest_version: None,
                     notes: None,
@@ -498,7 +528,7 @@ async fn check_app_update(
         Err(err) => {
             return Ok(AppUpdateCheckResult {
                 current_version,
-                runtime_mode: state.runtime_mode.clone(),
+                runtime_mode: paths.runtime_mode.clone(),
                 available: false,
                 latest_version: None,
                 notes: None,
@@ -511,7 +541,7 @@ async fn check_app_update(
     match updater.check().await {
         Ok(Some(update)) => Ok(AppUpdateCheckResult {
             current_version,
-            runtime_mode: state.runtime_mode.clone(),
+            runtime_mode: paths.runtime_mode,
             available: true,
             latest_version: Some(update.version),
             notes: update.body,
@@ -520,7 +550,7 @@ async fn check_app_update(
         }),
         Ok(None) => Ok(AppUpdateCheckResult {
             current_version,
-            runtime_mode: state.runtime_mode.clone(),
+            runtime_mode: paths.runtime_mode,
             available: false,
             latest_version: None,
             notes: None,
@@ -529,7 +559,7 @@ async fn check_app_update(
         }),
         Err(err) => Ok(AppUpdateCheckResult {
             current_version,
-            runtime_mode: state.runtime_mode.clone(),
+            runtime_mode: paths.runtime_mode,
             available: false,
             latest_version: None,
             notes: None,
@@ -544,7 +574,8 @@ async fn install_app_update(
     app: tauri::AppHandle,
     state: tauri::State<'_, AppDbState>,
 ) -> Result<bool, String> {
-    let urls = parse_updater_urls(&state.sync_state_path)?;
+    let paths = active_paths(&state)?;
+    let urls = parse_updater_urls(&paths.sync_state_path)?;
     let updater = app
         .updater_builder()
         .endpoints(urls)
@@ -588,8 +619,9 @@ fn resolve_cas_names(
     state: tauri::State<'_, AppDbState>,
     cas_numbers: Vec<String>,
 ) -> Result<HashMap<String, CasNameMetadata>, String> {
-    let compliance_conn = open_and_init(&state.db_path).map_err(|err| err.to_string())?;
-    let catalog_conn = open_and_init_catalog(&state.catalog_db_path).ok();
+    let paths = active_paths(&state)?;
+    let compliance_conn = open_and_init(&paths.db_path).map_err(|err| err.to_string())?;
+    let catalog_conn = open_and_init_catalog(&paths.catalog_db_path).ok();
     resolve_cas_metadata_combined(&compliance_conn, catalog_conn.as_ref(), &cas_numbers)
         .map_err(|err| err.to_string())
 }
@@ -604,8 +636,9 @@ fn save_cas_catalog_entry(
     aliases_zh: Option<String>,
     source: String,
 ) -> Result<CasNameMetadata, String> {
+    let paths = active_paths(&state)?;
     let catalog_conn =
-        open_and_init_catalog(&state.catalog_db_path).map_err(|err| err.to_string())?;
+        open_and_init_catalog(&paths.catalog_db_path).map_err(|err| err.to_string())?;
     upsert_catalog_entry(
         &catalog_conn,
         &cas_no,
@@ -622,9 +655,10 @@ fn generate_compliance_report(
     rows: Vec<CasInputRow>,
     regulation_ids: Vec<String>,
 ) -> Result<ComplianceReport, String> {
+    let paths = active_paths(&state)?;
     execute_compliance_check(
-        &state.db_path,
-        Some(&state.catalog_db_path),
+        &paths.db_path,
+        Some(&paths.catalog_db_path),
         &rows,
         RegulationSelection::Refs(regulation_ids),
     )
@@ -635,7 +669,8 @@ fn list_project_records(
     state: tauri::State<'_, AppDbState>,
     keyword: Option<String>,
 ) -> Result<Vec<ProjectSummaryRecord>, String> {
-    list_project_overviews(&state.db_path, keyword.as_deref())
+    let paths = active_paths(&state)?;
+    list_project_overviews(&paths.db_path, keyword.as_deref())
 }
 
 #[tauri::command]
@@ -644,7 +679,8 @@ fn create_project_record(
     name: String,
     customer_name: Option<String>,
 ) -> Result<ProjectRecord, String> {
-    create_project(&state.db_path, &name, customer_name.as_deref())
+    let paths = active_paths(&state)?;
+    create_project(&paths.db_path, &name, customer_name.as_deref())
 }
 
 #[tauri::command]
@@ -654,7 +690,8 @@ fn update_project_record(
     name: String,
     customer_name: Option<String>,
 ) -> Result<ProjectRecord, String> {
-    update_project(&state.db_path, &project_id, &name, customer_name.as_deref())
+    let paths = active_paths(&state)?;
+    update_project(&paths.db_path, &project_id, &name, customer_name.as_deref())
 }
 
 #[tauri::command]
@@ -662,7 +699,8 @@ fn delete_project_record(
     state: tauri::State<'_, AppDbState>,
     project_id: String,
 ) -> Result<(), String> {
-    remove_project(&state.db_path, &project_id)
+    let paths = active_paths(&state)?;
+    remove_project(&paths.db_path, &project_id)
 }
 
 #[tauri::command]
@@ -670,7 +708,8 @@ fn get_project_detail_records(
     state: tauri::State<'_, AppDbState>,
     project_id: String,
 ) -> Result<ProjectRecordsDetail, String> {
-    get_project_records_detail(&state.db_path, &project_id)
+    let paths = active_paths(&state)?;
+    get_project_records_detail(&paths.db_path, &project_id)
 }
 
 #[tauri::command]
@@ -679,8 +718,17 @@ fn archive_project_evaluation(
     project_id: String,
     model_code: String,
     report: ComplianceReport,
+    raw_rows: Option<Vec<CasInputRow>>,
 ) -> Result<EvaluationHistoryItem, String> {
-    archive_compliance_evaluation(&state.db_path, &project_id, &model_code, &report)
+    let paths = active_paths(&state)?;
+    archive_compliance_evaluation_with_options(
+        &paths.db_path,
+        Some(&paths.prefs_path),
+        &project_id,
+        &model_code,
+        raw_rows.as_deref(),
+        &report,
+    )
 }
 
 #[tauri::command]
@@ -688,7 +736,8 @@ fn get_project_evaluation_detail(
     state: tauri::State<'_, AppDbState>,
     evaluation_id: String,
 ) -> Result<EvaluationHistoryDetail, String> {
-    get_evaluation_history_detail(&state.db_path, &evaluation_id)
+    let paths = active_paths(&state)?;
+    get_evaluation_history_detail(&paths.db_path, &evaluation_id)
 }
 
 #[tauri::command]
@@ -696,7 +745,8 @@ fn delete_project_evaluation(
     state: tauri::State<'_, AppDbState>,
     evaluation_id: String,
 ) -> Result<(), String> {
-    remove_evaluation_history(&state.db_path, &evaluation_id)
+    let paths = active_paths(&state)?;
+    remove_evaluation_history(&paths.db_path, &evaluation_id)
 }
 
 #[tauri::command]
@@ -705,7 +755,128 @@ fn compare_project_evaluations(
     older_id: String,
     newer_id: String,
 ) -> Result<SnapshotDiffResult, String> {
-    compare_evaluation_history(&state.db_path, &older_id, &newer_id)
+    let paths = active_paths(&state)?;
+    compare_evaluation_history(&paths.db_path, &older_id, &newer_id)
+}
+
+#[tauri::command]
+fn clear_all_project_records_cmd(
+    state: tauri::State<'_, AppDbState>,
+) -> Result<ClearProjectsResult, String> {
+    let paths = active_paths(&state)?;
+    clear_all_user_project_records(&paths.db_path)
+}
+
+fn summarize_paths(paths: &ActivePaths) -> WorkspaceStateSummary {
+    list_workspace_state(
+        &paths.base_data_dir,
+        &paths.workspace_id,
+        &paths.workspace_label,
+        &paths.data_dir,
+        &paths.prefs_path,
+        &paths.runtime_mode,
+    )
+}
+
+#[tauri::command]
+fn get_user_storage_status(
+    state: tauri::State<'_, AppDbState>,
+) -> Result<WorkspaceStateSummary, String> {
+    let paths = active_paths(&state)?;
+    Ok(summarize_paths(&paths))
+}
+
+#[tauri::command]
+fn set_archive_enabled(
+    state: tauri::State<'_, AppDbState>,
+    enabled: bool,
+) -> Result<WorkspaceStateSummary, String> {
+    let paths = active_paths(&state)?;
+    let mut prefs = load_user_preferences(&paths.prefs_path);
+    prefs.archive_enabled = enabled;
+    save_user_preferences(&paths.prefs_path, &prefs)?;
+    Ok(summarize_paths(&paths))
+}
+
+#[tauri::command]
+fn create_user_workspace(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, AppDbState>,
+    label: String,
+) -> Result<WorkspaceStateSummary, String> {
+    let cur = active_paths(&state)?;
+    let (id, clean_label, dir) = register_user_workspace(&cur.base_data_dir, &label)?;
+    let next = initialize_workspace_paths(
+        &app,
+        cur.base_data_dir,
+        id,
+        clean_label,
+        dir,
+        cur.runtime_mode,
+    )?;
+    let summary = summarize_paths(&next);
+    let mut guard = state
+        .active
+        .write()
+        .map_err(|_| "更新当前工作区状态失败".to_owned())?;
+    *guard = next;
+    Ok(summary)
+}
+
+#[tauri::command]
+fn switch_user_workspace(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, AppDbState>,
+    workspace_id: String,
+) -> Result<WorkspaceStateSummary, String> {
+    let cur = active_paths(&state)?;
+    let (id, label, dir) = resolve_workspace_by_id(&cur.base_data_dir, &workspace_id)?;
+    set_active_workspace_id(&cur.base_data_dir, &id)?;
+    let next = initialize_workspace_paths(
+        &app,
+        cur.base_data_dir,
+        id,
+        label,
+        dir,
+        cur.runtime_mode,
+    )?;
+    let summary = summarize_paths(&next);
+    let mut guard = state
+        .active
+        .write()
+        .map_err(|_| "更新当前工作区状态失败".to_owned())?;
+    *guard = next;
+    Ok(summary)
+}
+
+#[tauri::command]
+fn delete_user_workspace(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, AppDbState>,
+    workspace_id: String,
+) -> Result<WorkspaceStateSummary, String> {
+    let cur = active_paths(&state)?;
+    let switched_default = remove_user_workspace(&cur.base_data_dir, &workspace_id)?;
+    if switched_default || cur.workspace_id == workspace_id.trim() {
+        let (id, label, dir) = resolve_active_workspace_paths(&cur.base_data_dir);
+        let next = initialize_workspace_paths(
+            &app,
+            cur.base_data_dir,
+            id,
+            label,
+            dir,
+            cur.runtime_mode,
+        )?;
+        let summary = summarize_paths(&next);
+        let mut guard = state
+            .active
+            .write()
+            .map_err(|_| "更新当前工作区状态失败".to_owned())?;
+        *guard = next;
+        Ok(summary)
+    } else {
+        Ok(summarize_paths(&cur))
+    }
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -714,25 +885,19 @@ pub fn run() {
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
-            let (db_path, catalog_db_path, sync_state_path, runtime_mode) =
-                resolve_runtime_paths(app.handle())?;
-            seed_regulations_if_empty(app.handle(), &db_path)?;
-            seed_catalog_if_empty(app.handle(), &catalog_db_path)?;
-            if let Ok(conn) = open_and_init(&db_path) {
-                let mut sync_state = load_sync_state(&sync_state_path);
-                if reconcile_sync_state_with_bundled_manifest(
-                    &conn,
-                    &mut sync_state,
-                    load_bundled_manifest().as_ref(),
-                ) {
-                    let _ = save_sync_state(&sync_state_path, &sync_state);
-                }
-            }
-            app.manage(AppDbState {
-                db_path,
-                catalog_db_path,
-                sync_state_path,
+            let (base_data_dir, runtime_mode) = resolve_base_data_dir(app.handle())?;
+            let (ws_id, ws_label, ws_dir) = resolve_active_workspace_paths(&base_data_dir);
+            let paths = initialize_workspace_paths(
+                app.handle(),
+                base_data_dir,
+                ws_id,
+                ws_label,
+                ws_dir,
                 runtime_mode,
+            )
+            .map_err(std::io::Error::other)?;
+            app.manage(AppDbState {
+                active: RwLock::new(paths),
             });
             Ok(())
         })
@@ -752,6 +917,12 @@ pub fn run() {
             get_project_evaluation_detail,
             delete_project_evaluation,
             compare_project_evaluations,
+            clear_all_project_records_cmd,
+            get_user_storage_status,
+            set_archive_enabled,
+            create_user_workspace,
+            switch_user_workspace,
+            delete_user_workspace,
             get_sync_status,
             save_sync_preferences,
             check_rule_updates,

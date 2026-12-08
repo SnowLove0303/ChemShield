@@ -17,7 +17,7 @@ The L2 core module (`core::cas`) MUST provide `validate_cas_batch` accepting str
 - **THEN** 合法区间与不等式行均判定为 `VALID`（`QUANTITATIVE`）并输出准确的 `concentration_bounds`（`ppm` 上下界与开闭性）；`5-1`/`>100`/`<0` 拦截为 `ERROR`；比对限值时按最严数学区间逻辑稳定给出 `PASS`、`FAIL` 或 `POSSIBLE_EXCEEDANCE`。
 
 ### Requirement: 结构化 CAS 输入工作台与多法规多选准备区
-The `CAS输入与核查报告` secondary tab MUST keep the main stage focused strictly on the structured editable CAS input table (`序号`, `CAS 号`, `含量`, `单位`, `原料 / 备注`, `中文名称`, `状态`, `核算`, `操作`) backed by `validate_cas_inputs` and `resolve_cas_names` alongside compact optional project/model binding context (`未关联项目` temporary anonymous mode or bound `项目 · 配方/型号`) and its concise text-only primary action button (`下一步`)—automatically selecting all available regulations on initial load when no explicit manual selection exists (including when regulation count exceeds 5), pre-populating bound project/model metadata and prior selected regulations when launched from `项目记录`, and allowing one-click archiving of the Option-B sanitized conclusion snapshot (excluding raw concentrations) from `ComplianceReportView` into `项目记录` without leaving raw formula component concentrations persisted in the database.
+The `CAS输入与核查报告` secondary tab MUST keep the main stage focused strictly on the structured editable CAS input table (`序号`, `CAS 号`, `含量`, `单位`, `原料 / 备注`, `中文名称`, `状态`, `核算`, `操作`) backed by `validate_cas_inputs` and `resolve_cas_names` alongside compact optional project/model binding context (`未关联项目` temporary anonymous mode or bound `项目 · 配方/型号`), a persistent local preference toggle controlling whether compliance check results are archived to the user's local project database (`自动留档检测结果` ON/OFF), and its concise text-only primary action button (`下一步`)—automatically selecting all available regulations on initial load when no explicit manual selection exists (including when regulation count exceeds 5), pre-populating bound project/model metadata, prior selected regulations, and optional saved CAS rows when launched from `项目记录`, and automatically persisting full evaluation snapshots on completion when `archive_enabled` is ON and project/model are bound while strictly writing zero project history records when `archive_enabled` is OFF.
 
 #### Scenario: 逐行结构化录入、实时校验反馈与多法规勾选联动
 - **WHEN** 用户在 `CAS输入与核查报告` 页点击 `下一步` 打开 `选择比对法规` 弹窗，拖动标题栏平移窗口位置，输入关键词与国家/行业组合过滤，并在单列逐行列表中勾选目标法规后点击 `开始检测`
@@ -36,5 +36,5 @@ The `CAS输入与核查报告` secondary tab MUST keep the main stage focused st
 - **THEN** 全局采用现代黑体与等宽编号字体渲染且配色对比柔和；表头不含 `*` 或 `（选填）`；状态列无圆点装饰；第 2 行起保持干净留白无重复示范占位字；弹窗底栏无多余文字说明。
 
 #### Scenario: 从项目记录发起配方检测并脱敏归档检测历史
-- **WHEN** 用户在「项目记录」选中项目与配方型号点击「发起检测」，或直接在 CAS 输入台绑定目标项目与型号后录入 CAS 完成检测，再点击「归档至项目历史」并切换回「项目记录」
-- **THEN** CAS 输入台保持空白原料等待本次输入并携带绑定的项目与型号上下文；检测完成后归档写入脱敏检测快照；切换回「项目记录」立即可见最新一条历史记录且可回看结论与对比历史版本差异。
+- **WHEN** 用户在「项目记录」选中项目与配方型号点击「发起检测」或从历史点击「载入本次物质重测」，并在「留档开关」处于开启或关闭状态下完成检测
+- **THEN** 开关开启且已绑定项目与型号时检测完成即自动向用户本地库写入完整检测记录（含 CAS 与实测含量明细）并支持再次载入重测；开关关闭时即使绑定项目也绝对不向本地库写入任何历史记录。

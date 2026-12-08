@@ -22,6 +22,7 @@ import {
   type RegulationSummary,
 } from "../services/regulations";
 import {
+  archiveProjectEvaluation,
   createProjectRecord,
   listProjectRecords,
   type ProjectCheckLaunchContext,
@@ -39,6 +40,9 @@ export interface CasCheckViewProps {
   initialFacets?: RegulationFacets;
   initialRows?: CasInputRow[];
   launchContext?: ProjectCheckLaunchContext | null;
+  archiveEnabled?: boolean;
+  onToggleArchiveEnabled?: (enabled: boolean) => Promise<void> | void;
+  workspaceLabel?: string;
   onClearLaunchContext?: () => void;
   onArchiveSuccess?: (projectId: string) => void;
   onJumpToRecords?: (projectId: string) => void;
@@ -61,6 +65,9 @@ export function CasCheckView({
   initialFacets,
   initialRows,
   launchContext,
+  archiveEnabled = true,
+  onToggleArchiveEnabled,
+  workspaceLabel,
   onClearLaunchContext,
   onArchiveSuccess,
   onJumpToRecords,
@@ -121,6 +128,11 @@ export function CasCheckView({
   );
   const [quickProjectOpen, setQuickProjectOpen] = useState<boolean>(false);
   const [quickProjectName, setQuickProjectName] = useState<string>("");
+  const [autoArchivedInfo, setAutoArchivedInfo] = useState<{
+    projectId: string;
+    modelCode: string;
+  } | null>(null);
+  const [autoArchiveError, setAutoArchiveError] = useState<string | null>(null);
 
   const loadProjects = async () => {
     try {
@@ -141,6 +153,13 @@ export function CasCheckView({
     setBoundModelCode(launchContext.modelCode);
     setActiveStage("input");
     setReportData(null);
+    setAutoArchivedInfo(null);
+    setAutoArchiveError(null);
+    if (launchContext.initialRows && launchContext.initialRows.length > 0) {
+      setRows(launchContext.initialRows);
+      setValidation(null);
+      setReportError(null);
+    }
     if (launchContext.preferredRegIds.length > 0 && allRegulations.length > 0) {
       const validSet = new Set(allRegulations.map((r) => r.id));
       const next = launchContext.preferredRegIds.filter((id) => validSet.has(id));
@@ -464,8 +483,30 @@ export function CasCheckView({
     }
     setReportError(null);
     setReportLoading(true);
+    setAutoArchivedInfo(null);
+    setAutoArchiveError(null);
     try {
       const report = await generateComplianceReport(rows, selectedRegIds);
+      if (archiveEnabled && activeBinding) {
+        try {
+          await archiveProjectEvaluation(
+            activeBinding.projectId,
+            activeBinding.modelCode,
+            report,
+            rows,
+          );
+          setAutoArchivedInfo({
+            projectId: activeBinding.projectId,
+            modelCode: activeBinding.modelCode,
+          });
+          void loadProjects();
+          onArchiveSuccess?.(activeBinding.projectId);
+        } catch (archiveErr) {
+          setAutoArchiveError(
+            archiveErr instanceof Error ? archiveErr.message : String(archiveErr),
+          );
+        }
+      }
       setReportData(report);
       setActiveStage("report");
       closePicker();
@@ -542,8 +583,13 @@ export function CasCheckView({
       {activeStage === "report" && reportData ? (
         <ComplianceReportView
           report={reportData}
+          rawRows={rows}
           projectBinding={activeBinding}
           availableProjects={availableProjects}
+          archiveEnabled={archiveEnabled}
+          onToggleArchiveEnabled={onToggleArchiveEnabled}
+          initialArchivedInfo={autoArchivedInfo}
+          initialArchiveError={autoArchiveError}
           onProjectsChanged={() => void loadProjects()}
           onArchived={(projectId) => {
             void loadProjects();
@@ -630,11 +676,24 @@ export function CasCheckView({
               </button>
             )}
           </div>
-          {activeBinding && (
+          <label className="cas-archive-toggle">
+            <input
+              type="checkbox"
+              checked={archiveEnabled}
+              onChange={(e) => void onToggleArchiveEnabled?.(e.target.checked)}
+            />
+            <span>检测后留档记录</span>
+          </label>
+          {!archiveEnabled ? (
             <span className="cas-bind-hint">
-              检测后支持脱敏归档至 {activeBinding.projectName} · {activeBinding.modelCode}
+              已关闭留档：本次检测仅在当前视图展示，不写入本地数据库
             </span>
-          )}
+          ) : activeBinding ? (
+            <span className="cas-bind-hint">
+              检测后将自动完整留档至 {activeBinding.projectName} · {activeBinding.modelCode}
+              {workspaceLabel ? `（${workspaceLabel}）` : ""}
+            </span>
+          ) : null}
         </div>
 
         <div className="cas-editor-toolbar">

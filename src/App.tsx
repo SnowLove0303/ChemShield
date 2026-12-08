@@ -8,7 +8,17 @@ import { SidebarNav } from "./components/SidebarNav";
 import { SubNavBar } from "./components/SubNavBar";
 import { UpdateCenterModal } from "./components/UpdateCenterModal";
 import { APP_BRAND_NAME, PRIMARY_NAV_ITEMS } from "./config/navigation";
-import type { ProjectCheckLaunchContext } from "./services/projects";
+import type {
+  ProjectCheckLaunchContext,
+  WorkspaceStateSummary,
+} from "./services/projects";
+import {
+  createUserWorkspace,
+  deleteUserWorkspace,
+  getUserStorageStatus,
+  setArchiveEnabled,
+  switchUserWorkspace,
+} from "./services/projects";
 import {
   applyRuleUpdates,
   checkAppUpdate,
@@ -49,6 +59,16 @@ export function App() {
   const [selectedRecordProjectId, setSelectedRecordProjectId] = useState<string | null>(null);
   const [launchContext, setLaunchContext] = useState<ProjectCheckLaunchContext | null>(null);
   const [launchCounter, setLaunchCounter] = useState<number>(1);
+  const [storageStatus, setStorageStatus] = useState<WorkspaceStateSummary | null>(null);
+
+  const refreshStorageStatus = useCallback(async () => {
+    try {
+      const next = await getUserStorageStatus();
+      setStorageStatus(next);
+    } catch {
+      // Desktop runtime storage query is optional in pure web preview
+    }
+  }, []);
 
   const runUpdateCheck = useCallback(async (allowAutoSync: boolean) => {
     setCheckingUpdates(true);
@@ -94,11 +114,44 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    void refreshStorageStatus();
     const timer = window.setTimeout(() => {
       void runUpdateCheck(true);
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [runUpdateCheck]);
+  }, [refreshStorageStatus, runUpdateCheck]);
+
+  const handleToggleArchiveEnabled = async (enabled: boolean) => {
+    try {
+      const next = await setArchiveEnabled(enabled);
+      setStorageStatus(next);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const resetForWorkspaceChange = (next: WorkspaceStateSummary) => {
+    setStorageStatus(next);
+    setSelectedRecordProjectId(null);
+    setLaunchContext(null);
+    setDataRevision((n) => n + 1);
+    setRecordsRevision((n) => n + 1);
+  };
+
+  const handleCreateWorkspace = async (label: string) => {
+    const next = await createUserWorkspace(label);
+    resetForWorkspaceChange(next);
+  };
+
+  const handleSwitchWorkspace = async (workspaceId: string) => {
+    const next = await switchUserWorkspace(workspaceId);
+    resetForWorkspaceChange(next);
+  };
+
+  const handleDeleteWorkspace = async (workspaceId: string) => {
+    const next = await deleteUserWorkspace(workspaceId);
+    resetForWorkspaceChange(next);
+  };
 
   const handleApplyRules = async () => {
     setSyncingRules(true);
@@ -228,10 +281,14 @@ export function App() {
             <CasCheckView
               key={`cas-${dataRevision}`}
               launchContext={launchContext}
+              archiveEnabled={storageStatus?.archive_enabled ?? true}
+              onToggleArchiveEnabled={handleToggleArchiveEnabled}
+              workspaceLabel={storageStatus?.active_workspace_label}
               onClearLaunchContext={() => setLaunchContext(null)}
               onArchiveSuccess={(projectId) => {
                 setSelectedRecordProjectId(projectId);
                 setRecordsRevision((n) => n + 1);
+                void refreshStorageStatus();
               }}
               onJumpToRecords={(projectId) => {
                 setSelectedRecordProjectId(projectId);
@@ -244,6 +301,17 @@ export function App() {
             <ProjectRecordsView
               key={`rec-${recordsRevision}`}
               initialProjectId={selectedRecordProjectId}
+              storageStatus={storageStatus}
+              onToggleArchiveEnabled={handleToggleArchiveEnabled}
+              onCreateWorkspace={handleCreateWorkspace}
+              onSwitchWorkspace={handleSwitchWorkspace}
+              onDeleteWorkspace={handleDeleteWorkspace}
+              onClearedAll={() => {
+                setSelectedRecordProjectId(null);
+                setDataRevision((n) => n + 1);
+                setRecordsRevision((n) => n + 1);
+                void refreshStorageStatus();
+              }}
               onLaunchModelCheck={(ctx) => {
                 const nonce = launchCounter;
                 setLaunchCounter((c) => c + 1);

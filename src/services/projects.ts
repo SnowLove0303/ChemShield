@@ -1,5 +1,5 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import type { AssessmentMode } from "./cas";
+import type { AssessmentMode, CasInputRow } from "./cas";
 import type {
   CheckOutcome,
   ComplianceReport,
@@ -72,6 +72,44 @@ export interface SanitizedSnapshotRegulationSummary {
   summary: RegulationSectionSummary;
 }
 
+export interface StoredInputRow {
+  row_id: string;
+  row_number: number;
+  cas_no: string;
+  content_raw: string | null;
+  unit: string;
+  material_note: string | null;
+  input_display: string;
+  converted_ppm_display: string | null;
+  substance_name_zh: string | null;
+  substance_name_en: string | null;
+  substance_aliases_zh: string | null;
+  assessment_mode: AssessmentMode;
+}
+
+export interface ClearProjectsResult {
+  deleted_projects: number;
+  deleted_evaluations: number;
+}
+
+export interface WorkspaceEntry {
+  id: string;
+  label: string;
+  is_default: boolean;
+  data_dir: string;
+  project_count: number;
+  evaluation_count: number;
+}
+
+export interface WorkspaceStateSummary {
+  active_workspace_id: string;
+  active_workspace_label: string;
+  active_data_dir: string;
+  runtime_mode: string;
+  archive_enabled: boolean;
+  workspaces: WorkspaceEntry[];
+}
+
 export interface SanitizedMatchedRuleVerdict {
   group_code: string | null;
   group_name_zh: string | null;
@@ -81,6 +119,7 @@ export interface SanitizedMatchedRuleVerdict {
   scope: string | null;
   outcome: CheckOutcome;
   outcome_label: string;
+  explanation?: string | null;
 }
 
 export interface SanitizedItemVerdict {
@@ -93,6 +132,7 @@ export interface SanitizedItemVerdict {
   scope_note: string | null;
   outcome: CheckOutcome;
   outcome_label: string;
+  explanation?: string | null;
   matched_rules: SanitizedMatchedRuleVerdict[];
 }
 
@@ -104,6 +144,8 @@ export interface SanitizedItemSummary {
   substance_aliases_zh: string | null;
   material_note: string | null;
   assessment_mode: AssessmentMode;
+  input_display?: string | null;
+  converted_ppm_display?: string | null;
   worst_outcome: CheckOutcome;
   worst_outcome_label: string;
   verdicts: SanitizedItemVerdict[];
@@ -117,6 +159,8 @@ export interface SanitizedGroupWarning {
   label: string;
   cas_list: string[];
   limit_display: string;
+  combined_ppm_display?: string | null;
+  message?: string | null;
   qualitative_row_count: number;
   outcome: CheckOutcome;
   outcome_label: string;
@@ -131,6 +175,7 @@ export interface SanitizedEvaluationSnapshot {
   model_code: string;
   evaluated_at: string;
   summary: ComplianceReportSummary;
+  input_rows?: StoredInputRow[];
   regulations: SanitizedSnapshotRegulationSummary[];
   items: SanitizedItemSummary[];
   group_warnings: SanitizedGroupWarning[];
@@ -194,6 +239,7 @@ export interface ProjectCheckLaunchContext {
   customerName: string | null;
   modelCode: string;
   preferredRegIds: string[];
+  initialRows?: CasInputRow[];
 }
 
 function assertTauri(): void {
@@ -247,13 +293,54 @@ export async function archiveProjectEvaluation(
   projectId: string,
   modelCode: string,
   report: ComplianceReport,
+  rawRows?: CasInputRow[],
 ): Promise<EvaluationHistoryItem> {
   assertTauri();
   return invoke<EvaluationHistoryItem>("archive_project_evaluation", {
     projectId,
     modelCode,
     report,
+    rawRows: rawRows ?? null,
   });
+}
+
+export async function clearAllProjectRecords(): Promise<ClearProjectsResult> {
+  assertTauri();
+  return invoke<ClearProjectsResult>("clear_all_project_records_cmd");
+}
+
+export async function getUserStorageStatus(): Promise<WorkspaceStateSummary> {
+  if (!isTauri()) {
+    return {
+      active_workspace_id: "default",
+      active_workspace_label: "当前系统默认私有库",
+      active_data_dir: "",
+      runtime_mode: "browser",
+      archive_enabled: true,
+      workspaces: [],
+    };
+  }
+  return invoke<WorkspaceStateSummary>("get_user_storage_status");
+}
+
+export async function setArchiveEnabled(enabled: boolean): Promise<WorkspaceStateSummary> {
+  assertTauri();
+  return invoke<WorkspaceStateSummary>("set_archive_enabled", { enabled });
+}
+
+export async function createUserWorkspace(label: string): Promise<WorkspaceStateSummary> {
+  assertTauri();
+  return invoke<WorkspaceStateSummary>("create_user_workspace", { label });
+}
+
+export async function switchUserWorkspace(workspaceId: string): Promise<WorkspaceStateSummary> {
+  assertTauri();
+  return invoke<WorkspaceStateSummary>("switch_user_workspace", { workspaceId });
+}
+
+export async function deleteUserWorkspace(workspaceId: string): Promise<WorkspaceStateSummary> {
+  assertTauri();
+  return invoke<WorkspaceStateSummary>("delete_user_workspace", { workspaceId });
 }
 
 export async function getProjectEvaluationDetail(
