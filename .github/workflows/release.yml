@@ -1,0 +1,97 @@
+name: Release ChemShield
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Verify L1 manifest and run static guards
+        run: |
+          python scripts/generate_manifest.py --check
+          pnpm install --frozen-lockfile
+          pnpm build
+          cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+          cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Prebuild portable databases
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path output/schemas/regulations | Out-Null
+          New-Item -ItemType Directory -Force -Path output/schemas/catalogs | Out-Null
+          Copy-Item schemas/regulation-pack.schema.json output/schemas/ -Force
+          Copy-Item schemas/manifest.json output/schemas/ -Force
+          Copy-Item schemas/update-sources.json output/schemas/ -Force
+          Copy-Item schemas/regulations/*.json output/schemas/regulations/ -Force
+          Copy-Item schemas/catalogs/iecsc_cas_catalog.tsv output/schemas/catalogs/ -Force
+          python scripts/build_cas_catalog.py --tsv schemas/catalogs/iecsc_cas_catalog.tsv --db output/cas_catalog.db
+          $packs = Get-ChildItem schemas/regulations/*.json | Sort-Object Name | ForEach-Object { $_.FullName }
+          cargo run --manifest-path src-tauri/Cargo.toml --bin import_packs -- output/compliance.db @packs
+
+      - name: Build Tauri NSIS installer and updater artifacts
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: ChemShield ${{ github.ref_name }}
+          releaseBody: |
+            ChemShield ${{ github.ref_name }} 自动发行版，同时提供标准 Windows 安装器（支持应用内静默更新）与绿色便携压缩包。
+          releaseDraft: false
+          prerelease: false
+
+      - name: Package and upload portable Windows x64 zip
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.ref_name }}" -match '^v') { "${{ github.ref_name }}" } else { "v$((Get-Content package.json | ConvertFrom-Json).version)" }
+          $dirName = "ChemShield-$tag-win-x64"
+          $stage = Join-Path $env:TEMP $dirName
+          if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item src-tauri/target/release/ChemShield.exe (Join-Path $stage "ChemShield.exe") -Force
+          Copy-Item output/compliance.db (Join-Path $stage "compliance.db") -Force
+          Copy-Item output/cas_catalog.db (Join-Path $stage "cas_catalog.db") -Force
+          Copy-Item output/schemas (Join-Path $stage "schemas") -Recurse -Force
+          $zipPath = "ChemShield-$tag-win-x64.zip"
+          Compress-Archive -Path $stage -DestinationPath $zipPath -Force
+          if ("${{ github.ref_type }}" -eq "tag") {
+            gh release upload "${{ github.ref_name }}" $zipPath --clobber
+          }
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

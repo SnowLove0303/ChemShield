@@ -1,13 +1,15 @@
+import type { ReactNode } from "react";
 import type { SubNavItem } from "../config/navigation";
 
 export interface SubNavBarProps {
   items: readonly SubNavItem[];
   activeId: string;
   onSelect: (id: string) => void;
+  rightSlot?: ReactNode;
 }
 
-export function SubNavBar({ items, activeId, onSelect }: SubNavBarProps) {
-  if (items.length === 0) {
+export function SubNavBar({ items, activeId, onSelect, rightSlot }: SubNavBarProps) {
+  if (items.length === 0 && !rightSlot) {
     return null;
   }
 
@@ -31,6 +33,7 @@ export function SubNavBar({ items, activeId, onSelect }: SubNavBarProps) {
           </button>
         );
       })}
+      {rightSlot && <div className="subnav-right">{rightSlot}</div>}
     </nav>
   );
 }

@@ -25,3 +25,10 @@ The repository MUST standardize its release version to `1.0.0` across `package.j
 #### Scenario: 1.0.0 源码推送与 Release 发行包完整性校验
 - **WHEN** 检查本地清单版本、远端 `SnowLove0303/ChemShield` `main` 分支与 `v1.0.0` Release 页面
 - **THEN** 工程版本全量对齐 `1.0.0`，`README.md` 展示清晰准确，远端 `main` 包含全部源码、L1 规则/词库及 OpenSpec 记录，且 `v1.0.0` Release 附件可下载完整的便携绿色运行包。
+
+### Requirement: Windows 标准 NSIS 安装器、用户数据目录隔离与签名自动升级
+The application MUST bundle a Windows x64 NSIS installer with `createUpdaterArtifacts` enabled alongside the existing portable build, MUST configure `tauri-plugin-updater` and `tauri-plugin-process` with Ed25519 public-key verification and non-intrusive update center UI controls, MUST isolate user-writable SQLite databases (`compliance.db`, `cas_catalog.db`, and `sync_state.json`) under `app_local_data_dir` in installed mode while preserving sibling-directory operation in writable portable mode, and MUST provide a tag-triggered GitHub Actions release workflow building both the NSIS updater package and portable archive.
+
+#### Scenario: 安装版升级与用户数据无损保留
+- **WHEN** 运行基于 NSIS 构建的 `ChemShield` 客户端执行检查更新或安装程序升级
+- **THEN** 程序二进制从安装目录平滑升级且不覆盖 `%LocalAppData%` 下的用户 `compliance.db`/`cas_catalog.db`/`sync_state.json`，绿色便携版依然兼容同目录离线运行。

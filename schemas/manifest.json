@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-08T01:25:24Z",
+  "catalog": {
+    "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
+    "sha256": "37782c5ca8e9337a95c5731b4e2100fa4e4b1dccb5c0c995b343dc49a6c1c10e",
+    "line_count": 51486
+  },
+  "regulations": [
+    {
+      "code": "BSBL",
+      "name_zh": "bluesign® 体系黑色限值清单 (BSBL)",
+      "version": "v8.0 (2026-08-27)",
+      "rule_count": 1403,
+      "path": "schemas/regulations/bsbl.json",
+      "sha256": "16552d0c00fc76ef739665af2c5b2718a096cda6edda9870d94020da3fc6d156"
+    },
+    {
+      "code": "CN_ROHS",
+      "name_zh": "中国电器电子产品有害物质限制使用标准 (中国RoHS)",
+      "version": "GB/T 26572-2011 第1号修改单 / GB 26572-2025",
+      "rule_count": 111,
+      "path": "schemas/regulations/cn_rohs.json",
+      "sha256": "8eda100c53677ae1016d4ef52ff7953974f4c75476ff7d7c67bd01584659c407"
+    },
+    {
+      "code": "EU_REACH_SVHC",
+      "name_zh": "欧盟 REACH 法规高度关注物质 (SVHC) 授权候选清单",
+      "version": "EC 1907/2006 (2026-02 第36批 · 253项)",
+      "rule_count": 344,
+      "path": "schemas/regulations/eu_reach_svhc.json",
+      "sha256": "05054ab6134c1cf5581fe2b36373b572e2fdc69975d2c756abd647a4a6c6fdf6"
+    },
+    {
+      "code": "EU_ROHS",
+      "name_zh": "欧盟 RoHS 2.0 限制物质指令",
+      "version": "2011/65/EU & (EU) 2015/863",
+      "rule_count": 111,
+      "path": "schemas/regulations/eu_rohs.json",
+      "sha256": "310b6445c15befbdb67cd12b4b19a4e18cc4cc33a06cbe10f3526f863163c340"
+    }
+  ]
+}

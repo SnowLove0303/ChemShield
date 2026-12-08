@@ -49,20 +49,26 @@
 
 ---
 
-## 快速使用（v1.0.0 绿色发行版）
+## 快速使用与双通道在线更新
 
-如果您仅需直接在 Windows 桌面使用，无需配置任何开发环境：
+### 方式一：Windows 标准安装版（推荐大众用户）
+1. 前往本仓库 [Releases 页面](https://github.com/SnowLove0303/ChemShield/releases/latest) 下载 **`ChemShield_x.x.x_x64-setup.exe`** 安装向导并完成安装；
+2. 用户数据库（项目记录、`compliance.db` 与 `cas_catalog.db`）自动存放在系统用户目录 `%LocalAppData%\com.universal.compliance.shell\`，后续软件升级不会覆盖历史档案或手工词条；
+3. **双通道实时更新**：点击界面右上角状态胶囊打开 **「版本与在线更新」**，支持：
+   - **法规库与词典秒级热更新**：多源容灾拉取 `schemas/manifest.json` 并校验 SHA-256，增量更新新增/修订法规无需重装程序（支持勾选“启动时自动同步”及配置自定义内网镜像）；
+   - **客户端程序自升级**：内置 Ed25519 签名校验，有新版本时一键下载并平滑重启升级。
 
-1. 前往本仓库 [Releases 页面](https://github.com/SnowLove0303/ChemShield/releases/tag/v1.0.0) 下载 **`ChemShield-v1.0.0-win-x64.zip`**；
-2. 解压至本地任意目录（保持压缩包内目录结构完整）：
+### 方式二：绿色便携压缩包（免安装 · 适合受限环境）
+1. 前往 [Releases 页面](https://github.com/SnowLove0303/ChemShield/releases/latest) 下载 **`ChemShield-v*-win-x64.zip`**；
+2. 解压至本地任意可写目录（保持 `ChemShield.exe`、`compliance.db`、`cas_catalog.db` 与 `schemas/` 同级）：
    ```text
    ChemShield-v1.0.0-win-x64/
    ├── ChemShield.exe        # 主程序（内嵌前端资源）
    ├── compliance.db         # 预编译 4 部法规与 1,969 条规则 SQLite 数据库
    ├── cas_catalog.db        # 预编译 51,541 条中英文 CAS 离线词典
-   └── schemas/              # 原始 L1 法规 JSON 与 TSV 词库源包
+   └── schemas/              # 原始 L1 法规 JSON、更新源配置与 TSV 词库源包
    ```
-3. 双击 `ChemShield.exe` 即可离线运行。
+3. 双击 `ChemShield.exe` 即可离线运行，同样支持应用内「法规库与 CAS 词典热更新」。
 
 ---
 
@@ -84,11 +90,14 @@ ChemShield/
 │   └── tests/                  # 数据库 Schema 与真实法规包集成测试（db_schema_tests, regulation_pack_tests）
 ├── schemas/
 │   ├── regulation-pack.schema.json  # L1 法规数据包 JSON Schema 契约
-│   ├── regulations/            # L1 权威法规数据包（cn_rohs, eu_rohs, eu_reach_svhc, bsbl）
-│   └── catalogs/               # 离线 CAS 词典源表（iecsc_cas_catalog.tsv）
-├── docs/                       # 架构说明、SVHC 调研与 BSBL 清洗审计报告
-├── scripts/                    # 词库构筑与合并脚本（build_cas_catalog.py）
-└── openspec/                   # 需求规格、设计台账与历史归档（OpenSpec）
+│   ├── manifest.json                # L1 法规与词典在线更新清单（含 SHA-256 指纹）
+│   ├── update-sources.json          # L1 多源分发与 CDN/镜像回退表
+│   ├── regulations/                 # L1 权威法规数据包（cn_rohs, eu_rohs, eu_reach_svhc, bsbl）
+│   └── catalogs/                    # 离线 CAS 词典源表（iecsc_cas_catalog.tsv）
+├── docs/                            # 架构说明、SVHC 调研与 BSBL 清洗审计报告
+├── scripts/                         # 词库合并与 manifest 校验脚本（build_cas_catalog.py, generate_manifest.py）
+├── .github/workflows/release.yml    # Tag 触发自动化 NSIS 安装器 + 便携包云端发布流水线
+└── openspec/                        # 需求规格、设计台账与历史归档（OpenSpec）
 ```
 
 ---
@@ -116,17 +125,21 @@ pnpm build
 cargo clippy --manifest-path src-tauri\Cargo.toml --all-targets -- -D warnings
 cargo test --manifest-path src-tauri\Cargo.toml
 
-# 5. 构建 Windows Release 可执行程序（产物位于 src-tauri\target\release\ChemShield.exe）
-pnpm tauri build --no-bundle
+# 5. 构建 Windows NSIS 安装器与 Release 产物
+pnpm tauri build
 ```
 
-### 导入或扩展自定义 L1 法规包
+### 导入、扩展或云端发布新法规/新版本
 
-按照 [schemas/regulation-pack.schema.json](schemas/regulation-pack.schema.json) 编写新的 `.json` 法规包后，无需修改任何前端或 Rust 代码，直接通过内置导入器热更新数据库：
+按照 [schemas/regulation-pack.schema.json](schemas/regulation-pack.schema.json) 编写或更新 `.json` 法规包后：
 
 ```powershell
+# 刷新本地 L1 更新清单指纹并导入测试库
+python scripts\generate_manifest.py
 cargo run --manifest-path src-tauri\Cargo.toml --bin import_packs -- output\compliance.db schemas\regulations\your_regulation.json
 ```
+
+推送新法规并同步更新 `schemas/manifest.json` 至主分支，用户端即可实时热拉取；若需发布新客户端安装包，在仓库配置 `TAURI_SIGNING_PRIVATE_KEY` Secret 后推送版本标签（如 `git tag v1.1.0 && git push --tags`），GitHub Actions 将自动编译签名并发布至 Releases。
 
 ---
 

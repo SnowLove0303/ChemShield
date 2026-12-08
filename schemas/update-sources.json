@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "manifest_path": "schemas/manifest.json",
+  "manifest_base_urls": [
+    "https://raw.githubusercontent.com/SnowLove0303/ChemShield/main",
+    "https://cdn.jsdelivr.net/gh/SnowLove0303/ChemShield@main",
+    "https://ghfast.top/https://raw.githubusercontent.com/SnowLove0303/ChemShield/main"
+  ],
+  "updater_endpoints": [
+    "https://github.com/SnowLove0303/ChemShield/releases/latest/download/latest.json",
+    "https://ghfast.top/https://github.com/SnowLove0303/ChemShield/releases/latest/download/latest.json"
+  ]
+}

@@ -1,10 +1,23 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { RefreshCw } from "lucide-react";
 import { BrandWordmark } from "./components/BrandWordmark";
 import { CasCheckView } from "./components/CasCheckView";
 import { RegulationLibraryView } from "./components/RegulationLibraryView";
 import { SidebarNav } from "./components/SidebarNav";
 import { SubNavBar } from "./components/SubNavBar";
+import { UpdateCenterModal } from "./components/UpdateCenterModal";
 import { APP_BRAND_NAME, PRIMARY_NAV_ITEMS } from "./config/navigation";
+import {
+  applyRuleUpdates,
+  checkAppUpdate,
+  checkRuleUpdates,
+  getSyncStatus,
+  installAppUpdate,
+  saveSyncPreferences,
+  type AppUpdateCheckResult,
+  type RuleUpdateCheckResult,
+  type SyncStatusSummary,
+} from "./services/sync";
 
 export function App() {
   const [activePrimaryId, setActivePrimaryId] = useState<string>(PRIMARY_NAV_ITEMS[0].id);
@@ -19,10 +32,143 @@ export function App() {
   });
   const [collapsed, setCollapsed] = useState<boolean>(false);
 
+  const [updateModalOpen, setUpdateModalOpen] = useState<boolean>(false);
+  const [syncStatus, setSyncStatus] = useState<SyncStatusSummary | null>(null);
+  const [ruleCheck, setRuleCheck] = useState<RuleUpdateCheckResult | null>(null);
+  const [appCheck, setAppCheck] = useState<AppUpdateCheckResult | null>(null);
+  const [checkingUpdates, setCheckingUpdates] = useState<boolean>(false);
+  const [syncingRules, setSyncingRules] = useState<boolean>(false);
+  const [installingApp, setInstallingApp] = useState<boolean>(false);
+  const [savingPrefs, setSavingPrefs] = useState<boolean>(false);
+  const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [dataRevision, setDataRevision] = useState<number>(0);
+
+  const runUpdateCheck = useCallback(async (allowAutoSync: boolean) => {
+    setCheckingUpdates(true);
+    setErrorMsg(null);
+    try {
+      const [status, rulesRes, appRes] = await Promise.all([
+        getSyncStatus(),
+        checkRuleUpdates(),
+        checkAppUpdate(),
+      ]);
+      setSyncStatus(status);
+      setRuleCheck(rulesRes);
+      setAppCheck(appRes);
+
+      if (allowAutoSync && status.auto_sync_rules && rulesRes.reachable && !rulesRes.up_to_date) {
+        setSyncingRules(true);
+        try {
+          const applied = await applyRuleUpdates();
+          setSyncStatus(applied.status);
+          setRuleCheck({
+            reachable: true,
+            active_source: applied.active_source,
+            offline_reason: null,
+            checked_at: applied.synced_at,
+            up_to_date: true,
+            pending_regulations: [],
+            catalog_update_available: false,
+            remote_manifest_generated_at: rulesRes.remote_manifest_generated_at,
+          });
+          setDataRevision((n) => n + 1);
+          setFeedbackMsg(
+            `已自动同步 ${applied.applied_regulations.length} 部法规与 ${applied.catalog_rows_synced} 条词库记录`,
+          );
+        } finally {
+          setSyncingRules(false);
+        }
+      }
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : String(err));
+    } finally {
+      setCheckingUpdates(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void runUpdateCheck(true);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [runUpdateCheck]);
+
+  const handleApplyRules = async () => {
+    setSyncingRules(true);
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+    try {
+      const applied = await applyRuleUpdates();
+      setSyncStatus(applied.status);
+      setRuleCheck((prev) => ({
+        reachable: true,
+        active_source: applied.active_source,
+        offline_reason: null,
+        checked_at: applied.synced_at,
+        up_to_date: true,
+        pending_regulations: [],
+        catalog_update_available: false,
+        remote_manifest_generated_at: prev?.remote_manifest_generated_at ?? null,
+      }));
+      setDataRevision((n) => n + 1);
+      setFeedbackMsg(
+        `同步完成：更新 ${applied.applied_regulations.length} 部法规，词典处理 ${applied.catalog_rows_synced} 条`,
+      );
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSyncingRules(false);
+    }
+  };
+
+  const handleInstallApp = async () => {
+    setInstallingApp(true);
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+    try {
+      await installAppUpdate();
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : String(err));
+      setInstallingApp(false);
+    }
+  };
+
+  const handleSavePrefs = async (autoSync: boolean, customBaseUrl: string | null) => {
+    setSavingPrefs(true);
+    setErrorMsg(null);
+    setFeedbackMsg(null);
+    try {
+      const updated = await saveSyncPreferences(autoSync, customBaseUrl);
+      setSyncStatus(updated);
+      setFeedbackMsg("更新偏好已保存，将按新设置重新检测");
+      void runUpdateCheck(false);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSavingPrefs(false);
+    }
+  };
+
   const activePrimary = PRIMARY_NAV_ITEMS.find((item) => item.id === activePrimaryId);
   const subItems = activePrimary?.subItems ?? [];
   const activeSubId = activeSubByPrimary[activePrimaryId] ?? subItems[0]?.id ?? "";
   const activeSub = subItems.find((sub) => sub.id === activeSubId);
+
+  const pendingRuleCount =
+    (ruleCheck?.pending_regulations.length ?? 0) + (ruleCheck?.catalog_update_available ? 1 : 0);
+  const hasAppUpdate = Boolean(appCheck?.available);
+  const hasUpdates = pendingRuleCount > 0 || hasAppUpdate;
+
+  const statusLabel = checkingUpdates
+    ? "检查更新…"
+    : hasUpdates
+      ? hasAppUpdate && appCheck?.latest_version
+        ? `新版 v${appCheck.latest_version}`
+        : `法规更新 (${pendingRuleCount})`
+      : ruleCheck && !ruleCheck.reachable
+        ? `v${syncStatus?.app_version ?? "1.0.0"} · 离线`
+        : `v${syncStatus?.app_version ?? "1.0.0"} · 已同步`;
 
   const handleSelectSub = (subId: string) => {
     setActiveSubByPrimary((prev) => ({
@@ -43,20 +189,62 @@ export function App() {
         onToggleCollapse={() => setCollapsed((prev) => !prev)}
       />
       <div className="workspace-column">
-        <SubNavBar items={subItems} activeId={activeSubId} onSelect={handleSelectSub} />
+        <SubNavBar
+          items={subItems}
+          activeId={activeSubId}
+          onSelect={handleSelectSub}
+          rightSlot={
+            <button
+              type="button"
+              className="upd-trigger"
+              data-has-update={hasUpdates ? "true" : "false"}
+              title="查看软件版本与法规库在线更新"
+              onClick={() => {
+                setFeedbackMsg(null);
+                setErrorMsg(null);
+                setUpdateModalOpen(true);
+              }}
+            >
+              <RefreshCw
+                size={13}
+                strokeWidth={1.75}
+                className={checkingUpdates || syncingRules ? "upd-spin" : ""}
+                aria-hidden="true"
+              />
+              <span>{statusLabel}</span>
+            </button>
+          }
+        />
         <main
           className="workspace-stage"
           data-route={activeSubId ? `${activePrimaryId}:${activeSubId}` : activePrimaryId}
           aria-label={activeSub?.label ?? activePrimary?.label ?? ""}
         >
           {activePrimaryId === "compliance" && activeSubId === "cas-check" && (
-            <CasCheckView />
+            <CasCheckView key={`cas-${dataRevision}`} />
           )}
           {activePrimaryId === "compliance" && activeSubId === "regulations" && (
-            <RegulationLibraryView />
+            <RegulationLibraryView key={`reg-${dataRevision}`} />
           )}
         </main>
       </div>
+      <UpdateCenterModal
+        open={updateModalOpen}
+        status={syncStatus}
+        ruleCheck={ruleCheck}
+        appCheck={appCheck}
+        checking={checkingUpdates}
+        syncingRules={syncingRules}
+        installingApp={installingApp}
+        savingPrefs={savingPrefs}
+        feedbackMsg={feedbackMsg}
+        errorMsg={errorMsg}
+        onClose={() => setUpdateModalOpen(false)}
+        onCheckAll={() => void runUpdateCheck(false)}
+        onApplyRules={() => void handleApplyRules()}
+        onInstallApp={() => void handleInstallApp()}
+        onSavePreferences={(autoSync, customUrl) => void handleSavePrefs(autoSync, customUrl)}
+      />
     </div>
   );
 }

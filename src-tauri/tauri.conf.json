@@ -26,13 +26,46 @@
     }
   },
   "bundle": {
-    "active": false,
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "createUpdaterArtifacts": true,
+    "resources": {
+      "../schemas/regulation-pack.schema.json": "schemas/regulation-pack.schema.json",
+      "../schemas/manifest.json": "schemas/manifest.json",
+      "../schemas/update-sources.json": "schemas/update-sources.json",
+      "../schemas/regulations/*.json": "schemas/regulations/",
+      "../schemas/catalogs/iecsc_cas_catalog.tsv": "schemas/catalogs/iecsc_cas_catalog.tsv"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "languages": [
+          "SimpChinese",
+          "English"
+        ],
+        "displayLanguageSelector": false
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDkzMUFGNzdGREJGMjAyOEMKUldTTUF2TGJmL2Nha3k1a1gvTnc4K29ndmEzTGQ1dFRSYW1ubWEwQXJKUWdrRWNTamFrRFhaTVEK",
+      "endpoints": [
+        "https://github.com/SnowLove0303/ChemShield/releases/latest/download/latest.json",
+        "https://ghfast.top/https://github.com/SnowLove0303/ChemShield/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }

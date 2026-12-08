@@ -63,6 +63,15 @@ pub fn seed_catalog_from_tsv_if_empty(conn: &mut Connection, tsv_path: &Path) ->
 
     let file = File::open(tsv_path)?;
     let reader = BufReader::new(file);
+    sync_catalog_from_tsv_reader(conn, reader)
+}
+
+/// Incrementally merges CAS names/aliases from TSV text without overwriting user `MANUAL` overrides.
+pub fn sync_catalog_from_tsv_str(conn: &mut Connection, tsv_content: &str) -> DbResult<usize> {
+    sync_catalog_from_tsv_reader(conn, std::io::Cursor::new(tsv_content.as_bytes()))
+}
+
+fn sync_catalog_from_tsv_reader<R: BufRead>(conn: &mut Connection, reader: R) -> DbResult<usize> {
     let tx = conn.transaction()?;
     let mut changed = 0usize;
 
@@ -419,5 +428,22 @@ mod tests {
         );
         assert_eq!(batch.get("872-50-4").and_then(|m| m.name_zh.as_deref()), Some("我的NMP"));
         assert_eq!(batch.get("872-50-4").and_then(|m| m.aliases_zh.as_deref()), Some("NMP；N-甲基吡咯烷酮"));
+    }
+
+    #[test]
+    fn sync_catalog_from_tsv_str_adds_new_entries_while_preserving_manual() {
+        let mut catalog = open_in_memory().unwrap();
+        init_catalog_schema(&catalog).unwrap();
+        upsert_catalog_entry(&catalog, "7439-92-1", Some("我的自定义铅"), Some("Lead"), Some("铅块"), "MANUAL").unwrap();
+
+        let tsv = "7439-92-1\t铅\tLead\t铅粉\tIECSC\n95-54-5\t邻苯二胺\t1,2-Diaminobenzene\tOPD\tIECSC\n";
+        sync_catalog_from_tsv_str(&mut catalog, tsv).unwrap();
+
+        let batch = lookup_catalog_batch(&catalog, &["7439-92-1".into(), "95-54-5".into()]).unwrap();
+        assert_eq!(batch.get("7439-92-1").and_then(|m| m.name_zh.as_deref()), Some("我的自定义铅"));
+        assert_eq!(batch.get("7439-92-1").and_then(|m| m.aliases_zh.as_deref()), Some("铅块"));
+        assert_eq!(batch.get("7439-92-1").map(|m| m.source.as_str()), Some("MANUAL"));
+        assert_eq!(batch.get("95-54-5").and_then(|m| m.name_zh.as_deref()), Some("邻苯二胺"));
+        assert_eq!(batch.get("95-54-5").and_then(|m| m.aliases_zh.as_deref()), Some("OPD"));
     }
 }
