@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
+  ClipboardPaste,
   GripHorizontal,
   Plus,
   Search,
@@ -34,6 +35,11 @@ import {
 } from "../services/report";
 import { ComplianceReportView } from "./ComplianceReportView";
 import { SubstanceNameCell } from "./SubstanceNameCell";
+import {
+  parseCasBatchText,
+  toCasInputRowsFromBatch,
+  type ParsedCasBatchRow,
+} from "../utils/casBatchParser";
 
 export interface CasCheckViewProps {
   initialRegulations?: RegulationSummary[];
@@ -133,6 +139,16 @@ export function CasCheckView({
     modelCode: string;
   } | null>(null);
   const [autoArchiveError, setAutoArchiveError] = useState<string | null>(null);
+  const [batchOpen, setBatchOpen] = useState<boolean>(false);
+  const [batchText, setBatchText] = useState<string>("");
+  const [batchDefaultUnit, setBatchDefaultUnit] = useState<ConcentrationUnit>("%");
+  const [batchShowSkipped, setBatchShowSkipped] = useState<boolean>(false);
+  const [batchNotice, setBatchNotice] = useState<string | null>(null);
+
+  const batchPreview = useMemo(
+    () => parseCasBatchText(batchText, batchDefaultUnit),
+    [batchText, batchDefaultUnit],
+  );
 
   const loadProjects = async () => {
     try {
@@ -403,7 +419,65 @@ export function CasCheckView({
 
   const handleClearAllRows = () => {
     setReportError(null);
+    setBatchNotice(null);
     setRows([createEmptyRow(nextRowSeqRef.current++)]);
+  };
+
+  const applyParsedBatchRows = (mode: "replace" | "append", parsedRows: ParsedCasBatchRow[]) => {
+    if (parsedRows.length === 0) return;
+    setReportError(null);
+    const startSeq = nextRowSeqRef.current;
+    nextRowSeqRef.current += parsedRows.length;
+    const incoming = toCasInputRowsFromBatch(parsedRows, startSeq);
+
+    setRows((prev) => {
+      if (mode === "replace") {
+        return incoming;
+      }
+      const nonEmpty = prev.filter(
+        (row) =>
+          row.cas_no.trim().length > 0 ||
+          (row.content_raw?.trim().length ?? 0) > 0 ||
+          (row.material_note?.trim().length ?? 0) > 0,
+      );
+      return [...nonEmpty, ...incoming];
+    });
+  };
+
+  const handleConfirmBatchImport = (mode: "replace" | "append") => {
+    if (batchPreview.rows.length === 0) return;
+    applyParsedBatchRows(mode, batchPreview.rows);
+    const skippedCount = batchPreview.skippedLines.length;
+    setBatchNotice(
+      `已识别并填入 ${batchPreview.rows.length} 条 CAS 记录` +
+        (skippedCount > 0 ? `（跳过 ${skippedCount} 行表头/非 CAS 文本）` : ""),
+    );
+    setBatchOpen(false);
+    setBatchText("");
+    setBatchShowSkipped(false);
+  };
+
+  const handleTableMultiLinePaste = (event: React.ClipboardEvent<HTMLTableSectionElement>) => {
+    const pasted = event.clipboardData.getData("text");
+    if (!pasted || (!pasted.includes("\n") && !pasted.includes("\t"))) {
+      return;
+    }
+    const parsed = parseCasBatchText(pasted, batchDefaultUnit);
+    if (parsed.rows.length === 0) {
+      return;
+    }
+    event.preventDefault();
+    const hasExistingContent = rows.some(
+      (row) =>
+        row.cas_no.trim().length > 0 ||
+        (row.content_raw?.trim().length ?? 0) > 0 ||
+        (row.material_note?.trim().length ?? 0) > 0,
+    );
+    applyParsedBatchRows(hasExistingContent ? "append" : "replace", parsed.rows);
+    setBatchNotice(
+      `已自动识别粘贴内容并填入 ${parsed.rows.length} 条 CAS 记录` +
+        (parsed.detectedHeaderUnit ? `（继承表头单位 ${parsed.detectedHeaderUnit}）` : ""),
+    );
   };
 
   const handleRowKeyDown = (
@@ -708,6 +782,18 @@ export function CasCheckView({
             </button>
             <button
               type="button"
+              className="cas-secondary-btn"
+              onClick={() => {
+                setBatchNotice(null);
+                setBatchShowSkipped(false);
+                setBatchOpen(true);
+              }}
+            >
+              <ClipboardPaste size={14} strokeWidth={1.75} aria-hidden="true" />
+              <span>批量识别</span>
+            </button>
+            <button
+              type="button"
               className="cas-mini-btn"
               onClick={handleRemoveEmptyRows}
             >
@@ -743,6 +829,20 @@ export function CasCheckView({
           </div>
         </div>
 
+        {batchNotice && (
+          <div className="cas-paste-notice" role="status">
+            <span>{batchNotice}</span>
+            <button
+              type="button"
+              className="cas-modal-close"
+              aria-label="关闭识别提示"
+              onClick={() => setBatchNotice(null)}
+            >
+              <X size={13} strokeWidth={1.75} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
         {reportError && (
           <div className="cas-error-notice" role="alert">
             {reportError}
@@ -764,7 +864,7 @@ export function CasCheckView({
                 <th className="cas-col-ops">操作</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody onPaste={handleTableMultiLinePaste}>
               {rows.map((row, idx) => {
                 const validated = validationById.get(row.row_id);
                 const status = validated?.status ?? "EMPTY";
@@ -1077,6 +1177,157 @@ export function CasCheckView({
                 >
                   <CheckCircle2 size={15} strokeWidth={1.75} aria-hidden="true" />
                   <span>{reportLoading ? "正在检测…" : "开始检测"}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {batchOpen && (
+        <div
+          className="cas-modal-backdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setBatchOpen(false);
+          }}
+        >
+          <div
+            className="cas-modal-dialog cas-paste-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cas-batch-modal-title"
+          >
+            <div className="cas-modal-header">
+              <h2 id="cas-batch-modal-title" className="cas-section-title">
+                批量粘贴识别
+              </h2>
+              <button
+                type="button"
+                className="cas-modal-close"
+                aria-label="关闭批量识别弹窗"
+                onClick={() => setBatchOpen(false)}
+              >
+                <X size={16} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="cas-paste-body">
+              <div className="cas-paste-toolbar">
+                <label className="cas-bind-label">
+                  <span>缺省单位</span>
+                  <select
+                    className="reg-select-control"
+                    value={batchDefaultUnit}
+                    onChange={(e) => setBatchDefaultUnit(e.target.value as ConcentrationUnit)}
+                    aria-label="未写单位时的缺省单位"
+                  >
+                    {CONCENTRATION_UNITS.map((unit) => (
+                      <option key={unit} value={unit}>
+                        {unit}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {batchPreview.detectedHeaderUnit && (
+                  <span className="cas-bind-hint">
+                    已自动识别表头单位：{batchPreview.detectedHeaderUnit}
+                  </span>
+                )}
+                {batchText.trim().length > 0 && (
+                  <button
+                    type="button"
+                    className="cas-mini-btn"
+                    onClick={() => setBatchText("")}
+                  >
+                    清空文本
+                  </button>
+                )}
+              </div>
+
+              <textarea
+                className="cas-paste-textarea"
+                rows={7}
+                value={batchText}
+                onChange={(e) => setBatchText(e.target.value)}
+                placeholder={"直接粘贴 Excel / MSDS 成分表或混排文本，例如：\n化学品名称\tCAS编号\t含量%（w/w）\n聚氨酯分散体\t9009-54-5\t30-40\n铅 7439-92-1 0.05-0.15%"}
+                aria-label="批量粘贴 CAS 文本输入区"
+              />
+
+              <div className="cas-paste-summary">
+                <span>已识别 {batchPreview.rows.length} 条</span>
+                {batchPreview.skippedLines.length > 0 && (
+                  <button
+                    type="button"
+                    className="cas-mini-btn"
+                    onClick={() => setBatchShowSkipped((prev) => !prev)}
+                  >
+                    {batchShowSkipped ? "收起" : "查看"}已跳过 {batchPreview.skippedLines.length} 行
+                  </button>
+                )}
+              </div>
+
+              {batchShowSkipped && batchPreview.skippedLines.length > 0 && (
+                <ul className="cas-paste-skipped">
+                  {batchPreview.skippedLines.map((item) => (
+                    <li key={`${item.line_number}-${item.text}`}>
+                      第 {item.line_number} 行（{item.reason === "header" ? "表头" : "无 CAS"}）：
+                      {item.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {batchPreview.rows.length > 0 && (
+                <div className="cas-paste-preview-wrap">
+                  <table className="prj-table">
+                    <thead>
+                      <tr>
+                        <th className="prj-col-cas">CAS 号</th>
+                        <th className="prj-col-input">含量</th>
+                        <th className="prj-col-worst">单位</th>
+                        <th>原料 / 备注</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {batchPreview.rows.map((item, idx) => (
+                        <tr key={`${item.source_line}-${item.cas_no}-${idx}`}>
+                          <td className="cas-mono">{item.cas_no}</td>
+                          <td className="cas-mono">{item.content_raw ?? "定性"}</td>
+                          <td>{item.unit}</td>
+                          <td>{item.material_note ?? "—"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+
+            <div className="cas-modal-footer cas-modal-footer-end">
+              <div className="cas-modal-footer-actions">
+                <button
+                  type="button"
+                  className="cas-secondary-btn"
+                  onClick={() => setBatchOpen(false)}
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  className="cas-secondary-btn"
+                  disabled={batchPreview.rows.length === 0}
+                  onClick={() => handleConfirmBatchImport("append")}
+                >
+                  追加到末尾
+                </button>
+                <button
+                  type="button"
+                  className="cas-primary-btn"
+                  disabled={batchPreview.rows.length === 0}
+                  onClick={() => handleConfirmBatchImport("replace")}
+                >
+                  覆盖表格 ({batchPreview.rows.length})
                 </button>
               </div>
             </div>
