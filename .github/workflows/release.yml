@@ -62,11 +62,23 @@ jobs:
           Copy-Item schemas/catalogs/iecsc_cas_catalog.tsv output/schemas/catalogs/ -Force
           cargo build --manifest-path src-tauri/Cargo.toml --release --bin chemshield_api
 
+      - name: Sanitize Tauri signing key (strip UTF-8 BOM if present)
+        shell: pwsh
+        env:
+          RAW_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          $clean = $env:RAW_KEY.TrimStart([char]0xFEFF).Trim()
+          $utf8NoBom = New-Object System.Text.UTF8Encoding $false
+          [System.IO.File]::AppendAllText(
+            $env:GITHUB_ENV,
+            "TAURI_SIGNING_PRIVATE_KEY<<CHEMSHIELD_KEY_EOF`n$clean`nCHEMSHIELD_KEY_EOF`n",
+            $utf8NoBom
+          )
+
       - name: Build Tauri NSIS installer and updater artifacts
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
