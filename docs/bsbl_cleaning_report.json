@@ -409,11 +409,22 @@
   "annex_i_expanded_unique_rules": 818,
   "exact_duplicates_removed": 120,
   "multi_scenario_scope_disambiguated": 0,
+  "post_audit_recoveries": [
+    {
+      "row_id": 23,
+      "cas_no": "95-54-5",
+      "zh": "邻苯二胺",
+      "en": "o-Phenylenediamine",
+      "group": "GRP_BSBL_AMINES",
+      "limit_ppm": 150.0,
+      "reason": "源表第23行“苯二胺及其盐”含 95-54-5（邻苯二胺），子条目仅展开对苯二胺(106-50-3)，审计补录"
+    }
+  ],
   "final_groups_count": 35,
-  "final_rules_count": 1402,
-  "final_unique_cas_count": 1355,
+  "final_rules_count": 1403,
+  "final_unique_cas_count": 1356,
   "rule_mode_distribution": {
-    "BLACKLIST": 1383,
+    "BLACKLIST": 1384,
     "CONDITIONAL": 19
   }
 }

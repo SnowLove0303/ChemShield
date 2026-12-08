@@ -6,7 +6,7 @@
   <p>
     <a href="https://github.com/SnowLove0303/ChemShield/releases/tag/v1.0.0">Release v1.0.0</a> ·
     <span>Tauri 2 + Rust + React 19</span> ·
-    <span>4 部权威法规 · 1,968 条受限规则 · 51,541 条离线 CAS 中文词典</span>
+    <span>4 部权威法规 · 1,969 条受限规则 · 51,541 条离线 CAS 中文词典</span>
   </p>
 </div>
 
@@ -36,14 +36,14 @@
 
 ## 内置法规矩阵（v1.0.0）
 
-当前发行版内置运行库 `compliance.db` 共收录 **4 部权威法规、49 个管控组别、1,968 条核查规则**：
+当前发行版内置运行库 `compliance.db` 共收录 **4 部权威法规、49 个管控组别、1,969 条核查规则**：
 
 | 法规代号 | 法规全称 | 地区 / 行业 | 组别数 | 规则数 | 核心覆盖与特点 |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | **`CN_ROHS`** | 中国电器电子产品有害物质限制使用标准（GB/T 26572-2011 第1号修改单 / GB 26572-2025） | `CN` / `电子电器` | 10 | 111 | 覆盖 10 大受限元素/阻燃剂/邻苯及其代表化合物 CAS 规则（镉 `100 ppm`，其余 `1000 ppm`） |
 | **`EU_ROHS`** | 欧盟 RoHS 2.0 限制物质指令（2011/65/EU & (EU) 2015/863） | `EU` / `电子电器` | 10 | 111 | 覆盖欧盟 RoHS 10 项核心管控物及典型化合物（支持同物质跨元素多规则如铬酸铅同时命中 Pb 与 Cr(VI)） |
 | **`EU_REACH_SVHC`** | 欧盟 REACH 法规高度关注物质 (SVHC) 授权候选清单（EC 1907/2006 · 2026-02 第36批 253项） | `EU` / `通用` | 4 | 344 | 按 Article 57 四大危害分组，包含第 36 批正己烷 (`110-54-3`)、双酚 AF (`1478-61-1`) 及 18 项家族代表 CAS，统一 `1000 ppm (0.1% w/w)` 并载明 Art.33 / Art.7(2) / SCIP 义务 |
-| **`BSBL`** | bluesign® 体系黑色限值清单（BSBL v8.0 · 2026-08-27） | `GLOBAL` / `通用,纺织皮革,高分子材料,化学助剂` | 35 | 1,402 | 覆盖 1,355 个去重合法 CAS（主清单 + Annex I 全量穿透展开），统一 `ppm` 换算，保留多材质分情景规则并将 `Monitoring` 监控项映射为 `CONDITIONAL` 限用条件核查 |
+| **`BSBL`** | bluesign® 体系黑色限值清单（BSBL v8.0 · 2026-08-27） | `GLOBAL` / `通用,纺织皮革,高分子材料,化学助剂` | 35 | 1,403 | 覆盖 1,356 个去重合法 CAS（主清单 + Annex I 全量穿透展开），统一 `ppm` 换算，保留多材质分情景规则并将 `Monitoring` 监控项映射为 `CONDITIONAL` 限用条件核查 |
 
 > 离线 CAS 词典明细：主词库源文件 [iecsc_cas_catalog.tsv](schemas/catalogs/iecsc_cas_catalog.tsv)（`51,486` 行）与编译运行库 `cas_catalog.db`（`51,541` 条记录），保证上述内置法规全量 CAS 100% 具备简体中文名称解析。
 
@@ -58,7 +58,7 @@
    ```text
    ChemShield-v1.0.0-win-x64/
    ├── ChemShield.exe        # 主程序（内嵌前端资源）
-   ├── compliance.db         # 预编译 4 部法规与 1,968 条规则 SQLite 数据库
+   ├── compliance.db         # 预编译 4 部法规与 1,969 条规则 SQLite 数据库
    ├── cas_catalog.db        # 预编译 51,541 条中英文 CAS 离线词典
    └── schemas/              # 原始 L1 法规 JSON 与 TSV 词库源包
    ```

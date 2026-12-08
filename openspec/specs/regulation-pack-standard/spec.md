@@ -39,3 +39,10 @@ The project MUST provide `schemas/regulations/bsbl.json` conforming to `schemas/
 #### Scenario: BSBL v8.0 数据包零源码改动入库、单位归一化与多情景/监控精准判定
 - **WHEN** 使用 `import_packs` 导入 `schemas/regulations/bsbl.json` 至 SQLite 并检索全球/纺织皮革法规及典型多情景/监控/微克级 CAS（如 `111-41-1` AEEA 多场景、`60-00-4` EDTA 监控、`250 μg/kg → 0.25 ppm` 条目）
 - **THEN** 全包零 `duplicate rule key` 与零非法 CAS 报错幂等入库，`Annex I` 无断页组名，`BSBL` 与 `EU_ROHS`/`CN_ROHS`/`EU_REACH_SVHC` 完全共存隔离，所有新增 CAS 在离线词库可查出简体中文名且无需修改 `src/` 或 `src-tauri/src/` 任何代码。
+
+### Requirement: BSBL 源表全量合法 CAS 100% 集合完整度覆盖
+`schemas/regulations/bsbl.json` MUST cover 100% (`1,356` unique checksum-valid CAS across `1,403` scenario rules) of all checksum-valid CAS entries present across both the BSBL Main List and Annex I in the archived source CSV (including `95-54-5` o-Phenylenediamine recovered from Main List group row 23 under `GRP_BSBL_AMINES` at `150.0 ppm`), without introducing any `METRIC:` placeholder or invalid CAS checksum.
+
+#### Scenario: 补录 95-54-5 邻苯二胺后与源表全量合法 CAS 集合完全一致
+- **WHEN** 将更新后的 `schemas/regulations/bsbl.json` 导入 SQLite 并核对源 CSV 全部合法 CAS 集合及 `95-54-5`
+- **THEN** `BSBL` 写入 `1,403` 条规则（覆盖 `1,356` 个唯一合法 CAS，0 缺失），且 `95-54-5`（邻苯二胺）按 `150.0 ppm` 正常触发合规检查。

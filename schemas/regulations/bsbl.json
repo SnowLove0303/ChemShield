@@ -13,7 +13,7 @@
       "effective_date": "v8.0（2026-08-27 读取同步）",
       "source_ref": "bluesign® SYSTEM BLACK LIMITS (BSBL) v8.0 主清单及 Annex I 单一物质汇编",
       "applicable_scenarios": "适用于全球纺织品、皮革、羽绒、聚合物及金属部件、以及染料、助剂、涂层等化学制剂供应链的 bluesign® 体系准入与合规筛查。",
-      "controlled_objects": "涵盖 BSBL 主清单与 Annex I 展开后的 1402 条合法单一 CAS 管控规则（覆盖 1355 个去重 CAS，归入 35 个化学类别）。另剥离 33 项无法解析为单一合法 CAS 的纯大类/EC 管控条目（不写入伪造 CAS 或占位符，包括：活性棕51 [EC 466-490-7]、PFAS 反应混合物 [EC 473-390-7]、C.I. 30334 酸性黑232、C.I. 24203 直接蓝306、校验位异常基准号 27410-13-7 多溴萘、以及致癌/致敏/偶氮着色剂大类、阻燃剂总类、含氟温室气体总类、CFCs/PFCs/HFCs/PFAS 总类与 PAHs 16 项总和组标题等），涉上述大类或 EC 编号原料时须按成分类别人工核查。",
+      "controlled_objects": "涵盖 BSBL 主清单与 Annex I 展开后的 1403 条合法单一 CAS 管控规则（覆盖 1356 个去重 CAS，归入 35 个化学类别）。另剥离 33 项无法解析为单一合法 CAS 的纯大类/EC 管控条目（不写入伪造 CAS 或占位符，包括：活性棕51 [EC 466-490-7]、PFAS 反应混合物 [EC 473-390-7]、C.I. 30334 酸性黑232、C.I. 24203 直接蓝306、校验位异常基准号 27410-13-7 多溴萘、以及致癌/致敏/偶氮着色剂大类、阻燃剂总类、含氟温室气体总类、CFCs/PFCs/HFCs/PFAS 总类与 PAHs 16 项总和组标题等），涉上述大类或 EC 编号原料时须按成分类别人工核查。",
       "core_requirements": "BSBL 为化学制剂（Chemical Products）层面的最高受限门槛：绝大多数条目属于 Usage ban（完全禁止在生产中刻意使用，仅允许低于 ppm/ppb 痕量残留）或 Usage restriction（特定染料/颜料/材质限定场景），在本库映射为 BLACKLIST；Monitoring（监控类，如双酚 F、EDTA 及其盐、膦酸盐 1000 ppm 监控阈值）映射为 CONDITIONAL（未超标时触发“限用条件”复核提示，超标则判“超标”）。",
       "exemption_rules": "部分条目设有特定材质、工艺或过渡期豁免（均已保留于各规则说明中），例如：游离苯胺（500 ppm）在靛蓝染料中放宽至 2000 ppm；邻苯基苯酚（5000 ppm）及 5-甲基䓛、部分氯甲苯、DMI 等化学产品设有最迟至 2027-07-01 的合规缓冲期；工业用酶 1000 ppm 仅对粉末形态实施 Usage ban；硫酸钡（7727-43-7）豁免于可溶性钡限制，金属络合染料豁免于部分染料重金属限制。",
       "calculation_method": "所有限值已统一归一化为 ppm（1 mg/kg = 1 ppm；μg/kg 已按 ÷1000 换算，如 250 μg/kg = 0.25 ppm、25 μg/kg = 0.025 ppm、1.0 μg/kg = 0.001 ppm）。同一 CAS 在不同材质（Textiles / Leather / Polymer parts / All）或形态（如 AEEA 单体 10 ppm vs 缩合产物 100 ppm、游离苯胺 500 ppm vs 芳香胺组 150 ppm）下的分情景规则均已独立保留；Annex I 细分物质已按所属化学族继承主清单组限值。"
@@ -483,6 +483,15 @@
       "limit_value": 150.0,
       "limit_unit": "ppm",
       "scope": "适用范围: All | 测试方法: GC-MS"
+    },
+    {
+      "group_code": "GRP_BSBL_AMINES",
+      "cas_no": "95-54-5",
+      "substance_name": "邻苯二胺 (o-Phenylenediamine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用范围: All | 测试方法: GC-MS | 来源标注: 苯二胺及其盐（邻苯二胺，补录自源表第23行）"
     },
     {
       "group_code": "GRP_BSBL_ARYLAMINES",

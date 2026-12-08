@@ -345,11 +345,11 @@ fn imports_bsbl_pack_idempotently_with_all_regulations_and_evaluates_scenarios()
     let bsbl_summary = import_regulation_pack_str(&mut conn, BSBL_JSON).expect("import BSBL");
     assert_eq!(bsbl_summary.regulation_code, "BSBL");
     assert_eq!(bsbl_summary.groups_upserted, 35);
-    assert_eq!(bsbl_summary.rules_written, 1402);
+    assert_eq!(bsbl_summary.rules_written, 1403);
 
     // Re-importing BSBL must remain idempotent and keep all 49 shared groups across 4 regulations.
     let bsbl_reimport = import_regulation_pack_str(&mut conn, BSBL_JSON).expect("re-import BSBL");
-    assert_eq!(bsbl_reimport.rules_written, 1402);
+    assert_eq!(bsbl_reimport.rules_written, 1403);
     assert_eq!(list_substance_groups(&conn).expect("groups").len(), 49);
 
     let bsbl_regs = query_regulations(&conn, &["GLOBAL"], &["纺织皮革"]).expect("query BSBL");
@@ -360,7 +360,7 @@ fn imports_bsbl_pack_idempotently_with_all_regulations_and_evaluates_scenarios()
         .expect("query bsbl detail")
         .expect("bsbl detail present");
     assert_eq!(detail.groups.len(), 35);
-    assert_eq!(detail.rules.len(), 1402);
+    assert_eq!(detail.rules.len(), 1403);
     assert!(detail
         .groups
         .iter()
@@ -391,10 +391,11 @@ fn imports_bsbl_pack_idempotently_with_all_regulations_and_evaluates_scenarios()
     assert!(aeea_limits.contains(&10.0));
     assert!(aeea_limits.contains(&100.0));
 
-    // Excel date-corrupted CAS repairs & EC exclusion check.
+    // Excel date-corrupted CAS repairs, recovered group member CAS, & EC exclusion check.
     assert!(detail.rules.iter().any(|r| r.cas_no == "60-11-7"));
     assert!(detail.rules.iter().any(|r| r.cas_no == "75-12-7"));
     assert!(detail.rules.iter().any(|r| r.cas_no == "68-12-2"));
+    assert!(detail.rules.iter().any(|r| r.cas_no == "95-54-5"));
     assert!(!detail.rules.iter().any(|r| r.cas_no == "466-490-7"));
 
     // ug/kg -> ppm conversion check (250 ug/kg -> 0.25 ppm, 1.0 ug/kg -> 0.001 ppm).
