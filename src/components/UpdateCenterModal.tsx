@@ -1,5 +1,15 @@
 import { useEffect, useState } from "react";
-import { CheckCircle2, Download, ExternalLink, RefreshCw, Settings2, WifiOff, X } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  Download,
+  ExternalLink,
+  RefreshCw,
+  Settings2,
+  WifiOff,
+  X,
+} from "lucide-react";
 import {
   GITHUB_RELEASES_URL,
   type AppUpdateCheckResult,
@@ -52,6 +62,7 @@ export function UpdateCenterModal({
 }: UpdateCenterModalProps) {
   const [autoSync, setAutoSync] = useState<boolean>(status?.auto_sync_rules ?? false);
   const [customSource, setCustomSource] = useState<string>(status?.custom_source_base_url ?? "");
+  const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [downloadProgress, setDownloadProgress] = useState<AppUpdateProgress | null>(null);
 
   useEffect(() => {
@@ -62,6 +73,7 @@ export function UpdateCenterModal({
   useEffect(() => {
     if (!open) {
       setDownloadProgress(null);
+      setSettingsOpen(false);
       return;
     }
     let unlisten: (() => void) | undefined;
@@ -91,6 +103,7 @@ export function UpdateCenterModal({
     downloadProgress && downloadProgress.total && downloadProgress.total > 0
       ? Math.min(100, Math.round((downloadProgress.downloaded / downloadProgress.total) * 100))
       : null;
+  const currentVersion = appCheck?.current_version ?? status?.app_version ?? "1.0.3";
 
   return (
     <div
@@ -108,9 +121,9 @@ export function UpdateCenterModal({
       >
         <div className="cas-modal-header">
           <div className="cas-modal-title-group">
-            <h2 id="upd-modal-title" className="upd-title">版本与在线更新</h2>
+            <h2 id="upd-modal-title" className="upd-title">更新中心</h2>
             <span className="upd-mode-label">
-              v{status?.app_version ?? "1.0.0"} · {isInstalled ? "安装版" : "便携版"}
+              v{currentVersion} · {isInstalled ? "安装版" : "便携版"}
             </span>
           </div>
           <div className="upd-header-actions">
@@ -121,12 +134,12 @@ export function UpdateCenterModal({
               onClick={onCheckAll}
             >
               <RefreshCw size={13} className={checking ? "upd-spin" : ""} aria-hidden="true" />
-              <span>{checking ? "检查中…" : "立即检查"}</span>
+              <span>{checking ? "检查中…" : "检查"}</span>
             </button>
             <button
               type="button"
               className="cas-modal-close"
-              aria-label="关闭更新中心"
+              aria-label="关闭"
               onClick={onClose}
             >
               <X size={16} aria-hidden="true" />
@@ -138,14 +151,11 @@ export function UpdateCenterModal({
           {feedbackMsg && <div className="upd-alert upd-alert-ok">{feedbackMsg}</div>}
           {errorMsg && <div className="upd-alert upd-alert-err">{errorMsg}</div>}
 
-          <section className="upd-section" aria-label="法规库与词典">
+          <section className="upd-section" aria-label="法规库">
             <div className="upd-section-head">
-              <div>
-                <h3 className="upd-section-title">法规库与词典</h3>
-                <div className="upd-meta-line">
-                  已载入 {status?.local_pack_count ?? 5} 部法规
-                  {status?.last_synced_at ? ` · 上次同步 ${status.last_synced_at}` : ""}
-                </div>
+              <div className="upd-row-info">
+                <h3 className="upd-section-title">法规库</h3>
+                <span className="upd-meta-line">{status?.local_pack_count ?? 5} 部</span>
               </div>
               {ruleCheck && !ruleCheck.reachable ? (
                 <span className="upd-state-text upd-state-offline">
@@ -160,7 +170,7 @@ export function UpdateCenterModal({
                   onClick={onApplyRules}
                 >
                   <Download size={13} aria-hidden="true" />
-                  <span>{syncingRules ? "同步中…" : `同步更新 (${pendingCount})`}</span>
+                  <span>{syncingRules ? "更新中…" : `同步 (${pendingCount})`}</span>
                 </button>
               ) : (
                 <span className="upd-state-text upd-state-ok">
@@ -170,40 +180,32 @@ export function UpdateCenterModal({
               )}
             </div>
 
-            {ruleCheck && !ruleCheck.reachable && (
-              <div className="upd-source-note">无法连接更新源</div>
-            )}
-
             {ruleCheck && (ruleCheck.pending_regulations.length > 0 || ruleCheck.catalog_update_available) && (
               <ul className="upd-list">
                 {ruleCheck.pending_regulations.map((item) => (
                   <li key={item.code} className="upd-list-item">
-                    <span className="upd-item-name">
-                      [{item.update_kind === "NEW" ? "新增" : "更新"}] {item.name_zh}
-                    </span>
-                    <span className="upd-item-meta">{item.remote_rule_count} 条规则</span>
+                    <span className="upd-item-name">{item.name_zh}</span>
+                    <span className="upd-item-meta">{item.update_kind === "NEW" ? "新增" : "更新"}</span>
                   </li>
                 ))}
                 {ruleCheck.catalog_update_available && (
                   <li className="upd-list-item">
                     <span className="upd-item-name">CAS 中文词典</span>
-                    <span className="upd-item-meta">待更新</span>
+                    <span className="upd-item-meta">更新</span>
                   </li>
                 )}
               </ul>
             )}
           </section>
 
-          <section className="upd-section" aria-label="客户端软件">
+          <section className="upd-section" aria-label="客户端">
             <div className="upd-section-head">
-              <div>
-                <h3 className="upd-section-title">客户端软件</h3>
-                <div className="upd-meta-line">
-                  v{appCheck?.current_version ?? status?.app_version ?? "1.0.2"}
-                  {appCheck?.available && appCheck.latest_version
-                    ? ` · 新版 v${appCheck.latest_version}`
-                    : ""}
-                </div>
+              <div className="upd-row-info">
+                <h3 className="upd-section-title">客户端</h3>
+                <span className="upd-meta-line">
+                  v{currentVersion}
+                  {appCheck?.available && appCheck.latest_version ? ` → v${appCheck.latest_version}` : ""}
+                </span>
               </div>
               {appCheck?.available ? (
                 isInstalled ? (
@@ -214,7 +216,7 @@ export function UpdateCenterModal({
                     onClick={onInstallApp}
                   >
                     <Download size={13} aria-hidden="true" />
-                    <span>{installingApp ? "下载安装中…" : "更新并重启"}</span>
+                    <span>{installingApp ? "下载中…" : "更新并重启"}</span>
                   </button>
                 ) : (
                   <a
@@ -228,14 +230,12 @@ export function UpdateCenterModal({
                   </a>
                 )
               ) : (
-                <span className="upd-state-text">
-                  {appCheck?.offline_reason ? "未检测到新版" : "已是最新"}
+                <span className="upd-state-text upd-state-ok">
+                  <CheckCircle2 size={13} aria-hidden="true" />
+                  <span>已是最新</span>
                 </span>
               )}
             </div>
-            {appCheck?.available && appCheck.notes && (
-              <div className="upd-notes">{appCheck.notes}</div>
-            )}
             {installingApp && downloadProgress && (
               <div className="upd-progress-wrap">
                 <div className="upd-progress-bar">
@@ -252,45 +252,54 @@ export function UpdateCenterModal({
             )}
           </section>
 
-          <section className="upd-section" aria-label="设置">
-            <div className="upd-section-head">
-              <div className="upd-title-inline">
-                <Settings2 size={14} aria-hidden="true" />
-                <h3 className="upd-section-title">设置</h3>
+          <div className="upd-settings-wrap">
+            <button
+              type="button"
+              className="upd-settings-toggle"
+              aria-expanded={settingsOpen}
+              onClick={() => setSettingsOpen((prev) => !prev)}
+            >
+              <Settings2 size={13} aria-hidden="true" />
+              <span>更新设置</span>
+              {settingsOpen ? (
+                <ChevronDown size={13} aria-hidden="true" />
+              ) : (
+                <ChevronRight size={13} aria-hidden="true" />
+              )}
+            </button>
+
+            {settingsOpen && (
+              <div className="upd-settings-panel">
+                <label className="upd-checkbox-row">
+                  <input
+                    type="checkbox"
+                    checked={autoSync}
+                    onChange={(e) => setAutoSync(e.target.checked)}
+                  />
+                  <span>启动时自动检查更新</span>
+                </label>
+                <div className="upd-input-row">
+                  <input
+                    id="upd-custom-source"
+                    type="url"
+                    aria-label="自定义镜像源"
+                    className="upd-input"
+                    value={customSource}
+                    onChange={(e) => setCustomSource(e.target.value)}
+                    placeholder="自定义镜像源（可选）"
+                  />
+                  <button
+                    type="button"
+                    className="upd-btn upd-btn-secondary"
+                    disabled={savingPrefs}
+                    onClick={() => onSavePreferences(autoSync, customSource.trim() || null)}
+                  >
+                    {savingPrefs ? "保存中…" : "保存"}
+                  </button>
+                </div>
               </div>
-            </div>
-            <label className="upd-checkbox-row">
-              <input
-                type="checkbox"
-                checked={autoSync}
-                onChange={(e) => setAutoSync(e.target.checked)}
-              />
-              <span>启动时自动检查法规更新</span>
-            </label>
-            <div className="upd-field">
-              <label htmlFor="upd-custom-source" className="upd-field-label">
-                自定义镜像源（可选）
-              </label>
-              <div className="upd-input-row">
-                <input
-                  id="upd-custom-source"
-                  type="url"
-                  className="upd-input"
-                  value={customSource}
-                  onChange={(e) => setCustomSource(e.target.value)}
-                  placeholder="留空使用默认源"
-                />
-                <button
-                  type="button"
-                  className="upd-btn upd-btn-secondary"
-                  disabled={savingPrefs}
-                  onClick={() => onSavePreferences(autoSync, customSource.trim() || null)}
-                >
-                  {savingPrefs ? "保存中…" : "保存"}
-                </button>
-              </div>
-            </div>
-          </section>
+            )}
+          </div>
         </div>
       </div>
     </div>

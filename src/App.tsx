@@ -112,9 +112,7 @@ export function App() {
         remote_manifest_generated_at: prev?.remote_manifest_generated_at ?? null,
       }));
       setDataRevision((n) => n + 1);
-      setFeedbackMsg(
-        `已更新 ${applied.applied_regulations.length} 部法规，词典 ${applied.catalog_rows_synced} 条`,
-      );
+      setFeedbackMsg("已同步最新法规与词典");
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : String(err));
     } finally {
@@ -141,7 +139,7 @@ export function App() {
     try {
       const updated = await saveSyncPreferences(autoSync, customBaseUrl);
       setSyncStatus(updated);
-      setFeedbackMsg("设置已保存");
+      setFeedbackMsg("已保存");
       void runUpdateCheck(false);
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : String(err));

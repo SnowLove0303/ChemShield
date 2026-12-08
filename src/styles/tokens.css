@@ -2652,7 +2652,7 @@ body,
 }
 
 .upd-dialog {
-  width: min(640px, calc(100vw - 32px));
+  width: min(480px, calc(100vw - 32px));
   max-height: calc(100vh - 48px);
 }
 
@@ -2708,6 +2708,12 @@ body,
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.upd-row-info {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .upd-meta-line,
@@ -2861,6 +2867,40 @@ body,
   color: var(--color-fg-primary);
   font-family: inherit;
   font-size: 12px;
+}
+
+.upd-settings-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upd-settings-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-fg-muted);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.upd-settings-toggle:hover {
+  color: var(--color-fg-primary);
+}
+
+.upd-settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-canvas-subtle);
 }
 
 .upd-alert {
