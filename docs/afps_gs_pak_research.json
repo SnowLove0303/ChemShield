@@ -1,0 +1,569 @@
+{
+  "metadata": {
+    "regulation_code": "DE_AFPS_GS_PAK",
+    "regulation_name_zh": "德国 GS 认证多环芳烃规范 (AfPS GS 2019:01 PAK)",
+    "regulation_name_en": "AfPS GS 2019:01 PAK (Testing and assessment of PAHs in awarding GS Marks)",
+    "version": "AfPS GS 2019:01 PAK (2020年4月10日发布版，2020年7月1日强制生效，截至2026年12月仍为现行有效版本)",
+    "country_region": "DE",
+    "industry": "通用,高分子材料,涂料油墨,胶粘剂,电子电器,玩具及消费品",
+    "authority": "德国产品安全委员会（AfPS）及德国联邦职业安全与健康研究所（BAuA）",
+    "status_verification": {
+      "is_active_in_2026": true,
+      "mandatory_since": "2020-07-01",
+      "replaces": "AfPS GS 2014:01 PAK（于2020年6月30日废止，由原18项删减3项降至15项）",
+      "removed_from_2014_edition": [
+        {
+          "cas_no": "208-96-8",
+          "name_zh": "苊烯",
+          "name_en": "Acenaphthylene"
+        },
+        {
+          "cas_no": "83-32-9",
+          "name_zh": "苊",
+          "name_en": "Acenaphthene"
+        },
+        {
+          "cas_no": "86-73-7",
+          "name_zh": "芴",
+          "name_en": "Fluorene"
+        }
+      ],
+      "later_standard_note": "截至2026年12月未发布替代新版，BAuA官方2020年4月10日文件仍为GS认证唯一现行多环芳烃依据；欧盟儿童护理用品标准EN 17826亦参考其限值体系。"
+    },
+    "sources": [
+      "德国 BAuA 官方文件 AfPS GS 2019:01 PAK（2020年4月10日英文版全文与第6页、第13页官方表格坐标核验）",
+      "本地参考文件 06_AfPS_GS_2019_01_PAK_01/02/03.csv（已确认菲 CAS 85-01-8 校正且萘第2a/2b类均为2毫克每千克、第3a/3b类均为10毫克每千克）",
+      "项目简体中文词典 iecsc_cas_catalog.tsv"
+    ],
+    "statistics": {
+      "controlled_single_pah_count": 15,
+      "sum_rule_count": 2,
+      "category_tiers_count": 5,
+      "unique_valid_cas_count": 15,
+      "all_cas_checksum_verified": true,
+      "recommended_l1_groups_count": 16,
+      "recommended_l1_rules_count": 128
+    }
+  },
+  "recommended_profile": {
+    "authority": "德国产品安全委员会与联邦职业安全与健康研究所",
+    "status": "现行有效（2020年7月1日起强制用于全部GS认证）",
+    "effective_date": "2020年7月1日强制生效（2020年4月10日修订发布，截至2026年现行有效）",
+    "source_ref": "德国 GS 认证多环芳烃测试与评估规范（AfPS GS 2019:01 PAK，15项PAHs分级限值）",
+    "applicable_scenarios": "产品需要申请德国 GS 安全认证，或塑料、橡胶、弹性体、手柄、包胶、涂漆外壳及线缆外皮需符合德系买家多环芳烃严苛要求时适用。",
+    "controlled_objects": "产品正常或可合理预见使用中人体皮肤可直接接触、可放入口中的塑料、橡胶、涂层、木质及合成纤维等可触及抓握与操作部件，不适用工具拆卸后才能触及且无异味的内部零件。",
+    "core_requirements": "按是否入口、是否供14岁或3岁以下儿童使用以及单次皮肤接触是否超过30秒划分为第1类、第2a类、第2b类、第3a类、第3b类五个等级；10项强致癌物单项上限在0.2至1毫克每千克之间，萘在1至10毫克每千克之间，全部15项总和上限在1至50毫克每千克之间。",
+    "exemption_rules": "若食品接触部件已受德国食品与饲料法典（LFGB）等更严格专项法规管辖，或某部件受欧盟 REACH 附录 XVII 第50项更严格条款约束，则该部件优先执行更严格法规；质量不足50毫克的单个极小部件免测。",
+    "calculation_method": "采用甲苯60摄氏度超声萃取1小时后经气相色谱质谱联用测定，每种单项定量限必须达到0.2毫克每千克；计算15项多环芳烃总和时，仅将实测浓度大于或等于0.2毫克每千克的单项计入总和，菲、芘、蒽、荧蒽无单项上限但须合算4项总和与15项总和。"
+  },
+  "categories": [
+    {
+      "category_code": "CAT_1",
+      "label": "Category 1",
+      "name_zh": "第1类（入口或3岁以下儿童长期接触）",
+      "definition_zh": "预期放入口中的材料；或者玩具（2009/48/EC）及供3岁以下儿童使用产品中，在预期使用过程中与皮肤长期接触（超过30秒）的材料。",
+      "single_10_limit_ppm": 0.2,
+      "naphthalene_limit_ppm": 1.0,
+      "sum4_limit_ppm": 1.0,
+      "sum15_limit_ppm": 1.0
+    },
+    {
+      "category_code": "CAT_2A",
+      "label": "Category 2a",
+      "name_zh": "第2a类（儿童用长期或反复短时皮肤接触）",
+      "definition_zh": "不属于第1类，供14岁以下儿童使用，在预期或合理可预见使用过程中与皮肤长期接触（超过30秒）或反复短时间接触的材料。",
+      "single_10_limit_ppm": 0.2,
+      "naphthalene_limit_ppm": 2.0,
+      "sum4_limit_ppm": 5.0,
+      "sum15_limit_ppm": 5.0
+    },
+    {
+      "category_code": "CAT_2B",
+      "label": "Category 2b",
+      "name_zh": "第2b类（其他消费品长期或反复短时皮肤接触）",
+      "definition_zh": "不属于第1类，供一般消费者使用的其他产品中，与皮肤长期接触（超过30秒）或反复短时间接触的材料。",
+      "single_10_limit_ppm": 0.5,
+      "naphthalene_limit_ppm": 2.0,
+      "sum4_limit_ppm": 10.0,
+      "sum15_limit_ppm": 10.0
+    },
+    {
+      "category_code": "CAT_3A",
+      "label": "Category 3a",
+      "name_zh": "第3a类（儿童用短时皮肤接触）",
+      "definition_zh": "不属于第1类或第2类，供14岁以下儿童使用，在预期或合理可预见使用过程中仅与皮肤短时间接触（不超过30秒）的材料。",
+      "single_10_limit_ppm": 0.5,
+      "naphthalene_limit_ppm": 10.0,
+      "sum4_limit_ppm": 20.0,
+      "sum15_limit_ppm": 20.0
+    },
+    {
+      "category_code": "CAT_3B",
+      "label": "Category 3b",
+      "name_zh": "第3b类（其他消费品短时皮肤接触）",
+      "definition_zh": "不属于第1类或第2类，供一般消费者使用的其他产品中，仅与皮肤短时间接触（不超过30秒）的材料。",
+      "single_10_limit_ppm": 1.0,
+      "naphthalene_limit_ppm": 10.0,
+      "sum4_limit_ppm": 50.0,
+      "sum15_limit_ppm": 50.0
+    }
+  ],
+  "substances": [
+    {
+      "seq": 1,
+      "cas_no": "50-32-8",
+      "name_zh": "苯并[a]芘",
+      "name_en": "Benzo[a]pyrene (BaP)",
+      "control_role": "PAH10_CARC",
+      "limits_ppm": {
+        "category_1": 0.2,
+        "category_2a": 0.2,
+        "category_2b": 0.5,
+        "category_3a": 0.5,
+        "category_3b": 1.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "10项高关注多环芳烃，须同时满足单项上限和15项总和上限"
+    },
+    {
+      "seq": 2,
+      "cas_no": "192-97-2",
+      "name_zh": "苯并[e]芘",
+      "name_en": "Benzo[e]pyrene (BeP)",
+      "control_role": "PAH10_CARC",
+      "limits_ppm": {
+        "category_1": 0.2,
+        "category_2a": 0.2,
+        "category_2b": 0.5,
+        "category_3a": 0.5,
+        "category_3b": 1.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "10项高关注多环芳烃，须同时满足单项上限和15项总和上限"
+    },
+    {
+      "seq": 3,
+      "cas_no": "56-55-3",
+      "name_zh": "苯并[a]蒽",
+      "name_en": "Benzo[a]anthracene (BaA)",
+      "control_role": "PAH10_CARC",
+      "limits_ppm": {
+        "category_1": 0.2,
+        "category_2a": 0.2,
+        "category_2b": 0.5,
+        "category_3a": 0.5,
+        "category_3b": 1.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "10项高关注多环芳烃，须同时满足单项上限和15项总和上限"
+    },
+    {
+      "seq": 4,
+      "cas_no": "205-99-2",
+      "name_zh": "苯并[b]荧蒽",
+      "name_en": "Benzo[b]fluoranthene (BbF)",
+      "control_role": "PAH10_CARC",
+      "limits_ppm": {
+        "category_1": 0.2,
+        "category_2a": 0.2,
+        "category_2b": 0.5,
+        "category_3a": 0.5,
+        "category_3b": 1.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "10项高关注多环芳烃，须同时满足单项上限和15项总和上限"
+    },
+    {
+      "seq": 5,
+      "cas_no": "205-82-3",
+      "name_zh": "苯并[j]荧蒽",
+      "name_en": "Benzo[j]fluoranthene (BjF)",
+      "control_role": "PAH10_CARC",
+      "limits_ppm": {
+        "category_1": 0.2,
+        "category_2a": 0.2,
+        "category_2b": 0.5,
+        "category_3a": 0.5,
+        "category_3b": 1.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "10项高关注多环芳烃，须同时满足单项上限和15项总和上限"
+    },
+    {
+      "seq": 6,
+      "cas_no": "207-08-9",
+      "name_zh": "苯并[k]荧蒽",
+      "name_en": "Benzo[k]fluoranthene (BkF)",
+      "control_role": "PAH10_CARC",
+      "limits_ppm": {
+        "category_1": 0.2,
+        "category_2a": 0.2,
+        "category_2b": 0.5,
+        "category_3a": 0.5,
+        "category_3b": 1.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "10项高关注多环芳烃，须同时满足单项上限和15项总和上限"
+    },
+    {
+      "seq": 7,
+      "cas_no": "218-01-9",
+      "name_zh": "䓛（屈）",
+      "name_en": "Chrysene (CHR)",
+      "control_role": "PAH10_CARC",
+      "limits_ppm": {
+        "category_1": 0.2,
+        "category_2a": 0.2,
+        "category_2b": 0.5,
+        "category_3a": 0.5,
+        "category_3b": 1.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "10项高关注多环芳烃，须同时满足单项上限和15项总和上限"
+    },
+    {
+      "seq": 8,
+      "cas_no": "53-70-3",
+      "name_zh": "二苯并[a,h]蒽",
+      "name_en": "Dibenzo[a,h]anthracene (DBA)",
+      "control_role": "PAH10_CARC",
+      "limits_ppm": {
+        "category_1": 0.2,
+        "category_2a": 0.2,
+        "category_2b": 0.5,
+        "category_3a": 0.5,
+        "category_3b": 1.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "10项高关注多环芳烃，须同时满足单项上限和15项总和上限"
+    },
+    {
+      "seq": 9,
+      "cas_no": "191-24-2",
+      "name_zh": "苯并[ghi]苝",
+      "name_en": "Benzo[ghi]perylene (BPE)",
+      "control_role": "PAH10_CARC",
+      "limits_ppm": {
+        "category_1": 0.2,
+        "category_2a": 0.2,
+        "category_2b": 0.5,
+        "category_3a": 0.5,
+        "category_3b": 1.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "10项高关注多环芳烃，须同时满足单项上限和15项总和上限"
+    },
+    {
+      "seq": 10,
+      "cas_no": "193-39-5",
+      "name_zh": "茚并[1,2,3-cd]芘",
+      "name_en": "Indeno[1,2,3-cd]pyrene (IPY)",
+      "control_role": "PAH10_CARC",
+      "limits_ppm": {
+        "category_1": 0.2,
+        "category_2a": 0.2,
+        "category_2b": 0.5,
+        "category_3a": 0.5,
+        "category_3b": 1.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "10项高关注多环芳烃，须同时满足单项上限和15项总和上限"
+    },
+    {
+      "seq": 11,
+      "cas_no": "85-01-8",
+      "name_zh": "菲",
+      "name_en": "Phenanthrene (PHE)",
+      "control_role": "PAH4_SUM",
+      "limits_ppm": {
+        "category_1": null,
+        "category_2a": null,
+        "category_2b": null,
+        "category_3a": null,
+        "category_3b": null
+      },
+      "included_in_sum4": true,
+      "included_in_sum15": true,
+      "note_zh": "无单独单项限值，但必须与另外3项合并计入4项总和，并计入15项总和"
+    },
+    {
+      "seq": 12,
+      "cas_no": "129-00-0",
+      "name_zh": "芘",
+      "name_en": "Pyrene (PYR)",
+      "control_role": "PAH4_SUM",
+      "limits_ppm": {
+        "category_1": null,
+        "category_2a": null,
+        "category_2b": null,
+        "category_3a": null,
+        "category_3b": null
+      },
+      "included_in_sum4": true,
+      "included_in_sum15": true,
+      "note_zh": "无单独单项限值，但必须与另外3项合并计入4项总和，并计入15项总和"
+    },
+    {
+      "seq": 13,
+      "cas_no": "120-12-7",
+      "name_zh": "蒽",
+      "name_en": "Anthracene (ANT)",
+      "control_role": "PAH4_SUM",
+      "limits_ppm": {
+        "category_1": null,
+        "category_2a": null,
+        "category_2b": null,
+        "category_3a": null,
+        "category_3b": null
+      },
+      "included_in_sum4": true,
+      "included_in_sum15": true,
+      "note_zh": "无单独单项限值，但必须与另外3项合并计入4项总和，并计入15项总和"
+    },
+    {
+      "seq": 14,
+      "cas_no": "206-44-0",
+      "name_zh": "荧蒽",
+      "name_en": "Fluoranthene (FLT)",
+      "control_role": "PAH4_SUM",
+      "limits_ppm": {
+        "category_1": null,
+        "category_2a": null,
+        "category_2b": null,
+        "category_3a": null,
+        "category_3b": null
+      },
+      "included_in_sum4": true,
+      "included_in_sum15": true,
+      "note_zh": "无单独单项限值，但必须与另外3项合并计入4项总和，并计入15项总和"
+    },
+    {
+      "seq": 15,
+      "cas_no": "91-20-3",
+      "name_zh": "萘",
+      "name_en": "Naphthalene (NAP)",
+      "control_role": "NAP_SINGLE",
+      "limits_ppm": {
+        "category_1": 1.0,
+        "category_2a": 2.0,
+        "category_2b": 2.0,
+        "category_3a": 10.0,
+        "category_3b": 10.0
+      },
+      "included_in_sum4": false,
+      "included_in_sum15": true,
+      "note_zh": "独立设定萘单项上限（第2a与第2b类均为2毫克每千克，第3a与第3b类均为10毫克每千克），同时计入15项总和；挥发性较高且易发生二次污染"
+    }
+  ],
+  "sum_rules": [
+    {
+      "code": "SUM_4_PAHS",
+      "name_zh": "菲、芘、蒽、荧蒽4项合计",
+      "name_en": "Sum of Phenanthrene, Pyrene, Anthracene and Fluoranthene",
+      "member_cas": [
+        "85-01-8",
+        "129-00-0",
+        "120-12-7",
+        "206-44-0"
+      ],
+      "limits_ppm": {
+        "category_1": 1.0,
+        "category_2a": 5.0,
+        "category_2b": 10.0,
+        "category_3a": 20.0,
+        "category_3b": 50.0
+      },
+      "note_zh": "上述4项不单独考核单项限值，统一按4项加和考核，同时计入15项总和。"
+    },
+    {
+      "code": "SUM_15_PAHS",
+      "name_zh": "全部15项多环芳烃总和",
+      "name_en": "Sum of all 15 PAHs",
+      "member_cas": [
+        "50-32-8",
+        "192-97-2",
+        "56-55-3",
+        "205-99-2",
+        "205-82-3",
+        "207-08-9",
+        "218-01-9",
+        "53-70-3",
+        "191-24-2",
+        "193-39-5",
+        "85-01-8",
+        "129-00-0",
+        "120-12-7",
+        "206-44-0",
+        "91-20-3"
+      ],
+      "limits_ppm": {
+        "category_1": 1.0,
+        "category_2a": 5.0,
+        "category_2b": 10.0,
+        "category_3a": 20.0,
+        "category_3b": 50.0
+      },
+      "note_zh": "计算15项总和时，官方规范明确仅将实测值不低于0.2毫克每千克的单项纳入累加。"
+    }
+  ],
+  "recommended_l1_scheme": {
+    "design_rationale_zh": "由于项目现有合规引擎（report.rs）按分组编码聚合 GROUP_SUM，并将同一物质多条命中的最严结果作为主判定、同时保留全部命中明细，因此推荐采用「五类分级全映射方案」：对第3b类通用最宽松门槛设 BLACKLIST（超标即任何消费品均不可拿GS标志），对第1类、第2a类、第2b类、第3a类单项设 CONDITIONAL（触发提示核实产品是否入口、是否儿童使用及接触时长），并对全部5个类别分别建立独立的 Σ4 与 Σ15 GROUP_SUM 加和组（共16个组、128条规则）。",
+    "groups": [
+      {
+        "code": "GRP_AFPS_CAT1_2A_PAH10",
+        "name_zh": "第1类与第2a类10项强致癌多环芳烃单项控制",
+        "name_en": "Category 1 and 2a individual limits for 10 high-concern PAHs",
+        "kind": "GROUP",
+        "rule_mode": "CONDITIONAL",
+        "limit_value_ppm": 0.2,
+        "cas_count": 10
+      },
+      {
+        "code": "GRP_AFPS_CAT2B_3A_PAH10",
+        "name_zh": "第2b类与第3a类10项强致癌多环芳烃单项控制",
+        "name_en": "Category 2b and 3a individual limits for 10 high-concern PAHs",
+        "kind": "GROUP",
+        "rule_mode": "CONDITIONAL",
+        "limit_value_ppm": 0.5,
+        "cas_count": 10
+      },
+      {
+        "code": "GRP_AFPS_CAT3B_PAH10",
+        "name_zh": "第3b类10项强致癌多环芳烃通用底线",
+        "name_en": "Category 3b baseline individual limits for 10 high-concern PAHs",
+        "kind": "GROUP",
+        "rule_mode": "BLACKLIST",
+        "limit_value_ppm": 1.0,
+        "cas_count": 10
+      },
+      {
+        "code": "GRP_AFPS_CAT1_NAP",
+        "name_zh": "第1类萘单项控制",
+        "name_en": "Category 1 Naphthalene limit",
+        "kind": "GROUP",
+        "rule_mode": "CONDITIONAL",
+        "limit_value_ppm": 1.0,
+        "cas_count": 1
+      },
+      {
+        "code": "GRP_AFPS_CAT2_NAP",
+        "name_zh": "第2a与第2b类萘单项控制",
+        "name_en": "Category 2a and 2b Naphthalene limit",
+        "kind": "GROUP",
+        "rule_mode": "CONDITIONAL",
+        "limit_value_ppm": 2.0,
+        "cas_count": 1
+      },
+      {
+        "code": "GRP_AFPS_CAT3_NAP",
+        "name_zh": "第3a与第3b类萘通用底线",
+        "name_en": "Category 3a and 3b Naphthalene baseline limit",
+        "kind": "GROUP",
+        "rule_mode": "BLACKLIST",
+        "limit_value_ppm": 10.0,
+        "cas_count": 1
+      },
+      {
+        "code": "GRP_AFPS_CAT1_SUM4",
+        "name_zh": "第1类4项多环芳烃总和（菲、芘、蒽、荧蒽）",
+        "name_en": "Category 1 Sum of 4 PAHs",
+        "kind": "GROUP",
+        "rule_mode": "GROUP_SUM",
+        "limit_value_ppm": 1.0,
+        "cas_count": 4
+      },
+      {
+        "code": "GRP_AFPS_CAT2A_SUM4",
+        "name_zh": "第2a类4项多环芳烃总和（菲、芘、蒽、荧蒽）",
+        "name_en": "Category 2a Sum of 4 PAHs",
+        "kind": "GROUP",
+        "rule_mode": "GROUP_SUM",
+        "limit_value_ppm": 5.0,
+        "cas_count": 4
+      },
+      {
+        "code": "GRP_AFPS_CAT2B_SUM4",
+        "name_zh": "第2b类4项多环芳烃总和（菲、芘、蒽、荧蒽）",
+        "name_en": "Category 2b Sum of 4 PAHs",
+        "kind": "GROUP",
+        "rule_mode": "GROUP_SUM",
+        "limit_value_ppm": 10.0,
+        "cas_count": 4
+      },
+      {
+        "code": "GRP_AFPS_CAT3A_SUM4",
+        "name_zh": "第3a类4项多环芳烃总和（菲、芘、蒽、荧蒽）",
+        "name_en": "Category 3a Sum of 4 PAHs",
+        "kind": "GROUP",
+        "rule_mode": "GROUP_SUM",
+        "limit_value_ppm": 20.0,
+        "cas_count": 4
+      },
+      {
+        "code": "GRP_AFPS_CAT3B_SUM4",
+        "name_zh": "第3b类4项多环芳烃总和（菲、芘、蒽、荧蒽）",
+        "name_en": "Category 3b Sum of 4 PAHs",
+        "kind": "GROUP",
+        "rule_mode": "GROUP_SUM",
+        "limit_value_ppm": 50.0,
+        "cas_count": 4
+      },
+      {
+        "code": "GRP_AFPS_CAT1_SUM15",
+        "name_zh": "第1类全部15项多环芳烃总和",
+        "name_en": "Category 1 Sum of 15 PAHs",
+        "kind": "GROUP",
+        "rule_mode": "GROUP_SUM",
+        "limit_value_ppm": 1.0,
+        "cas_count": 15
+      },
+      {
+        "code": "GRP_AFPS_CAT2A_SUM15",
+        "name_zh": "第2a类全部15项多环芳烃总和",
+        "name_en": "Category 2a Sum of 15 PAHs",
+        "kind": "GROUP",
+        "rule_mode": "GROUP_SUM",
+        "limit_value_ppm": 5.0,
+        "cas_count": 15
+      },
+      {
+        "code": "GRP_AFPS_CAT2B_SUM15",
+        "name_zh": "第2b类全部15项多环芳烃总和",
+        "name_en": "Category 2b Sum of 15 PAHs",
+        "kind": "GROUP",
+        "rule_mode": "GROUP_SUM",
+        "limit_value_ppm": 10.0,
+        "cas_count": 15
+      },
+      {
+        "code": "GRP_AFPS_CAT3A_SUM15",
+        "name_zh": "第3a类全部15项多环芳烃总和",
+        "name_en": "Category 3a Sum of 15 PAHs",
+        "kind": "GROUP",
+        "rule_mode": "GROUP_SUM",
+        "limit_value_ppm": 20.0,
+        "cas_count": 15
+      },
+      {
+        "code": "GRP_AFPS_CAT3B_SUM15",
+        "name_zh": "第3b类全部15项多环芳烃总和",
+        "name_en": "Category 3b Sum of 15 PAHs",
+        "kind": "GROUP",
+        "rule_mode": "GROUP_SUM",
+        "limit_value_ppm": 50.0,
+        "cas_count": 15
+      }
+    ],
+    "alternative_strict_single_tier_note_zh": "若后续产品包倾向极简单层严控模式，可仅保留最严第1类或常用第2b类共3个组（10项单项 BLACKLIST + 萘 BLACKLIST + 4项/15项 GROUP_SUM），共29条规则；建议在门禁2由协调者拍板采用全分级16组方案或极简方案。"
+  }
+}

@@ -2,11 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { BrandWordmark } from "./components/BrandWordmark";
 import { CasCheckView } from "./components/CasCheckView";
+import { ProjectRecordsView } from "./components/ProjectRecordsView";
 import { RegulationLibraryView } from "./components/RegulationLibraryView";
 import { SidebarNav } from "./components/SidebarNav";
 import { SubNavBar } from "./components/SubNavBar";
 import { UpdateCenterModal } from "./components/UpdateCenterModal";
 import { APP_BRAND_NAME, PRIMARY_NAV_ITEMS } from "./config/navigation";
+import type { ProjectCheckLaunchContext } from "./services/projects";
 import {
   applyRuleUpdates,
   checkAppUpdate,
@@ -43,6 +45,10 @@ export function App() {
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [dataRevision, setDataRevision] = useState<number>(0);
+  const [recordsRevision, setRecordsRevision] = useState<number>(0);
+  const [selectedRecordProjectId, setSelectedRecordProjectId] = useState<string | null>(null);
+  const [launchContext, setLaunchContext] = useState<ProjectCheckLaunchContext | null>(null);
+  const [launchCounter, setLaunchCounter] = useState<number>(1);
 
   const runUpdateCheck = useCallback(async (allowAutoSync: boolean) => {
     setCheckingUpdates(true);
@@ -219,7 +225,33 @@ export function App() {
           aria-label={activeSub?.label ?? activePrimary?.label ?? ""}
         >
           {activePrimaryId === "compliance" && activeSubId === "cas-check" && (
-            <CasCheckView key={`cas-${dataRevision}`} />
+            <CasCheckView
+              key={`cas-${dataRevision}`}
+              launchContext={launchContext}
+              onClearLaunchContext={() => setLaunchContext(null)}
+              onArchiveSuccess={(projectId) => {
+                setSelectedRecordProjectId(projectId);
+                setRecordsRevision((n) => n + 1);
+              }}
+              onJumpToRecords={(projectId) => {
+                setSelectedRecordProjectId(projectId);
+                setRecordsRevision((n) => n + 1);
+                handleSelectSub("records");
+              }}
+            />
+          )}
+          {activePrimaryId === "compliance" && activeSubId === "records" && (
+            <ProjectRecordsView
+              key={`rec-${recordsRevision}`}
+              initialProjectId={selectedRecordProjectId}
+              onLaunchModelCheck={(ctx) => {
+                const nonce = launchCounter;
+                setLaunchCounter((c) => c + 1);
+                setSelectedRecordProjectId(ctx.projectId);
+                setLaunchContext({ ...ctx, launchNonce: nonce });
+                handleSelectSub("cas-check");
+              }}
+            />
           )}
           {activePrimaryId === "compliance" && activeSubId === "regulations" && (
             <RegulationLibraryView key={`reg-${dataRevision}`} />

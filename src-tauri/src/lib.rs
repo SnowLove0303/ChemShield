@@ -11,6 +11,12 @@ use tauri_plugin_updater::UpdaterExt;
 
 use crate::core::cas::{validate_cas_batch, CasBatchValidation, CasInputRow};
 use crate::core::report::{CasNameMetadata, ComplianceReport};
+use crate::domain::project_service::{
+    archive_compliance_evaluation, compare_evaluation_history, create_project,
+    get_evaluation_history_detail, get_project_records_detail, list_project_overviews,
+    remove_evaluation_history, remove_project, update_project, EvaluationHistoryDetail,
+    EvaluationHistoryItem, ProjectRecordsDetail, SnapshotDiffResult,
+};
 use crate::domain::regulation_pack::import_regulation_pack_file;
 use crate::domain::report_service::{execute_compliance_check, RegulationSelection};
 use crate::domain::sync::{
@@ -27,7 +33,8 @@ use crate::infra::db::catalog::{
 use crate::infra::db::open_and_init;
 use crate::infra::db::repo::{
     list_regulation_facets, query_regulation_detail, query_regulation_summaries,
-    RegulationDetailResult, RegulationFacets, RegulationSummaryRecord,
+    ProjectRecord, ProjectSummaryRecord, RegulationDetailResult, RegulationFacets,
+    RegulationSummaryRecord,
 };
 
 struct AppDbState {
@@ -623,6 +630,84 @@ fn generate_compliance_report(
     )
 }
 
+#[tauri::command]
+fn list_project_records(
+    state: tauri::State<'_, AppDbState>,
+    keyword: Option<String>,
+) -> Result<Vec<ProjectSummaryRecord>, String> {
+    list_project_overviews(&state.db_path, keyword.as_deref())
+}
+
+#[tauri::command]
+fn create_project_record(
+    state: tauri::State<'_, AppDbState>,
+    name: String,
+    customer_name: Option<String>,
+) -> Result<ProjectRecord, String> {
+    create_project(&state.db_path, &name, customer_name.as_deref())
+}
+
+#[tauri::command]
+fn update_project_record(
+    state: tauri::State<'_, AppDbState>,
+    project_id: String,
+    name: String,
+    customer_name: Option<String>,
+) -> Result<ProjectRecord, String> {
+    update_project(&state.db_path, &project_id, &name, customer_name.as_deref())
+}
+
+#[tauri::command]
+fn delete_project_record(
+    state: tauri::State<'_, AppDbState>,
+    project_id: String,
+) -> Result<(), String> {
+    remove_project(&state.db_path, &project_id)
+}
+
+#[tauri::command]
+fn get_project_detail_records(
+    state: tauri::State<'_, AppDbState>,
+    project_id: String,
+) -> Result<ProjectRecordsDetail, String> {
+    get_project_records_detail(&state.db_path, &project_id)
+}
+
+#[tauri::command]
+fn archive_project_evaluation(
+    state: tauri::State<'_, AppDbState>,
+    project_id: String,
+    model_code: String,
+    report: ComplianceReport,
+) -> Result<EvaluationHistoryItem, String> {
+    archive_compliance_evaluation(&state.db_path, &project_id, &model_code, &report)
+}
+
+#[tauri::command]
+fn get_project_evaluation_detail(
+    state: tauri::State<'_, AppDbState>,
+    evaluation_id: String,
+) -> Result<EvaluationHistoryDetail, String> {
+    get_evaluation_history_detail(&state.db_path, &evaluation_id)
+}
+
+#[tauri::command]
+fn delete_project_evaluation(
+    state: tauri::State<'_, AppDbState>,
+    evaluation_id: String,
+) -> Result<(), String> {
+    remove_evaluation_history(&state.db_path, &evaluation_id)
+}
+
+#[tauri::command]
+fn compare_project_evaluations(
+    state: tauri::State<'_, AppDbState>,
+    older_id: String,
+    newer_id: String,
+) -> Result<SnapshotDiffResult, String> {
+    compare_evaluation_history(&state.db_path, &older_id, &newer_id)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -658,6 +743,15 @@ pub fn run() {
             resolve_cas_names,
             save_cas_catalog_entry,
             generate_compliance_report,
+            list_project_records,
+            create_project_record,
+            update_project_record,
+            delete_project_record,
+            get_project_detail_records,
+            archive_project_evaluation,
+            get_project_evaluation_detail,
+            delete_project_evaluation,
+            compare_project_evaluations,
             get_sync_status,
             save_sync_preferences,
             check_rule_updates,

@@ -1,0 +1,1409 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "EU_POPS",
+    "name_zh": "欧盟持久性有机污染物法规 (EU POPs)",
+    "name_en": "EU Persistent Organic Pollutants Regulation (EU) 2019/1021 (Annex I)",
+    "country_region": "EU",
+    "industry": "通用,电子电器,高分子材料,涂料油墨,胶粘剂,纺织皮革",
+    "version": "Regulation (EU) 2019/1021 附录I第一部分（截至 2026年12月 (EU) 2026/2035，共35项核心条目）",
+    "profile": {
+      "authority": "欧盟委员会与欧洲化学品管理局",
+      "status": "现行有效（附录I第一部分 35项核心条目，已同步至2026年12月最新修订）",
+      "effective_date": "2019年7月15日起施行，2024至2026年陆续生效HBCDD收紧、甲氧滴滴涕、PFOS收紧、UV-328、得克隆、PBDE收紧、毒死蜱、C9至C21全氟羧酸及中链氯化石蜡等修订",
+      "source_ref": "欧盟持久性有机污染物条例（(EU) 2019/1021 附录I，至2026/2035修订）",
+      "applicable_scenarios": "任何原料、阻燃剂、增塑剂、防污涂层、助剂或成品出口欧洲经济区时强制适用，属于比REACH更严厉的全球斯德哥尔摩公约落地禁令。",
+      "controlled_objects": "列入欧盟持久性有机污染物法规附录I第一部分的35项核心条目及其在物质、混合物与制品中的存在（附录I第二部分现为空白）。针对7类开放通式或无单一编号情形处理如下：（1）四/五/六/七溴二苯醚按同系物通式定义（涵盖数十种异构体），本规则包已展开欧盟官方主编号及典型工业同系物共20个并加和计入五类多溴二苯醚总和；（2）全氟辛烷磺酸（PFOS）及衍生物涵盖金属盐、卤化物、酰胺及聚合物等开放家族，已展开欧盟附录I全部12个明确编号及全氟辛烷磺酰胺；（3）多氯联苯（理论209种）与多氯萘（理论75种）分别按混剂主编号加7项国际指示多氯联苯、11项典型氯萘同系物展开；（4）五氯苯酚覆盖全部盐与酯，已展开游离酚、钠盐、水合物、月桂酸酯、钾盐与锌盐共6个法定编号；（5）短链氯化石蜡（C10至C13）与中链氯化石蜡（C14至C17）属按碳链长度与氯化度定义的氯化烷烃族，已纳入官方主代表编号；（6）全氟辛酸（PFOA）、全氟己烷磺酸（PFHxS）及C9至C21全氟羧酸均含直链与支链异构体、任意盐类及数百种氟调聚相关前体化合物，已展开线性母酸及明确关联前体化合物；（7）二噁英与呋喃（PCDD/PCDF）属附录III非刻意工业副产排放管控，不列入附录I消费品与制品禁用条目。",
+      "core_requirements": "全面禁止生产、投放市场与使用受控物质及含该物质的制品；仅当以非刻意痕迹污染物形态存在且低于各条款法定限值时方可流通（如PFOS/PFOA/PFHxS/C9-C21全氟羧酸低至0.025毫克每千克，甲氧滴滴涕与毒死蜱为0.01毫克每千克）。",
+      "exemption_rules": "实验室科学研究与参考标准品、在役旧制品存续豁免以及经2025/2026修订保留的航空航天、国防、医疗影像、部分电子备件及再生材料分阶段豁免。",
+      "calculation_method": "同类同系物按整组加和对比微量污染限值（5类多溴二苯醚总和10毫克每千克，再生塑料按350/200毫克每千克分阶段过渡；PFOS/PFOA/PFHxS及C9至C21全氟羧酸各自酸与盐总和0.025毫克每千克，对应前体化合物组分别按1或0.26毫克每千克；五氯苯酚盐与酯总和5毫克每千克；得克隆顺反异构体总和1000毫克每千克且2028年4月15日后收紧至1毫克每千克；六溴环十二烷总和75毫克每千克；甲氧滴滴涕异构体总和0.01毫克每千克）。开放家族检测兜底：多溴二苯醚按总溴代二苯醚定量；PFOS、PFOA、PFHxS及C9至C21全氟羧酸配合总氟与靶向液相色谱串联质谱分析以总母酸口径兜底；多氯联苯与多氯萘按总量或指示物法检测；中链氯化石蜡重点核查C14/C15氯原子不少于5以及C16/C17氯原子不少于6的氯化度组分；无数值限值条款原则上不得检出。"
+    }
+  },
+  "groups": [
+    {
+      "code": "GRP_POPS_PBDE_SUM",
+      "name_zh": "多溴二苯醚（四/五/六/七/十溴二苯醚合计）",
+      "name_en": "PBDEs (Tetra/Penta/Hexa/Hepta/DecaBDE sum)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_PFOS_SALTS",
+      "name_zh": "全氟辛烷磺酸及其盐类（2025/718收紧）",
+      "name_en": "PFOS and its salts",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_PFOS_REL",
+      "name_zh": "全氟辛烷磺酸相关衍生物（2025/718新增1 ppm口径）",
+      "name_en": "PFOS-related compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_BANNED_PESTICIDES",
+      "name_zh": "禁产禁用持久性有机氯农药",
+      "name_en": "Banned organochlorine POP pesticides",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_CHLOROBENZENES",
+      "name_zh": "氯苯、氯丁二烯与十氯酮等工业氯代持久物",
+      "name_en": "Chlorinated aromatic and aliphatic POPs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_PCBS_PCNS",
+      "name_zh": "多氯联苯与多氯萘类持久性污染物",
+      "name_en": "Polychlorinated biphenyls and naphthalenes",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_FLAME_RETARDANTS_OTHER",
+      "name_zh": "其他溴系与有机氯阻燃剂（六溴联苯及得克隆）",
+      "name_en": "Hexabromobiphenyl and Dechlorane Plus",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_HBCDD",
+      "name_zh": "六溴环十二烷及其异构体（2024/2555收紧至75 ppm）",
+      "name_en": "HBCDD and diastereoisomers",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_PCP_SUM",
+      "name_zh": "五氯苯酚及其盐和酯（总和 ≤ 5 ppm）",
+      "name_en": "Pentachlorophenol, salts and esters",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_CHLORINATED_PARAFFINS",
+      "name_zh": "短链与中链氯化石蜡（SCCPs / MCCPs）",
+      "name_en": "Short- and medium-chain chlorinated paraffins",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_PFOA_SALTS",
+      "name_zh": "全氟辛酸及其盐类（≤ 0.025 ppm）",
+      "name_en": "PFOA and its salts",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_PFOA_REL",
+      "name_zh": "全氟辛酸相关前体化合物（≤ 1 ppm）",
+      "name_en": "PFOA-related compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_PFHXS_SALTS",
+      "name_zh": "全氟己烷磺酸及其盐类（≤ 0.025 ppm）",
+      "name_en": "PFHxS and its salts",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_PFHXS_REL",
+      "name_zh": "全氟己烷磺酸相关化合物（≤ 1 ppm）",
+      "name_en": "PFHxS-related compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_METHOXYCHLOR",
+      "name_zh": "甲氧滴滴涕及其全部异构体（≤ 0.01 ppm）",
+      "name_en": "Methoxychlor and its isomers",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_UV328",
+      "name_zh": "紫外线稳定剂 UV-328（分阶段降限至 1 ppm）",
+      "name_en": "UV-328",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_DECHLORANE_PLUS",
+      "name_zh": "得克隆及其顺式与反式异构体（1000 ppm 阶梯降至 1 ppm）",
+      "name_en": "Dechlorane Plus (sum of isomers)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_LCPFCA_ACIDS",
+      "name_zh": "C9至C21长链全氟羧酸及其盐类（≤ 0.025 ppm）",
+      "name_en": "C9-C21 PFCAs and their salts",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_POPS_LCPFCA_REL",
+      "name_zh": "C9至C21长链全氟羧酸相关化合物（≤ 0.26 ppm）",
+      "name_en": "C9-C21 PFCA-related compounds",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "40088-47-9",
+      "substance_name": "四溴二苯醚 (Tetrabromodiphenyl ether)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第1项：禁止生产、投放市场和使用四溴二苯醚；一般制品中五类PBDE总和不得超过10毫克每千克。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已投入使用的旧制品允许继续使用；回收料制品按2025/1482分阶段下调过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "5436-43-1",
+      "substance_name": "2,2',4,4'-四溴二苯醚 (2,2',4,4'-Tetrabromodiphenyl ether (BDE-47))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第1项：禁止生产、投放市场和使用四溴二苯醚；一般制品中五类PBDE总和不得超过10毫克每千克。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已投入使用的旧制品允许继续使用；回收料制品按2025/1482分阶段下调过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "243982-82-3",
+      "substance_name": "2,2',4,5'-四溴二苯醚 (2,2',4,5'-Tetrabromodiphenyl ether (BDE-49))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第1项：禁止生产、投放市场和使用四溴二苯醚；一般制品中五类PBDE总和不得超过10毫克每千克。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已投入使用的旧制品允许继续使用；回收料制品按2025/1482分阶段下调过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "189084-61-5",
+      "substance_name": "2,3',4,4'-四溴二苯醚 (2,3',4,4'-Tetrabromodiphenyl ether (BDE-66))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第1项：禁止生产、投放市场和使用四溴二苯醚；一般制品中五类PBDE总和不得超过10毫克每千克。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已投入使用的旧制品允许继续使用；回收料制品按2025/1482分阶段下调过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "189084-62-6",
+      "substance_name": "2,3',4',6-四溴二苯醚 (2,3',4',6-Tetrabromodiphenyl ether (BDE-71))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第1项：禁止生产、投放市场和使用四溴二苯醚；一般制品中五类PBDE总和不得超过10毫克每千克。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已投入使用的旧制品允许继续使用；回收料制品按2025/1482分阶段下调过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "93703-48-1",
+      "substance_name": "3,3',4,4'-四溴二苯醚 (3,3',4,4'-Tetrabromodiphenyl ether (BDE-77))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第1项：禁止生产、投放市场和使用四溴二苯醚；一般制品中五类PBDE总和不得超过10毫克每千克。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已投入使用的旧制品允许继续使用；回收料制品按2025/1482分阶段下调过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "32534-81-9",
+      "substance_name": "五溴二苯醚（商业混剂） (Pentabromodiphenyl ether (commercial PentaBDE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第2项：禁止生产、投放市场和使用五溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "60348-60-9",
+      "substance_name": "2,2',4,4',5-五溴二苯醚 (2,2',4,4',5-Pentabromodiphenyl ether (BDE-99))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第2项：禁止生产、投放市场和使用五溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "189084-64-8",
+      "substance_name": "2,2',4,4',6-五溴二苯醚 (2,2',4,4',6-Pentabromodiphenyl ether (BDE-100))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第2项：禁止生产、投放市场和使用五溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "182346-21-0",
+      "substance_name": "2,2',3,4,4'-五溴二苯醚 (2,2',3,4,4'-Pentabromodiphenyl ether (BDE-85))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第2项：禁止生产、投放市场和使用五溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "366791-32-4",
+      "substance_name": "3,3',4,4',5-五溴二苯醚 (3,3',4,4',5-Pentabromodiphenyl ether (BDE-126))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第2项：禁止生产、投放市场和使用五溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "36483-60-0",
+      "substance_name": "六溴二苯醚 (Hexabromodiphenyl ether)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第3项：禁止生产、投放市场和使用六溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "68631-49-2",
+      "substance_name": "2,2',4,4',5,5'-六溴二苯醚 (2,2',4,4',5,5'-Hexabromodiphenyl ether (BDE-153))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第3项：禁止生产、投放市场和使用六溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "207122-15-4",
+      "substance_name": "2,2',4,4',5,6'-六溴二苯醚 (2,2',4,4',5,6'-Hexabromodiphenyl ether (BDE-154))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第3项：禁止生产、投放市场和使用六溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "182677-30-1",
+      "substance_name": "2,2',3,4,4',5'-六溴二苯醚 (2,2',3,4,4',5'-Hexabromodiphenyl ether (BDE-138))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第3项：禁止生产、投放市场和使用六溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "405237-85-6",
+      "substance_name": "2,3,3',4,4',5-六溴二苯醚 (2,3,3',4,4',5-Hexabromodiphenyl ether (BDE-156))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第3项：禁止生产、投放市场和使用六溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "68928-80-3",
+      "substance_name": "七溴二苯醚 (Heptabromodiphenyl ether)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第4项：禁止生产、投放市场和使用七溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "207122-16-5",
+      "substance_name": "2,2',3,4,4',5',6-七溴二苯醚 (2,2',3,4,4',5',6-Heptabromodiphenyl ether (BDE-183))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第4项：禁止生产、投放市场和使用七溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "189084-67-1",
+      "substance_name": "2,2',3,4,4',5,6-七溴二苯醚 (2,2',3,4,4',5,6-Heptabromodiphenyl ether (BDE-181))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第4项：禁止生产、投放市场和使用七溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "446255-22-7",
+      "substance_name": "2,2',3,3',4,5',6-七溴二苯醚 (2,2',3,3',4,5',6-Heptabromodiphenyl ether (BDE-175))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第4项：禁止生产、投放市场和使用七溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。"
+    },
+    {
+      "group_code": "GRP_POPS_PBDE_SUM",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴二苯醚 (Bis(pentabromophenyl) ether (DecaBDE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第5项：禁止生产、投放市场和使用十溴二苯醚；计入5类PBDE总和上限。 豁免情形：符合欧盟RoHS的电子电器豁免；2019年7月15日前已在用旧制品、特定旧型航空器（至2027年3月2日）及2019年7月15日前产旧型汽车特定备件（至2036年或报废）豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_SALTS",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛烷磺酸 (PFOS) (Perfluorooctane sulfonic acid (PFOS))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项：经2025/718修订后，将PFOS及盐类非刻意痕迹限值由原10 ppm及制品0.1%大幅收紧至0.025毫克每千克，并与PFOA看齐。 豁免情形：已取消硬铬电镀抑雾剂豁免；2010年8月25日前已投入使用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_SALTS",
+      "cas_no": "2795-39-3",
+      "substance_name": "全氟辛烷磺酸钾 (PFOS-K) (Potassium perfluorooctanesulfonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项：经2025/718修订后，将PFOS及盐类非刻意痕迹限值由原10 ppm及制品0.1%大幅收紧至0.025毫克每千克，并与PFOA看齐。 豁免情形：已取消硬铬电镀抑雾剂豁免；2010年8月25日前已投入使用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_SALTS",
+      "cas_no": "29457-72-5",
+      "substance_name": "全氟辛烷磺酸锂 (PFOS-Li) (Lithium perfluorooctanesulfonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项：经2025/718修订后，将PFOS及盐类非刻意痕迹限值由原10 ppm及制品0.1%大幅收紧至0.025毫克每千克，并与PFOA看齐。 豁免情形：已取消硬铬电镀抑雾剂豁免；2010年8月25日前已投入使用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_SALTS",
+      "cas_no": "29081-56-9",
+      "substance_name": "全氟辛烷磺酸铵 (PFOS-NH4) (Ammonium perfluorooctanesulfonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项：经2025/718修订后，将PFOS及盐类非刻意痕迹限值由原10 ppm及制品0.1%大幅收紧至0.025毫克每千克，并与PFOA看齐。 豁免情形：已取消硬铬电镀抑雾剂豁免；2010年8月25日前已投入使用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_SALTS",
+      "cas_no": "70225-14-8",
+      "substance_name": "全氟辛烷磺酸二乙醇铵 (PFOS-DEA) (Diethanolamine perfluorooctanesulfonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项：经2025/718修订后，将PFOS及盐类非刻意痕迹限值由原10 ppm及制品0.1%大幅收紧至0.025毫克每千克，并与PFOA看齐。 豁免情形：已取消硬铬电镀抑雾剂豁免；2010年8月25日前已投入使用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_SALTS",
+      "cas_no": "56773-42-3",
+      "substance_name": "全氟辛烷磺酸四乙基铵 (Tetraethylammonium perfluorooctanesulfonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项：经2025/718修订后，将PFOS及盐类非刻意痕迹限值由原10 ppm及制品0.1%大幅收紧至0.025毫克每千克，并与PFOA看齐。 豁免情形：已取消硬铬电镀抑雾剂豁免；2010年8月25日前已投入使用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_SALTS",
+      "cas_no": "251099-16-8",
+      "substance_name": "双(2-羟乙基)甲基氯化铵与全氟辛磺酸反应盐 (Didecyldimethylammonium perfluorooctanesulfonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项：经2025/718修订后，将PFOS及盐类非刻意痕迹限值由原10 ppm及制品0.1%大幅收紧至0.025毫克每千克，并与PFOA看齐。 豁免情形：已取消硬铬电镀抑雾剂豁免；2010年8月25日前已投入使用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_REL",
+      "cas_no": "4151-50-2",
+      "substance_name": "N-乙基全氟辛烷磺酰胺 (EtFOSA / 氟虫胺) (N-ethylperfluorooctane sulfonamide (Sulfluramid))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项配套相关衍生物组：经2025/718新增，全氟辛烷磺酰胺及酰氟等PFOS相关化合物在物质、混合物和制品中限值为1毫克每千克。 豁免情形：按2025/718号法规不再保留旧版镀铬豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_REL",
+      "cas_no": "31506-32-8",
+      "substance_name": "N-甲基全氟辛烷磺酰胺 (MeFOSA) (N-methylperfluorooctane sulfonamide)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项配套相关衍生物组：经2025/718新增，全氟辛烷磺酰胺及酰氟等PFOS相关化合物在物质、混合物和制品中限值为1毫克每千克。 豁免情形：按2025/718号法规不再保留旧版镀铬豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_REL",
+      "cas_no": "1691-99-2",
+      "substance_name": "N-乙基-N-(2-羟乙基)全氟辛烷磺酰胺 (EtFOSE) (N-ethyl-N-(2-hydroxyethyl)perfluorooctylsulphonamide)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项配套相关衍生物组：经2025/718新增，全氟辛烷磺酰胺及酰氟等PFOS相关化合物在物质、混合物和制品中限值为1毫克每千克。 豁免情形：按2025/718号法规不再保留旧版镀铬豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_REL",
+      "cas_no": "24448-09-7",
+      "substance_name": "N-甲基-N-(2-羟乙基)全氟辛烷磺酰胺 (MeFOSE) (N-methyl-N-(2-hydroxyethyl)perfluorooctane sulfonamide)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项配套相关衍生物组：经2025/718新增，全氟辛烷磺酰胺及酰氟等PFOS相关化合物在物质、混合物和制品中限值为1毫克每千克。 豁免情形：按2025/718号法规不再保留旧版镀铬豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_REL",
+      "cas_no": "307-35-7",
+      "substance_name": "全氟辛烷磺酰氟 (PFOSF) (Perfluorooctane sulfonyl fluoride)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项配套相关衍生物组：经2025/718新增，全氟辛烷磺酰胺及酰氟等PFOS相关化合物在物质、混合物和制品中限值为1毫克每千克。 豁免情形：按2025/718号法规不再保留旧版镀铬豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOS_REL",
+      "cas_no": "754-91-6",
+      "substance_name": "全氟辛烷磺酰胺 (PFOSA) (Perfluorooctanesulfonamide)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第6项配套相关衍生物组：经2025/718新增，全氟辛烷磺酰胺及酰氟等PFOS相关化合物在物质、混合物和制品中限值为1毫克每千克。 豁免情形：按2025/718号法规不再保留旧版镀铬豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "50-29-3",
+      "substance_name": "滴滴涕 (DDT (1,1,1-trichloro-2,2-bis(4-chlorophenyl)ethane))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用滴滴涕。 豁免情形：无常规产品或工业豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "57-74-9",
+      "substance_name": "氯丹 (Chlordane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用氯丹。 豁免情形：无常规产品或工业豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "58-89-9",
+      "substance_name": "林丹 (γ-六六六) (Lindane (gamma-HCH))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "319-84-6",
+      "substance_name": "α-六六六 (alpha-Hexachlorocyclohexane (alpha-HCH))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "319-85-7",
+      "substance_name": "β-六六六 (beta-Hexachlorocyclohexane (beta-HCH))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "319-86-8",
+      "substance_name": "δ-六六六 (delta-Hexachlorocyclohexane (delta-HCH))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "608-73-1",
+      "substance_name": "混合六六六 (工业六氯环己烷) (Hexachlorocyclohexane (technical mixture))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "60-57-1",
+      "substance_name": "狄氏剂 (Dieldrin)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用狄氏剂。 豁免情形：无常规产品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "72-20-8",
+      "substance_name": "异狄氏剂 (Endrin)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用异狄氏剂。 豁免情形：无常规产品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "76-44-8",
+      "substance_name": "七氯 (Heptachlor)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用七氯。 豁免情形：无常规产品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "115-29-7",
+      "substance_name": "硫丹 (Endosulfan)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用硫丹及其α/β异构体。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "959-98-8",
+      "substance_name": "α-硫丹 (alpha-Endosulfan)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用硫丹及其α/β异构体。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "33213-65-9",
+      "substance_name": "β-硫丹 (beta-Endosulfan)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用硫丹及其α/β异构体。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_CHLOROBENZENES",
+      "cas_no": "118-74-1",
+      "substance_name": "六氯苯 (Hexachlorobenzene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：禁止生产、投放市场与使用六氯苯，非刻意夹带杂质上限为10毫克每千克。 豁免情形：不高于10毫克每千克的微量非刻意杂质可豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "143-50-0",
+      "substance_name": "十氯酮 (Chlordecone)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用十氯酮。 豁免情形：无常规产品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "309-00-2",
+      "substance_name": "艾氏剂 (Aldrin)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用艾氏剂。 豁免情形：无常规产品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_CHLOROBENZENES",
+      "cas_no": "608-93-5",
+      "substance_name": "五氯苯 (Pentachlorobenzene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用五氯苯。 豁免情形：无常规产品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "1336-36-3",
+      "substance_name": "多氯联苯 (PCBs) (Polychlorinated biphenyls)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "7012-37-5",
+      "substance_name": "2,4,4'-三氯联苯 (PCB 28) (2,4,4'-Trichlorobiphenyl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "35693-99-3",
+      "substance_name": "2,2',5,5'-四氯联苯 (PCB 52) (2,2',5,5'-Tetrachlorobiphenyl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "37680-73-2",
+      "substance_name": "2,2',4,5,5'-五氯联苯 (PCB 101) (2,2',4,5,5'-Pentachlorobiphenyl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "31508-00-6",
+      "substance_name": "2,3',4,4',5-五氯联苯 (PCB 118) (2,3',4,4',5-Pentachlorobiphenyl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "35065-28-2",
+      "substance_name": "2,2',3,4,4',5'-六氯联苯 (PCB 138) (2,2',3,4,4',5'-Hexachlorobiphenyl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "35065-27-1",
+      "substance_name": "2,2',4,4',5,5'-六氯联苯 (PCB 153) (2,2',4,4',5,5'-Hexachlorobiphenyl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "35065-29-3",
+      "substance_name": "2,2',3,4,4',5,5'-七氯联苯 (PCB 180) (2,2',3,4,4',5,5'-Heptachlorobiphenyl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "2385-85-5",
+      "substance_name": "灭蚁灵 (Mirex)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用灭蚁灵。 豁免情形：无常规产品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "8001-35-2",
+      "substance_name": "毒杀芬 (Toxaphene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用毒杀芬。 豁免情形：无常规产品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_FLAME_RETARDANTS_OTHER",
+      "cas_no": "36355-01-8",
+      "substance_name": "六溴联苯 (Hexabromobiphenyl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用六溴联苯。 豁免情形：无常规产品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_HBCDD",
+      "cas_no": "25637-99-4",
+      "substance_name": "六溴环十二烷 (Hexabromocyclododecane)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：经2024/2555号法规修订，将六溴环十二烷及各立体异构体在一般物质、混合物和制品中的非刻意痕迹上限降至75毫克每千克。 豁免情形：2016至2018年前已安装使用的聚苯乙烯建筑保温板豁免；专门用于建筑保温的再生EPS/XPS聚苯乙烯限值为100毫克每千克。"
+    },
+    {
+      "group_code": "GRP_POPS_HBCDD",
+      "cas_no": "3194-55-6",
+      "substance_name": "1,2,5,6,9,10-六溴环十二烷 (1,2,5,6,9,10-Hexabromocyclododecane)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：经2024/2555号法规修订，将六溴环十二烷及各立体异构体在一般物质、混合物和制品中的非刻意痕迹上限降至75毫克每千克。 豁免情形：2016至2018年前已安装使用的聚苯乙烯建筑保温板豁免；专门用于建筑保温的再生EPS/XPS聚苯乙烯限值为100毫克每千克。"
+    },
+    {
+      "group_code": "GRP_POPS_HBCDD",
+      "cas_no": "134237-50-6",
+      "substance_name": "α-六溴环十二烷 (alpha-Hexabromocyclododecane)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：经2024/2555号法规修订，将六溴环十二烷及各立体异构体在一般物质、混合物和制品中的非刻意痕迹上限降至75毫克每千克。 豁免情形：2016至2018年前已安装使用的聚苯乙烯建筑保温板豁免；专门用于建筑保温的再生EPS/XPS聚苯乙烯限值为100毫克每千克。"
+    },
+    {
+      "group_code": "GRP_POPS_HBCDD",
+      "cas_no": "134237-51-7",
+      "substance_name": "β-六溴环十二烷 (beta-Hexabromocyclododecane)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：经2024/2555号法规修订，将六溴环十二烷及各立体异构体在一般物质、混合物和制品中的非刻意痕迹上限降至75毫克每千克。 豁免情形：2016至2018年前已安装使用的聚苯乙烯建筑保温板豁免；专门用于建筑保温的再生EPS/XPS聚苯乙烯限值为100毫克每千克。"
+    },
+    {
+      "group_code": "GRP_POPS_HBCDD",
+      "cas_no": "134237-52-8",
+      "substance_name": "γ-六溴环十二烷 (gamma-Hexabromocyclododecane)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：经2024/2555号法规修订，将六溴环十二烷及各立体异构体在一般物质、混合物和制品中的非刻意痕迹上限降至75毫克每千克。 豁免情形：2016至2018年前已安装使用的聚苯乙烯建筑保温板豁免；专门用于建筑保温的再生EPS/XPS聚苯乙烯限值为100毫克每千克。"
+    },
+    {
+      "group_code": "GRP_POPS_CHLOROBENZENES",
+      "cas_no": "87-68-3",
+      "substance_name": "六氯丁二烯 (Hexachlorobutadiene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用六氯丁二烯。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCP_SUM",
+      "cas_no": "87-86-5",
+      "substance_name": "五氯苯酚 (Pentachlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：禁止生产、投放市场与使用五氯苯酚及其盐和酯（常见于木材防腐与皮革纺织防霉），非刻意痕迹总和不得超过5毫克每千克。 豁免情形：不超过5毫克每千克的微量非刻意杂质可豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PCP_SUM",
+      "cas_no": "131-52-2",
+      "substance_name": "五氯酚钠 (Sodium pentachlorophenate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：禁止生产、投放市场与使用五氯苯酚及其盐和酯（常见于木材防腐与皮革纺织防霉），非刻意痕迹总和不得超过5毫克每千克。 豁免情形：不超过5毫克每千克的微量非刻意杂质可豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PCP_SUM",
+      "cas_no": "27735-64-4",
+      "substance_name": "一水合五氯酚钠 (Sodium pentachlorophenate monohydrate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：禁止生产、投放市场与使用五氯苯酚及其盐和酯（常见于木材防腐与皮革纺织防霉），非刻意痕迹总和不得超过5毫克每千克。 豁免情形：不超过5毫克每千克的微量非刻意杂质可豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PCP_SUM",
+      "cas_no": "3772-94-9",
+      "substance_name": "月桂酸五氯苯酯 (Pentachlorophenyl laurate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：禁止生产、投放市场与使用五氯苯酚及其盐和酯（常见于木材防腐与皮革纺织防霉），非刻意痕迹总和不得超过5毫克每千克。 豁免情形：不超过5毫克每千克的微量非刻意杂质可豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PCP_SUM",
+      "cas_no": "7778-73-6",
+      "substance_name": "五氯酚钾 (Potassium pentachlorophenate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：禁止生产、投放市场与使用五氯苯酚及其盐和酯（常见于木材防腐与皮革纺织防霉），非刻意痕迹总和不得超过5毫克每千克。 豁免情形：不超过5毫克每千克的微量非刻意杂质可豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PCP_SUM",
+      "cas_no": "2917-32-0",
+      "substance_name": "双(五氯苯酚)锌 (Zinc bis(pentachlorophenolate))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：禁止生产、投放市场与使用五氯苯酚及其盐和酯（常见于木材防腐与皮革纺织防霉），非刻意痕迹总和不得超过5毫克每千克。 豁免情形：不超过5毫克每千克的微量非刻意杂质可豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "70776-03-3",
+      "substance_name": "多氯萘 (Polychlorinated naphthalenes)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "90-13-1",
+      "substance_name": "1-氯萘 (1-Chloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "91-58-7",
+      "substance_name": "2-氯萘 (2-Chloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "2198-75-6",
+      "substance_name": "1,3-二氯萘 (1,3-Dichloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "2198-77-8",
+      "substance_name": "2,7-二氯萘 (2,7-Dichloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "1825-30-5",
+      "substance_name": "1,5-二氯萘 (1,5-Dichloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "1825-31-6",
+      "substance_name": "1,4-二氯萘 (1,4-Dichloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "1321-65-9",
+      "substance_name": "三氯萘 (Trichloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "1335-88-2",
+      "substance_name": "四氯萘 (Tetrachloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "1321-64-8",
+      "substance_name": "五氯萘 (Pentachloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "1335-87-1",
+      "substance_name": "六氯萘 (Hexachloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_PCBS_PCNS",
+      "cas_no": "2234-13-1",
+      "substance_name": "八氯萘 (Octachloronaphthalene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+    },
+    {
+      "group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
+      "cas_no": "85535-84-8",
+      "substance_name": "短链氯化石蜡 (C10-C13 氯代烷) (Alkanes, C10-13, chloro (SCCPs))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1500.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：禁止生产、投放市场与使用C10至C13短链氯化石蜡；一般消费品和工业制品中含量不得达到或超过1500毫克每千克。 豁免情形：2015年12月4日前已在用的矿用输送带及水坝密封胶、以及2012年7月10日前已在用的其他旧制品豁免；物质或配制品杂质上限1%。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOA_SALTS",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸 (PFOA) (Perfluorooctanoic acid (PFOA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第27项：严格限制全氟辛酸及其异构体与盐类，物质、混合物和制品中限值为0.025毫克每千克。 豁免情形：半导体光刻蚀刻（2025年7月4日到期）、劳动防护服（2025年12月3日到期）等多数过渡豁免已届满；含全氟辛基碘的全氟辛基溴制药用途豁免至2026年12月31日；2020年7月4日前已在用旧制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOA_SALTS",
+      "cas_no": "3825-26-1",
+      "substance_name": "全氟辛酸铵 (APFO) (Ammonium perfluorooctanoate (APFO))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第27项：严格限制全氟辛酸及其异构体与盐类，物质、混合物和制品中限值为0.025毫克每千克。 豁免情形：半导体光刻蚀刻（2025年7月4日到期）、劳动防护服（2025年12月3日到期）等多数过渡豁免已届满；含全氟辛基碘的全氟辛基溴制药用途豁免至2026年12月31日；2020年7月4日前已在用旧制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOA_SALTS",
+      "cas_no": "335-95-5",
+      "substance_name": "全氟辛酸钠 (PFOA-Na) (Sodium perfluorooctanoate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第27项：严格限制全氟辛酸及其异构体与盐类，物质、混合物和制品中限值为0.025毫克每千克。 豁免情形：半导体光刻蚀刻（2025年7月4日到期）、劳动防护服（2025年12月3日到期）等多数过渡豁免已届满；含全氟辛基碘的全氟辛基溴制药用途豁免至2026年12月31日；2020年7月4日前已在用旧制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOA_SALTS",
+      "cas_no": "2395-00-8",
+      "substance_name": "全氟辛酸钾 (PFOA-K) (Potassium perfluorooctanoate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第27项：严格限制全氟辛酸及其异构体与盐类，物质、混合物和制品中限值为0.025毫克每千克。 豁免情形：半导体光刻蚀刻（2025年7月4日到期）、劳动防护服（2025年12月3日到期）等多数过渡豁免已届满；含全氟辛基碘的全氟辛基溴制药用途豁免至2026年12月31日；2020年7月4日前已在用旧制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOA_REL",
+      "cas_no": "678-39-7",
+      "substance_name": "8:2 氟调聚醇 (8:2 FTOH) (3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecan-1-ol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第27项相关前体组：涵盖可降解生成PFOA的8:2氟调聚醇、丙烯酸酯及磺酸等C7F15-C-结构化合物，限值1毫克每千克。 豁免情形：同PFOA条款过渡期规定（含PFOB制药豁免至2026年底）。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOA_REL",
+      "cas_no": "2043-53-0",
+      "substance_name": "8:2 氟调聚碘 (8:2 FTI) (1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8-Heptadecafluoro-10-iododecane)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第27项相关前体组：涵盖可降解生成PFOA的8:2氟调聚醇、丙烯酸酯及磺酸等C7F15-C-结构化合物，限值1毫克每千克。 豁免情形：同PFOA条款过渡期规定（含PFOB制药豁免至2026年底）。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOA_REL",
+      "cas_no": "27905-45-9",
+      "substance_name": "8:2 氟调聚丙烯酸酯 (8:2 FTA) (3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecyl acrylate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第27项相关前体组：涵盖可降解生成PFOA的8:2氟调聚醇、丙烯酸酯及磺酸等C7F15-C-结构化合物，限值1毫克每千克。 豁免情形：同PFOA条款过渡期规定（含PFOB制药豁免至2026年底）。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOA_REL",
+      "cas_no": "1996-88-9",
+      "substance_name": "8:2 氟调聚甲基丙烯酸酯 (8:2 FTMA) (3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecyl methacrylate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第27项相关前体组：涵盖可降解生成PFOA的8:2氟调聚醇、丙烯酸酯及磺酸等C7F15-C-结构化合物，限值1毫克每千克。 豁免情形：同PFOA条款过渡期规定（含PFOB制药豁免至2026年底）。"
+    },
+    {
+      "group_code": "GRP_POPS_PFOA_REL",
+      "cas_no": "39108-34-4",
+      "substance_name": "8:2 氟调聚磺酸 (8:2 FTS) (3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecanesulphonic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第27项相关前体组：涵盖可降解生成PFOA的8:2氟调聚醇、丙烯酸酯及磺酸等C7F15-C-结构化合物，限值1毫克每千克。 豁免情形：同PFOA条款过渡期规定（含PFOB制药豁免至2026年底）。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "115-32-2",
+      "substance_name": "三氯杀螨醇 (Dicofol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用三氯杀螨醇。 豁免情形：无任何豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFHXS_SALTS",
+      "cas_no": "355-46-4",
+      "substance_name": "全氟己烷磺酸 (PFHxS) (Perfluorohexane sulfonic acid (PFHxS))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第29项：全面禁止全氟己烷磺酸及其支链异构体与盐类，物质、混合物和制品中限值0.025毫克每千克。 豁免情形：未设定特定豁免，仅执行上述低浓度非刻意痕迹限值。"
+    },
+    {
+      "group_code": "GRP_POPS_PFHXS_SALTS",
+      "cas_no": "3871-99-6",
+      "substance_name": "全氟己烷磺酸钾 (PFHxS-K) (Potassium perfluorohexane-1-sulphonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第29项：全面禁止全氟己烷磺酸及其支链异构体与盐类，物质、混合物和制品中限值0.025毫克每千克。 豁免情形：未设定特定豁免，仅执行上述低浓度非刻意痕迹限值。"
+    },
+    {
+      "group_code": "GRP_POPS_PFHXS_SALTS",
+      "cas_no": "68259-08-5",
+      "substance_name": "全氟己烷磺酸铵 (PFHxS-NH4) (Ammonium perfluorohexane-1-sulphonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第29项：全面禁止全氟己烷磺酸及其支链异构体与盐类，物质、混合物和制品中限值0.025毫克每千克。 豁免情形：未设定特定豁免，仅执行上述低浓度非刻意痕迹限值。"
+    },
+    {
+      "group_code": "GRP_POPS_PFHXS_SALTS",
+      "cas_no": "55120-77-9",
+      "substance_name": "全氟己烷磺酸锂 (PFHxS-Li) (Lithium perfluorohexane-1-sulphonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第29项：全面禁止全氟己烷磺酸及其支链异构体与盐类，物质、混合物和制品中限值0.025毫克每千克。 豁免情形：未设定特定豁免，仅执行上述低浓度非刻意痕迹限值。"
+    },
+    {
+      "group_code": "GRP_POPS_PFHXS_SALTS",
+      "cas_no": "82382-12-5",
+      "substance_name": "全氟己烷磺酸钠 (PFHxS-Na) (Sodium perfluorohexane-1-sulphonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第29项：全面禁止全氟己烷磺酸及其支链异构体与盐类，物质、混合物和制品中限值0.025毫克每千克。 豁免情形：未设定特定豁免，仅执行上述低浓度非刻意痕迹限值。"
+    },
+    {
+      "group_code": "GRP_POPS_PFHXS_REL",
+      "cas_no": "41997-13-1",
+      "substance_name": "全氟己烷磺酰胺 (PFHxSA) (Perfluorohexanesulfonamide)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第29项相关前体组：涵盖含有C6F13SO2-结构单元并可能降解为PFHxS的相关磺酰胺与盐类衍生物，限值1毫克每千克。 豁免情形：无特定豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFHXS_REL",
+      "cas_no": "70225-16-0",
+      "substance_name": "十三氟己烷磺酸二乙醇铵 (Diethanolamine perfluorohexanesulfonate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第29项相关前体组：涵盖含有C6F13SO2-结构单元并可能降解为PFHxS的相关磺酰胺与盐类衍生物，限值1毫克每千克。 豁免情形：无特定豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_PFHXS_REL",
+      "cas_no": "34455-03-3",
+      "substance_name": "N-乙基-N-(2-羟乙基)全氟己烷磺酰胺 (N-ethyl-N-(2-hydroxyethyl)perfluorohexanesulfonamide)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第29项相关前体组：涵盖含有C6F13SO2-结构单元并可能降解为PFHxS的相关磺酰胺与盐类衍生物，限值1毫克每千克。 豁免情形：无特定豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_METHOXYCHLOR",
+      "cas_no": "72-43-5",
+      "substance_name": "对,对'-甲氧滴滴涕 (Methoxychlor (p,p'-isomer))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2024/2570新增）：禁止生产、投放市场与使用甲氧滴滴涕及其二甲氧基二苯基三氯乙烷异构体，物质、混合物和制品中限值0.01毫克每千克。 豁免情形：无任何豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_METHOXYCHLOR",
+      "cas_no": "30667-99-3",
+      "substance_name": "邻,对'-甲氧滴滴涕 (o,p'-Methoxychlor)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2024/2570新增）：禁止生产、投放市场与使用甲氧滴滴涕及其二甲氧基二苯基三氯乙烷异构体，物质、混合物和制品中限值0.01毫克每千克。 豁免情形：无任何豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_METHOXYCHLOR",
+      "cas_no": "76733-77-2",
+      "substance_name": "邻,邻'-甲氧滴滴涕 (o,o'-Methoxychlor)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2024/2570新增）：禁止生产、投放市场与使用甲氧滴滴涕及其二甲氧基二苯基三氯乙烷异构体，物质、混合物和制品中限值0.01毫克每千克。 豁免情形：无任何豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_METHOXYCHLOR",
+      "cas_no": "255065-25-9",
+      "substance_name": "间,对'-甲氧滴滴涕 (m,p'-Methoxychlor)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2024/2570新增）：禁止生产、投放市场与使用甲氧滴滴涕及其二甲氧基二苯基三氯乙烷异构体，物质、混合物和制品中限值0.01毫克每千克。 豁免情形：无任何豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_METHOXYCHLOR",
+      "cas_no": "255065-26-0",
+      "substance_name": "邻,间'-甲氧滴滴涕 (o,m'-Methoxychlor)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2024/2570新增）：禁止生产、投放市场与使用甲氧滴滴涕及其二甲氧基二苯基三氯乙烷异构体，物质、混合物和制品中限值0.01毫克每千克。 豁免情形：无任何豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_METHOXYCHLOR",
+      "cas_no": "59424-81-6",
+      "substance_name": "间,间'-甲氧滴滴涕 (m,m'-Methoxychlor)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2024/2570新增）：禁止生产、投放市场与使用甲氧滴滴涕及其二甲氧基二苯基三氯乙烷异构体，物质、混合物和制品中限值0.01毫克每千克。 豁免情形：无任何豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_METHOXYCHLOR",
+      "cas_no": "1348358-72-4",
+      "substance_name": "二甲氧基二苯基三氯乙烷异构体混合物 (Dimethoxydiphenyltrichloroethane (unspecified isomers))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2024/2570新增）：禁止生产、投放市场与使用甲氧滴滴涕及其二甲氧基二苯基三氯乙烷异构体，物质、混合物和制品中限值0.01毫克每千克。 豁免情形：无任何豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_UV328",
+      "cas_no": "25973-55-1",
+      "substance_name": "2-(2'-羟基-3',5'-二叔戊基苯基)苯并三唑 (UV-328) (2-(2H-benzotriazol-2-yl)-4,6-di-tert-pentylphenol (UV-328))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2025/843新增）：禁止生产、投放市场与使用UV-328；非刻意痕迹上限按2025年100毫克每千克、2027年8月10毫克每千克、2029年8月1毫克每千克分阶段收紧。 豁免情形：2030年8月4日前特定豁免：液晶显示器偏光片、相纸、医疗采血管及陆用机动车和工业机械备件（部分在役车辆备件至使用寿命结束或2044年）；2025年8月4日前已使用制品除外。"
+    },
+    {
+      "group_code": "GRP_POPS_DECHLORANE_PLUS",
+      "cas_no": "13560-89-9",
+      "substance_name": "得克隆 (Dechlorane Plus) (Dechlorane Plus)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2025/1930新增）：禁止生产、投放市场与使用得克隆及其顺式和反式异构体；2028年4月15日前临时杂质限值为1000毫克每千克，之后收紧至1毫克每千克。 豁免情形：航空航天、国防、医学影像与放疗设备及特定车辆、农林机械、海洋工业设备和电器设备备件设有定时豁免（通常至2030年2月26日或设备寿终）。"
+    },
+    {
+      "group_code": "GRP_POPS_DECHLORANE_PLUS",
+      "cas_no": "135821-03-3",
+      "substance_name": "顺式得克隆 (syn-DP) (syn-Dechlorane Plus)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2025/1930新增）：禁止生产、投放市场与使用得克隆及其顺式和反式异构体；2028年4月15日前临时杂质限值为1000毫克每千克，之后收紧至1毫克每千克。 豁免情形：航空航天、国防、医学影像与放疗设备及特定车辆、农林机械、海洋工业设备和电器设备备件设有定时豁免（通常至2030年2月26日或设备寿终）。"
+    },
+    {
+      "group_code": "GRP_POPS_DECHLORANE_PLUS",
+      "cas_no": "135821-74-8",
+      "substance_name": "反式得克隆 (anti-DP) (anti-Dechlorane Plus)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2025/1930新增）：禁止生产、投放市场与使用得克隆及其顺式和反式异构体；2028年4月15日前临时杂质限值为1000毫克每千克，之后收紧至1毫克每千克。 豁免情形：航空航天、国防、医学影像与放疗设备及特定车辆、农林机械、海洋工业设备和电器设备备件设有定时豁免（通常至2030年2月26日或设备寿终）。"
+    },
+    {
+      "group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "cas_no": "2921-88-2",
+      "substance_name": "毒死蜱 (Chlorpyrifos)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1423新增）：自2026年9月30日起全面禁止生产、投放市场与使用毒死蜱，物质、混合物和制品中非刻意杂质上限为0.01毫克每千克。 豁免情形：无任何豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "375-95-1",
+      "substance_name": "全氟壬酸 (PFNA, C9) (Perfluorononanoic acid (PFNA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "21049-39-8",
+      "substance_name": "全氟壬酸钠 (PFNA-Na) (Sodium heptadecafluorononanoate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "4149-60-4",
+      "substance_name": "全氟壬酸铵 (PFNA-NH4) (Ammonium perfluorononanoate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "335-76-2",
+      "substance_name": "全氟癸酸 (PFDA, C10) (Perfluorodecanoic acid (PFDA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "3830-45-3",
+      "substance_name": "全氟癸酸钠 (PFDA-Na) (Sodium nonadecafluorodecanoate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "3108-42-7",
+      "substance_name": "全氟癸酸铵 (PFDA-NH4) (Ammonium nonadecafluorodecanoate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "2058-94-8",
+      "substance_name": "全氟十一酸 (PFUnDA, C11) (Henicosafluoroundecanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "307-55-1",
+      "substance_name": "全氟十二酸 (PFDoDA, C12) (Tricosafluorododecanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "72629-94-8",
+      "substance_name": "全氟十三酸 (PFTrDA, C13) (Pentacosafluorotridecanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "376-06-7",
+      "substance_name": "全氟十四酸 (PFTeDA, C14) (Heptacosafluorotetradecanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "141074-63-7",
+      "substance_name": "全氟十五酸 (PFPeDA, C15) (Perfluoropentadecanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "67905-19-5",
+      "substance_name": "全氟十六酸 (PFHxDA, C16) (Perfluorohexadecanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "57475-95-3",
+      "substance_name": "全氟十七酸 (PFHpDA, C17) (Perfluoroheptadecanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "16517-11-6",
+      "substance_name": "全氟十八酸 (PFODA, C18) (Perfluorooctadecanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "133921-38-7",
+      "substance_name": "全氟十九酸 (PFNoDA, C19) (Perfluorononadecanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "68310-12-3",
+      "substance_name": "全氟二十酸 (PFEcDA, C20) (Perfluoroeicosanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "cas_no": "2920913-30-8",
+      "substance_name": "全氟二十一酸 (PFHenDA, C21) (Perfluoroheneicosanoic acid)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。 豁免情形：在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_REL",
+      "cas_no": "865-86-1",
+      "substance_name": "10:2 氟调聚醇 (10:2 FTOH) (3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,12-Heneicosafluorododecan-1-ol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.26,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第34项相关前体组：涵盖可降解为C9至C21全氟羧酸的10:2至18:2氟调聚醇及其丙烯酸酯聚合物等前体化合物（注：8:2氟调聚醇既属PFOA亦属C9全氟壬酸前体）。 豁免情形：密闭受控中间体上限10毫克每千克；PTFE微粉及氟塑料过渡豁免至2030年12月16日。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_REL",
+      "cas_no": "65104-67-8",
+      "substance_name": "16:2 氟调聚醇 (16:2 FTOH) (3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,18-Tritriacontafluoro-1-octadecanol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.26,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第34项相关前体组：涵盖可降解为C9至C21全氟羧酸的10:2至18:2氟调聚醇及其丙烯酸酯聚合物等前体化合物（注：8:2氟调聚醇既属PFOA亦属C9全氟壬酸前体）。 豁免情形：密闭受控中间体上限10毫克每千克；PTFE微粉及氟塑料过渡豁免至2030年12月16日。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_REL",
+      "cas_no": "65104-65-6",
+      "substance_name": "18:2 氟调聚醇 (18:2 FTOH) (3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,20-Heptatriacontafluoro-1-eicosanol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.26,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第34项相关前体组：涵盖可降解为C9至C21全氟羧酸的10:2至18:2氟调聚醇及其丙烯酸酯聚合物等前体化合物（注：8:2氟调聚醇既属PFOA亦属C9全氟壬酸前体）。 豁免情形：密闭受控中间体上限10毫克每千克；PTFE微粉及氟塑料过渡豁免至2030年12月16日。"
+    },
+    {
+      "group_code": "GRP_POPS_LCPFCA_REL",
+      "cas_no": "65104-45-2",
+      "substance_name": "全氟烷基甲基丙烯酸酯共聚物 (含C8-C14链段) (2-Methyl-2-propenoic acid fluoroalkyl ester copolymer)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 0.26,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分 第34项相关前体组：涵盖可降解为C9至C21全氟羧酸的10:2至18:2氟调聚醇及其丙烯酸酯聚合物等前体化合物（注：8:2氟调聚醇既属PFOA亦属C9全氟壬酸前体）。 豁免情形：密闭受控中间体上限10毫克每千克；PTFE微粉及氟塑料过渡豁免至2030年12月16日。"
+    },
+    {
+      "group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
+      "cas_no": "85535-85-9",
+      "substance_name": "C14-17 氯代烷 (MCCP) (Alkanes, C14-17, chloro (MCCP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/2035新增）：全面限制含规定氯化度的C14至C17线型中链氯化石蜡，物质、混合物和制品中非刻意痕迹总和不得超过1000毫克每千克。 豁免情形：2028年12月16日前电缆回收料用于道路护栏/围栏底座限值放宽至2%；闭环重型金属加工液极压添加剂豁免至2036年12月31日；机动车、农林机械、医疗体外诊断及航空航天聚合物/橡胶备件豁免至使用寿命结束或2041年12月31日。"
+    },
+    {
+      "group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
+      "cas_no": "198840-65-2",
+      "substance_name": "中链氯化石蜡 (C14-C17 线型氯代烷) (Alkanes, C14-17, chloro, linear (MCCP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/2035新增）：全面限制含规定氯化度的C14至C17线型中链氯化石蜡，物质、混合物和制品中非刻意痕迹总和不得超过1000毫克每千克。 豁免情形：2028年12月16日前电缆回收料用于道路护栏/围栏底座限值放宽至2%；闭环重型金属加工液极压添加剂豁免至2036年12月31日；机动车、农林机械、医疗体外诊断及航空航天聚合物/橡胶备件豁免至使用寿命结束或2041年12月31日。"
+    },
+    {
+      "group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
+      "cas_no": "1372804-76-6",
+      "substance_name": "中链氯化石蜡 (C14-C17 氯代烷混配) (Medium-chain chlorinated paraffins (C14-C17))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "附录I第一部分（2026/2035新增）：全面限制含规定氯化度的C14至C17线型中链氯化石蜡，物质、混合物和制品中非刻意痕迹总和不得超过1000毫克每千克。 豁免情形：2028年12月16日前电缆回收料用于道路护栏/围栏底座限值放宽至2%；闭环重型金属加工液极压添加剂豁免至2036年12月31日；机动车、农林机械、医疗体外诊断及航空航天聚合物/橡胶备件豁免至使用寿命结束或2041年12月31日。"
+    }
+  ]
+}

@@ -17,6 +17,13 @@ const CN_ROHS_JSON: &str = include_str!("../../schemas/regulations/cn_rohs.json"
 const EU_REACH_SVHC_JSON: &str = include_str!("../../schemas/regulations/eu_reach_svhc.json");
 const BSBL_JSON: &str = include_str!("../../schemas/regulations/bsbl.json");
 const EU_REACH_ANNEX_XVII_JSON: &str = include_str!("../../schemas/regulations/eu_reach_annex_xvii.json");
+const AFPS_GS_PAK_JSON: &str = include_str!("../../schemas/regulations/afps_gs_pak.json");
+const EU_POPS_JSON: &str = include_str!("../../schemas/regulations/eu_pops.json");
+const US_TSCA_PBT_JSON: &str = include_str!("../../schemas/regulations/us_tsca_pbt.json");
+const US_CA_PROP65_JSON: &str = include_str!("../../schemas/regulations/us_ca_prop65.json");
+const CN_VOC_STANDARDS_JSON: &str = include_str!("../../schemas/regulations/cn_voc_standards.json");
+const ZDHC_MRSL_JSON: &str = include_str!("../../schemas/regulations/zdhc_mrsl.json");
+const HSF_001_JSON: &str = include_str!("../../schemas/regulations/hsf_001.json");
 const CAS_CATALOG_TSV: &str = include_str!("../../schemas/catalogs/iecsc_cas_catalog.tsv");
 
 #[test]
@@ -697,4 +704,120 @@ fn imports_eu_reach_annex_xvii_pack_and_evaluates_waterborne_and_conditional_sce
     );
     assert_eq!(exceed_report.group_warnings[0].outcome, CheckOutcome::Fail);
     assert_eq!(exceed_report.group_warnings[0].combined_ppm_display, "1200 ppm");
+}
+
+#[test]
+fn imports_all_seven_expanded_packs_and_evaluates_cross_industry_scenarios() {
+    let mut conn = open_in_memory().expect("open sqlite");
+    init_schema(&conn).expect("init schema");
+
+    let all_packs = [
+        ("BSBL", BSBL_JSON),
+        ("CN_ROHS", CN_ROHS_JSON),
+        ("EU_REACH_ANNEX_XVII", EU_REACH_ANNEX_XVII_JSON),
+        ("EU_REACH_SVHC", EU_REACH_SVHC_JSON),
+        ("EU_ROHS", EU_ROHS_JSON),
+        ("AFPS_GS_PAK", AFPS_GS_PAK_JSON),
+        ("EU_POPS", EU_POPS_JSON),
+        ("US_TSCA_PBT", US_TSCA_PBT_JSON),
+        ("US_CA_PROP65", US_CA_PROP65_JSON),
+        ("CN_VOC_STANDARDS", CN_VOC_STANDARDS_JSON),
+        ("ZDHC_MRSL", ZDHC_MRSL_JSON),
+        ("HSF_001", HSF_001_JSON),
+    ];
+
+    for (expected_code, json_str) in all_packs {
+        let summary = import_regulation_pack_str(&mut conn, json_str)
+            .unwrap_or_else(|e| panic!("failed importing {expected_code}: {e}"));
+        assert_eq!(summary.regulation_code, expected_code);
+        assert!(summary.rules_written > 0);
+    }
+
+    let mut cat_conn = open_in_memory().expect("open catalog");
+    init_catalog_schema(&cat_conn).expect("init catalog schema");
+    sync_catalog_from_tsv_str(&mut cat_conn, CAS_CATALOG_TSV).expect("sync catalog");
+    let new_entry = lookup_catalog_batch(&cat_conn, &["541-42-4".into()]).expect("lookup new cas");
+    assert!(
+        new_entry.contains_key("541-42-4"),
+        "expected backfilled CAS 541-42-4 in catalog"
+    );
+
+    let us_regs = query_regulations(&conn, &["US"], &[]).expect("query US");
+    assert_eq!(us_regs.len(), 2);
+
+    let new_codes = [
+        "AFPS_GS_PAK",
+        "EU_POPS",
+        "US_TSCA_PBT",
+        "US_CA_PROP65",
+        "CN_VOC_STANDARDS",
+        "ZDHC_MRSL",
+        "HSF_001",
+    ];
+    let mut specs = Vec::new();
+    for code in new_codes {
+        let detail = query_regulation_detail(&conn, code, None, None, None)
+            .expect("query detail")
+            .unwrap_or_else(|| panic!("missing {code}"));
+        specs.push(ReportRegulationSpec {
+            id: detail.regulation.id,
+            code: detail.regulation.code,
+            name_zh: detail.regulation.name_zh,
+            name_en: detail.regulation.name_en,
+            country_region: detail.regulation.country_region,
+            industry: detail.regulation.industry,
+            version: detail.regulation.version,
+            rules: detail
+                .rules
+                .into_iter()
+                .map(|r| ReportRuleSpec {
+                    rule_id: r.id,
+                    group_code: r.group_code,
+                    group_name_zh: r.group_name_zh,
+                    group_kind: Some("GROUP".into()),
+                    cas_no: r.cas_no,
+                    substance_name: r.substance_name,
+                    rule_mode: r.rule_mode,
+                    limit_value: r.limit_value,
+                    limit_unit: r.limit_unit,
+                    scope: r.scope,
+                })
+                .collect(),
+        });
+    }
+
+    let test_rows = vec![
+        CasInputRow {
+            row_id: "bap".into(),
+            cas_no: "50-32-8".into(),
+            content_raw: Some("1.5".into()),
+            unit: "ppm".into(),
+            material_note: Some("橡塑部件".into()),
+        },
+        CasInputRow {
+            row_id: "pip".into(),
+            cas_no: "68937-41-7".into(),
+            content_raw: Some("1500".into()),
+            unit: "ppm".into(),
+            material_note: Some("磷酸酯阻燃剂".into()),
+        },
+        CasInputRow {
+            row_id: "bz".into(),
+            cas_no: "71-43-2".into(),
+            content_raw: Some("1200".into()),
+            unit: "ppm".into(),
+            material_note: Some("溶剂残留".into()),
+        },
+    ];
+    let report = evaluate_compliance_report(&test_rows, &specs).expect("evaluate 7 new packs");
+    assert_eq!(report.sections.len(), 7);
+    let sec_by_code: std::collections::HashMap<_, _> = report
+        .sections
+        .iter()
+        .map(|s| (s.regulation_code.as_str(), s))
+        .collect();
+    assert_eq!(sec_by_code["AFPS_GS_PAK"].items[0].outcome, CheckOutcome::Fail);
+    assert_eq!(sec_by_code["US_TSCA_PBT"].items[1].outcome, CheckOutcome::Fail);
+    assert_eq!(sec_by_code["CN_VOC_STANDARDS"].items[2].outcome, CheckOutcome::Fail);
+    assert_eq!(sec_by_code["US_CA_PROP65"].items[0].outcome, CheckOutcome::ReviewRequired);
 }

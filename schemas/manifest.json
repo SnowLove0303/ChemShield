@@ -1,12 +1,20 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-08T03:06:57Z",
+  "generated_at": "2026-12-08T06:40:11Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
-    "sha256": "d383c6d94be776f7bd028eb477491d1962fe1e7cf34cf194b2e1880921c8a7ed",
-    "line_count": 53254
+    "sha256": "aadd3bcb302be18470401cab8bd2ff5e132bb5aef22536fce4c9ad1c5fbeb400",
+    "line_count": 53292
   },
   "regulations": [
+    {
+      "code": "AFPS_GS_PAK",
+      "name_zh": "德国 GS 认证多环芳烃规范 (AfPS GS 2019:01 PAK)",
+      "version": "AfPS GS 2019:01 PAK (2020年4月10日发布版，2020年7月1日强制生效，截至2026年12月仍为现行有效版本)",
+      "rule_count": 128,
+      "path": "schemas/regulations/afps_gs_pak.json",
+      "sha256": "dde6b68c0e5e5351f3db30e282d9c5a5a312045c4fb9d186e83b7a34913b995f"
+    },
     {
       "code": "BSBL",
       "name_zh": "bluesign® 体系黑色限值清单 (BSBL)",
@@ -22,6 +30,22 @@
       "rule_count": 111,
       "path": "schemas/regulations/cn_rohs.json",
       "sha256": "c7fc855ece1ae5b7e0962597ff74162914079fae9f3c8cead37cb97b0a76a9b8"
+    },
+    {
+      "code": "CN_VOC_STANDARDS",
+      "name_zh": "中国涂料、胶粘剂与油墨有害物质及VOC强制性国家标准汇编",
+      "version": "GB 30981.1-2025 & GB 30981.2-2025（2026年6月1日实施，整合替代7项旧标）+ GB 33372-2020 + GB 38507-2020",
+      "rule_count": 75,
+      "path": "schemas/regulations/cn_voc_standards.json",
+      "sha256": "025eda1542f5db8b6ad6b4c0c4741907d47d1792f7cf808cc7bb0ae097423e64"
+    },
+    {
+      "code": "EU_POPS",
+      "name_zh": "欧盟持久性有机污染物法规 (EU POPs)",
+      "version": "Regulation (EU) 2019/1021 附录I第一部分（截至 2026年12月 (EU) 2026/2035，共35项核心条目）",
+      "rule_count": 141,
+      "path": "schemas/regulations/eu_pops.json",
+      "sha256": "f92a10fadd1f1118836918dd4de4f315c48ba5c6763f38c1f5726422d220b505"
     },
     {
       "code": "EU_REACH_ANNEX_XVII",
@@ -46,6 +70,38 @@
       "rule_count": 111,
       "path": "schemas/regulations/eu_rohs.json",
       "sha256": "9e4a0c9b0d0a0cdb3abcc94711e092790867b62b367cfb808eb621581172faed"
+    },
+    {
+      "code": "HSF_001",
+      "name_zh": "英业达 HSF-001 企业无有害物质标准清单",
+      "version": "HSF 001（30类管控项，172条记录清洗核验，169个唯一有效CAS）",
+      "rule_count": 171,
+      "path": "schemas/regulations/hsf_001.json",
+      "sha256": "6f7571ce76e98296dec2940b1c4f109dc2d47c59ecfa5cc0f63fabcfbe017eb4"
+    },
+    {
+      "code": "US_CA_PROP65",
+      "name_zh": "美国加州第65号提案（安全饮用水与有毒物质执行法案）",
+      "version": "OEHHA Proposition 65 List（核验至 2026年12月，高关注工业核心子集 152 项已核验CAS）",
+      "rule_count": 152,
+      "path": "schemas/regulations/us_ca_prop65.json",
+      "sha256": "15d0a511e7bc0c88775c9529af261a4fcd3efaf4d07ba400c3454dfe57a8f24c"
+    },
+    {
+      "code": "US_TSCA_PBT",
+      "name_zh": "美国 TSCA Section 6(h) 持久性生物蓄积有毒物质规则",
+      "version": "40 CFR Part 751 Subpart E (含 89 FR 91486 修订，核验至 eCFR 2026-12-01)",
+      "rule_count": 7,
+      "path": "schemas/regulations/us_tsca_pbt.json",
+      "sha256": "736a391f7708763f6733012ab1460de51af945ee489d35b37ec41025b768aa68"
+    },
+    {
+      "code": "ZDHC_MRSL",
+      "name_zh": "有害化学物质零排放生产限用物质清单（第3.1版）",
+      "version": "ZDHC MRSL V3.1 (Dec 2026 官方发布版，Chapter 1 全部 1A–1S 章节)",
+      "rule_count": 296,
+      "path": "schemas/regulations/zdhc_mrsl.json",
+      "sha256": "ec0d96537bc5ab880beb0e8543c1110571a3e6aa8a52ff2e636f43772bed3294"
     }
   ]
 }

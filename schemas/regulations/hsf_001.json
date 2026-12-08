@@ -1,0 +1,1745 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "HSF_001",
+    "name_zh": "英业达 HSF-001 企业无有害物质标准清单",
+    "name_en": "Inventec HSF-001 Hazardous Substance Free Specification",
+    "country_region": "GLOBAL",
+    "industry": "电子电器,信息技术设备,服务器与消费电子供应链",
+    "version": "HSF 001（30类管控项，172条记录清洗核验，169个唯一有效CAS）",
+    "profile": {
+      "authority": "英业达股份有限公司",
+      "status": "企业供应链绿色采购标准（30项管控大类已全部展开至具体物质编号）",
+      "effective_date": "现行企业标准",
+      "source_ref": "英业达无有害物质规范第001号",
+      "applicable_scenarios": "电子整机、服务器、笔记本电脑、电路板组件、线缆、塑胶件、涂料及包材进入电子电器代工供应链时适用。",
+      "controlled_objects": "涵盖镉、铅、汞、六价铬、镍、砷、铍、锑等8类金属及化合物，多溴联苯、多溴二苯醚、四溴双酚A、六溴环十二烷等阻燃剂，多氯联苯、多氯萘、多氯三联苯、氯化石蜡、聚氯乙烯、有机氯农药与氯化烃、有机锡、紫外吸收剂、石棉、偶氮芳香胺与甲醛共30大类169种唯一化学物质。",
+      "core_requirements": "企业绿色标准作为有害物质清查清单使用，本表按条件审核模式录入且不设虚假数值上限；若原料或检测数据命中清单物质，须进一步核对采购规范或欧日美对应法规的均质材料限值。",
+      "exemption_rules": "实际豁免与具体毫克每千克容许上限以英业达最新采购协议、材料声明模板及对应物料环保规格书为准。",
+      "calculation_method": "按均质材料及化学制剂组分进行化学编号匹配排查；多溴联苯与多氯化萘族代表编号同步保留家族展开提示，避免遗漏未单列同系物。"
+    }
+  },
+  "groups": [
+    {
+      "code": "GRP_HSF001_01",
+      "name_zh": "镉及镉化合物",
+      "name_en": "Cadmium and cadmium compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_02",
+      "name_zh": "铅及铅化合物",
+      "name_en": "Lead and lead compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_03",
+      "name_zh": "汞及汞化合物",
+      "name_en": "Mercury and mercury compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_04",
+      "name_zh": "六价铬化合物",
+      "name_en": "Hexavalent chromium compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_05",
+      "name_zh": "镍及镍化合物",
+      "name_en": "Nickel and nickel compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_06",
+      "name_zh": "砷及砷化合物",
+      "name_en": "Arsenic and arsenic compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_07",
+      "name_zh": "铍及铍化合物",
+      "name_en": "Beryllium and beryllium compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_08",
+      "name_zh": "锑及锑化合物",
+      "name_en": "Antimony and antimony compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_09",
+      "name_zh": "多溴联苯 PBB",
+      "name_en": "Polybrominated biphenyls (PBB)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_10",
+      "name_zh": "多溴联苯醚 PBDE",
+      "name_en": "Polybrominated diphenyl ethers (PBDE)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_11",
+      "name_zh": "四溴双酚A TBBPA",
+      "name_en": "Tetrabromobisphenol A (TBBPA)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_12",
+      "name_zh": "六溴环十二烷 HBCDD",
+      "name_en": "Hexabromocyclododecane (HBCDD)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_13",
+      "name_zh": "其他有机溴化合物",
+      "name_en": "Other organobromine flame retardants",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_14",
+      "name_zh": "多氯联苯 PCB",
+      "name_en": "Polychlorinated biphenyls (PCB)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_15",
+      "name_zh": "多氯化萘 PCN",
+      "name_en": "Polychlorinated naphthalenes (PCN)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_16",
+      "name_zh": "多氯三联苯 PCT",
+      "name_en": "Polychlorinated terphenyls (PCT)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_17",
+      "name_zh": "氯化石蜡 CP",
+      "name_en": "Chlorinated paraffins (CP)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_18",
+      "name_zh": "PVC及PVC混合物",
+      "name_en": "Polyvinyl chloride (PVC) and blends",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_19",
+      "name_zh": "双(氯甲基)醚",
+      "name_en": "Bis(chloromethyl) ether (BCME)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_20",
+      "name_zh": "氯丹类",
+      "name_en": "Chlordanes",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_21",
+      "name_zh": "氯化烃",
+      "name_en": "Chlorinated hydrocarbons",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_22",
+      "name_zh": "六氯环己烷 HCH",
+      "name_en": "Hexachlorocyclohexane (HCH)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_23",
+      "name_zh": "其他有机氯化合物",
+      "name_en": "Other organochlorine compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_24",
+      "name_zh": "有机锡化合物：TBT",
+      "name_en": "Organotin compounds: Tributyltin (TBT)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_25",
+      "name_zh": "有机锡化合物：TPT",
+      "name_en": "Organotin compounds: Triphenyltin (TPT)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_26",
+      "name_zh": "氧化三丁基锡 TBTO",
+      "name_en": "Tributyltin oxide (TBTO)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_27",
+      "name_zh": "2-(2H-苯并三唑-2-基)-4,6-二叔丁基苯酚",
+      "name_en": "UV-320 (2-(2H-benzotriazol-2-yl)-4,6-di-tert-butylphenol)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_28",
+      "name_zh": "石棉",
+      "name_en": "Asbestos",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_29",
+      "name_zh": "偶氮化合物及特定偶氮化合物",
+      "name_en": "Azo dyes and restricted aromatic amines",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HSF001_30",
+      "name_zh": "甲醛",
+      "name_en": "Formaldehyde",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_HSF001_01",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉 (Cadmium)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镉及镉化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_01",
+      "cas_no": "1306-19-0",
+      "substance_name": "氧化镉 (Cadmium oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镉及镉化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_01",
+      "cas_no": "1306-23-6",
+      "substance_name": "硫化镉 (Cadmium sulfide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镉及镉化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_01",
+      "cas_no": "10108-64-2",
+      "substance_name": "氯化镉 (Cadmium chloride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镉及镉化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_01",
+      "cas_no": "10124-36-4",
+      "substance_name": "硫酸镉 (Cadmium sulfate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镉及镉化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_01",
+      "cas_no": "10325-94-7",
+      "substance_name": "硝酸镉 (Cadmium nitrate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镉及镉化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_01",
+      "cas_no": "513-78-0",
+      "substance_name": "碳酸镉盐 (Carbonic acid, cadmium salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镉及镉化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_01",
+      "cas_no": "21041-95-2",
+      "substance_name": "氢氧化镉 (Cadmium hydroxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镉及镉化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_02",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅 (Lead)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铅及铅化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_02",
+      "cas_no": "1317-36-8",
+      "substance_name": "一氧化铅 (Lead oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铅及铅化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_02",
+      "cas_no": "1314-41-6",
+      "substance_name": "四氧化三铅 (Lead oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铅及铅化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_02",
+      "cas_no": "1309-60-0",
+      "substance_name": "二氧化铅 (Lead dioxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铅及铅化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_02",
+      "cas_no": "7446-14-2",
+      "substance_name": "硫酸铅 (Sulfuric acid, lead(2+) salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铅及铅化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_02",
+      "cas_no": "598-63-0",
+      "substance_name": "碳酸铅(Ⅱ) (Carbonic acid, lead(2+) salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铅及铅化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_02",
+      "cas_no": "1319-46-6",
+      "substance_name": "碱式碳酸铅 (Lead, bis(carbonato (2-))dihydroxy)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铅及铅化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_02",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅 (Chromic acid , lead(2+) salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铅及铅化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_02",
+      "cas_no": "10099-74-8",
+      "substance_name": "硝酸铅(Ⅱ) (Nitric acid, lead(2+) salt)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铅及铅化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_02",
+      "cas_no": "301-04-2",
+      "substance_name": "乙酸铅 (Lead acetate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铅及铅化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_03",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞 (Mercury)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（汞及汞化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_03",
+      "cas_no": "7487-94-7",
+      "substance_name": "氯化汞（二氯化汞） (Mercury(II) chloride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（汞及汞化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_03",
+      "cas_no": "10112-91-1",
+      "substance_name": "氯化汞(Ⅰ) (Mercury chloride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（汞及汞化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_03",
+      "cas_no": "21908-53-2",
+      "substance_name": "氧化汞 (Mercury(II) oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（汞及汞化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_03",
+      "cas_no": "1344-48-5",
+      "substance_name": "硫化汞 (Mercury sulfide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（汞及汞化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_03",
+      "cas_no": "10045-94-0",
+      "substance_name": "硝酸汞(2+) (Mercury(II) nitrate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（汞及汞化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_03",
+      "cas_no": "1600-27-7",
+      "substance_name": "乙酸汞(Ⅱ) (Acetic acid, mercury(2+) salt)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（汞及汞化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_04",
+      "cas_no": "1333-82-0",
+      "substance_name": "三氧化铬（铬酸酐） (Chromium oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六价铬化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_04",
+      "cas_no": "7778-50-9",
+      "substance_name": "重铬酸钾 (Dichromic acid , dipotassium salt)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六价铬化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_04",
+      "cas_no": "10588-01-9",
+      "substance_name": "重铬酸钠 (Sodium dichromate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六价铬化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_04",
+      "cas_no": "7789-09-5",
+      "substance_name": "重铬酸铵 (Dichromic acid diammonium salt)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六价铬化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_04",
+      "cas_no": "7789-00-6",
+      "substance_name": "铬酸钾 (Chromic acid , dipotassium salt)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六价铬化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_04",
+      "cas_no": "7775-11-3",
+      "substance_name": "铬酸钠 (Chromic acid , disodium salt)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六价铬化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_04",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅 (Chromic acid , lead(2+) salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六价铬化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_04",
+      "cas_no": "7789-06-2",
+      "substance_name": "铬酸锶 (Chromic acid , strontium salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六价铬化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_04",
+      "cas_no": "13530-65-9",
+      "substance_name": "铬酸锌(1:1) (Chromic acid, zinc salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六价铬化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_04",
+      "cas_no": "13765-19-0",
+      "substance_name": "铬酸钙 (Chromic acid, calcium salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六价铬化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_05",
+      "cas_no": "7440-02-0",
+      "substance_name": "镍 (Nickel)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镍及镍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_05",
+      "cas_no": "1313-99-1",
+      "substance_name": "氧化镍 (Nickel oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镍及镍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_05",
+      "cas_no": "12054-48-7",
+      "substance_name": "氢氧化镍 (Nickel hydroxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镍及镍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_05",
+      "cas_no": "7786-81-4",
+      "substance_name": "硫酸镍 (Sulfuric acid, nickel(2+) salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镍及镍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_05",
+      "cas_no": "7718-54-9",
+      "substance_name": "氯化镍(Ⅱ) (Nickel chloride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镍及镍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_05",
+      "cas_no": "13138-45-9",
+      "substance_name": "硝酸镍(2+) (Nickel(II) nitrate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镍及镍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_05",
+      "cas_no": "3333-67-3",
+      "substance_name": "碳酸镍(Ⅱ) (Carbonic acid, nickel(2+) salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镍及镍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_05",
+      "cas_no": "16812-54-7",
+      "substance_name": "硫化镍 (Nickel sulfide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（镍及镍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_06",
+      "cas_no": "7440-38-2",
+      "substance_name": "砷 (Arsenic)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（砷及砷化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_06",
+      "cas_no": "1327-53-3",
+      "substance_name": "三氧化二砷 (Arsenous oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（砷及砷化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_06",
+      "cas_no": "1303-28-2",
+      "substance_name": "五氧化二砷 (Arsenic oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（砷及砷化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_06",
+      "cas_no": "7778-39-4",
+      "substance_name": "砷酸 (Arsenic acid)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（砷及砷化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_06",
+      "cas_no": "7784-46-5",
+      "substance_name": "亚砷酸钠 (Arsenenous acid, sodium salt)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（砷及砷化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_06",
+      "cas_no": "13464-38-5",
+      "substance_name": "砷酸钠 (Trisodium arsenate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（砷及砷化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_06",
+      "cas_no": "1303-00-0",
+      "substance_name": "砷化镓 (Gallium arsenide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（砷及砷化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_07",
+      "cas_no": "7440-41-7",
+      "substance_name": "铍 (Beryllium)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铍及铍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_07",
+      "cas_no": "1304-56-9",
+      "substance_name": "氧化铍 (Beryllium oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铍及铍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_07",
+      "cas_no": "13327-32-7",
+      "substance_name": "氢氧化铍 (Beryllium hydroxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铍及铍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_07",
+      "cas_no": "7787-47-5",
+      "substance_name": "氯化铍 (Beryllium chloride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铍及铍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_07",
+      "cas_no": "13510-49-1",
+      "substance_name": "硫酸铍(1:1) (Sulfuric acid, beryllium salt (1:1))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铍及铍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_07",
+      "cas_no": "7787-49-7",
+      "substance_name": "氟化铍 (Beryllium fluoride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（铍及铍化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_08",
+      "cas_no": "7440-36-0",
+      "substance_name": "锑 (Antimony)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（锑及锑化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_08",
+      "cas_no": "1309-64-4",
+      "substance_name": "三氧化二锑 (Antimony oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（锑及锑化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_08",
+      "cas_no": "1314-60-9",
+      "substance_name": "五氧化二锑 (Antimony oxide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（锑及锑化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_08",
+      "cas_no": "10025-91-9",
+      "substance_name": "三氯化锑 (Antimony (III)chloride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（锑及锑化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_08",
+      "cas_no": "7647-18-9",
+      "substance_name": "氯化锑（V） (Antimony chloride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（锑及锑化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_08",
+      "cas_no": "1345-04-6",
+      "substance_name": "硫化亚锑 (Antimonous sulfide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（锑及锑化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_09",
+      "cas_no": "59536-65-1",
+      "substance_name": "多溴联苯 (Polybrominated Biphenyls)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯 PBB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_09",
+      "cas_no": "40088-45-7",
+      "substance_name": "四溴联苯 (Tetrabromobiphenyl)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯 PBB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_09",
+      "cas_no": "56307-79-0",
+      "substance_name": "五溴联苯 (Pentabromobiphenyl)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯 PBB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_09",
+      "cas_no": "36355-01-8",
+      "substance_name": "六溴联苯 (Hexabromo biphenyl)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯 PBB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_09",
+      "cas_no": "27858-07-7",
+      "substance_name": "八溴联苯 (Octabromobiphenyl)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯 PBB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_09",
+      "cas_no": "13654-09-6",
+      "substance_name": "十溴联苯 (1,1'-Biphenyl, 2,2',3,3',4,4',5,5',6,6'-decabromo-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯 PBB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_10",
+      "cas_no": "40088-47-9",
+      "substance_name": "四溴二苯醚 (Benzene, 1,1'-oxybis-, Tetrabromo deriv.)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯醚 PBDE）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_10",
+      "cas_no": "32534-81-9",
+      "substance_name": "1,1-氧代五溴二苯的衍生物 (Benzene, 1,1'-oxybis-, pentabromo deriv.)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯醚 PBDE）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_10",
+      "cas_no": "36483-60-0",
+      "substance_name": "二溴代二苯醚 (Benzene, 1,1'-oxybis-, hexabromo deriv.)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯醚 PBDE）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_10",
+      "cas_no": "68928-80-3",
+      "substance_name": "七溴二苯醚 (Benzene, 1,1'-oxybis-, heptabromo deriv.)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯醚 PBDE）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_10",
+      "cas_no": "32536-52-0",
+      "substance_name": "八溴二苯醚 (Benzene, 1,1'-oxybis-, octabromo deriv.)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯醚 PBDE）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_10",
+      "cas_no": "63936-56-1",
+      "substance_name": "四溴苯氧基五溴苯 (Benzene, pentabromo(tetrabromophenoxy)-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯醚 PBDE）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_10",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴联苯醚 (Benzene, 1,1'-oxybis(2,3,4,5,6-pentabromo)-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多溴联苯醚 PBDE）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_11",
+      "cas_no": "79-94-7",
+      "substance_name": "四溴双酚 A (Tetrabromo bisphenol A)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（四溴双酚A TBBPA）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_12",
+      "cas_no": "25637-99-4",
+      "substance_name": "六溴环十二烷 (Cyclododecane, hexabromo-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六溴环十二烷 HBCDD）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_12",
+      "cas_no": "3194-55-6",
+      "substance_name": "1,2,5,6,9,10-六溴环十二烷 (Cyclododecane, 1,2,5,6,9,10-hexabromo-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六溴环十二烷 HBCDD）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_12",
+      "cas_no": "134237-50-6",
+      "substance_name": "α-六溴环十二烷 (Alpha-hexabromocyclododecane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六溴环十二烷 HBCDD）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_12",
+      "cas_no": "134237-51-7",
+      "substance_name": "β-六溴环十二烷 (Beta-hexabromocyclododecane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六溴环十二烷 HBCDD）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_12",
+      "cas_no": "134237-52-8",
+      "substance_name": "γ-六溴环十二烷 (Gamma-hexabromocyclododecane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六溴环十二烷 HBCDD）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_13",
+      "cas_no": "126-72-7",
+      "substance_name": "磷酸三(2,3-二溴丙基)酯 (tris-(2,3-Dibromopropyl) phosphate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机溴化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_13",
+      "cas_no": "5412-25-9",
+      "substance_name": "双(2,3-二溴丙基)磷酸酯 (Bis(2,3-dibromopropyl) phosphate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机溴化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_13",
+      "cas_no": "3296-90-0",
+      "substance_name": "2,2-双(溴甲基)-1,3-丙二醇 (1,3-Propanediol, 2,2-bis(bromomethyl)-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机溴化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_13",
+      "cas_no": "87-82-1",
+      "substance_name": "六溴苯 (Hexabromobenzene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机溴化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_13",
+      "cas_no": "87-83-2",
+      "substance_name": "五溴甲苯 (Benzene, pentabromomethyl-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机溴化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_14",
+      "cas_no": "1336-36-3",
+      "substance_name": "氯代联苯 (1,1'-Biphenyl, chloro derivs.)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯联苯 PCB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_14",
+      "cas_no": "53469-21-9",
+      "substance_name": "多氯联苯 Aroclor 1242 (Polychlorinated biphenyl (Aroclor 1242))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯联苯 PCB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_14",
+      "cas_no": "11097-69-1",
+      "substance_name": "多氯联苯 Aroclor 1254 (Polychlorinated biphenyl (Aroclor 1254))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯联苯 PCB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_14",
+      "cas_no": "11096-82-5",
+      "substance_name": "多氯联苯 Aroclor 1260 (Polychlorinated biphenyl (Aroclor 1260))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯联苯 PCB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_14",
+      "cas_no": "2050-68-2",
+      "substance_name": "4,4'-二氯联苯 (4,4'-Dichlorobiphenyl)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯联苯 PCB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_14",
+      "cas_no": "35065-27-1",
+      "substance_name": "2,2',4,4',5,5'-六氯联苯 (2,2',4,4',5,5'-Hexachlorobiphenyl)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯联苯 PCB）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_15",
+      "cas_no": "70776-03-3",
+      "substance_name": "多氯萘 (Polychlorinated naphthalenes (PCN))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯化萘 PCN）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_15",
+      "cas_no": "90-13-1",
+      "substance_name": "α-氯萘 (1-Chloronaphthalene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯化萘 PCN）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_15",
+      "cas_no": "28699-88-9",
+      "substance_name": "二氯萘 (Dichloro naphthalene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯化萘 PCN）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_15",
+      "cas_no": "1321-65-9",
+      "substance_name": "三氯化萘 (Naphthalene, trichloro-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯化萘 PCN）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_15",
+      "cas_no": "1335-88-2",
+      "substance_name": "四氯化萘 (Naphthalene, tetrachloro-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯化萘 PCN）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_15",
+      "cas_no": "1321-64-8",
+      "substance_name": "五氯萘 (Pentachloro naphthalene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯化萘 PCN）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_15",
+      "cas_no": "1335-87-1",
+      "substance_name": "六氯萘 (Hexachloro naphthalene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯化萘 PCN）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_15",
+      "cas_no": "32241-08-0",
+      "substance_name": "七氯萘 (Heptachloro naphthalene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯化萘 PCN）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_15",
+      "cas_no": "2234-13-1",
+      "substance_name": "八氯萘 (Octachloronaphthalene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯化萘 PCN）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_16",
+      "cas_no": "61788-33-8",
+      "substance_name": "多氯三联苯 (Polychlorinated terphenyls (PCT))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（多氯三联苯 PCT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_17",
+      "cas_no": "85535-84-8",
+      "substance_name": "短链氯化石蜡（C10-13） (Alkanes, C10-13-chloro)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯化石蜡 CP）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_17",
+      "cas_no": "85535-85-9",
+      "substance_name": "中链氯化石蜡（C14-17） (Alkanes, C14-17-chloro)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯化石蜡 CP）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_17",
+      "cas_no": "85535-86-0",
+      "substance_name": "长链氯化石蜡（LCCP），C18-C28 (Paraffin, C18-C28, chlorinated (LCCP))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯化石蜡 CP）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_17",
+      "cas_no": "63449-39-8",
+      "substance_name": "氯化(石蜡与烃石蜡) (Paraffin waxes and hydrocarbon waxes, chloro)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯化石蜡 CP）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_18",
+      "cas_no": "9002-86-2",
+      "substance_name": "聚氯乙烯树脂 (Polyvinyl chloride resin)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（PVC及PVC混合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_19",
+      "cas_no": "542-88-1",
+      "substance_name": "氧代二氯甲烷 (Methane, oxybis[chloro-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（双(氯甲基)醚）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_20",
+      "cas_no": "57-74-9",
+      "substance_name": "1,2,4,5,6,7,8,8-八氯-2,3,3a,4,7,7a-六氢-4,7-亚甲基茚 (1,2,4,5,6,7,8,8-Octachloro-2,3,3a,4,7,7a-hexahydro-4,7-methanoindene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯丹类）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_20",
+      "cas_no": "5103-71-9",
+      "substance_name": "顺式氯丹 (cis-Chlordane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯丹类）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_20",
+      "cas_no": "5103-74-2",
+      "substance_name": "反式氯丹 (trans-Chlordane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯丹类）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_20",
+      "cas_no": "26880-48-8",
+      "substance_name": "氧氯丹 (Oxychlordane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯丹类）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_20",
+      "cas_no": "76-44-8",
+      "substance_name": "1,4,5,6,7,8,8-七氯-3a,4,7,7a-四氢-4,7-甲撑-1H-茚 (1,4,5,6,7,8,8-Heptachloro-3a,4,7,7a-tetrahydro-4,7-methano-1H-indene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯丹类）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_21",
+      "cas_no": "56-23-5",
+      "substance_name": "四氯化碳 (Tetrachloromethane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯化烃）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_21",
+      "cas_no": "71-55-6",
+      "substance_name": "1,1,1-三氯乙烷 (1,1,1-Trichloroethane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯化烃）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_21",
+      "cas_no": "79-01-6",
+      "substance_name": "三氯乙烯 (Trichloro ethylene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯化烃）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_21",
+      "cas_no": "127-18-4",
+      "substance_name": "四氯乙烯 (Tetrachloroethylene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯化烃）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_21",
+      "cas_no": "75-09-2",
+      "substance_name": "二氯甲烷 (Methylene dichloride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯化烃）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_21",
+      "cas_no": "107-06-2",
+      "substance_name": "1,2-二氯乙烷 (1,2-Dichloroethane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氯化烃）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_22",
+      "cas_no": "608-73-1",
+      "substance_name": "六氯环己烷 (Hexachlorocyclohexane (HCH), technical)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六氯环己烷 HCH）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_22",
+      "cas_no": "319-84-6",
+      "substance_name": "α-六六六 (alpha-Hexachlorocyclohexane (alpha-HCH))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六氯环己烷 HCH）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_22",
+      "cas_no": "319-85-7",
+      "substance_name": "β-六六六 (β-Hexachloro cyclohexane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六氯环己烷 HCH）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_22",
+      "cas_no": "58-89-9",
+      "substance_name": "γ-六氯环己烷 (γ-Hexachlorocyclohexane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六氯环己烷 HCH）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_22",
+      "cas_no": "319-86-8",
+      "substance_name": "δ-六六六 (δ-Hexachloro cyclohexane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（六氯环己烷 HCH）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_23",
+      "cas_no": "608-93-5",
+      "substance_name": "五氯代苯 (Benzene, pentachloro-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机氯化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_23",
+      "cas_no": "118-74-1",
+      "substance_name": "六氯苯 (Hexachlorobenzene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机氯化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_23",
+      "cas_no": "87-86-5",
+      "substance_name": "五氯苯酚 (Pentachlorophenol)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机氯化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_23",
+      "cas_no": "87-68-3",
+      "substance_name": "1,1,2,3,4,4-六氯-1,3-丁二烯 (1,3-Butadiene, 1,1,2,3,4,4-hexachloro-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机氯化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_23",
+      "cas_no": "309-00-2",
+      "substance_name": "1,2,3,4,10,10-六氯-1,4,4a,5,8,8a-六氢-外-1,4-内-5,8-二亚甲基萘 (1,4:5,8-Dimethanonaphthalene, 1,2,3,4,10,10-hexachloro- 1,4,4a,5,8,8a-hexahydro-, (1R,4S,4aS,5S,8R,8aR)-rel-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机氯化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_23",
+      "cas_no": "60-57-1",
+      "substance_name": "狄氏剂 (HEOD dieldrin)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机氯化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_23",
+      "cas_no": "72-20-8",
+      "substance_name": "异狄氏剂 (Endrin)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机氯化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_23",
+      "cas_no": "50-29-3",
+      "substance_name": "2,2-双(对氯苯基)-1,1,1-三氯乙烷 (2,2-bis(p-Chlorophenyl)-1,1,1-trichloroethane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（其他有机氯化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_24",
+      "cas_no": "56-35-9",
+      "substance_name": "二(三丁基锡)氧化物 (Distannoxane, hexabutyl-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TBT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_24",
+      "cas_no": "1461-22-9",
+      "substance_name": "氯化三丁基锡 (Stannane, tributylchloro-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TBT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_24",
+      "cas_no": "1983-10-4",
+      "substance_name": "氟化三丁基锡 (TBTF) (Tributyltin fluoride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TBT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_24",
+      "cas_no": "2155-70-6",
+      "substance_name": "甲基丙烯酸三丁基锡 (Stannane, tributyl[(2-methyl-1-oxo-2-propenyl)oxy]-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TBT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_24",
+      "cas_no": "4342-36-3",
+      "substance_name": "(苯甲酰氧基)三丁基锡 (Stannane, (benzoyloxy)tributyl-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TBT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_24",
+      "cas_no": "56-36-0",
+      "substance_name": "乙酸三丁基锡 (Tributyltin acetate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TBT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_24",
+      "cas_no": "1461-23-0",
+      "substance_name": "溴化三丁基锡 (Tributyltin bromide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TBT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_24",
+      "cas_no": "24124-25-2",
+      "substance_name": "亚油酸三丁基锡 (Tributyltin linoleate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TBT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_24",
+      "cas_no": "85409-17-2",
+      "substance_name": "环烷酸三丁基锡 (Tributyltin naphthenate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TBT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_25",
+      "cas_no": "639-58-7",
+      "substance_name": "氯化三苯基锡 (Stannane, chlorotriphenyl-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TPT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_25",
+      "cas_no": "379-52-2",
+      "substance_name": "氟化三苯基锡 (Triphenyltin fluoride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TPT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_25",
+      "cas_no": "76-87-9",
+      "substance_name": "羟基三苯基甲锡烷 (Hydroxytriphenylstannane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TPT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_25",
+      "cas_no": "900-95-8",
+      "substance_name": "三苯基乙酸锡 (Stannane, (acetyloxy)triphenyl-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（有机锡化合物：TPT）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_26",
+      "cas_no": "56-35-9",
+      "substance_name": "二(三丁基锡)氧化物 (Distannoxane, hexabutyl-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（氧化三丁基锡 TBTO）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_27",
+      "cas_no": "3846-71-7",
+      "substance_name": "紫外线吸收剂 UV-320 (UV-320)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（2-(2H-苯并三唑-2-基)-4,6-二叔丁基苯酚）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_28",
+      "cas_no": "12001-29-5",
+      "substance_name": "温石棉 (Chrysotile)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（石棉）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_28",
+      "cas_no": "12001-28-4",
+      "substance_name": "青石棉 (Crocidolite)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（石棉）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_28",
+      "cas_no": "12172-73-5",
+      "substance_name": "铁石棉 (Amosite)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（石棉）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_28",
+      "cas_no": "77536-68-6",
+      "substance_name": "透闪石 (Tremolite)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（石棉）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_28",
+      "cas_no": "77536-66-4",
+      "substance_name": "阳起石 (Actinolite)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（石棉）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_28",
+      "cas_no": "77536-67-5",
+      "substance_name": "直闪石 (Anthophyllite)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（石棉）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "92-87-5",
+      "substance_name": "对二氨基联苯 (p,p'-Diaminodiphenyl)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "92-67-1",
+      "substance_name": "联苯-4-胺 ([1,1'-Biphenyl]-4-amine)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "95-69-2",
+      "substance_name": "4-氯邻甲苯胺 (4-Chloro-o-toluidine)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "91-59-8",
+      "substance_name": "β-萘胺 (2-Naphthylamine)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "97-56-3",
+      "substance_name": "2-甲基-4-[(2-甲苯基)偶氮]苯胺 (Benzenamine, 2-methyl-4-[(2-methylphenyl) azo]-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "99-55-8",
+      "substance_name": "大红色基 G (Scarlet base G)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "101-14-4",
+      "substance_name": "4,4'-二氨基-3,3'-二氯二苯基甲烷 (4,4'-Diamino-3,3'-dichlorodiphenyl methane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "101-77-9",
+      "substance_name": "4,4'-二氨基二苯基甲烷 (4,4'-Diaminodiphenylmethane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "91-94-1",
+      "substance_name": "3,3'-二氯联苯 4,4'-二胺 ([1,1'-Biphenyl]-4,4'-diamine, 3,3'-dichloro-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "119-90-4",
+      "substance_name": "3,3'-二甲氧基联苯胺 (3,3'-Dimethoxybenzidine)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "119-93-7",
+      "substance_name": "3,3'-二甲基联苯胺 (3,3'-Dimethylbenzidine)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "838-88-0",
+      "substance_name": "4,4'-甲撑二(2-甲基苯胺) (Benzenamine, 4,4'-methylenebis[2-methyl-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "120-71-8",
+      "substance_name": "2-甲氧基-5-甲基苯胺 (2-Methoxy-5-methylaniline)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "95-53-4",
+      "substance_name": "邻甲苯胺 (o-Toluidine)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "615-05-4",
+      "substance_name": "2,4-二氨基苯甲醚及其盐 (2,4-Diaminoanisole and its salts)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "139-65-1",
+      "substance_name": "4,4'-二氨基二苯硫醚 (4,4'-Diamino diphenyl sulfide)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_29",
+      "cas_no": "90-04-0",
+      "substance_name": "邻氨基苯甲醚 (Benzenamine, 2-methoxy-)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（偶氮化合物及特定偶氮化合物）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    },
+    {
+      "group_code": "GRP_HSF001_30",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛 (Formaldehyde)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "英业达无有害物质企业标准（甲醛）；原规范仅提供有害物质清单与分类，未设统一毫克每千克数值上限，识别命中时触发人工合规复核并对照客户指定限值或无卤要求判定。"
+    }
+  ]
+}

@@ -32,3 +32,10 @@ In grouped mode (the default view mode on entering the detail page), the detail 
 #### Scenario: 默认折叠总览、逐组展开及搜索自动展开
 - **WHEN** 用户进入第二页查看含多组别规则（如 `EU_ROHS` / `CN_ROHS` 10 组共 111 条）或含无组别条目的法规，点击组头、切换全部展开或输入筛选条件
 - **THEN** 初始默认全部折叠并在组头整洁展示序号、组别名称、一致限值摘要与条目数（内部编码退至悬停提示）；点击组头或操作 `全部展开` 可独立或批量切换 `aria-expanded` 展开明细；一旦存在激活的关键词或条件筛选，命中组别自动展开定位结果。
+
+### Requirement: 多行业标准高频法规扩展与可读性门禁合规
+The regulation library MUST cleanly ingest and index the expanded L1 regulation pack families—covering German `AfPS GS 2019:01 PAK`, `EU POPs ((EU) 2019/1021)`, US `TSCA Section 6(h) PBT` & `California Prop 65` priority industrial chemicals, Chinese mandatory hazardous-substance standards (`GB 30981` / `GB 33372` / `GB 38507`), `ZDHC MRSL v3.1`, and `HSF-001`—using standardized `regulation-pack.schema.json` manifests, human-readable natural Chinese descriptions passing `check_pack_readability.py`, valid CAS check digits, and `manifest.json` integrity hashes without modifying L2 core evaluation logic.
+
+#### Scenario: 批量导入扩展法规包并执行跨行业合规筛查
+- **WHEN** 运行法规导入、清单完整性校验、可读性静态门禁以及全法规合规核查与动态国家/行业过滤
+- **THEN** 全部新增法规包零核心改码通过 `regulation_pack_tests` 幂等导入、`generate_manifest.py --check` 与 `check_pack_readability.py`，并在桌面「法规库」与多法规勾选弹窗中按国家与行业动态呈现。

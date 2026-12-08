@@ -1,0 +1,773 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "CN_VOC_STANDARDS",
+    "name_zh": "中国涂料、胶粘剂与油墨有害物质及VOC强制性国家标准汇编",
+    "name_en": "China Mandatory National Standards on VOCs and Hazardous Substances in Coatings, Adhesives and Inks",
+    "country_region": "CN",
+    "industry": "涂料油墨,胶粘剂,建筑装饰,工业涂装,印刷包装,玩具与消费品",
+    "version": "GB 30981.1-2025 & GB 30981.2-2025（2026年6月1日实施，整合替代7项旧标）+ GB 33372-2020 + GB 38507-2020",
+    "profile": {
+      "authority": "国家市场监督管理总局与国家标准化管理委员会",
+      "status": "2025版涂料两项整合强制国标已于2025年5月30日发布并于2026年6月1日正式施行，胶粘剂与油墨强制国标现行有效",
+      "effective_date": "2026年6月1日全面施行建筑涂料和工业涂料2025版强标；胶粘剂与油墨强标自2020至2021年起施行",
+      "source_ref": "建筑涂料和工业涂料2025版有害物质限量强标，以及胶粘剂与油墨挥发性有机化合物限量强标",
+      "applicable_scenarios": "中国境内生产、销售及进出口使用的各类建筑涂料、工业涂料、独立流通辅助材料（腻子、色浆、稀释剂、固化剂等）、胶粘剂及油墨产品。",
+      "controlled_objects": "涂料中有毒有害单体、溶剂、邻苯二甲酸酯、多环芳烃、烷基酚聚氧乙烯醚、生物杀伤剂及重金属；胶粘剂游离甲醛、苯系物及卤代烃；油墨严禁人为添加的卤代烃及17种特定有机溶剂；以及与密度相关的整体挥发性及半挥发性有机化合物克每升限值。",
+      "core_requirements": "具体化学物质按质量分数或毫克每千克控制（如甲醛、苯、苯系物总和、乙二醇醚及醚酯总和、邻苯二甲酸酯总和、烷基酚聚氧乙烯醚、重金属及油墨17种禁用溶剂）。密度依赖型与总体挥发物限值条件条款如下：（1）建筑水性墙面涂料挥发性有机化合物常规约50至120克每升，新增半挥发性有机化合物常规约100至180克每升；（2）建筑及室内地坪涂料溶剂型挥发性有机化合物通常不超过500克每升、无溶剂型不超过60克每升、水性不超过100至120克每升并含半挥发性有机化合物限值；（3）工业涂料按水性、溶剂型、无溶剂型、辐射固化及木器、车辆、船舶、玩具、工业防腐子类别执行克每升分级限值；（4）胶粘剂水基型通常不超过50克每升、本体型不超过50至100克每升、溶剂型按胶种分级；（5）油墨按印刷工艺、承印物及油墨体系执行5%至75%整体挥发性有机化合物质量百分比限值；（6）油墨标准第8章整类禁止人为添加卤代烃溶剂。",
+      "exemption_rules": "建筑有机无机粉体涂料及纯粉末工业涂料豁免挥发性与半挥发性有机化合物测试；涂料按水性、溶剂型、无溶剂型、辐射固化及施工场景适用分级限值；生物杀伤剂超千分之一且属农药管理品种须明示中文名称。",
+      "calculation_method": "具体化学物质限值直接按配方质量百分比或毫克每千克及分组加和核验（已纳入全部75条可按质量浓度直接判定的化学物质规则）。涉及克每升限量的总挥发性与半挥发性有机化合物指标依赖产品施工态稀释比例、含水率与实测密度，油墨整体挥发物限值须对产品全部挥发组分求和，均须结合具体产品子类与施工参数进行条件判定。"
+    }
+  },
+  "groups": [
+    {
+      "code": "GRP_CN_VOC_FORMALDEHYDE",
+      "name_zh": "游离甲醛（涂料与胶粘剂质量限量）",
+      "name_en": "Free Formaldehyde (Mass Concentration Limits)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_BENZENE",
+      "name_zh": "苯单体质量限量",
+      "name_en": "Benzene Monomer Limits",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_BTEX_SUM",
+      "name_zh": "苯系物总和质量限量（加和组）",
+      "name_en": "Benzene Series Sum Limits (GROUP_SUM)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_TOLUENE_XYLENE_SUM",
+      "name_zh": "甲苯与二甲苯总和质量限量（加和组）",
+      "name_en": "Toluene and Xylenes Sum Limits (GROUP_SUM)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
+      "name_zh": "乙二醇醚及醚酯总和质量限量（加和组）",
+      "name_en": "Glycol Ethers and Ether Esters Sum Limits (GROUP_SUM)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
+      "name_zh": "卤代烃禁用及总和质量限量",
+      "name_en": "Halogenated Hydrocarbons Ban & Sum Limits",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "name_zh": "油墨生产严禁人为添加溶剂清单（17种）",
+      "name_en": "Inks Banned Solvents (GB 38507-2020 Appendix A)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_PHTHALATES_SUM",
+      "name_zh": "邻苯二甲酸酯总和质量限量（加和组）",
+      "name_en": "Phthalates Sum Limits (GROUP_SUM)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_PAHS_SUM",
+      "name_zh": "多环芳烃总和质量限量（加和组）",
+      "name_en": "Polycyclic Aromatic Hydrocarbons Sum Limits (GROUP_SUM)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_APEO_SUM",
+      "name_zh": "烷基酚聚氧乙烯醚及烷基酚总和（加和组）",
+      "name_en": "APEO and Alkylphenols Sum Limits (GROUP_SUM)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
+      "name_zh": "游离二异氰酸酯、游离二氨基二苯甲烷与生物杀伤剂",
+      "name_en": "Free Diisocyanates, Free MDA and MIT Biocides",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_VOC_HEAVY_METALS",
+      "name_zh": "涂料有害重金属限量（总铅、总砷及可溶性重金属）",
+      "name_en": "Coatings Heavy Metals (Total Pb/As & Soluble Metals)",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_CN_VOC_FORMALDEHYDE",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛 (Formaldehyde)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料限值50毫克每千克；水性地坪与水性木器、辐射固化木器涂料限值100毫克每千克；溶剂型及无溶剂型地坪涂料限值500毫克每千克；部分水基建筑胶粘剂限值500毫克每千克。 豁免与适用说明：不同基材与产品类别适用分级限值，评估时按具体涂料或胶粘剂子类别对应判定。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_BENZENE",
+      "cas_no": "71-43-2",
+      "substance_name": "苯 (Benzene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "油墨产品生产过程严禁人为添加苯；溶剂型及非水性辐射固化现场涂装工业涂料与溶剂型地坪涂料中苯含量不得超过1000毫克每千克；工厂化涂装用工业涂料不得超过3000毫克每千克；胶粘剂按标准分类一般不超过5000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_BTEX_SUM",
+      "cas_no": "108-88-3",
+      "substance_name": "甲苯 (Toluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_BTEX_SUM",
+      "cas_no": "1330-20-7",
+      "substance_name": "二甲苯 (Xylene (mixed isomers))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_BTEX_SUM",
+      "cas_no": "95-47-6",
+      "substance_name": "邻二甲苯 (o-Xylene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_BTEX_SUM",
+      "cas_no": "108-38-3",
+      "substance_name": "间二甲苯 (m-Xylene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_BTEX_SUM",
+      "cas_no": "106-42-3",
+      "substance_name": "对二甲苯 (p-Xylene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_BTEX_SUM",
+      "cas_no": "100-41-4",
+      "substance_name": "乙苯 (Ethylbenzene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_TOLUENE_XYLENE_SUM",
+      "cas_no": "108-88-3",
+      "substance_name": "甲苯 (Toluene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "scope": "针对溶剂型及无溶剂型工业涂料、地坪涂料与溶剂型胶粘剂，对甲苯与二甲苯（含乙苯）总和实施分级质量分数管控，无溶剂型地坪限值为10000毫克每千克，油墨中甲苯与二甲苯亦列为严禁人为添加溶剂。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_TOLUENE_XYLENE_SUM",
+      "cas_no": "1330-20-7",
+      "substance_name": "二甲苯 (Xylene (mixed isomers))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "scope": "针对溶剂型及无溶剂型工业涂料、地坪涂料与溶剂型胶粘剂，对甲苯与二甲苯（含乙苯）总和实施分级质量分数管控，无溶剂型地坪限值为10000毫克每千克，油墨中甲苯与二甲苯亦列为严禁人为添加溶剂。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_TOLUENE_XYLENE_SUM",
+      "cas_no": "100-41-4",
+      "substance_name": "乙苯 (Ethylbenzene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "scope": "针对溶剂型及无溶剂型工业涂料、地坪涂料与溶剂型胶粘剂，对甲苯与二甲苯（含乙苯）总和实施分级质量分数管控，无溶剂型地坪限值为10000毫克每千克，油墨中甲苯与二甲苯亦列为严禁人为添加溶剂。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
+      "cas_no": "109-86-4",
+      "substance_name": "2-甲氧基乙醇 (2-Methoxyethanol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
+      "cas_no": "110-49-6",
+      "substance_name": "2-甲氧基乙酸乙酯 (2-Methoxyethyl acetate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
+      "cas_no": "110-80-5",
+      "substance_name": "乙二醇单乙醚 (2-Ethoxyethanol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
+      "cas_no": "111-15-9",
+      "substance_name": "乙酸-2-乙氧基乙酯 (2-Ethoxyethyl acetate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
+      "cas_no": "111-76-2",
+      "substance_name": "2-丁氧基乙醇 (2-Butoxyethanol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
+      "cas_no": "112-07-2",
+      "substance_name": "乙酸-2-丁氧基乙酯 (2-Butoxyethyl acetate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
+      "cas_no": "111-90-0",
+      "substance_name": "二甘醇乙醚 (2-(2-Ethoxyethoxy)ethanol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
+      "cas_no": "75-09-2",
+      "substance_name": "二氯甲烷 (Dichloromethane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
+      "cas_no": "67-66-3",
+      "substance_name": "氯仿 (Chloroform)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
+      "cas_no": "56-23-5",
+      "substance_name": "四氯化碳 (Carbon tetrachloride)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
+      "cas_no": "107-06-2",
+      "substance_name": "1,2-二氯乙烷 (1,2-Dichloroethane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
+      "cas_no": "79-01-6",
+      "substance_name": "三氯乙烯 (Trichloroethylene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
+      "cas_no": "127-18-4",
+      "substance_name": "四氯乙烯 (Tetrachloroethylene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
+      "cas_no": "71-55-6",
+      "substance_name": "1,1,1-三氯乙烷 (1,1,1-Trichloroethane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
+      "cas_no": "79-00-5",
+      "substance_name": "1,1,2-三氯乙烷 (1,1,2-Trichloroethane)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "100-41-4",
+      "substance_name": "乙苯 (Ethylbenzene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "75-56-9",
+      "substance_name": "1,2-环氧丙烷 (Propylene oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "100-42-5",
+      "substance_name": "苯乙烯 (Styrene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "71-43-2",
+      "substance_name": "苯 (Benzene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "541-42-4",
+      "substance_name": "亚硝酸异丙酯 (Isopropyl nitrite)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "544-16-1",
+      "substance_name": "亚硝酸丁酯 (Butyl nitrite)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "110-80-5",
+      "substance_name": "乙二醇单乙醚 (2-Ethoxyethanol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "111-15-9",
+      "substance_name": "乙酸-2-乙氧基乙酯 (2-Ethoxyethyl acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "109-86-4",
+      "substance_name": "2-甲氧基乙醇 (2-Methoxyethanol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "110-49-6",
+      "substance_name": "2-甲氧基乙酸乙酯 (2-Methoxyethyl acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "79-46-9",
+      "substance_name": "2-硝基丙烷 (2-Nitropropane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "872-50-4",
+      "substance_name": "1-甲基-2-吡咯烷酮 (1-Methyl-2-pyrrolidone (NMP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "112-49-2",
+      "substance_name": "三甘醇二甲醚 (Triethylene glycol dimethyl ether)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "110-71-4",
+      "substance_name": "乙二醇二甲醚 (1,2-Dimethoxyethane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "629-14-1",
+      "substance_name": "1,2-二乙氧基乙烷 (1,2-Diethoxyethane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "108-88-3",
+      "substance_name": "甲苯 (Toluene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
+      "cas_no": "1330-20-7",
+      "substance_name": "二甲苯 (Xylene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯 (Dibutyl phthalate (DBP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
+      "cas_no": "85-68-7",
+      "substance_name": "苯二甲酸苄丁酯 (Benzyl butyl phthalate (BBP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(α-乙基己酯) (Di(2-ethylhexyl) phthalate (DEHP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯 (Diisobutyl phthalate (DIBP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
+      "cas_no": "117-84-0",
+      "substance_name": "邻苯二甲酸二辛酯 (Di-n-octyl phthalate (DNOP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯 (Diisononyl phthalate (DINP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯 (Diisodecyl phthalate (DIDP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PAHS_SUM",
+      "cas_no": "91-20-3",
+      "substance_name": "萘 (Naphthalene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PAHS_SUM",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PAHS_SUM",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PAHS_SUM",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benz[a]anthracene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PAHS_SUM",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并［b］荧蒽 (Benzo[b]fluoranthene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PAHS_SUM",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PAHS_SUM",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛（屈） (Chrysene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PAHS_SUM",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (Dibenz[a,h]anthracene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_PAHS_SUM",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘 (Indeno[1,2,3-cd]pyrene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_APEO_SUM",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚（混合异构体） (Nonylphenol (mixed isomers))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_APEO_SUM",
+      "cas_no": "84852-15-3",
+      "substance_name": "4-壬基酚（支链） (4-Nonylphenol, branched)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_APEO_SUM",
+      "cas_no": "140-66-9",
+      "substance_name": "对特辛基酚 (4-tert-Octylphenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_APEO_SUM",
+      "cas_no": "9016-45-9",
+      "substance_name": "壬基酚聚氧乙烯醚 (Nonylphenol ethoxylates)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_APEO_SUM",
+      "cas_no": "9002-93-1",
+      "substance_name": "对特辛基酚聚氧乙烯醚 (Octylphenol ethoxylates)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
+      "cas_no": "584-84-9",
+      "substance_name": "2,4-二异氰酸基甲苯 (2,4-Toluene diisocyanate (2,4-TDI))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 2000.0,
+      "limit_unit": "ppm",
+      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
+      "cas_no": "91-08-7",
+      "substance_name": "1,3 二异氰酸根合-2-甲基苯 (2,6-Toluene diisocyanate (2,6-TDI))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 2000.0,
+      "limit_unit": "ppm",
+      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
+      "cas_no": "26471-62-5",
+      "substance_name": "1,3-二异氰酸基甲苯 (Toluene diisocyanate (mixed isomers))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 2000.0,
+      "limit_unit": "ppm",
+      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
+      "cas_no": "822-06-0",
+      "substance_name": "1,6-二异氰酰己烷 (Hexamethylene diisocyanate (HDI))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 2000.0,
+      "limit_unit": "ppm",
+      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
+      "cas_no": "101-77-9",
+      "substance_name": "4,4'-二氨基二苯基甲烷 (4,4'-Methylenedianiline (MDA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "scope": "以胺类固化剂固化的环氧地坪涂料及配套固化剂，游离态该物质不得超过10000毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
+      "cas_no": "2682-20-4",
+      "substance_name": "2-甲基-3(2H)-异噻唑啉酮 (2-Methyl-4-isothiazolin-3-one (MIT))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "scope": "2025版建筑涂料新标首次定量管控水性墙面涂料罐内防腐杀菌剂，其中甲基异噻唑啉酮不得超过300毫克每千克；若单一生物杀伤剂超0.1%且属农药管理名录品种须包装明示。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HEAVY_METALS",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅 (Lead (total))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "scope": "建筑墙面与地坪色漆以及玩具、小型游乐设施与人体密切接触工业涂料中总铅不得超过90毫克每千克（部分通用工业防腐涂料总铅或可溶性重金属另有1000毫克每千克级分级条款）。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HEAVY_METALS",
+      "cas_no": "7440-38-2",
+      "substance_name": "砷 (Arsenic (total))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "scope": "2025版建筑水性墙面涂料新增长期毒理管控项总砷限量，不得超过60毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HEAVY_METALS",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉 (Cadmium (soluble))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "scope": "建筑色漆、地坪涂料及玩具等与人体密切接触工业涂料可溶性镉限量为75毫克每千克。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HEAVY_METALS",
+      "cas_no": "7440-47-3",
+      "substance_name": "铬 (Chromium (soluble))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "scope": "建筑及地坪色漆与玩具等密切接触工业涂料可溶性铬限量为60毫克每千克；工业防护体系六价铬另有专项总量要求。"
+    },
+    {
+      "group_code": "GRP_CN_VOC_HEAVY_METALS",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞 (Mercury (soluble))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "scope": "建筑涂料、地坪涂料及玩具与人体密切接触工业涂料可溶性汞限量为60毫克每千克。"
+    }
+  ]
+}

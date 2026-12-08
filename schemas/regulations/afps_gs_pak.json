@@ -1,0 +1,1274 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "AFPS_GS_PAK",
+    "name_zh": "德国 GS 认证多环芳烃规范 (AfPS GS 2019:01 PAK)",
+    "name_en": "AfPS GS 2019:01 PAK (Testing and assessment of PAHs in awarding GS Marks)",
+    "country_region": "DE",
+    "industry": "通用,高分子材料,涂料油墨,胶粘剂,电子电器,玩具及消费品",
+    "version": "AfPS GS 2019:01 PAK (2020年4月10日发布版，2020年7月1日强制生效，截至2026年12月仍为现行有效版本)",
+    "profile": {
+      "authority": "德国产品安全委员会与联邦职业安全与健康研究所",
+      "status": "现行有效（2020年7月1日起强制用于全部GS认证）",
+      "effective_date": "2020年7月1日强制生效（2020年4月10日修订发布，截至2026年现行有效）",
+      "source_ref": "德国 GS 认证多环芳烃测试与评估规范（AfPS GS 2019:01 PAK，15项PAHs分级限值）",
+      "applicable_scenarios": "产品需要申请德国 GS 安全认证，或塑料、橡胶、弹性体、手柄、包胶、涂漆外壳及线缆外皮需符合德系买家多环芳烃严苛要求时适用。",
+      "controlled_objects": "产品正常或可合理预见使用中人体皮肤可直接接触、可放入口中的塑料、橡胶、涂层、木质及合成纤维等可触及抓握与操作部件，不适用工具拆卸后才能触及且无异味的内部零件。",
+      "core_requirements": "按是否入口、是否供14岁或3岁以下儿童使用以及单次皮肤接触是否超过30秒划分为第1类、第2a类、第2b类、第3a类、第3b类五个等级；10项强致癌物单项上限在0.2至1毫克每千克之间，萘在1至10毫克每千克之间，全部15项总和上限在1至50毫克每千克之间。",
+      "exemption_rules": "若食品接触部件已受德国食品与饲料法典（LFGB）等更严格专项法规管辖，或某部件受欧盟 REACH 附录 XVII 第50项更严格条款约束，则该部件优先执行更严格法规；质量不足50毫克的单个极小部件免测。",
+      "calculation_method": "采用甲苯60摄氏度超声萃取1小时后经气相色谱质谱联用测定，每种单项定量限必须达到0.2毫克每千克；计算15项多环芳烃总和时，仅将实测浓度大于或等于0.2毫克每千克的单项计入总和，菲、芘、蒽、荧蒽无单项上限但须合算4项总和与15项总和。"
+    }
+  },
+  "groups": [
+    {
+      "code": "GRP_AFPS_CAT1_2A_PAH10",
+      "name_zh": "第1类与第2a类10项强致癌多环芳烃单项控制",
+      "name_en": "Category 1 and 2a individual limits for 10 high-concern PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "name_zh": "第2b类与第3a类10项强致癌多环芳烃单项控制",
+      "name_en": "Category 2b and 3a individual limits for 10 high-concern PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT3B_PAH10",
+      "name_zh": "第3b类10项强致癌多环芳烃通用底线",
+      "name_en": "Category 3b baseline individual limits for 10 high-concern PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT1_NAP",
+      "name_zh": "第1类萘单项控制",
+      "name_en": "Category 1 Naphthalene limit",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT2_NAP",
+      "name_zh": "第2a与第2b类萘单项控制",
+      "name_en": "Category 2a and 2b Naphthalene limit",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT3_NAP",
+      "name_zh": "第3a与第3b类萘通用底线",
+      "name_en": "Category 3a and 3b Naphthalene baseline limit",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT1_SUM4",
+      "name_zh": "第1类4项多环芳烃总和（菲、芘、蒽、荧蒽）",
+      "name_en": "Category 1 Sum of 4 PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT2A_SUM4",
+      "name_zh": "第2a类4项多环芳烃总和（菲、芘、蒽、荧蒽）",
+      "name_en": "Category 2a Sum of 4 PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT2B_SUM4",
+      "name_zh": "第2b类4项多环芳烃总和（菲、芘、蒽、荧蒽）",
+      "name_en": "Category 2b Sum of 4 PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT3A_SUM4",
+      "name_zh": "第3a类4项多环芳烃总和（菲、芘、蒽、荧蒽）",
+      "name_en": "Category 3a Sum of 4 PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT3B_SUM4",
+      "name_zh": "第3b类4项多环芳烃总和（菲、芘、蒽、荧蒽）",
+      "name_en": "Category 3b Sum of 4 PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT1_SUM15",
+      "name_zh": "第1类全部15项多环芳烃总和",
+      "name_en": "Category 1 Sum of 15 PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT2A_SUM15",
+      "name_zh": "第2a类全部15项多环芳烃总和",
+      "name_en": "Category 2a Sum of 15 PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT2B_SUM15",
+      "name_zh": "第2b类全部15项多环芳烃总和",
+      "name_en": "Category 2b Sum of 15 PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT3A_SUM15",
+      "name_zh": "第3a类全部15项多环芳烃总和",
+      "name_en": "Category 3a Sum of 15 PAHs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AFPS_CAT3B_SUM15",
+      "name_zh": "第3b类全部15项多环芳烃总和",
+      "name_en": "Category 3b Sum of 15 PAHs",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_AFPS_CAT1_2A_PAH10",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene (BaP))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）与第2a类（14岁以下儿童玩具或3岁以下儿童产品长期皮肤接触超30秒）适用：若实测值超过0.2毫克每千克，须核实产品接触类别；仅当非入口且非第1类及第2a类接触场景时方可放宽。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_2A_PAH10",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并[e]芘 (Benzo[e]pyrene (BeP))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）与第2a类（14岁以下儿童玩具或3岁以下儿童产品长期皮肤接触超30秒）适用：若实测值超过0.2毫克每千克，须核实产品接触类别；仅当非入口且非第1类及第2a类接触场景时方可放宽。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_2A_PAH10",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benzo[a]anthracene (BaA))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）与第2a类（14岁以下儿童玩具或3岁以下儿童产品长期皮肤接触超30秒）适用：若实测值超过0.2毫克每千克，须核实产品接触类别；仅当非入口且非第1类及第2a类接触场景时方可放宽。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_2A_PAH10",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并[b]荧蒽 (Benzo[b]fluoranthene (BbF))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）与第2a类（14岁以下儿童玩具或3岁以下儿童产品长期皮肤接触超30秒）适用：若实测值超过0.2毫克每千克，须核实产品接触类别；仅当非入口且非第1类及第2a类接触场景时方可放宽。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_2A_PAH10",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (Benzo[j]fluoranthene (BjF))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）与第2a类（14岁以下儿童玩具或3岁以下儿童产品长期皮肤接触超30秒）适用：若实测值超过0.2毫克每千克，须核实产品接触类别；仅当非入口且非第1类及第2a类接触场景时方可放宽。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_2A_PAH10",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene (BkF))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）与第2a类（14岁以下儿童玩具或3岁以下儿童产品长期皮肤接触超30秒）适用：若实测值超过0.2毫克每千克，须核实产品接触类别；仅当非入口且非第1类及第2a类接触场景时方可放宽。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_2A_PAH10",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛（屈） (Chrysene (CHR))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）与第2a类（14岁以下儿童玩具或3岁以下儿童产品长期皮肤接触超30秒）适用：若实测值超过0.2毫克每千克，须核实产品接触类别；仅当非入口且非第1类及第2a类接触场景时方可放宽。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_2A_PAH10",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (Dibenzo[a,h]anthracene (DBA))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）与第2a类（14岁以下儿童玩具或3岁以下儿童产品长期皮肤接触超30秒）适用：若实测值超过0.2毫克每千克，须核实产品接触类别；仅当非入口且非第1类及第2a类接触场景时方可放宽。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_2A_PAH10",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝 (Benzo[ghi]perylene (BPE))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）与第2a类（14岁以下儿童玩具或3岁以下儿童产品长期皮肤接触超30秒）适用：若实测值超过0.2毫克每千克，须核实产品接触类别；仅当非入口且非第1类及第2a类接触场景时方可放宽。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_2A_PAH10",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘 (Indeno[1,2,3-cd]pyrene (IPY))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）与第2a类（14岁以下儿童玩具或3岁以下儿童产品长期皮肤接触超30秒）适用：若实测值超过0.2毫克每千克，须核实产品接触类别；仅当非入口且非第1类及第2a类接触场景时方可放宽。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene (BaP))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他产品长期皮肤接触超30秒）与第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：若实测值超过0.5毫克每千克，须核实产品接触类别；仅当确属第3b类一般消费品短时接触时方可放宽至1毫克每千克。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并[e]芘 (Benzo[e]pyrene (BeP))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他产品长期皮肤接触超30秒）与第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：若实测值超过0.5毫克每千克，须核实产品接触类别；仅当确属第3b类一般消费品短时接触时方可放宽至1毫克每千克。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benzo[a]anthracene (BaA))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他产品长期皮肤接触超30秒）与第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：若实测值超过0.5毫克每千克，须核实产品接触类别；仅当确属第3b类一般消费品短时接触时方可放宽至1毫克每千克。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并[b]荧蒽 (Benzo[b]fluoranthene (BbF))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他产品长期皮肤接触超30秒）与第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：若实测值超过0.5毫克每千克，须核实产品接触类别；仅当确属第3b类一般消费品短时接触时方可放宽至1毫克每千克。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (Benzo[j]fluoranthene (BjF))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他产品长期皮肤接触超30秒）与第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：若实测值超过0.5毫克每千克，须核实产品接触类别；仅当确属第3b类一般消费品短时接触时方可放宽至1毫克每千克。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene (BkF))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他产品长期皮肤接触超30秒）与第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：若实测值超过0.5毫克每千克，须核实产品接触类别；仅当确属第3b类一般消费品短时接触时方可放宽至1毫克每千克。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛（屈） (Chrysene (CHR))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他产品长期皮肤接触超30秒）与第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：若实测值超过0.5毫克每千克，须核实产品接触类别；仅当确属第3b类一般消费品短时接触时方可放宽至1毫克每千克。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (Dibenzo[a,h]anthracene (DBA))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他产品长期皮肤接触超30秒）与第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：若实测值超过0.5毫克每千克，须核实产品接触类别；仅当确属第3b类一般消费品短时接触时方可放宽至1毫克每千克。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝 (Benzo[ghi]perylene (BPE))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他产品长期皮肤接触超30秒）与第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：若实测值超过0.5毫克每千克，须核实产品接触类别；仅当确属第3b类一般消费品短时接触时方可放宽至1毫克每千克。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_3A_PAH10",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘 (Indeno[1,2,3-cd]pyrene (IPY))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他产品长期皮肤接触超30秒）与第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：若实测值超过0.5毫克每千克，须核实产品接触类别；仅当确属第3b类一般消费品短时接触时方可放宽至1毫克每千克。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_PAH10",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene (BaP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类通用底线（一般消费品短时皮肤接触不超过30秒）：任何可触及塑料、橡胶、弹性体或涂层部件中该强致癌多环芳烃单项均不得超过1毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_PAH10",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并[e]芘 (Benzo[e]pyrene (BeP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类通用底线（一般消费品短时皮肤接触不超过30秒）：任何可触及塑料、橡胶、弹性体或涂层部件中该强致癌多环芳烃单项均不得超过1毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_PAH10",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benzo[a]anthracene (BaA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类通用底线（一般消费品短时皮肤接触不超过30秒）：任何可触及塑料、橡胶、弹性体或涂层部件中该强致癌多环芳烃单项均不得超过1毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_PAH10",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并[b]荧蒽 (Benzo[b]fluoranthene (BbF))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类通用底线（一般消费品短时皮肤接触不超过30秒）：任何可触及塑料、橡胶、弹性体或涂层部件中该强致癌多环芳烃单项均不得超过1毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_PAH10",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (Benzo[j]fluoranthene (BjF))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类通用底线（一般消费品短时皮肤接触不超过30秒）：任何可触及塑料、橡胶、弹性体或涂层部件中该强致癌多环芳烃单项均不得超过1毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_PAH10",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene (BkF))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类通用底线（一般消费品短时皮肤接触不超过30秒）：任何可触及塑料、橡胶、弹性体或涂层部件中该强致癌多环芳烃单项均不得超过1毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_PAH10",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛（屈） (Chrysene (CHR))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类通用底线（一般消费品短时皮肤接触不超过30秒）：任何可触及塑料、橡胶、弹性体或涂层部件中该强致癌多环芳烃单项均不得超过1毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_PAH10",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (Dibenzo[a,h]anthracene (DBA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类通用底线（一般消费品短时皮肤接触不超过30秒）：任何可触及塑料、橡胶、弹性体或涂层部件中该强致癌多环芳烃单项均不得超过1毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_PAH10",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝 (Benzo[ghi]perylene (BPE))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类通用底线（一般消费品短时皮肤接触不超过30秒）：任何可触及塑料、橡胶、弹性体或涂层部件中该强致癌多环芳烃单项均不得超过1毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_PAH10",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘 (Indeno[1,2,3-cd]pyrene (IPY))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类通用底线（一般消费品短时皮肤接触不超过30秒）：任何可触及塑料、橡胶、弹性体或涂层部件中该强致癌多环芳烃单项均不得超过1毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_NAP",
+      "cas_no": "91-20-3",
+      "substance_name": "萘 (Naphthalene (NAP))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期皮肤接触超30秒）适用：若萘实测值超过1毫克每千克，须核实是否属于第1类入口或婴幼儿长期接触场景。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2_NAP",
+      "cas_no": "91-20-3",
+      "substance_name": "萘 (Naphthalene (NAP))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 2.0,
+      "limit_unit": "ppm",
+      "scope": "第2a与第2b类（皮肤长期接触超30秒）适用：若萘实测值超过2毫克每千克，须核实产品是否属于长期皮肤接触场景。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3_NAP",
+      "cas_no": "91-20-3",
+      "substance_name": "萘 (Naphthalene (NAP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第3a与第3b类通用底线（短时皮肤接触不超过30秒）：所有可触及部件中萘单项均不得超过10毫克每千克，超标即不可授予德国GS认证标志。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM4",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene (PHE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过1毫克每千克（上述4项无单独单项限值，同时计入第1类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM4",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene (PYR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过1毫克每千克（上述4项无单独单项限值，同时计入第1类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM4",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene (ANT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过1毫克每千克（上述4项无单独单项限值，同时计入第1类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM4",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene (FLT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过1毫克每千克（上述4项无单独单项限值，同时计入第1类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM4",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene (PHE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过5毫克每千克（同时计入第2a类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM4",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene (PYR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过5毫克每千克（同时计入第2a类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM4",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene (ANT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过5毫克每千克（同时计入第2a类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM4",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene (FLT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过5毫克每千克（同时计入第2a类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM4",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene (PHE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过10毫克每千克（同时计入第2b类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM4",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene (PYR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过10毫克每千克（同时计入第2b类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM4",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene (ANT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过10毫克每千克（同时计入第2b类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM4",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene (FLT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过10毫克每千克（同时计入第2b类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM4",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene (PHE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过20毫克每千克（同时计入第3a类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM4",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene (PYR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过20毫克每千克（同时计入第3a类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM4",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene (ANT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过20毫克每千克（同时计入第3a类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM4",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene (FLT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过20毫克每千克（同时计入第3a类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM4",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene (PHE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过50毫克每千克（同时计入第3b类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM4",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene (PYR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过50毫克每千克（同时计入第3b类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM4",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene (ANT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过50毫克每千克（同时计入第3b类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM4",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene (FLT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：菲、芘、蒽、荧蒽4项实测浓度总和不得超过50毫克每千克（同时计入第3b类15项总和）。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene (BaP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并[e]芘 (Benzo[e]pyrene (BeP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benzo[a]anthracene (BaA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并[b]荧蒽 (Benzo[b]fluoranthene (BbF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (Benzo[j]fluoranthene (BjF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene (BkF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛（屈） (Chrysene (CHR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (Dibenzo[a,h]anthracene (DBA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝 (Benzo[ghi]perylene (BPE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘 (Indeno[1,2,3-cd]pyrene (IPY))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene (PHE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene (PYR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene (ANT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene (FLT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT1_SUM15",
+      "cas_no": "91-20-3",
+      "substance_name": "萘 (Naphthalene (NAP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "第1类（预期入口或3岁以下儿童长期接触）适用：全部15项受控多环芳烃总和不得超过1毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene (BaP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并[e]芘 (Benzo[e]pyrene (BeP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benzo[a]anthracene (BaA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并[b]荧蒽 (Benzo[b]fluoranthene (BbF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (Benzo[j]fluoranthene (BjF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene (BkF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛（屈） (Chrysene (CHR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (Dibenzo[a,h]anthracene (DBA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝 (Benzo[ghi]perylene (BPE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘 (Indeno[1,2,3-cd]pyrene (IPY))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene (PHE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene (PYR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene (ANT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene (FLT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2A_SUM15",
+      "cas_no": "91-20-3",
+      "substance_name": "萘 (Naphthalene (NAP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "第2a类（14岁以下儿童玩具或3岁以下儿童产品长期接触）适用：全部15项受控多环芳烃总和不得超过5毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene (BaP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并[e]芘 (Benzo[e]pyrene (BeP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benzo[a]anthracene (BaA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并[b]荧蒽 (Benzo[b]fluoranthene (BbF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (Benzo[j]fluoranthene (BjF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene (BkF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛（屈） (Chrysene (CHR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (Dibenzo[a,h]anthracene (DBA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝 (Benzo[ghi]perylene (BPE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘 (Indeno[1,2,3-cd]pyrene (IPY))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene (PHE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene (PYR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene (ANT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene (FLT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT2B_SUM15",
+      "cas_no": "91-20-3",
+      "substance_name": "萘 (Naphthalene (NAP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "第2b类（其他消费品长期皮肤接触超30秒）适用：全部15项受控多环芳烃总和不得超过10毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene (BaP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并[e]芘 (Benzo[e]pyrene (BeP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benzo[a]anthracene (BaA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并[b]荧蒽 (Benzo[b]fluoranthene (BbF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (Benzo[j]fluoranthene (BjF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene (BkF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛（屈） (Chrysene (CHR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (Dibenzo[a,h]anthracene (DBA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝 (Benzo[ghi]perylene (BPE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘 (Indeno[1,2,3-cd]pyrene (IPY))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene (PHE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene (PYR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene (ANT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene (FLT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3A_SUM15",
+      "cas_no": "91-20-3",
+      "substance_name": "萘 (Naphthalene (NAP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "第3a类（14岁以下儿童产品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过20毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene (BaP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并[e]芘 (Benzo[e]pyrene (BeP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benzo[a]anthracene (BaA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并[b]荧蒽 (Benzo[b]fluoranthene (BbF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (Benzo[j]fluoranthene (BjF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene (BkF))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛（屈） (Chrysene (CHR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (Dibenzo[a,h]anthracene (DBA))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝 (Benzo[ghi]perylene (BPE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘 (Indeno[1,2,3-cd]pyrene (IPY))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene (PHE))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene (PYR))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene (ANT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene (FLT))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    },
+    {
+      "group_code": "GRP_AFPS_CAT3B_SUM15",
+      "cas_no": "91-20-3",
+      "substance_name": "萘 (Naphthalene (NAP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "第3b类（一般消费品短时皮肤接触不超过30秒）适用：全部15项受控多环芳烃总和不得超过50毫克每千克；按官方测试规范仅将单项实测值不低于0.2毫克每千克的组分计入总和。"
+    }
+  ]
+}

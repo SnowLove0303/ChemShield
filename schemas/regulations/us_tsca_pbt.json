@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "US_TSCA_PBT",
+    "name_zh": "美国 TSCA Section 6(h) 持久性生物蓄积有毒物质规则",
+    "name_en": "US EPA TSCA Section 6(h) PBT Rules (40 CFR Part 751 Subpart E)",
+    "country_region": "US",
+    "industry": "通用,电子电器,高分子材料,涂料油墨,胶粘剂,汽车及零部件",
+    "version": "40 CFR Part 751 Subpart E (含 89 FR 91486 修订，核验至 eCFR 2026-12-01)",
+    "profile": {
+      "authority": "美国环境保护署",
+      "status": "现行有效（核心禁限已全面实施，多行业分阶段期限延续至2026至2054年）",
+      "effective_date": "2021年3月起分批实施，2024年修订终稿（89 FR 91486）于2025年1月21日生效，一般制品PIP(3:1)分销与TTBP规则于2026年到期生效",
+      "source_ref": "美国联邦法规第40篇第751部分E分部（TSCA第6(h)条五项PBT终局规则，核验至2026年12月）",
+      "applicable_scenarios": "电子电器、塑料、线缆、胶粘剂、密封剂、润滑油、橡胶或整车零部件出口美国市场时强制适用。",
+      "controlled_objects": "美国境内生产、进口、加工及分销的五项高关注物质及其混合物与成品部件（DecaBDE、PIP (3:1)、2,4,6-TTBP、PCTP、HCBD）；已卖给终端消费者后的二手转售、处置及实验室研发豁免。",
+      "core_requirements": "禁止刻意添加十溴二苯醚和PIP (3:1)（非刻意杂质低于0.1%即1000毫克每千克豁免）；2,4,6-TTBP在润滑油添加剂和小包装中不得超过0.3%（3000毫克每千克）；PCTP不得超过1%（10000毫克每千克）；HCBD全面禁止（未设常规含量豁免）。",
+      "exemption_rules": "电路板与线束、航空与军用液压油及涡轮润滑油、核电电线电缆、无新添再生塑料以及半导体制造设备、汽车、暖通空调等特定设备与售后备件按法定过渡期豁免。",
+      "calculation_method": "按单一均质材料、混合物或制品中该物质的重量百分比直接核算，并在合规发票与提单中保存3至5年合规声明及上游通知记录。"
+    }
+  },
+  "groups": [
+    {
+      "code": "GRP_TSCA_PBT_DECABDE",
+      "name_zh": "十溴二苯醚 (40 CFR § 751.405)",
+      "name_en": "Decabromodiphenyl ether (DecaBDE)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_TSCA_PBT_PIP31",
+      "name_zh": "异丙基化磷酸三苯酯（3:1） (40 CFR § 751.407)",
+      "name_en": "Phenol, isopropylated phosphate (3:1) (PIP (3:1))",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_TSCA_PBT_TTBP",
+      "name_zh": "2,4,6-三叔丁基苯酚 (40 CFR § 751.409)",
+      "name_en": "2,4,6-Tris(tert-butyl)phenol (2,4,6-TTBP)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_TSCA_PBT_PCTP",
+      "name_zh": "五氯苯硫酚 (40 CFR § 751.411)",
+      "name_en": "Pentachlorothiophenol (PCTP)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_TSCA_PBT_HCBD",
+      "name_zh": "六氯丁二烯 (40 CFR § 751.413)",
+      "name_en": "Hexachlorobutadiene (HCBD)",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_TSCA_PBT_DECABDE",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴二苯醚 (Decabromodiphenyl ether (DecaBDE))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "美国 TSCA 6(h) 第751.405条：全面禁止生产、加工及销售十溴二苯醚及其制品；非刻意添加且含量低于0.1%（1000毫克每千克）豁免；2025年1月21日起加工环节须执行工人防护与防泄漏水体规定，并保存合规记录5年。 豁免情形：含十溴二苯醚旧塑料回收及不新添十溴二苯醚的再生塑料制品豁免；航空航天及核电在役设备备件在使用寿命内豁免；2021年3月8日前生产的托盘在使用寿命内豁免。"
+    },
+    {
+      "group_code": "GRP_TSCA_PBT_PIP31",
+      "cas_no": "68937-41-7",
+      "substance_name": "异丙基化磷酸三苯酯（3:1） (Phenol, isopropylated phosphate (3:1) (PIP (3:1)))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "美国 TSCA 6(h) 第751.407条：一般制品加工已于2024年10月31日禁止，分销已于2026年10月31日禁止；胶粘剂与密封剂于2025年1月6日禁止；非刻意添加含量低于0.1%（1000毫克每千克）豁免；半导体制造设备、暖通空调、汽车及航空航天享有分阶段延长过渡期。 豁免情形：永久豁免航空及军用规格液压油、航空航天与涡轮润滑油、电路板与线束（含端子/护套/接插件/胶带）、闭环生产氰基丙烯酸酯胶粘剂中间体、铁路与船舶专用发动机空气滤清器及无新添的再生塑料。"
+    },
+    {
+      "group_code": "GRP_TSCA_PBT_TTBP",
+      "cas_no": "732-26-3",
+      "substance_name": "2,4,6-三叔丁基苯酚 (2,4,6-Tris(tert-butyl)phenol (2,4,6-TTBP))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 3000.0,
+      "limit_unit": "ppm",
+      "scope": "美国 TSCA 6(h) 第751.409条：自2026年1月6日起，禁止向市场销售含量高于0.3%（3000毫克每千克）且容器容积小于35加仑的小包装2,4,6-三叔丁基苯酚，并禁止加工和销售含量高于0.3%的润滑油及机油抗磨减摩添加剂；记录须保存3年。 豁免情形：含量不超过0.3%豁免；容积不小于35加仑的大包装非润滑油减摩用途工业原料除外；液压油等非以减摩为主的油品不计入受禁油品添加剂。"
+    },
+    {
+      "group_code": "GRP_TSCA_PBT_PCTP",
+      "cas_no": "133-49-3",
+      "substance_name": "五氯苯硫酚 (Pentachlorothiophenol (PCTP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "scope": "美国 TSCA 6(h) 第751.411条：禁止生产、加工及向商业市场销售含量高于1%（10000毫克每千克）的五氯苯硫酚及含该物质的橡胶等产品与制品；记录须保存3年。 豁免情形：产品或制品中含量不超过1%（10000毫克每千克）允许继续流通。"
+    },
+    {
+      "group_code": "GRP_TSCA_PBT_HCBD",
+      "cas_no": "87-68-3",
+      "substance_name": "六氯丁二烯 (Hexachlorobutadiene (HCBD))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "美国 TSCA 6(h) 第751.413条：自2021年3月8日起全面禁止生产、加工和销售六氯丁二烯及其制品；记录须保存3年。 豁免情形：仅豁免氯代溶剂生产过程中非刻意生成的副产物，以及将其作为废物燃料焚烧处理的加工与运输活动。"
+    },
+    {
+      "group_code": "GRP_TSCA_PBT_PIP31",
+      "cas_no": "26967-76-0",
+      "substance_name": "三异丙苯基磷酸酯 (Tris(isopropylphenyl) phosphate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "美国 TSCA 6(h) 第751.407条关联商业混配组分：属于异丙基化磷酸三苯酯商品混配中的三取代组分；联邦法典第751.403条法定主控物质编号为68937-41-7，若物料清单出现26967-76-0，须核查是否含异丙基化磷酸三苯酯（3:1）且满足非刻意夹带杂质低于0.1%（1000毫克每千克）以及2024至2054年各行业分阶段淘汰与永久豁免条件。"
+    },
+    {
+      "group_code": "GRP_TSCA_PBT_PIP31",
+      "cas_no": "28108-99-8",
+      "substance_name": "异丙苯基二苯基磷酸酯 (Isopropylphenyl diphenyl phosphate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "美国 TSCA 6(h) 第751.407条关联商业混配组分：属于异丙基化磷酸三苯酯商业阻燃增塑剂常见伴生同系物；联邦法典第751.403条法定主控物质编号为68937-41-7，若物料清单出现28108-99-8，须核查是否含异丙基化磷酸三苯酯（3:1）且满足非刻意夹带杂质低于0.1%（1000毫克每千克）以及2024至2054年各行业分阶段淘汰与永久豁免条件。"
+    }
+  ]
+}

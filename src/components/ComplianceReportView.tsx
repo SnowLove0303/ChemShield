@@ -1,6 +1,11 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ChevronDown, SlidersHorizontal } from "lucide-react";
+import { Archive, ArrowLeft, Check, ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import type { CasNameMetadata } from "../services/cas";
+import {
+  archiveProjectEvaluation,
+  createProjectRecord,
+  type ProjectSummaryRecord,
+} from "../services/projects";
 import type { CheckOutcome, ComplianceCheckItem, ComplianceReport } from "../services/report";
 import {
   SubstanceNameCell,
@@ -8,8 +13,19 @@ import {
   parseDistinctAliases,
 } from "./SubstanceNameCell";
 
+export interface ReportProjectBinding {
+  projectId: string;
+  projectName: string;
+  modelCode: string;
+}
+
 export interface ComplianceReportViewProps {
   report: ComplianceReport;
+  projectBinding?: ReportProjectBinding | null;
+  availableProjects?: ProjectSummaryRecord[];
+  onProjectsChanged?: () => void;
+  onArchived?: (projectId: string, modelCode: string) => void;
+  onJumpToRecords?: (projectId: string) => void;
   onBackToInput: () => void;
   onReselectRegulations: () => void;
   onCatalogUpdated: (casNo: string, meta: CasNameMetadata) => void;
@@ -48,12 +64,31 @@ function formatRuleMode(mode: string | null): string {
 
 export function ComplianceReportView({
   report,
+  projectBinding,
+  availableProjects = [],
+  onProjectsChanged,
+  onArchived,
+  onJumpToRecords,
   onBackToInput,
   onReselectRegulations,
   onCatalogUpdated,
 }: ComplianceReportViewProps) {
   const [filterMode, setFilterMode] = useState<ReportFilterMode>("all");
   const [groupMode, setGroupMode] = useState<ReportGroupMode>("by-regulation");
+  const [archiveOpen, setArchiveOpen] = useState<boolean>(false);
+  const [archiveProjectId, setArchiveProjectId] = useState<string>(
+    projectBinding?.projectId ?? "",
+  );
+  const [archiveModelCode, setArchiveModelCode] = useState<string>(
+    projectBinding?.modelCode ?? "",
+  );
+  const [newProjName, setNewProjName] = useState<string>("");
+  const [archiving, setArchiving] = useState<boolean>(false);
+  const [archiveError, setArchiveError] = useState<string | null>(null);
+  const [archivedInfo, setArchivedInfo] = useState<{
+    projectId: string;
+    modelCode: string;
+  } | null>(null);
   const [collapsedRegIds, setCollapsedRegIds] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
     if (report.sections.length > 3) {
@@ -76,6 +111,68 @@ export function ComplianceReportView({
       ...prev,
       [regId]: !prev[regId],
     }));
+  };
+
+  const handleOpenOrQuickArchive = async () => {
+    setArchiveError(null);
+    if (projectBinding?.projectId && projectBinding.modelCode.trim()) {
+      setArchiving(true);
+      try {
+        await archiveProjectEvaluation(
+          projectBinding.projectId,
+          projectBinding.modelCode.trim(),
+          report,
+        );
+        setArchivedInfo({
+          projectId: projectBinding.projectId,
+          modelCode: projectBinding.modelCode.trim(),
+        });
+        onArchived?.(projectBinding.projectId, projectBinding.modelCode.trim());
+      } catch (err: unknown) {
+        setArchiveError(err instanceof Error ? err.message : String(err));
+      } finally {
+        setArchiving(false);
+      }
+      return;
+    }
+    setArchiveProjectId(availableProjects[0]?.id ?? "");
+    setArchiveModelCode(projectBinding?.modelCode ?? "");
+    setArchiveOpen(true);
+  };
+
+  const handleSubmitArchiveModal = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (archiving) return;
+    setArchiveError(null);
+    setArchiving(true);
+    try {
+      let targetPid = archiveProjectId.trim();
+      if (!targetPid && newProjName.trim()) {
+        const created = await createProjectRecord(newProjName.trim(), null);
+        targetPid = created.id;
+        onProjectsChanged?.();
+      }
+      if (!targetPid) {
+        setArchiveError("请选择或新建归档项目");
+        return;
+      }
+      if (!archiveModelCode.trim()) {
+        setArchiveError("请填写配方 / 型号编号");
+        return;
+      }
+      await archiveProjectEvaluation(targetPid, archiveModelCode.trim(), report);
+      setArchivedInfo({
+        projectId: targetPid,
+        modelCode: archiveModelCode.trim(),
+      });
+      onArchived?.(targetPid, archiveModelCode.trim());
+      setArchiveOpen(false);
+      setNewProjName("");
+    } catch (err: unknown) {
+      setArchiveError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setArchiving(false);
+    }
   };
 
   const itemsByRowId = useMemo(() => {
@@ -118,6 +215,31 @@ export function ComplianceReportView({
             <SlidersHorizontal size={13} strokeWidth={1.75} aria-hidden="true" />
             <span>重选法规</span>
           </button>
+          <button
+            type="button"
+            className="cas-mini-btn"
+            disabled={archiving}
+            onClick={() => void handleOpenOrQuickArchive()}
+          >
+            <Archive size={13} strokeWidth={1.75} aria-hidden="true" />
+            <span>
+              {archiving
+                ? "归档中…"
+                : projectBinding?.projectId && projectBinding.modelCode.trim()
+                  ? `归档至 ${projectBinding.modelCode}`
+                  : "归档到项目"}
+            </span>
+          </button>
+          {archivedInfo && (
+            <button
+              type="button"
+              className="prj-archived-link"
+              onClick={() => onJumpToRecords?.(archivedInfo.projectId)}
+            >
+              <Check size={12} strokeWidth={2} aria-hidden="true" />
+              <span>已脱敏归档 · 查看历史</span>
+            </button>
+          )}
         </div>
 
         <div className="rpt-topbar-controls">
@@ -168,6 +290,12 @@ export function ComplianceReportView({
           </div>
         </div>
       </div>
+
+      {archiveError && !archiveOpen && (
+        <div className="cas-error-notice" role="alert">
+          {archiveError}
+        </div>
+      )}
 
       <div className="rpt-summary-strip" data-verdict={summary.overall_verdict}>
         <div className="rpt-verdict-main">
@@ -523,6 +651,105 @@ export function ComplianceReportView({
           </div>
         )}
       </div>
+
+      {archiveOpen && (
+        <div
+          className="cas-modal-backdrop"
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setArchiveOpen(false);
+          }}
+        >
+          <form
+            className="cas-modal-dialog prj-modal-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prj-archive-title"
+            onSubmit={(e) => void handleSubmitArchiveModal(e)}
+          >
+            <div className="cas-modal-header">
+              <h2 id="prj-archive-title" className="cas-section-title">
+                脱敏归档至项目历史
+              </h2>
+              <button
+                type="button"
+                className="cas-modal-close"
+                aria-label="关闭归档弹窗"
+                onClick={() => setArchiveOpen(false)}
+              >
+                <X size={16} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+            <div className="prj-modal-body">
+              <label className="upd-field">
+                <span className="upd-field-label">选择已有项目</span>
+                <select
+                  className="reg-select-control"
+                  value={archiveProjectId}
+                  onChange={(e) => setArchiveProjectId(e.target.value)}
+                >
+                  <option value="">新建项目…</option>
+                  {availableProjects.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                      {p.customer_name ? ` (${p.customer_name})` : ""}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              {!archiveProjectId && (
+                <label className="upd-field">
+                  <span className="upd-field-label">新项目名称</span>
+                  <input
+                    type="text"
+                    className="prj-input"
+                    value={newProjName}
+                    onChange={(e) => setNewProjName(e.target.value)}
+                    placeholder="填写新建项目名称"
+                  />
+                </label>
+              )}
+
+              <label className="upd-field">
+                <span className="upd-field-label">配方 / 型号编号</span>
+                <input
+                  type="text"
+                  className="prj-input"
+                  value={archiveModelCode}
+                  onChange={(e) => setArchiveModelCode(e.target.value)}
+                  placeholder="如 WP-2026A"
+                  required
+                />
+              </label>
+
+              <div className="prj-sanitized-banner">
+                仅保存合规判定与命中依据，不保存原始配方浓度数值
+              </div>
+
+              {archiveError && (
+                <div className="cas-modal-error" role="alert">
+                  {archiveError}
+                </div>
+              )}
+            </div>
+            <div className="cas-modal-footer cas-modal-footer-end">
+              <div className="cas-modal-footer-actions">
+                <button
+                  type="button"
+                  className="cas-secondary-btn"
+                  onClick={() => setArchiveOpen(false)}
+                >
+                  取消
+                </button>
+                <button type="submit" className="cas-primary-btn" disabled={archiving}>
+                  {archiving ? "保存中…" : "确认归档"}
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      )}
     </section>
   );
 }

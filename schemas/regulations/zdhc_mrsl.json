@@ -1,0 +1,2804 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "ZDHC_MRSL",
+    "name_zh": "有害化学物质零排放生产限用物质清单（第3.1版）",
+    "name_en": "ZDHC Manufacturing Restricted Substances List (ZDHC MRSL) v3.1",
+    "country_region": "GLOBAL",
+    "industry": "纺织服装,皮革制鞋,印染助剂,染料颜料,高分子涂层与合成材料",
+    "version": "ZDHC MRSL V3.1 (Dec 2026 官方发布版，Chapter 1 全部 1A–1S 章节)",
+    "profile": {
+      "authority": "有害化学物质零排放基金会",
+      "status": "现行有效（第3.1版生产限用物质清单）",
+      "effective_date": "第3.1版自2023年6月起逐步实施并持续沿用至2026年12月最新版，取代第2.0版与第3.0版",
+      "source_ref": "有害化学物质零排放生产限用物质清单第3.1版第一章及第二章",
+      "applicable_scenarios": "面向纺织、服装、鞋类、箱包皮革及高分子涂层合成材料制造过程中投入使用的全部化学制剂、染料、颜料、助剂、胶粘剂与表面处理剂。",
+      "controlled_objects": "第一章1A至1S共计19类296种明确编号的限制化学物质（含烷基酚聚氧乙烯醚、杀菌剂、氯化石蜡、氯苯、氯酚、致敏与致癌染料、阻燃剂、乙二醇醚、溶剂、有机锡、全氟化合物、邻苯二甲酸酯、多环芳烃、芳香胺、重金属与紫外吸收剂）。",
+      "core_requirements": "受控化学物质一律不得刻意添加入化学制剂配方，非刻意生产夹带杂质不得超过各条款规定的化学制剂最高限量（如全氟辛烷羧酸低至0.025毫克每千克，总氟筛查界限50毫克每千克，重金属染料与颜料分级管控）。",
+      "exemption_rules": "第二章候选观察清单共9种物质（4,4'-[2,2,2-三氟-1-(三氟甲基)亚乙基]双酚、双酚F、双酚S、牛脂烷基乙氧化胺、甲醛、苯酚、高锰酸钾、2-甲氧基-1-丙醇、甲醇）仅作第4.0版前瞻观察与防护提示，不混入第3.1版第一章正式违规拦截规则。金属络合染料固有金属成分及硫酸钡体质颜料豁免重金属杂项限量；第1D、1E、1L、1O与1P章其余同族异构体或盐酯按同族要求一体管理。",
+      "calculation_method": "直接按化学制剂（非成品）的质量浓度毫克每千克核验；同组加和类条款须对组内全部同系物实测值求和后对照上限（其中1A章烷基酚总和限值为100毫克每千克、烷基酚聚氧乙烯醚总和限值为250毫克每千克；1E章一至三氯酚总和限值为50毫克每千克、四氯酚总和限值为15毫克每千克；1N章全氟及多氟烷基物质可辅以50毫克每千克总氟量化筛选）。"
+    }
+  },
+  "groups": [
+    {
+      "code": "GRP_ZDHC_1A_AP_APEO",
+      "name_zh": "1A 烷基酚与烷基酚聚氧乙烯醚",
+      "name_en": "1A. Alkylphenol (AP) and Alkylphenol Ethoxylates (APEOs)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1B_BIOCIDES",
+      "name_zh": "1B 抗菌剂与杀菌剂",
+      "name_en": "1B. Anti-microbials and Biocides",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1C_CHLOROPARAFFINS",
+      "name_zh": "1C 氯化石蜡",
+      "name_en": "1C. Chlorinated Paraffins",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1D_CB_CT",
+      "name_zh": "1D 氯苯与氯甲苯类",
+      "name_en": "1D. Chlorobenzenes and Chlorotoluenes",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "name_zh": "1E 氯酚类",
+      "name_en": "1E. Chlorophenols",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "name_zh": "1F 致敏分散染料",
+      "name_en": "1F. Dyes - Allergenic Disperse Dyes",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "name_zh": "1G 致癌或等效关注染料",
+      "name_en": "1G. Dyes - Carcinogenic or Equivalent Concern",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "name_zh": "1H 阻燃剂",
+      "name_en": "1H. Flame Retardants",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1I_GLYCOLS",
+      "name_zh": "1I 二醇与乙二醇醚类",
+      "name_en": "1I. Glycols / Glycol Ethers",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1J_HALO_SOLVENTS",
+      "name_zh": "1J 卤代溶剂",
+      "name_en": "1J. Halogenated Solvents",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "name_zh": "1K 有机溶剂",
+      "name_en": "1K. Organic Solvents",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1L_ORGANOTINS",
+      "name_zh": "1L 有机锡化合物",
+      "name_en": "1L. Organotin Compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1M_OTHER",
+      "name_zh": "1M 其他杂项受控物质",
+      "name_en": "1M. Other/Miscellaneous Chemicals",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1N_PFAS",
+      "name_zh": "1N 全氟与多氟烷基物质",
+      "name_en": "1N. Perfluorinated and Polyfluorinated Chemicals (PFAS)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1O_PHTHALATES",
+      "name_zh": "1O 邻苯二甲酸酯类",
+      "name_en": "1O. Phthalates",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1P_PAHS",
+      "name_zh": "1P 多环芳烃",
+      "name_en": "1P. Polycyclic Aromatic Hydrocarbons (PAHs)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "name_zh": "1Q 偶氮染料可裂解禁用芳香胺",
+      "name_en": "1Q. Restricted Aromatic Amines (Cleavable from Azo-colourants)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "name_zh": "1R 总重金属",
+      "name_en": "1R. Total Heavy Metals",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ZDHC_1S_UV_ABSORBERS",
+      "name_zh": "1S 紫外线吸收剂",
+      "name_en": "1S. UV Absorbers",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "104-40-5",
+      "substance_name": "4-壬基酚（直链） (4-Nonylphenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚总和 100 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "11066-49-2",
+      "substance_name": "异壬基酚 (Isononylphenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚总和 100 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚（混合异构体） (Nonylphenol (NP), mixed isomers)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚总和 100 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "84852-15-3",
+      "substance_name": "4-壬基酚（支链） (4-Nonylphenol, branched)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚总和 100 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "9016-45-9",
+      "substance_name": "壬基酚聚氧乙烯醚 (Nonylphenol ethoxylates (NPEO))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚聚氧乙烯醚总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "26027-38-3",
+      "substance_name": "4-壬基酚聚氧乙烯醚 (4-Nonylphenol ethoxylates)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚聚氧乙烯醚总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "37205-87-1",
+      "substance_name": "异壬基酚聚氧乙烯醚 (Isononylphenol ethoxylates)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚聚氧乙烯醚总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "68412-54-4",
+      "substance_name": "支链壬基酚聚氧乙烯醚 (Branched nonylphenol ethoxylates)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚聚氧乙烯醚总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "127087-87-0",
+      "substance_name": "聚氧乙烯支链壬基苯基醚 (Poly(oxy-1,2-ethanediyl), alpha-(4-nonylphenyl)-omega-hydroxy-, branched)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚聚氧乙烯醚总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "140-66-9",
+      "substance_name": "对特辛基酚 (4-tert-Octylphenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚总和 100 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "1806-26-4",
+      "substance_name": "4-辛基酚 (4-Octylphenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚总和 100 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "27193-28-8",
+      "substance_name": "辛基酚（混合异构体） (Octylphenol (OP), mixed isomers)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚总和 100 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "9002-93-1",
+      "substance_name": "对特辛基酚聚氧乙烯醚 (Octylphenol ethoxylates (OPEO))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚聚氧乙烯醚总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "9036-19-5",
+      "substance_name": "支链辛基酚聚氧乙烯醚 (Branched octylphenol ethoxylates)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚聚氧乙烯醚总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1A_AP_APEO",
+      "cas_no": "68987-90-6",
+      "substance_name": "辛基酚聚氧乙烯醚 (Octylphenol, ethoxylated)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1A 烷基酚与烷基酚聚氧乙烯醚）；严禁刻意添加，非刻意痕迹限值为烷基酚聚氧乙烯醚总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1B_BIOCIDES",
+      "cas_no": "624-49-7",
+      "substance_name": "( E)-2-丁烯二酸二甲酯 (Dimethyl fumarate (DMFu))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1B 抗菌剂与杀菌剂）；严禁刻意添加，非刻意痕迹限值为10 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1B_BIOCIDES",
+      "cas_no": "90-43-7",
+      "substance_name": "邻苯基酚 (o-Phenylphenol (+ salts))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1B 抗菌剂与杀菌剂）；严禁刻意添加，非刻意痕迹限值为5000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1B_BIOCIDES",
+      "cas_no": "52645-53-1",
+      "substance_name": "二氯苯醚菊酯 (Permethrin)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1B 抗菌剂与杀菌剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1B_BIOCIDES",
+      "cas_no": "3380-34-5",
+      "substance_name": "5-氯-2-(2,4-二氯苯氧基)苯酚 (Triclosan)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1B 抗菌剂与杀菌剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1C_CHLOROPARAFFINS",
+      "cas_no": "85535-84-8",
+      "substance_name": "短链氯化石蜡（C10-13） (Short-chain chlorinated paraffins (SCCP) C10-C13)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1C 氯化石蜡）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1C_CHLOROPARAFFINS",
+      "cas_no": "85535-85-9",
+      "substance_name": "中链氯化石蜡（C14-17） (Medium-chain chlorinated paraffins (MCCP) C14-C17)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1C 氯化石蜡）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "95-50-1",
+      "substance_name": "邻二氯苯 (1,2-Dichlorobenzene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为500 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "108-90-7",
+      "substance_name": "氯苯 (Chlorobenzene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "541-73-1",
+      "substance_name": "1,3-二氯苯 (Benzene, 1,3-dichloro-)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "106-46-7",
+      "substance_name": "对二氯苯 (p-Dichlorobenzene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "87-61-6",
+      "substance_name": "连三氯苯 (1,2,3-Trichlorobenzene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "120-82-1",
+      "substance_name": "1,2,4-三氯苯 (1,2,4-Trichlorobenzene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "108-70-3",
+      "substance_name": "1,3,5-三氯苯 (1,3,5-Trichlorobenzene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "634-66-2",
+      "substance_name": "1,2,3,4-四氯苯 (Benzene, 1,2,3,4-tetrachloro-)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "634-90-2",
+      "substance_name": "1,2,3,5-四氯代苯 (1,2,3,5-Tetrachlorobenzene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "95-94-3",
+      "substance_name": "1,2,4,5-四氯苯 (1,2,4,5-Tetrachlorobenzene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "608-93-5",
+      "substance_name": "五氯代苯 (Benzene, pentachloro-)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "118-74-1",
+      "substance_name": "六氯苯 (Hexachlorobenzene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "95-49-8",
+      "substance_name": "邻氯甲苯 (o-Chlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "108-41-8",
+      "substance_name": "间氯甲苯 (3-Chlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "106-43-4",
+      "substance_name": "对氯甲苯 (p-Chlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "32768-54-0",
+      "substance_name": "2,3-二氯甲苯 (Benzene, 1,2-dichloro-3-methyl-)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "95-73-8",
+      "substance_name": "2,4-二氯甲苯 (2,4-Dichlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "19398-61-9",
+      "substance_name": "2,5-二氯甲苯 (Benzene, 1,4-dichloro-2-methyl-)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "118-69-4",
+      "substance_name": "2,6-二氯甲苯 (2,6-Dichlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "95-75-0",
+      "substance_name": "3,4-二氯甲苯 (3,4-Dichlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "25186-47-4",
+      "substance_name": "3,5-二氯甲苯 (3,5-Dichlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "7359-72-0",
+      "substance_name": "2,3,4-三氯甲苯 (2,3,4-Trichlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "2077-46-5",
+      "substance_name": "三氯甲苯（所有异构体） (Trichlorotoluenes, all isomers)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "6639-30-1",
+      "substance_name": "2,4,5-三氯甲苯 (2,4,5-Trichlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "23749-65-7",
+      "substance_name": "2,4,6-三氯甲苯 (2,4,6-Trichlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "21472-86-6",
+      "substance_name": "3,4,5-三氯甲苯 (3,4,5-Trichlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "1006-32-2",
+      "substance_name": "2,3,4,5-四氯甲苯 (2,3,4,5-Tetrachlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "875-40-1",
+      "substance_name": "四氯甲苯（所有异构体） (Tetrachlorotoluenes, all isomers)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "1006-31-1",
+      "substance_name": "四氯甲苯（所有异构体） (Tetrachlorotoluenes, all isomers)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1D_CB_CT",
+      "cas_no": "877-11-2",
+      "substance_name": "五氯甲苯 (Pentachlorotoluene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1D 氯苯与氯甲苯类）；严禁刻意添加，非刻意痕迹限值为氯苯与氯甲苯总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "95-57-8",
+      "substance_name": "邻氯苯酚 (o-Chlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "108-43-0",
+      "substance_name": "间氯苯酚 (m-Chlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "106-48-9",
+      "substance_name": "对氯苯酚 (p-Chlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "576-24-9",
+      "substance_name": "2,3-二氯苯酚 (2,3-Dichlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "120-83-2",
+      "substance_name": "2,4-二氯苯酚 (2,4-Dichlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "583-78-8",
+      "substance_name": "2,5-二氯苯酚 (2,5-Dichlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "87-65-0",
+      "substance_name": "2,6-二氯酚 (Phenol, 2,6-dichloro-)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "95-77-2",
+      "substance_name": "3,4-二氯苯酚 (Phenol, 3,4-dichloro-)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "591-35-5",
+      "substance_name": "3,5-二氯苯酚 (3,5-Dichlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "15950-66-0",
+      "substance_name": "2,3,4-三氯苯酚 (2,3,4-Trichlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "933-78-8",
+      "substance_name": "2,3,5-三氯苯酚 (2,3,5-Trichlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "933-75-5",
+      "substance_name": "2,3,6-三氯苯酚 (2,3,6-Trichlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "95-95-4",
+      "substance_name": "2,4,5-三氯苯酚 (2,4,5-Trichlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "88-06-2",
+      "substance_name": "2,4,6-三氯苯酚 (2,4,6-Trichlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "609-19-8",
+      "substance_name": "3,4,5-三氯苯酚 (3,4,5-Trichlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为一至三氯苯酚总和 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "4901-51-3",
+      "substance_name": "2,3,4,5-四氯苯酚 (2,3,4,5-Tetrachlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 15.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为四氯苯酚总和 15 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "58-90-2",
+      "substance_name": "2,3,4,6-四氯苯酚 (2,3,4,6-Tetrachlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 15.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为四氯苯酚总和 15 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "935-95-5",
+      "substance_name": "2,3,5,6-四氯苯酚 (2,3,5,6-Tetrachlorophenol)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 15.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为四氯苯酚总和 15 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1E_CHLOROPHENOLS",
+      "cas_no": "87-86-5",
+      "substance_name": "五氯苯酚 (Pentachlorophenol (PCP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1E 氯酚类）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "3179-90-6",
+      "substance_name": "C.I. 分散蓝7 (C.I. Disperse Blue 7)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "3860-63-7",
+      "substance_name": "C.I. 分散蓝26 (C.I. Disperse Blue 26)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "12222-75-2",
+      "substance_name": "C.I. 分散蓝35（主组分） (C.I. Disperse Blue 35)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "56524-77-7",
+      "substance_name": "C.I. 分散蓝35（异构体） (C.I. Disperse Blue 35 (isomer))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "12222-97-8",
+      "substance_name": "C.I. 分散蓝102 (C.I. Disperse Blue 102)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "12223-01-7",
+      "substance_name": "C.I. 分散蓝106 (C.I. Disperse Blue 106)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "61951-51-7",
+      "substance_name": "C.I. 分散蓝124 (C.I. Disperse Blue 124)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "23355-64-8",
+      "substance_name": "C.I. 分散棕1 (C.I. Disperse Brown 1)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "2581-69-3",
+      "substance_name": "C.I. 分散橙1 (C.I. Disperse Orange 1)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "730-40-5",
+      "substance_name": "C.I. 分散橙3 (C.I. Disperse Orange 3)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "13301-61-6",
+      "substance_name": "C.I. 分散橙37 (C.I. Disperse Orange 37/76)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "2872-52-8",
+      "substance_name": "C.I. 分散红1 (C.I. Disperse Red 1)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "2872-48-2",
+      "substance_name": "C.I. 分散红11 (C.I. Disperse Red 11)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "3179-89-3",
+      "substance_name": "C.I. 分散红17 (C.I. Disperse Red 17)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "119-15-3",
+      "substance_name": "C.I. 分散黄1 (C.I. Disperse Yellow 1)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "2832-40-8",
+      "substance_name": "C.I. 分散黄3 (C.I. Disperse Yellow 3)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "6373-73-5",
+      "substance_name": "C.I. 分散黄9 (C.I. Disperse Yellow 9)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "12236-29-2",
+      "substance_name": "C.I. 分散黄39 (C.I. Disperse Yellow 39)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1F_DISPERSE_DYES",
+      "cas_no": "54824-37-2",
+      "substance_name": "C.I. 分散黄49 (C.I. Disperse Yellow 49)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1F 致敏分散染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "3761-53-3",
+      "substance_name": "C.I. 酸性红26（丽春红R） (C.I. Acid Red 26)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "1694-09-3",
+      "substance_name": "C.I. 酸性紫49 (C.I. Acid Violet 49)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "2580-56-5",
+      "substance_name": "C.I. 碱性蓝26 (C.I. Basic Blue 26)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "569-64-2",
+      "substance_name": "C.I. 碱性绿4（孔雀石绿氯化物） (C.I. Basic Green 4 (Chloride))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "2437-29-8",
+      "substance_name": "C.I. 碱性绿4草酸盐（孔雀石绿草酸盐） (C.I. Basic Green 4 (Oxalate))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "10309-95-2",
+      "substance_name": "C.I. 碱性绿4（孔雀石绿碱式体） (C.I. Basic Green 4 (Base))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "129-73-7",
+      "substance_name": "隐色孔雀石绿 (C.I. Basic Green 4 (Leuco))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "569-61-9",
+      "substance_name": "C.I. 碱性红9 (C.I. Basic Red 9)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "632-99-5",
+      "substance_name": "C.I. 碱性紫14（品红） (C.I. Basic Violet 14)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "548-62-9",
+      "substance_name": "C.I. 碱性紫3（结晶紫） (C.I. Basic Violet 3)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "1937-37-7",
+      "substance_name": "C.I. 直接黑38 (C.I. Direct Black 38)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "2602-46-2",
+      "substance_name": "C.I. 直接蓝6 (C.I. Direct Blue 6)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "573-58-0",
+      "substance_name": "C.I. 直接红28（刚果红） (C.I. Direct Red 28)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "2475-45-8",
+      "substance_name": "C.I. 分散蓝1 (C.I. Disperse Blue 1)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "2475-46-9",
+      "substance_name": "C.I. 分散蓝3 (C.I. Disperse Blue 3)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1G_CARCINOGENIC_DYES",
+      "cas_no": "82-28-0",
+      "substance_name": "C.I. 分散橙11 (C.I. Disperse Orange 11)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1G 致癌或等效关注染料）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "3296-90-0",
+      "substance_name": "2,2-双(溴甲基)-1,3-丙二醇 (1,3-Propanediol, 2,2-bis(bromomethyl)-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "5412-25-9",
+      "substance_name": "双(2,3-二溴丙基)磷酸酯 (Bis(2,3-dibromopropyl) phosphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "10043-35-3",
+      "substance_name": "硼酸 (Boric acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "11113-50-1",
+      "substance_name": "硼酸 (Boric acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "13654-09-6",
+      "substance_name": "十溴联苯 (1,1'-Biphenyl, 2,2',3,3',4,4',5,5',6,6'-decabromo-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴联苯醚 (Benzene, 1,1'-oxybis(2,3,4,5,6-pentabromo)-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "1303-86-2",
+      "substance_name": "三氧化二硼 (Boron oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "12008-41-2",
+      "substance_name": "氧化硼钠 (Boron sodium oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "1303-96-4",
+      "substance_name": "硼砂 (Borax)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "1330-43-4",
+      "substance_name": "四硼酸钠 (Boron sodium oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "68928-80-3",
+      "substance_name": "七溴二苯醚 (Benzene, 1,1'-oxybis-, heptabromo deriv.)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "3194-55-6",
+      "substance_name": "1,2,5,6,9,10-六溴环十二烷 (Cyclododecane, 1,2,5,6,9,10-hexabromo-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "36483-60-0",
+      "substance_name": "二溴代二苯醚 (Benzene, 1,1'-oxybis-, hexabromo deriv.)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "63936-56-1",
+      "substance_name": "四溴苯氧基五溴苯 (Benzene, pentabromo(tetrabromophenoxy)-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "32536-52-0",
+      "substance_name": "八溴二苯醚 (Benzene, 1,1'-oxybis-, octabromo deriv.)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "32534-81-9",
+      "substance_name": "1,1-氧代五溴二苯的衍生物 (Benzene, 1,1'-oxybis-, pentabromo deriv.)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "12267-73-1",
+      "substance_name": "水合硼酸钠 (Boron sodium oxide, hydrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "79-94-7",
+      "substance_name": "四溴双酚 A (Tetrabromo bisphenol A)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "21850-44-2",
+      "substance_name": "四溴双酚A双(2,3-二溴丙基)醚 (2,2-bis[4-(2,3-Dibromopropoxy)-3,5-dibromophenyl]propane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "40088-47-9",
+      "substance_name": "四溴二苯醚 (Benzene, 1,1'-oxybis-, Tetrabromo deriv.)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "78-30-8",
+      "substance_name": "磷酸三(2-甲苯)酯 (Phosphoric acid, tris(2-methylphenyl) ester)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "512-56-1",
+      "substance_name": "磷酸三甲酯 (Phosphoric acid, trimethyl ester)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "545-55-1",
+      "substance_name": "三(氮丙啶-1-基)氧化膦 (Tri(aziridin-1-yl) phosphine oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "13674-87-8",
+      "substance_name": "三(1,3-二氯异丙基)磷酸酯 (2-Propanol, 1,3-dichloro-, phosphate (3:1))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "13674-84-5",
+      "substance_name": "三(1-氯化异丙基)磷酸酯 (2-Propanol, 1-chloro-, phosphate (3:1))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "115-96-8",
+      "substance_name": "三(β-氯乙基)磷酸酯 (tri-β-Chloroethyl phosphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "126-72-7",
+      "substance_name": "磷酸三(2,3-二溴丙基)酯 (tris-(2,3-Dibromopropyl) phosphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1H_FLAME_RETARDANTS",
+      "cas_no": "25155-23-1",
+      "substance_name": "磷酸二甲酚(1:3)酯 (Phenol, dimethyl-, phosphate (3:1))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1H 阻燃剂）；严禁刻意添加，非刻意痕迹限值为250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1I_GLYCOLS",
+      "cas_no": "110-80-5",
+      "substance_name": "乙二醇单乙醚 (2-Ethoxyethanol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1I 二醇与乙二醇醚类）；严禁刻意添加，非刻意痕迹限值为50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1I_GLYCOLS",
+      "cas_no": "111-15-9",
+      "substance_name": "乙酸-2-乙氧基乙酯 (Ethanol, 2-ethoxy-, acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1I 二醇与乙二醇醚类）；严禁刻意添加，非刻意痕迹限值为50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1I_GLYCOLS",
+      "cas_no": "109-86-4",
+      "substance_name": "2-甲氧基乙醇 (2-Methoxyethanol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1I 二醇与乙二醇醚类）；严禁刻意添加，非刻意痕迹限值为50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1I_GLYCOLS",
+      "cas_no": "110-49-6",
+      "substance_name": "2-甲氧基乙酸乙酯 (2-Methoxy acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1I 二醇与乙二醇醚类）；严禁刻意添加，非刻意痕迹限值为50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1I_GLYCOLS",
+      "cas_no": "1589-47-5",
+      "substance_name": "2-甲氧基-1-丙醇 (2-Methoxypropanol)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1I 二醇与乙二醇醚类）；严禁刻意添加，非刻意痕迹限值为纺织品与高分子配方 50 毫克每千克；皮革配方暂列候选观察名单。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1I_GLYCOLS",
+      "cas_no": "70657-70-4",
+      "substance_name": "乙酸-2-甲氧基-1-丙醇酯 (2-Methoxypropyl acetate)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1I 二醇与乙二醇醚类）；严禁刻意添加，非刻意痕迹限值为纺织品与一般皮革配方 50 毫克每千克（皮革涂饰配方 1000 毫克每千克）；高分子不适用。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1I_GLYCOLS",
+      "cas_no": "111-96-6",
+      "substance_name": "二甘醇双甲醚 (Diethylene glycol dimethyl ether)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1I 二醇与乙二醇醚类）；严禁刻意添加，非刻意痕迹限值为50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1I_GLYCOLS",
+      "cas_no": "110-71-4",
+      "substance_name": "乙二醇二甲醚 (Ethylene glycol dimethyl ether)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1I 二醇与乙二醇醚类）；严禁刻意添加，非刻意痕迹限值为50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1I_GLYCOLS",
+      "cas_no": "112-49-2",
+      "substance_name": "三甘醇二甲醚 (2,5,8,11-Tetraoxadodecane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1I 二醇与乙二醇醚类）；严禁刻意添加，非刻意痕迹限值为50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1J_HALO_SOLVENTS",
+      "cas_no": "107-06-2",
+      "substance_name": "1,2-二氯乙烷 (1,2-Dichloroethane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1J 卤代溶剂）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1J_HALO_SOLVENTS",
+      "cas_no": "100-44-7",
+      "substance_name": "氯化苄 (Benzyl chloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1J 卤代溶剂）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1J_HALO_SOLVENTS",
+      "cas_no": "75-09-2",
+      "substance_name": "二氯甲烷 (Methylene chloride (Dichloromethane))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1J 卤代溶剂）；严禁刻意添加，非刻意痕迹限值为常规制剂 5 毫克每千克（用于纺织皮革染料时常规 50 毫克每千克，高分子 50 毫克每千克、染料特例 100 毫克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1J_HALO_SOLVENTS",
+      "cas_no": "127-18-4",
+      "substance_name": "四氯乙烯 (Tetrachloroethylene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1J 卤代溶剂）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1J_HALO_SOLVENTS",
+      "cas_no": "79-01-6",
+      "substance_name": "三氯乙烯 (Trichloroethylene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 40.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1J 卤代溶剂）；严禁刻意添加，非刻意痕迹限值为纺织品与皮革 40 毫克每千克（仅限特殊去油污且须排放暴露控制），高分子 5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "71-43-2",
+      "substance_name": "苯 (Benzene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "1319-77-3",
+      "substance_name": "甲基苯酚 (Cresol (all isomers))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为500 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "95-48-7",
+      "substance_name": "邻甲酚 (o-Cresol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为500 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "108-39-4",
+      "substance_name": "间甲酚 (m-Cresol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为500 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "106-44-5",
+      "substance_name": "对甲酚 (p-Cresol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为500 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "127-19-5",
+      "substance_name": "N,N-二甲基乙酰胺 (N,N-Dimethylacetamide (DMAC))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克（部分溶剂型聚氨酯涂层需配套排放暴露控制）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "68-12-2",
+      "substance_name": "N,N-二甲基甲酰胺 (N,N-Dimethylformamide (DMF))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克（部分溶剂型聚氨酯涂层需配套排放暴露控制）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "2687-91-4",
+      "substance_name": "1-乙基-2-吡咯烷酮 (N-Ethyl-2-pyrrolidone (NEP))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克（部分场景需配套排放暴露控制）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "872-50-4",
+      "substance_name": "1-甲基-2-吡咯烷酮 (N-Methyl-2-pyrrolidone (NMP))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克（部分场景需配套排放暴露控制）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "108-88-3",
+      "substance_name": "甲苯 (Toluene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为500 毫克每千克（部分溶剂型聚氨酯涂层在排放暴露控制下限值 1000 毫克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "1330-20-7",
+      "substance_name": "二甲苯 (Xylene (all isomers))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为500 毫克每千克（部分场景需配套排放暴露控制）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "95-47-6",
+      "substance_name": "邻二甲苯 (o-Xylene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为500 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "108-38-3",
+      "substance_name": "间二甲苯 (m-Xylene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为500 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1K_ORGANIC_SOLVENTS",
+      "cas_no": "106-42-3",
+      "substance_name": "对二甲苯 (p-Xylene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1K 有机溶剂）；严禁刻意添加，非刻意痕迹限值为500 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "683-18-1",
+      "substance_name": "二丁基二氯化锡 (Dibutyltin (DBT))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为20 毫克每千克（皮革聚氨酯增稠剂特例 100 毫克每千克且配方用量不超过20%）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "867-36-7",
+      "substance_name": "二丙基锡化合物（DPT） (Dipropyltin compounds)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "1118-46-3",
+      "substance_name": "丁基三氯化锡(烷) (Stannane, butyltrichloro-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "1461-22-9",
+      "substance_name": "氯化三丁基锡 (Stannane, tributylchloro-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "993-16-8",
+      "substance_name": "甲基三氯化锡 (Methyltin trichloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "753-73-1",
+      "substance_name": "二甲基二氯化锡 (Stannane, dichlorodimethyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "1066-45-1",
+      "substance_name": "三甲基氯化锡 (Stannane, chlorotrimethyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "3091-25-6",
+      "substance_name": "三氯辛基锡烷 (Stannane, trichlorooctyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "3542-36-7",
+      "substance_name": "二氯二辛基锡烷 (Stannane, dichlorodioctyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "2587-76-0",
+      "substance_name": "三辛基氯锡烷 (Stannane, chlorotrioctyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "1124-19-2",
+      "substance_name": "单苯基锡化合物（代表项） (Monophenyltin compounds)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "1135-99-5",
+      "substance_name": "二苯基二氯化锡 (Stannane, dichlorodiphenyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "639-58-7",
+      "substance_name": "氯化三苯基锡 (Stannane, chlorotriphenyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为5 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "1461-25-2",
+      "substance_name": "四丁基锡 (Tetrabutyltin compounds (TeBT))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为1 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "597-64-8",
+      "substance_name": "四乙基锡 (Tetraethyltin compounds (TeET))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为1 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "3590-84-9",
+      "substance_name": "四辛基锡烷 (Tetraoctyltin compounds (TeOT))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为1 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "3091-32-5",
+      "substance_name": "三环己基锡化合物（代表项） (Tricyclohexyltin (TCyHT))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为1 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1L_ORGANOTINS",
+      "cas_no": "2279-76-7",
+      "substance_name": "三丙基锡化合物（TPT） (Tripropyltin compounds (TPT))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1L 有机锡化合物）；严禁刻意添加，非刻意痕迹限值为1 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "62-53-3",
+      "substance_name": "苯胺 ((Free) Aniline)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为一般染料 500 毫克每千克；靛蓝染料 2000 毫克每千克；高分子不适用。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "111-41-1",
+      "substance_name": "2-(2-氨基乙氨基)乙醇（AEEA） (2-(2-Aminoethylamino)ethanol (AEEA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为100 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "80-05-7",
+      "substance_name": "双酚A (Bisphenol A (BPA))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为纺织品与皮革制剂 100 毫克每千克；高分子材料暂无限制。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "1332-07-6",
+      "substance_name": "硼酸锌 (Boric acid, zinc salt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "556-67-2",
+      "substance_name": "八甲基环四硅氧烷（D4） (Cyclotetrasiloxane, octamethyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "541-02-6",
+      "substance_name": "十甲基环五硅氧烷（D5） (Cyclopentasiloxane, decamethyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "540-97-6",
+      "substance_name": "十二甲基环六硅氧烷（D6） (Cyclohexasiloxane, dodecamethyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "123-77-3",
+      "substance_name": "偶氮二甲酰胺（ADCA） (Diazenedicarboxamide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "11138-47-9",
+      "substance_name": "过硼酸钠 (Perboric acid, sodium salt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "15120-21-5",
+      "substance_name": "过硼酸钠 (Sodium perborate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "7632-04-4",
+      "substance_name": "过硼酸钠 (Perboric acid, sodium salt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "16940-66-2",
+      "substance_name": "硼氢化钠 (Sodium borohydride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "13517-20-9",
+      "substance_name": "高氯酸钠三水合物 (Sodium perchlorate trihydrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "125022-34-6",
+      "substance_name": "过硼酸钠六水合物（过氧化硼酸钠） (Sodium perborate hexahydrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "90568-23-3",
+      "substance_name": "过氧硼酸钠盐 (Borate(2-), tetrahydroxybis[μ-(peroxy-κO¹:κO²)]di-, sodium (1:2))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "91-22-5",
+      "substance_name": "喹啉 (Quinoline)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "14464-46-1",
+      "substance_name": "方石英（可吸入结晶二氧化硅） (Silica (particles of respirable size))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为禁止刻意用于喷砂工艺的含硅材料（工艺尽职调查管控）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "62-56-6",
+      "substance_name": "硫脲 (Thiourea)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1M_OTHER",
+      "cas_no": "13463-67-7",
+      "substance_name": "二氧化钛（空气中未结合可吸入颗粒） (Titanium Dioxide (in powder mixtures))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1M 其他杂项受控物质）；严禁刻意添加，非刻意痕迹限值为禁止空气动力学直径不超过10微米颗粒质量占比大于1%的固态二氧化钛粉体混合制剂（液态浆料或乳液可用）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "375-73-5",
+      "substance_name": "全氟丁烷磺酸（PFBS） (Perfluorobutane sulfonic acid (PFBS))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为1.0 毫克每千克（1000微克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "355-46-4",
+      "substance_name": "全氟己烷磺酸（PFHxS） (Perfluorohexane sulfonic acid (PFHxS))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为1.0 毫克每千克（1000微克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛烷磺酸（PFOS） (Perfluorooctane sulfonic acid (PFOS) and related substances)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 2.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为全氟辛烷磺酸及相关物质总和 2.0 毫克每千克（2000微克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "335-77-3",
+      "substance_name": "全氟癸烷磺酸（PFDS） (Perfluorodecane sulfonic acid (PFDS))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为1.0 毫克每千克（1000微克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "375-22-4",
+      "substance_name": "全氟丁酸（PFBA） (Perfluorobutanoic acid (PFBA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为1.0 毫克每千克（1000微克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "307-24-4",
+      "substance_name": "全氟己酸（PFHxA） (Perfluorohexanoic acid (PFHxA) and related substances)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为0.025 毫克每千克（25微克每千克）；相关物质 1.0 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸（PFOA） (Perfluorooctanoic acid (PFOA) and related substances)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为0.025 毫克每千克（25微克每千克）；相关物质 1.0 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "335-76-2",
+      "substance_name": "全氟癸酸（PFDA） (Perfluorodecanoic acid (PFDA))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为1.0 毫克每千克（1000微克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "2043-47-2",
+      "substance_name": "4:2氟调聚醇 (4:2 Fluorotelomer alcohols (4:2 FTOH))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为1.0 毫克每千克（1000微克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "647-42-7",
+      "substance_name": "6:2氟调聚醇 (6:2 Fluorotelomer alcohols (6:2 FTOH))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为1.0 毫克每千克（1000微克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "678-39-7",
+      "substance_name": "8:2氟调聚醇 (8:2 Fluorotelomer alcohols (8:2 FTOH))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为1.0 毫克每千克（1000微克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1N_PFAS",
+      "cas_no": "865-86-1",
+      "substance_name": "10:2氟调聚醇 (10:2 Fluorotelomer alcohols (10:2 FTOH))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1N 全氟与多氟烷基物质）；严禁刻意添加，非刻意痕迹限值为1.0 毫克每千克（1000微克每千克）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "71888-89-6",
+      "substance_name": "1,2-苯二甲酸二（C6-8支链与直链）烷基酯（富C7） (1,2-Benzenedicarboxylic acid, di-C6-8-branched alkyl esters, C7-rich)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "68515-42-4",
+      "substance_name": "1,2-苯二甲酸二（C7-11支链与直链）烷基酯 (1,2-Benzenedicarboxylic acid, di-(C7-11)-branched and linear alkyl esters)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "68515-50-4",
+      "substance_name": "1,2-苯二甲酸二己酯（支链与直链） (1,2-Benzenedicarboxylic acid, dihexyl ester, branched and linear)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "84777-06-0",
+      "substance_name": "1,2-苯二甲酸二戊酯（支链与直链） (1,2-benzenedicarboxylic acid, dipentyl ester, branched and linear)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "85-68-7",
+      "substance_name": "苯二甲酸苄丁酯 (Benzyl butyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "117-82-8",
+      "substance_name": "1,2-苯二甲酸二(2-甲氧乙基)酯 (1,2-Benzenedicarboxylic acid, bis(2-methoxyethyl) ester)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(α-乙基己酯) (di(α-Ethylhexyl) phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯 (Diisobutyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯 (Diisodecyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯 (Diisononyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "27554-26-3",
+      "substance_name": "邻苯二甲酸二异辛酯 (Diisooctyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "605-50-5",
+      "substance_name": "邻苯二甲酸二异戊酯 (Diisopentyl phthalate (DIPP))",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "84-75-3",
+      "substance_name": "邻苯二甲酸二己酯 (di-n-Hexyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "117-84-0",
+      "substance_name": "邻苯二甲酸二辛酯 (1,2-Benzenedicarboxylic acid, dioctyl ester)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "131-18-0",
+      "substance_name": "邻苯二甲酸二戊酯 (Diamyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "131-16-8",
+      "substance_name": "邻苯二甲酸二丙酯 (Dipropyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯 (Dibutyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "84-61-7",
+      "substance_name": "邻苯二甲酸二环己酯 (Dicyclohexyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "84-66-2",
+      "substance_name": "邻苯二甲酸二乙酯 (Diethyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "71850-09-4",
+      "substance_name": "邻苯二甲酸二异己酯 (Diisohexyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "84-76-4",
+      "substance_name": "邻苯二甲酸二壬酯 (Dinonyl phthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1O_PHTHALATES",
+      "cas_no": "776297-69-9",
+      "substance_name": "邻苯二甲酸正戊基异戊基酯 (N-pentyl-isopentylphthalate)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1O 邻苯二甲酸酯类）；严禁刻意添加，非刻意痕迹限值为邻苯二甲酸酯总和 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (Benzo[a]pyrene (BaP))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为20 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "91-20-3",
+      "substance_name": "萘 (Naphthalene)",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为纺织与高分子纳入多环芳烃总和 200 毫克每千克；皮革制剂单独限值 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "83-32-9",
+      "substance_name": "1,2-二氢苊 (1,2-Dihydroacenaphthylene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "208-96-8",
+      "substance_name": "苊烯 (Acenaphthylene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽 (Anthracene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (Benz[a]anthracene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并［b］荧蒽 (Benzo[b]fluoranthene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并芘 (1,2-Benzopyrene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝 (Benzo[ghi]perylene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (Benzo(j)fluoroanthene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (Benzo[k]fluoranthene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛（屈） (Chrysene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (Dibenz[a,h]anthracene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽 (Fluoranthene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "86-73-7",
+      "substance_name": "芴 (Fluorene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘 (Indeno(1,2,3-cd) pyrene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "85-01-8",
+      "substance_name": "菲 (Phenanthrene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1P_PAHS",
+      "cas_no": "129-00-0",
+      "substance_name": "芘 (Pyrene)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1P 多环芳烃）；严禁刻意添加，非刻意痕迹限值为多环芳烃总和 200 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "91-59-8",
+      "substance_name": "β-萘胺 (2-Naphthylamine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "95-68-1",
+      "substance_name": "2,4-二甲基苯胺 (Benzenamine, 2,4-dimethyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "137-17-7",
+      "substance_name": "2,4,5-三甲基苯胺及其盐 (2,4,5-Trimethylaniline and its salts)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "87-62-7",
+      "substance_name": "2,6-二甲基苯胺 (2,6-Dimethylaniline)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "91-94-1",
+      "substance_name": "3,3'-二氯联苯 4,4'-二胺 ([1,1'-Biphenyl]-4,4'-diamine, 3,3'-dichloro-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "119-90-4",
+      "substance_name": "3,3'-二甲氧基联苯胺 (3,3'-Dimethoxybenzidine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "119-93-7",
+      "substance_name": "3,3'-二甲基联苯胺 (3,3'-Dimethylbenzidine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "60-09-3",
+      "substance_name": "4-氨基偶氮苯 (4-Aminoazobenzene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "92-67-1",
+      "substance_name": "联苯-4-胺 ([1,1'-Biphenyl]-4-amine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "95-69-2",
+      "substance_name": "4-氯邻甲苯胺 (4-Chloro-o-toluidine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "106-47-8",
+      "substance_name": "对氯苯胺 (p-Chloroaniline)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "615-05-4",
+      "substance_name": "2,4-二氨基苯甲醚及其盐 (2,4-Diaminoanisole and its salts)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "95-80-7",
+      "substance_name": "2,4-二氨基甲苯 (2,4-Diaminotoluene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "101-14-4",
+      "substance_name": "4,4'-二氨基-3,3'-二氯二苯基甲烷 (4,4'-Diamino-3,3'-dichlorodiphenyl methane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "838-88-0",
+      "substance_name": "4,4'-甲撑二(2-甲基苯胺) (Benzenamine, 4,4'-methylenebis[2-methyl-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "101-77-9",
+      "substance_name": "4,4'-二氨基二苯基甲烷 (4,4'-Diaminodiphenylmethane)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "101-80-4",
+      "substance_name": "4,4'-二氨基二苯醚 (4,4'-Diamino diphenyl ether)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "139-65-1",
+      "substance_name": "4,4'-二氨基二苯硫醚 (4,4'-Diamino diphenyl sulfide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "99-55-8",
+      "substance_name": "大红色基 G (Scarlet base G)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "92-87-5",
+      "substance_name": "对二氨基联苯 (p,p'-Diaminodiphenyl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "120-71-8",
+      "substance_name": "2-甲氧基-5-甲基苯胺 (2-Methoxy-5-methylaniline)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "97-56-3",
+      "substance_name": "2-甲基-4-[(2-甲苯基)偶氮]苯胺 (Benzenamine, 2-methyl-4-[(2-methylphenyl) azo]-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "90-04-0",
+      "substance_name": "邻氨基苯甲醚 (Benzenamine, 2-methoxy-)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "95-53-4",
+      "substance_name": "邻甲苯胺 (o-Toluidine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "553-00-4",
+      "substance_name": "2-萘胺及其盐 (2-Naphthylamine and its salts)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "21436-97-5",
+      "substance_name": "2,4,5-三甲基苯胺及其盐 (2,4,5-Trimethylaniline and its salts)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "3165-93-3",
+      "substance_name": "4-氯-2-甲苯胺及其盐 (4-Chloro-2-toluidine and its salts)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1Q_AROMATIC_AMINES",
+      "cas_no": "39156-41-7",
+      "substance_name": "4-甲氧基-1,3-苯二胺硫酸盐 (1,3-Benzenediamine, 4-methoxy-, sulfate (1:1))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 150.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1Q 偶氮染料可裂解禁用芳香胺）；严禁刻意添加，非刻意痕迹限值为150 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7440-36-0",
+      "substance_name": "锑 (Antimony (Sb))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为仅限染料（50毫克每千克）与颜料（250毫克每千克）制剂。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7440-38-2",
+      "substance_name": "砷 (Arsenic (As))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为50 毫克每千克（适用于所有化学制剂）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7440-39-3",
+      "substance_name": "钡 (Barium (Ba))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为仅限染料与颜料制剂 100 毫克每千克（固有组分如硫酸钡除外）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉 (Cadmium (Cd))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为一般制剂 20 毫克每千克；颜料制剂 50 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7440-47-3",
+      "substance_name": "铬 (Chromium (Cr))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为仅限染料与颜料制剂 100 毫克每千克（金属络合染料固有组分除外）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬离子 (Chromium (VI))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为10 毫克每千克（适用于所有化学制剂）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7440-48-4",
+      "substance_name": "钴 (Cobalt (Co))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为仅限染料制剂 500 毫克每千克（金属络合染料固有组分除外）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7440-50-8",
+      "substance_name": "铜 (Copper (Cu))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为仅限染料制剂 250 毫克每千克（固有组分除外）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅 (Lead (Pb))",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为100 毫克每千克（适用于所有化学制剂）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞 (Mercury (Hg))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 4.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为一般制剂 4 毫克每千克；颜料制剂 25 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7440-02-0",
+      "substance_name": "镍 (Nickel (Ni))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为仅限染料制剂 250 毫克每千克（固有组分除外）。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7782-49-2",
+      "substance_name": "硒 (Selenium (Se))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为仅限染料（20毫克每千克）与颜料（100毫克每千克）制剂。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7440-22-4",
+      "substance_name": "银 (Silver (Ag))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为仅限染料制剂 100 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1R_HEAVY_METALS",
+      "cas_no": "7440-31-5",
+      "substance_name": "锡 (Tin (Sn))",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 250.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1R 总重金属）；严禁刻意添加，非刻意痕迹限值为仅限染料制剂 250 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1S_UV_ABSORBERS",
+      "cas_no": "3846-71-7",
+      "substance_name": "紫外线吸收剂 UV-320 (UV-320)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1S 紫外线吸收剂）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1S_UV_ABSORBERS",
+      "cas_no": "3864-99-1",
+      "substance_name": "紫外线吸收剂 UV-327 (UV-327)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1S 紫外线吸收剂）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1S_UV_ABSORBERS",
+      "cas_no": "25973-55-1",
+      "substance_name": "紫外线吸收剂 UV-328 (UV-328)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1S 紫外线吸收剂）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    },
+    {
+      "group_code": "GRP_ZDHC_1S_UV_ABSORBERS",
+      "cas_no": "36437-37-3",
+      "substance_name": "紫外线吸收剂 UV-350 (UV-350)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "适用纺织、皮革及高分子合成加工用化学制剂（1S 紫外线吸收剂）；严禁刻意添加，非刻意痕迹限值为1000 毫克每千克。"
+    }
+  ]
+}

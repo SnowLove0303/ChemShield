@@ -11,6 +11,28 @@ pub struct ProjectRecord {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ProjectSummaryRecord {
+    pub id: String,
+    pub name: String,
+    pub customer_name: Option<String>,
+    pub model_count: usize,
+    pub evaluation_count: usize,
+    pub latest_evaluated_at: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ProjectModelRecord {
+    pub project_id: String,
+    pub model_code: String,
+    pub evaluation_count: usize,
+    pub latest_evaluation_id: String,
+    pub latest_evaluated_at: String,
+    pub latest_country_region: Option<String>,
+    pub latest_industry: Option<String>,
+    pub latest_result_json: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EvaluationResultRecord {
     pub id: String,
     pub project_id: String,
@@ -164,6 +186,31 @@ pub fn delete_project(conn: &Connection, id: &str) -> DbResult<usize> {
     Ok(changed)
 }
 
+/// Atomically deletes a project and all linked evaluation history rows inside one transaction.
+pub fn delete_project_cascade(conn: &mut Connection, id: &str) -> DbResult<usize> {
+    let tx = conn.transaction()?;
+    tx.execute("DELETE FROM evaluation_results WHERE project_id = ?1", params![id])?;
+    let changed = tx.execute("DELETE FROM projects WHERE id = ?1", params![id])?;
+    tx.commit()?;
+    Ok(changed)
+}
+
+pub fn get_project_by_id(conn: &Connection, id: &str) -> DbResult<Option<ProjectRecord>> {
+    let mut stmt =
+        conn.prepare("SELECT id, name, customer_name FROM projects WHERE id = ?1")?;
+    let mut rows = stmt.query_map(params![id], |row| {
+        Ok(ProjectRecord {
+            id: row.get(0)?,
+            name: row.get(1)?,
+            customer_name: row.get(2)?,
+        })
+    })?;
+    match rows.next() {
+        Some(item) => Ok(Some(item?)),
+        None => Ok(None),
+    }
+}
+
 pub fn list_projects(conn: &Connection) -> DbResult<Vec<ProjectRecord>> {
     let mut stmt =
         conn.prepare("SELECT id, name, customer_name FROM projects ORDER BY name ASC")?;
@@ -174,6 +221,126 @@ pub fn list_projects(conn: &Connection) -> DbResult<Vec<ProjectRecord>> {
             customer_name: row.get(2)?,
         })
     })
+}
+
+/// Lists persisted projects enriched with distinct model count, evaluation count, and latest timestamp.
+pub fn list_project_summaries(
+    conn: &Connection,
+    keyword: Option<&str>,
+) -> DbResult<Vec<ProjectSummaryRecord>> {
+    let mut values: Vec<Value> = Vec::new();
+    let where_sql = if let Some(kw) = keyword.map(str::trim).filter(|s| !s.is_empty()) {
+        let pattern = escape_like_pattern(kw);
+        values.push(Value::Text(pattern.clone()));
+        values.push(Value::Text(pattern));
+        " WHERE (p.name LIKE ? ESCAPE '\\' COLLATE NOCASE \
+          OR COALESCE(p.customer_name, '') LIKE ? ESCAPE '\\' COLLATE NOCASE)"
+    } else {
+        ""
+    };
+
+    let sql = format!(
+        "SELECT p.id, p.name, p.customer_name,
+                COUNT(DISTINCT e.model_code) AS model_count,
+                COUNT(e.id) AS evaluation_count,
+                MAX(e.evaluated_at) AS latest_evaluated_at
+         FROM projects p
+         LEFT JOIN evaluation_results e ON e.project_id = p.id{where_sql}
+         GROUP BY p.id
+         ORDER BY COALESCE(MAX(e.evaluated_at), '') DESC, p.name ASC"
+    );
+
+    let mut stmt = conn.prepare(&sql)?;
+    collect_rows(&mut stmt, rusqlite::params_from_iter(values), |row| {
+        let model_cnt: i64 = row.get(3)?;
+        let eval_cnt: i64 = row.get(4)?;
+        Ok(ProjectSummaryRecord {
+            id: row.get(0)?,
+            name: row.get(1)?,
+            customer_name: row.get(2)?,
+            model_count: usize::try_from(model_cnt).unwrap_or(0),
+            evaluation_count: usize::try_from(eval_cnt).unwrap_or(0),
+            latest_evaluated_at: row.get(5)?,
+        })
+    })
+}
+
+pub fn get_evaluation_result_by_id(
+    conn: &Connection,
+    id: &str,
+) -> DbResult<Option<EvaluationResultRecord>> {
+    let mut stmt = conn.prepare(
+        "SELECT id, project_id, model_code, country_region, industry, result_json, evaluated_at
+         FROM evaluation_results
+         WHERE id = ?1",
+    )?;
+    let mut rows = stmt.query_map(params![id], |row| {
+        Ok(EvaluationResultRecord {
+            id: row.get(0)?,
+            project_id: row.get(1)?,
+            model_code: row.get(2)?,
+            country_region: row.get(3)?,
+            industry: row.get(4)?,
+            result_json: row.get(5)?,
+            evaluated_at: row.get(6)?,
+        })
+    })?;
+    match rows.next() {
+        Some(item) => Ok(Some(item?)),
+        None => Ok(None),
+    }
+}
+
+pub fn delete_evaluation_result(conn: &Connection, id: &str) -> DbResult<usize> {
+    let changed = conn.execute("DELETE FROM evaluation_results WHERE id = ?1", params![id])?;
+    Ok(changed)
+}
+
+/// Aggregates distinct recipe/model records for one project with their latest evaluation snapshot.
+pub fn list_project_models(
+    conn: &Connection,
+    project_id: &str,
+) -> DbResult<Vec<ProjectModelRecord>> {
+    let mut stmt = conn.prepare(
+        "SELECT e.id, e.project_id, e.model_code, e.country_region, e.industry,
+                e.result_json, e.evaluated_at
+         FROM evaluation_results e
+         WHERE e.project_id = ?1
+         ORDER BY e.evaluated_at DESC, e.rowid DESC",
+    )?;
+    let rows = collect_rows(&mut stmt, params![project_id], |row| {
+        Ok(EvaluationResultRecord {
+            id: row.get(0)?,
+            project_id: row.get(1)?,
+            model_code: row.get(2)?,
+            country_region: row.get(3)?,
+            industry: row.get(4)?,
+            result_json: row.get(5)?,
+            evaluated_at: row.get(6)?,
+        })
+    })?;
+
+    let mut by_model: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    let mut ordered_models: Vec<ProjectModelRecord> = Vec::new();
+    for rec in rows {
+        let idx_opt = by_model.get(&rec.model_code).copied();
+        if let Some(idx) = idx_opt {
+            ordered_models[idx].evaluation_count += 1;
+        } else {
+            by_model.insert(rec.model_code.clone(), ordered_models.len());
+            ordered_models.push(ProjectModelRecord {
+                project_id: rec.project_id,
+                model_code: rec.model_code,
+                evaluation_count: 1,
+                latest_evaluation_id: rec.id,
+                latest_evaluated_at: rec.evaluated_at,
+                latest_country_region: rec.country_region,
+                latest_industry: rec.industry,
+                latest_result_json: rec.result_json,
+            });
+        }
+    }
+    Ok(ordered_models)
 }
 
 pub fn insert_evaluation_result(
@@ -217,14 +384,14 @@ pub fn list_evaluation_results(
     let sql = if conditions.is_empty() {
         "SELECT id, project_id, model_code, country_region, industry, result_json, evaluated_at
          FROM evaluation_results
-         ORDER BY evaluated_at DESC"
+         ORDER BY evaluated_at DESC, rowid DESC"
             .to_owned()
     } else {
         format!(
             "SELECT id, project_id, model_code, country_region, industry, result_json, evaluated_at
              FROM evaluation_results
              WHERE {}
-             ORDER BY evaluated_at DESC",
+             ORDER BY evaluated_at DESC, rowid DESC",
             conditions.join(" AND ")
         )
     };

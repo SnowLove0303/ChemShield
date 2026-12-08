@@ -22,6 +22,12 @@ import {
   type RegulationSummary,
 } from "../services/regulations";
 import {
+  createProjectRecord,
+  listProjectRecords,
+  type ProjectCheckLaunchContext,
+  type ProjectSummaryRecord,
+} from "../services/projects";
+import {
   generateComplianceReport,
   type ComplianceReport,
 } from "../services/report";
@@ -32,6 +38,10 @@ export interface CasCheckViewProps {
   initialRegulations?: RegulationSummary[];
   initialFacets?: RegulationFacets;
   initialRows?: CasInputRow[];
+  launchContext?: ProjectCheckLaunchContext | null;
+  onClearLaunchContext?: () => void;
+  onArchiveSuccess?: (projectId: string) => void;
+  onJumpToRecords?: (projectId: string) => void;
 }
 
 const CONCENTRATION_UNITS: readonly ConcentrationUnit[] = ["%", "ppm", "mg/kg"];
@@ -50,6 +60,10 @@ export function CasCheckView({
   initialRegulations,
   initialFacets,
   initialRows,
+  launchContext,
+  onClearLaunchContext,
+  onArchiveSuccess,
+  onJumpToRecords,
 }: CasCheckViewProps) {
   const nextRowSeqRef = useRef<number>(4);
   const casInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
@@ -98,6 +112,43 @@ export function CasCheckView({
   const [reportData, setReportData] = useState<ComplianceReport | null>(null);
   const [reportLoading, setReportLoading] = useState<boolean>(false);
   const [reportError, setReportError] = useState<string | null>(null);
+  const [availableProjects, setAvailableProjects] = useState<ProjectSummaryRecord[]>([]);
+  const [boundProjectId, setBoundProjectId] = useState<string>(
+    launchContext?.projectId ?? "",
+  );
+  const [boundModelCode, setBoundModelCode] = useState<string>(
+    launchContext?.modelCode ?? "",
+  );
+  const [quickProjectOpen, setQuickProjectOpen] = useState<boolean>(false);
+  const [quickProjectName, setQuickProjectName] = useState<string>("");
+
+  const loadProjects = async () => {
+    try {
+      const list = await listProjectRecords();
+      setAvailableProjects(list);
+    } catch (err: unknown) {
+      setReportError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  useEffect(() => {
+    void loadProjects();
+  }, []);
+
+  useEffect(() => {
+    if (!launchContext) return;
+    setBoundProjectId(launchContext.projectId);
+    setBoundModelCode(launchContext.modelCode);
+    setActiveStage("input");
+    setReportData(null);
+    if (launchContext.preferredRegIds.length > 0 && allRegulations.length > 0) {
+      const validSet = new Set(allRegulations.map((r) => r.id));
+      const next = launchContext.preferredRegIds.filter((id) => validSet.has(id));
+      if (next.length > 0) {
+        setSelectedRegIds(next);
+      }
+    }
+  }, [launchContext, allRegulations]);
 
   useEffect(() => {
     if (initialRegulations !== undefined) {
@@ -112,9 +163,7 @@ export function CasCheckView({
         setAllRegulations(res.items);
         setFacets(res.facets);
         setSelectedRegIds((prev) =>
-          prev.length === 0 && res.items.length <= 5
-            ? res.items.map((item) => item.id)
-            : prev,
+          prev.length === 0 ? res.items.map((item) => item.id) : prev,
         );
       })
       .catch(() => {
@@ -464,17 +513,130 @@ export function CasCheckView({
     });
   };
 
+  const handleCreateQuickProject = async () => {
+    const clean = quickProjectName.trim();
+    if (!clean) return;
+    try {
+      const created = await createProjectRecord(clean, null);
+      setQuickProjectName("");
+      setQuickProjectOpen(false);
+      await loadProjects();
+      setBoundProjectId(created.id);
+    } catch (err: unknown) {
+      setReportError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const boundProject = availableProjects.find((p) => p.id === boundProjectId) ?? null;
+  const activeBinding =
+    boundProjectId && boundModelCode.trim()
+      ? {
+          projectId: boundProjectId,
+          projectName: boundProject?.name ?? launchContext?.projectName ?? "已选项目",
+          modelCode: boundModelCode.trim(),
+        }
+      : null;
+
   return (
     <section className="cas-check" aria-label="CAS输入与核查报告">
       {activeStage === "report" && reportData ? (
         <ComplianceReportView
           report={reportData}
+          projectBinding={activeBinding}
+          availableProjects={availableProjects}
+          onProjectsChanged={() => void loadProjects()}
+          onArchived={(projectId) => {
+            void loadProjects();
+            onArchiveSuccess?.(projectId);
+          }}
+          onJumpToRecords={onJumpToRecords}
           onBackToInput={() => setActiveStage("input")}
           onReselectRegulations={openPicker}
           onCatalogUpdated={handleCatalogUpdated}
         />
       ) : (
         <div className="cas-editor-panel">
+        <div className="cas-bind-bar">
+          <div className="cas-bind-fields">
+            <label className="cas-bind-label">
+              <span>归属项目</span>
+              <select
+                className="reg-select-control"
+                value={boundProjectId}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setBoundProjectId(val);
+                  if (!val) {
+                    onClearLaunchContext?.();
+                  }
+                }}
+              >
+                <option value="">临时检测（不归档）</option>
+                {availableProjects.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                    {p.customer_name ? ` (${p.customer_name})` : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {boundProjectId && (
+              <label className="cas-bind-label">
+                <span>配方 / 型号</span>
+                <input
+                  type="text"
+                  className="prj-input cas-bind-model-input"
+                  value={boundModelCode}
+                  onChange={(e) => setBoundModelCode(e.target.value)}
+                  placeholder="填写配方或型号编号"
+                />
+              </label>
+            )}
+
+            {quickProjectOpen ? (
+              <span className="cas-bind-quick">
+                <input
+                  type="text"
+                  className="prj-input cas-bind-model-input"
+                  value={quickProjectName}
+                  onChange={(e) => setQuickProjectName(e.target.value)}
+                  placeholder="新项目名称"
+                  aria-label="快速新建项目名称"
+                />
+                <button
+                  type="button"
+                  className="cas-mini-btn"
+                  disabled={!quickProjectName.trim()}
+                  onClick={() => void handleCreateQuickProject()}
+                >
+                  创建
+                </button>
+                <button
+                  type="button"
+                  className="cas-mini-btn"
+                  onClick={() => setQuickProjectOpen(false)}
+                >
+                  取消
+                </button>
+              </span>
+            ) : (
+              <button
+                type="button"
+                className="cas-mini-btn"
+                onClick={() => setQuickProjectOpen(true)}
+              >
+                + 新建项目
+              </button>
+            )}
+          </div>
+          {activeBinding && (
+            <span className="cas-bind-hint">
+              检测后支持脱敏归档至 {activeBinding.projectName} · {activeBinding.modelCode}
+            </span>
+          )}
+        </div>
+
         <div className="cas-editor-toolbar">
           <div className="cas-editor-actions">
             <button

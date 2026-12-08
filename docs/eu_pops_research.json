@@ -1,0 +1,3456 @@
+{
+  "metadata": {
+    "regulation_code": "EU_POPS",
+    "regulation_name_zh": "欧盟持久性有机污染物法规 (EU POPs)",
+    "regulation_name_en": "EU Persistent Organic Pollutants Regulation (EU) 2019/1021 (Annex I)",
+    "version": "Regulation (EU) 2019/1021 Annex I Part A（截至 2026年12月 (EU) 2026/2035，共35项核心条目）",
+    "country_region": "EU",
+    "industry": "通用,电子电器,高分子材料,涂料油墨,胶粘剂,纺织皮革",
+    "authority": "欧洲议会、欧盟理事会、欧盟委员会及欧洲化学品管理局",
+    "sources": [
+      "Regulation (EU) 2019/1021 Annex I 基础合订文本（legislation.gov.uk EUR 2019/1021 XML 逐行核验）",
+      "2023至2026年欧盟官方公报授权修订条例：(EU) 2023/866, 2023/1608, 2024/2555, 2024/2570, 2025/718, 2025/843, 2025/1399, 2025/1482, 2025/1930, 2026/1423, 2026/1972, 2026/2035",
+      "项目L1现有验证字典（eu_rohs.json PBDE同系物、eu_reach_annex_xvii.json PFCA、iecsc_cas_catalog.tsv）"
+    ],
+    "statistics": {
+      "annex_i_part_a_official_entries": 35,
+      "expanded_rule_blocks_count": 39,
+      "annex_i_part_b_entries": 0,
+      "total_entry_cas_rules": 141,
+      "unique_valid_cas_count": 141,
+      "open_class_notes_count": 7,
+      "all_cas_checksum_verified": true,
+      "all_cas_have_simplified_zh": true
+    }
+  },
+  "recommended_profile": {
+    "authority": "欧盟委员会与欧洲化学品管理局",
+    "status": "现行有效（Annex I Part A 35项核心条目，已同步至2026年12月最新修订）",
+    "effective_date": "2019年7月15日起施行，2024至2026年陆续生效HBCDD收紧、甲氧滴滴涕、PFOS收紧、UV-328、得克隆、PBDE收紧、毒死蜱、C9至C21全氟羧酸及中链氯化石蜡等修订",
+    "source_ref": "欧盟持久性有机污染物条例（(EU) 2019/1021 附录I，至2026/2035修订）",
+    "applicable_scenarios": "任何原料、阻燃剂、增塑剂、防污涂层、助剂或成品出口欧洲经济区时强制适用，属于比REACH更严厉的全球斯德哥尔摩公约落地禁令。",
+    "controlled_objects": "列入附录I第一部分的35项持久性有机污染物及其在物质、混合物与成品中的存在（附录I第二部分现为空白）；二噁英、呋喃及多氯联苯等非刻意排放副产物属附录III排放管控。",
+    "core_requirements": "全面禁止生产、投放市场与使用受控物质及含该物质的制品；仅当以非刻意痕迹污染物形态存在且低于各条款法定限值时方可流通（如PFOS/PFOA/PFHxS/C9-C21全氟羧酸低至0.025毫克每千克，甲氧滴滴涕与毒死蜱为0.01毫克每千克）。",
+    "exemption_rules": "实验室科学研究与参考标准品、在役旧制品存续豁免以及经2025/2026修订保留的航空航天、国防、医疗影像、部分电子备件及再生材料分阶段豁免。",
+    "calculation_method": "同类同系物（如5类多溴二苯醚、PFOS/PFOA/PFHxS/C9-C21各自酸与盐、五氯苯酚盐与酯、得克隆顺反异构体、中链氯化石蜡）按整组加和对比微量污染限值；无数值限值条款原则上不得检出。"
+  },
+  "updates_2024_2026": [
+    {
+      "regulation": "(EU) 2024/2555",
+      "effective_date": "2024-10-17",
+      "target": "HBCDD",
+      "summary": "将六溴环十二烷（HBCDD）非刻意痕迹上限由100毫克每千克降至75毫克每千克（建筑保温再生聚苯乙烯保留100毫克每千克）。"
+    },
+    {
+      "regulation": "(EU) 2024/2570",
+      "effective_date": "2024-10-17",
+      "target": "Methoxychlor",
+      "summary": "新增甲氧滴滴涕及7个异构体CAS至Annex I Part A，上限0.01毫克每千克，无豁免。"
+    },
+    {
+      "regulation": "(EU) 2025/718",
+      "effective_date": "2025-12-03",
+      "target": "PFOS",
+      "summary": "将PFOS及盐类上限由10毫克每千克与制品0.1%收紧至0.025毫克每千克，相关物质设为1毫克每千克，并废除硬铬电镀抑雾剂豁免。"
+    },
+    {
+      "regulation": "(EU) 2025/843",
+      "effective_date": "2025-08-04",
+      "target": "UV-328",
+      "summary": "新增紫外线吸收剂UV-328，分三阶段收紧上限（100降至10再降至1毫克每千克），特定偏光片、采血管与车用备件豁免至2030年。"
+    },
+    {
+      "regulation": "(EU) 2025/1399",
+      "effective_date": "2025-07-16",
+      "target": "PFOA",
+      "summary": "更新PFOA及其盐和相关物质条款，清理已到期消防泡沫及PTFE微粉过渡豁免。"
+    },
+    {
+      "regulation": "(EU) 2025/1482",
+      "effective_date": "2025-12-30",
+      "target": "PBDEs (Tetra/Penta/Hexa/Hepta/Deca)",
+      "summary": "一般混合物与制品5类PBDE总和降至10毫克每千克；回收料制品由500降至350毫克每千克（2025年12月）及200毫克每千克（2027年12月），玩具自2027年5月17日起降至10毫克每千克。"
+    },
+    {
+      "regulation": "(EU) 2025/1930",
+      "effective_date": "2025-10-15",
+      "target": "Dechlorane Plus",
+      "summary": "新增得克隆及顺反异构体，2028年4月15日前限值1000毫克每千克，之后降至1毫克每千克；航空国防医疗影像备件设过渡期。"
+    },
+    {
+      "regulation": "(EU) 2026/1423",
+      "effective_date": "2026-09-30",
+      "target": "Chlorpyrifos",
+      "summary": "新增杀虫剂毒死蜱（2921-88-2）至Annex I Part A，上限0.01毫克每千克，无任何豁免。"
+    },
+    {
+      "regulation": "(EU) 2026/1972",
+      "effective_date": "2026-12-16",
+      "target": "C9-C21 PFCAs",
+      "summary": "新增C9至C21长链全氟羧酸、其盐类（总和0.025毫克每千克）及相关化合物（总和0.26毫克每千克），与REACH第68项衔接。"
+    },
+    {
+      "regulation": "(EU) 2026/2035",
+      "effective_date": "2026-12-16",
+      "target": "MCCPs",
+      "summary": "新增C14至C17中链氯化石蜡（含85535-85-9等），一般上限1000毫克每千克，闭环金属加工液、回收电缆道路件及车用医疗备件设分阶段过渡期。"
+    }
+  ],
+  "recommended_groups": [
+    {
+      "code": "GRP_POPS_PBDE_SUM",
+      "name_zh": "多溴二苯醚（四/五/六/七/十溴二苯醚合计）",
+      "name_en": "PBDEs (Tetra/Penta/Hexa/Hepta/DecaBDE sum)",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 10.0
+    },
+    {
+      "code": "GRP_POPS_PFOS_SALTS",
+      "name_zh": "全氟辛烷磺酸及其盐类（2025/718收紧）",
+      "name_en": "PFOS and its salts",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.025
+    },
+    {
+      "code": "GRP_POPS_PFOS_REL",
+      "name_zh": "全氟辛烷磺酸相关衍生物（2025/718新增1 ppm口径）",
+      "name_en": "PFOS-related compounds",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 1.0
+    },
+    {
+      "code": "GRP_POPS_BANNED_PESTICIDES",
+      "name_zh": "禁产禁用持久性有机氯农药",
+      "name_en": "Banned organochlorine POP pesticides",
+      "kind": "GROUP",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": 0.01
+    },
+    {
+      "code": "GRP_POPS_CHLOROBENZENES",
+      "name_zh": "氯苯、氯丁二烯与十氯酮等工业氯代持久物",
+      "name_en": "Chlorinated aromatic and aliphatic POPs",
+      "kind": "GROUP",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null
+    },
+    {
+      "code": "GRP_POPS_PCBS_PCNS",
+      "name_zh": "多氯联苯与多氯萘类持久性污染物",
+      "name_en": "Polychlorinated biphenyls and naphthalenes",
+      "kind": "GROUP",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null
+    },
+    {
+      "code": "GRP_POPS_FLAME_RETARDANTS_OTHER",
+      "name_zh": "其他溴系与有机氯阻燃剂（六溴联苯及得克隆）",
+      "name_en": "Hexabromobiphenyl and Dechlorane Plus",
+      "kind": "GROUP",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null
+    },
+    {
+      "code": "GRP_POPS_HBCDD",
+      "name_zh": "六溴环十二烷及其异构体（2024/2555收紧至75 ppm）",
+      "name_en": "HBCDD and diastereoisomers",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 75.0
+    },
+    {
+      "code": "GRP_POPS_PCP_SUM",
+      "name_zh": "五氯苯酚及其盐和酯（总和 ≤ 5 ppm）",
+      "name_en": "Pentachlorophenol, salts and esters",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 5.0
+    },
+    {
+      "code": "GRP_POPS_CHLORINATED_PARAFFINS",
+      "name_zh": "短链与中链氯化石蜡（SCCPs / MCCPs）",
+      "name_en": "Short- and medium-chain chlorinated paraffins",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 1000.0
+    },
+    {
+      "code": "GRP_POPS_PFOA_SALTS",
+      "name_zh": "全氟辛酸及其盐类（≤ 0.025 ppm）",
+      "name_en": "PFOA and its salts",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.025
+    },
+    {
+      "code": "GRP_POPS_PFOA_REL",
+      "name_zh": "全氟辛酸相关前体化合物（≤ 1 ppm）",
+      "name_en": "PFOA-related compounds",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 1.0
+    },
+    {
+      "code": "GRP_POPS_PFHXS_SALTS",
+      "name_zh": "全氟己烷磺酸及其盐类（≤ 0.025 ppm）",
+      "name_en": "PFHxS and its salts",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.025
+    },
+    {
+      "code": "GRP_POPS_PFHXS_REL",
+      "name_zh": "全氟己烷磺酸相关化合物（≤ 1 ppm）",
+      "name_en": "PFHxS-related compounds",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 1.0
+    },
+    {
+      "code": "GRP_POPS_METHOXYCHLOR",
+      "name_zh": "甲氧滴滴涕及其全部异构体（≤ 0.01 ppm）",
+      "name_en": "Methoxychlor and its isomers",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.01
+    },
+    {
+      "code": "GRP_POPS_UV328",
+      "name_zh": "紫外线稳定剂 UV-328（分阶段降限至 1 ppm）",
+      "name_en": "UV-328",
+      "kind": "GROUP",
+      "recommended_rule_mode": "CONDITIONAL",
+      "limit_value_ppm": 100.0
+    },
+    {
+      "code": "GRP_POPS_DECHLORANE_PLUS",
+      "name_zh": "得克隆及其顺式与反式异构体（1000 ppm 阶梯降至 1 ppm）",
+      "name_en": "Dechlorane Plus (sum of isomers)",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 1000.0
+    },
+    {
+      "code": "GRP_POPS_LCPFCA_ACIDS",
+      "name_zh": "C9至C21长链全氟羧酸及其盐类（≤ 0.025 ppm）",
+      "name_en": "C9-C21 PFCAs and their salts",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.025
+    },
+    {
+      "code": "GRP_POPS_LCPFCA_REL",
+      "name_zh": "C9至C21长链全氟羧酸相关化合物（≤ 0.26 ppm）",
+      "name_en": "C9-C21 PFCA-related compounds",
+      "kind": "GROUP",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.26
+    }
+  ],
+  "entries": [
+    {
+      "entry_no": "01",
+      "name_zh": "四溴二苯醚",
+      "name_en": "Tetrabromodiphenyl ether (TetraBDE)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2025/1482",
+      "recommended_group_code": "GRP_POPS_PBDE_SUM",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 10.0,
+      "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+      "effective_date": "2019-07-15（2025/1482 再生料 350 ppm 自 2025-12-30 起，200 ppm 自 2027-12-30 起，玩具 10 ppm 自 2027-05-17 起）",
+      "scope_zh": "Annex I Part A 第1项：禁止生产、投放市场和使用四溴二苯醚；一般制品中五类PBDE总和不得超过10毫克每千克。",
+      "exemptions_zh": "符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已投入使用的旧制品允许继续使用；回收料制品按2025/1482分阶段下调过渡。",
+      "cas_count": 6,
+      "cas_items": [
+        {
+          "cas_no": "40088-47-9",
+          "name_zh": "四溴二苯醚",
+          "name_en": "Tetrabromodiphenyl ether",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "四溴二苯醚同系物组主CAS"
+        },
+        {
+          "cas_no": "5436-43-1",
+          "name_zh": "2,2',4,4'-四溴二苯醚",
+          "name_en": "2,2',4,4'-Tetrabromodiphenyl ether (BDE-47)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "典型四溴二苯醚同系物 BDE-47"
+        },
+        {
+          "cas_no": "243982-82-3",
+          "name_zh": "2,2',4,5'-四溴二苯醚",
+          "name_en": "2,2',4,5'-Tetrabromodiphenyl ether (BDE-49)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "四溴二苯醚同系物 BDE-49"
+        },
+        {
+          "cas_no": "189084-61-5",
+          "name_zh": "2,3',4,4'-四溴二苯醚",
+          "name_en": "2,3',4,4'-Tetrabromodiphenyl ether (BDE-66)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "四溴二苯醚同系物 BDE-66"
+        },
+        {
+          "cas_no": "189084-62-6",
+          "name_zh": "2,3',4',6-四溴二苯醚",
+          "name_en": "2,3',4',6-Tetrabromodiphenyl ether (BDE-71)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "四溴二苯醚同系物 BDE-71"
+        },
+        {
+          "cas_no": "93703-48-1",
+          "name_zh": "3,3',4,4'-四溴二苯醚",
+          "name_en": "3,3',4,4'-Tetrabromodiphenyl ether (BDE-77)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "四溴二苯醚同系物 BDE-77"
+        }
+      ]
+    },
+    {
+      "entry_no": "02",
+      "name_zh": "五溴二苯醚",
+      "name_en": "Pentabromodiphenyl ether (PentaBDE)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2025/1482",
+      "recommended_group_code": "GRP_POPS_PBDE_SUM",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 10.0,
+      "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+      "effective_date": "2019-07-15（2025/1482 修订见上）",
+      "scope_zh": "Annex I Part A 第2项：禁止生产、投放市场和使用五溴二苯醚；计入5类PBDE总和上限。",
+      "exemptions_zh": "符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。",
+      "cas_count": 5,
+      "cas_items": [
+        {
+          "cas_no": "32534-81-9",
+          "name_zh": "五溴二苯醚（商业混剂）",
+          "name_en": "Pentabromodiphenyl ether (commercial PentaBDE)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "五溴二苯醚主CAS"
+        },
+        {
+          "cas_no": "60348-60-9",
+          "name_zh": "2,2',4,4',5-五溴二苯醚",
+          "name_en": "2,2',4,4',5-Pentabromodiphenyl ether (BDE-99)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "典型五溴二苯醚同系物 BDE-99"
+        },
+        {
+          "cas_no": "189084-64-8",
+          "name_zh": "2,2',4,4',6-五溴二苯醚",
+          "name_en": "2,2',4,4',6-Pentabromodiphenyl ether (BDE-100)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "五溴二苯醚同系物 BDE-100"
+        },
+        {
+          "cas_no": "182346-21-0",
+          "name_zh": "2,2',3,4,4'-五溴二苯醚",
+          "name_en": "2,2',3,4,4'-Pentabromodiphenyl ether (BDE-85)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "五溴二苯醚同系物 BDE-85"
+        },
+        {
+          "cas_no": "366791-32-4",
+          "name_zh": "3,3',4,4',5-五溴二苯醚",
+          "name_en": "3,3',4,4',5-Pentabromodiphenyl ether (BDE-126)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "五溴二苯醚同系物 BDE-126"
+        }
+      ]
+    },
+    {
+      "entry_no": "03",
+      "name_zh": "六溴二苯醚",
+      "name_en": "Hexabromodiphenyl ether (HexaBDE)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2025/1482",
+      "recommended_group_code": "GRP_POPS_PBDE_SUM",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 10.0,
+      "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+      "effective_date": "2019-07-15（2025/1482 修订见上）",
+      "scope_zh": "Annex I Part A 第3项：禁止生产、投放市场和使用六溴二苯醚；计入5类PBDE总和上限。",
+      "exemptions_zh": "符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。",
+      "cas_count": 5,
+      "cas_items": [
+        {
+          "cas_no": "36483-60-0",
+          "name_zh": "六溴二苯醚",
+          "name_en": "Hexabromodiphenyl ether",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "六溴二苯醚主CAS"
+        },
+        {
+          "cas_no": "68631-49-2",
+          "name_zh": "2,2',4,4',5,5'-六溴二苯醚",
+          "name_en": "2,2',4,4',5,5'-Hexabromodiphenyl ether (BDE-153)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "六溴二苯醚同系物 BDE-153"
+        },
+        {
+          "cas_no": "207122-15-4",
+          "name_zh": "2,2',4,4',5,6'-六溴二苯醚",
+          "name_en": "2,2',4,4',5,6'-Hexabromodiphenyl ether (BDE-154)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "六溴二苯醚同系物 BDE-154"
+        },
+        {
+          "cas_no": "182677-30-1",
+          "name_zh": "2,2',3,4,4',5'-六溴二苯醚",
+          "name_en": "2,2',3,4,4',5'-Hexabromodiphenyl ether (BDE-138)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "六溴二苯醚同系物 BDE-138"
+        },
+        {
+          "cas_no": "405237-85-6",
+          "name_zh": "2,3,3',4,4',5-六溴二苯醚",
+          "name_en": "2,3,3',4,4',5-Hexabromodiphenyl ether (BDE-156)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "六溴二苯醚同系物 BDE-156"
+        }
+      ]
+    },
+    {
+      "entry_no": "04",
+      "name_zh": "七溴二苯醚",
+      "name_en": "Heptabromodiphenyl ether (HeptaBDE)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2025/1482",
+      "recommended_group_code": "GRP_POPS_PBDE_SUM",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 10.0,
+      "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+      "effective_date": "2019-07-15（2025/1482 修订见上）",
+      "scope_zh": "Annex I Part A 第4项：禁止生产、投放市场和使用七溴二苯醚；计入5类PBDE总和上限。",
+      "exemptions_zh": "符合欧盟RoHS指令的电子电器豁免；2010年8月25日前已在用旧制品豁免；回收料按2025/1482过渡。",
+      "cas_count": 4,
+      "cas_items": [
+        {
+          "cas_no": "68928-80-3",
+          "name_zh": "七溴二苯醚",
+          "name_en": "Heptabromodiphenyl ether",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "七溴二苯醚主CAS"
+        },
+        {
+          "cas_no": "207122-16-5",
+          "name_zh": "2,2',3,4,4',5',6-七溴二苯醚",
+          "name_en": "2,2',3,4,4',5',6-Heptabromodiphenyl ether (BDE-183)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "七溴二苯醚同系物 BDE-183"
+        },
+        {
+          "cas_no": "189084-67-1",
+          "name_zh": "2,2',3,4,4',5,6-七溴二苯醚",
+          "name_en": "2,2',3,4,4',5,6-Heptabromodiphenyl ether (BDE-181)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "七溴二苯醚同系物 BDE-181"
+        },
+        {
+          "cas_no": "446255-22-7",
+          "name_zh": "2,2',3,3',4,5',6-七溴二苯醚",
+          "name_en": "2,2',3,3',4,5',6-Heptabromodiphenyl ether (BDE-175)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "七溴二苯醚同系物 BDE-175"
+        }
+      ]
+    },
+    {
+      "entry_no": "05",
+      "name_zh": "十溴二苯醚",
+      "name_en": "Bis(pentabromophenyl) ether (DecaBDE)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2025/1482",
+      "recommended_group_code": "GRP_POPS_PBDE_SUM",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 10.0,
+      "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+      "effective_date": "2019-07-15（飞机延至2027-03-02；2025/1482 修订见上）",
+      "scope_zh": "Annex I Part A 第5项：禁止生产、投放市场和使用十溴二苯醚；计入5类PBDE总和上限。",
+      "exemptions_zh": "符合欧盟RoHS的电子电器豁免；2019年7月15日前已在用旧制品、特定旧型航空器（至2027年3月2日）及2019年7月15日前产旧型汽车特定备件（至2036年或报废）豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "1163-19-5",
+          "name_zh": "十溴二苯醚",
+          "name_en": "Bis(pentabromophenyl) ether (DecaBDE)",
+          "limit_value_ppm": 10.0,
+          "limit_display": "单一物质 ≤ 10 ppm；一般混合物/制品中5类PBDE总和 ≤ 10 ppm（再生塑料按350/200 ppm分阶段下调）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PBDE_SUM",
+          "note_zh": "欧盟POPs与RoHS重点十溴二苯醚"
+        }
+      ]
+    },
+    {
+      "entry_no": "06",
+      "name_zh": "全氟辛烷磺酸及其衍生物",
+      "name_en": "Perfluorooctane sulfonic acid and its derivatives (PFOS)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2025/718",
+      "recommended_group_code": "GRP_POPS_PFOS_SALTS",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.025,
+      "limit_display": "PFOS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关衍生化合物 ≤ 1 mg/kg (1 ppm)",
+      "effective_date": "2025-12-03（(EU) 2025/718 全面收紧生效）",
+      "scope_zh": "Annex I Part A 第6项：经2025/718修订后，将PFOS及盐类非刻意痕迹限值由原10 ppm及制品0.1%大幅收紧至0.025毫克每千克，并与PFOA看齐。",
+      "exemptions_zh": "已取消硬铬电镀抑雾剂豁免；2010年8月25日前已投入使用的旧制品允许继续使用。",
+      "cas_count": 7,
+      "cas_items": [
+        {
+          "cas_no": "1763-23-1",
+          "name_zh": "全氟辛烷磺酸 (PFOS)",
+          "name_en": "Perfluorooctane sulfonic acid (PFOS)",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关衍生化合物 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_SALTS",
+          "note_zh": "PFOS 酸本体"
+        },
+        {
+          "cas_no": "2795-39-3",
+          "name_zh": "全氟辛烷磺酸钾 (PFOS-K)",
+          "name_en": "Potassium perfluorooctanesulfonate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关衍生化合物 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_SALTS",
+          "note_zh": "PFOS 钾盐"
+        },
+        {
+          "cas_no": "29457-72-5",
+          "name_zh": "全氟辛烷磺酸锂 (PFOS-Li)",
+          "name_en": "Lithium perfluorooctanesulfonate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关衍生化合物 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_SALTS",
+          "note_zh": "PFOS 锂盐"
+        },
+        {
+          "cas_no": "29081-56-9",
+          "name_zh": "全氟辛烷磺酸铵 (PFOS-NH4)",
+          "name_en": "Ammonium perfluorooctanesulfonate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关衍生化合物 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_SALTS",
+          "note_zh": "PFOS 铵盐"
+        },
+        {
+          "cas_no": "70225-14-8",
+          "name_zh": "全氟辛烷磺酸二乙醇铵 (PFOS-DEA)",
+          "name_en": "Diethanolamine perfluorooctanesulfonate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关衍生化合物 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_SALTS",
+          "note_zh": "PFOS 二乙醇胺盐"
+        },
+        {
+          "cas_no": "56773-42-3",
+          "name_zh": "全氟辛烷磺酸四乙基铵",
+          "name_en": "Tetraethylammonium perfluorooctanesulfonate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关衍生化合物 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_SALTS",
+          "note_zh": "PFOS 四乙基铵盐"
+        },
+        {
+          "cas_no": "251099-16-8",
+          "name_zh": "双(2-羟乙基)甲基氯化铵与全氟辛磺酸反应盐",
+          "name_en": "Didecyldimethylammonium perfluorooctanesulfonate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关衍生化合物 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_SALTS",
+          "note_zh": "PFOS 季铵盐"
+        }
+      ]
+    },
+    {
+      "entry_no": "06b",
+      "name_zh": "全氟辛烷磺酸相关衍生物",
+      "name_en": "PFOS-related compounds (amide, halide, polymers)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2025/718",
+      "recommended_group_code": "GRP_POPS_PFOS_REL",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 1.0,
+      "limit_display": "PFOS相关化合物单项或总和 ≤ 1 mg/kg (1 ppm)",
+      "effective_date": "2025-12-03（(EU) 2025/718 生效）",
+      "scope_zh": "Annex I Part A 第6项配套相关衍生物组：经2025/718新增，全氟辛烷磺酰胺及酰氟等PFOS相关化合物在物质、混合物和制品中限值为1毫克每千克。",
+      "exemptions_zh": "按2025/718号法规不再保留旧版镀铬豁免。",
+      "cas_count": 6,
+      "cas_items": [
+        {
+          "cas_no": "4151-50-2",
+          "name_zh": "N-乙基全氟辛烷磺酰胺 (EtFOSA / 氟虫胺)",
+          "name_en": "N-ethylperfluorooctane sulfonamide (Sulfluramid)",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOS相关化合物单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_REL",
+          "note_zh": "PFOS 酰胺衍生物"
+        },
+        {
+          "cas_no": "31506-32-8",
+          "name_zh": "N-甲基全氟辛烷磺酰胺 (MeFOSA)",
+          "name_en": "N-methylperfluorooctane sulfonamide",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOS相关化合物单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_REL",
+          "note_zh": "PFOS 甲基磺酰胺衍生物"
+        },
+        {
+          "cas_no": "1691-99-2",
+          "name_zh": "N-乙基-N-(2-羟乙基)全氟辛烷磺酰胺 (EtFOSE)",
+          "name_en": "N-ethyl-N-(2-hydroxyethyl)perfluorooctylsulphonamide",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOS相关化合物单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_REL",
+          "note_zh": "PFOS 乙醇胺衍生物"
+        },
+        {
+          "cas_no": "24448-09-7",
+          "name_zh": "N-甲基-N-(2-羟乙基)全氟辛烷磺酰胺 (MeFOSE)",
+          "name_en": "N-methyl-N-(2-hydroxyethyl)perfluorooctane sulfonamide",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOS相关化合物单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_REL",
+          "note_zh": "PFOS 甲基乙醇胺衍生物"
+        },
+        {
+          "cas_no": "307-35-7",
+          "name_zh": "全氟辛烷磺酰氟 (PFOSF)",
+          "name_en": "Perfluorooctane sulfonyl fluoride",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOS相关化合物单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_REL",
+          "note_zh": "PFOS 酰氟前体"
+        },
+        {
+          "cas_no": "754-91-6",
+          "name_zh": "全氟辛烷磺酰胺 (PFOSA)",
+          "name_en": "Perfluorooctanesulfonamide",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOS相关化合物单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOS_REL",
+          "note_zh": "PFOS 伯酰胺衍生物"
+        }
+      ]
+    },
+    {
+      "entry_no": "07",
+      "name_zh": "滴滴涕",
+      "name_en": "DDT (1,1,1-trichloro-2,2-bis(4-chlorophenyl)ethane)",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用滴滴涕。",
+      "exemptions_zh": "无常规产品或工业豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "50-29-3",
+          "name_zh": "滴滴涕",
+          "name_en": "DDT (1,1,1-trichloro-2,2-bis(4-chlorophenyl)ethane)",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "08",
+      "name_zh": "氯丹",
+      "name_en": "Chlordane",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用氯丹。",
+      "exemptions_zh": "无常规产品或工业豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "57-74-9",
+          "name_zh": "氯丹",
+          "name_en": "Chlordane",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "09",
+      "name_zh": "六六六（含林丹）",
+      "name_en": "Hexachlorocyclohexanes, including lindane",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。",
+      "exemptions_zh": "无常规产品或工业豁免。",
+      "cas_count": 5,
+      "cas_items": [
+        {
+          "cas_no": "58-89-9",
+          "name_zh": "林丹 (γ-六六六)",
+          "name_en": "Lindane (gamma-HCH)",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "γ-异构体"
+        },
+        {
+          "cas_no": "319-84-6",
+          "name_zh": "α-六六六",
+          "name_en": "alpha-Hexachlorocyclohexane (alpha-HCH)",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "α-异构体"
+        },
+        {
+          "cas_no": "319-85-7",
+          "name_zh": "β-六六六",
+          "name_en": "beta-Hexachlorocyclohexane (beta-HCH)",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "β-异构体"
+        },
+        {
+          "cas_no": "319-86-8",
+          "name_zh": "δ-六六六",
+          "name_en": "delta-Hexachlorocyclohexane (delta-HCH)",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "δ-异构体"
+        },
+        {
+          "cas_no": "608-73-1",
+          "name_zh": "混合六六六 (工业六氯环己烷)",
+          "name_en": "Hexachlorocyclohexane (technical mixture)",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "混合异构体"
+        }
+      ]
+    },
+    {
+      "entry_no": "10",
+      "name_zh": "狄氏剂",
+      "name_en": "Dieldrin",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用狄氏剂。",
+      "exemptions_zh": "无常规产品豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "60-57-1",
+          "name_zh": "狄氏剂",
+          "name_en": "Dieldrin",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "11",
+      "name_zh": "异狄氏剂",
+      "name_en": "Endrin",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用异狄氏剂。",
+      "exemptions_zh": "无常规产品豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "72-20-8",
+          "name_zh": "异狄氏剂",
+          "name_en": "Endrin",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "12",
+      "name_zh": "七氯",
+      "name_en": "Heptachlor",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用七氯。",
+      "exemptions_zh": "无常规产品豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "76-44-8",
+          "name_zh": "七氯",
+          "name_en": "Heptachlor",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "13",
+      "name_zh": "硫丹",
+      "name_en": "Endosulfan",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用硫丹及其α/β异构体。",
+      "exemptions_zh": "2012年7月10日前已在用的旧制品允许继续使用。",
+      "cas_count": 3,
+      "cas_items": [
+        {
+          "cas_no": "115-29-7",
+          "name_zh": "硫丹",
+          "name_en": "Endosulfan",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "硫丹母体"
+        },
+        {
+          "cas_no": "959-98-8",
+          "name_zh": "α-硫丹",
+          "name_en": "alpha-Endosulfan",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "硫丹α异构体"
+        },
+        {
+          "cas_no": "33213-65-9",
+          "name_zh": "β-硫丹",
+          "name_en": "beta-Endosulfan",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "硫丹β异构体"
+        }
+      ]
+    },
+    {
+      "entry_no": "14",
+      "name_zh": "六氯苯",
+      "name_en": "Hexachlorobenzene (HCB)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2022/2291",
+      "recommended_group_code": "GRP_POPS_CHLOROBENZENES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": 10.0,
+      "limit_display": "≤ 10 mg/kg (10 ppm)",
+      "effective_date": "2022-12-13（(EU) 2022/2291 明确10 ppm上限）",
+      "scope_zh": "Annex I Part A：禁止生产、投放市场与使用六氯苯，非刻意夹带杂质上限为10毫克每千克。",
+      "exemptions_zh": "不高于10毫克每千克的微量非刻意杂质可豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "118-74-1",
+          "name_zh": "六氯苯",
+          "name_en": "Hexachlorobenzene",
+          "limit_value_ppm": 10.0,
+          "limit_display": "≤ 10 mg/kg (10 ppm)",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_CHLOROBENZENES",
+          "note_zh": "2022/2291 明确10 ppm上限"
+        }
+      ]
+    },
+    {
+      "entry_no": "15",
+      "name_zh": "十氯酮",
+      "name_en": "Chlordecone",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用十氯酮。",
+      "exemptions_zh": "无常规产品豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "143-50-0",
+          "name_zh": "十氯酮",
+          "name_en": "Chlordecone",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "16",
+      "name_zh": "艾氏剂",
+      "name_en": "Aldrin",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用艾氏剂。",
+      "exemptions_zh": "无常规产品豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "309-00-2",
+          "name_zh": "艾氏剂",
+          "name_en": "Aldrin",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "17",
+      "name_zh": "五氯苯",
+      "name_en": "Pentachlorobenzene (PeCB)",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_CHLOROBENZENES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用五氯苯。",
+      "exemptions_zh": "无常规产品豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "608-93-5",
+          "name_zh": "五氯苯",
+          "name_en": "Pentachlorobenzene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_CHLOROBENZENES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "18",
+      "name_zh": "多氯联苯",
+      "name_en": "Polychlorinated Biphenyls (PCBs)",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_PCBS_PCNS",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（含多氯联苯超过0.005%且体积大于0.05立方分米的在役变压器等设备须于2025年12月31日前淘汰）",
+      "effective_date": "2019-07-15（在役设备淘汰限期 2025-12-31）",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。",
+      "exemptions_zh": "原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。",
+      "cas_count": 8,
+      "cas_items": [
+        {
+          "cas_no": "1336-36-3",
+          "name_zh": "多氯联苯 (PCBs)",
+          "name_en": "Polychlorinated biphenyls",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含多氯联苯超过0.005%且体积大于0.05立方分米的在役变压器等设备须于2025年12月31日前淘汰）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "Annex I 主CAS"
+        },
+        {
+          "cas_no": "7012-37-5",
+          "name_zh": "2,4,4'-三氯联苯 (PCB 28)",
+          "name_en": "2,4,4'-Trichlorobiphenyl",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含多氯联苯超过0.005%且体积大于0.05立方分米的在役变压器等设备须于2025年12月31日前淘汰）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "国际标准7项指示多氯联苯之一"
+        },
+        {
+          "cas_no": "35693-99-3",
+          "name_zh": "2,2',5,5'-四氯联苯 (PCB 52)",
+          "name_en": "2,2',5,5'-Tetrachlorobiphenyl",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含多氯联苯超过0.005%且体积大于0.05立方分米的在役变压器等设备须于2025年12月31日前淘汰）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "国际标准7项指示多氯联苯之一"
+        },
+        {
+          "cas_no": "37680-73-2",
+          "name_zh": "2,2',4,5,5'-五氯联苯 (PCB 101)",
+          "name_en": "2,2',4,5,5'-Pentachlorobiphenyl",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含多氯联苯超过0.005%且体积大于0.05立方分米的在役变压器等设备须于2025年12月31日前淘汰）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "国际标准7项指示多氯联苯之一"
+        },
+        {
+          "cas_no": "31508-00-6",
+          "name_zh": "2,3',4,4',5-五氯联苯 (PCB 118)",
+          "name_en": "2,3',4,4',5-Pentachlorobiphenyl",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含多氯联苯超过0.005%且体积大于0.05立方分米的在役变压器等设备须于2025年12月31日前淘汰）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "国际标准7项指示多氯联苯之一"
+        },
+        {
+          "cas_no": "35065-28-2",
+          "name_zh": "2,2',3,4,4',5'-六氯联苯 (PCB 138)",
+          "name_en": "2,2',3,4,4',5'-Hexachlorobiphenyl",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含多氯联苯超过0.005%且体积大于0.05立方分米的在役变压器等设备须于2025年12月31日前淘汰）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "国际标准7项指示多氯联苯之一"
+        },
+        {
+          "cas_no": "35065-27-1",
+          "name_zh": "2,2',4,4',5,5'-六氯联苯 (PCB 153)",
+          "name_en": "2,2',4,4',5,5'-Hexachlorobiphenyl",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含多氯联苯超过0.005%且体积大于0.05立方分米的在役变压器等设备须于2025年12月31日前淘汰）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "国际标准7项指示多氯联苯之一"
+        },
+        {
+          "cas_no": "35065-29-3",
+          "name_zh": "2,2',3,4,4',5,5'-七氯联苯 (PCB 180)",
+          "name_en": "2,2',3,4,4',5,5'-Heptachlorobiphenyl",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含多氯联苯超过0.005%且体积大于0.05立方分米的在役变压器等设备须于2025年12月31日前淘汰）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "国际标准7项指示多氯联苯之一"
+        }
+      ]
+    },
+    {
+      "entry_no": "19",
+      "name_zh": "灭蚁灵",
+      "name_en": "Mirex",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用灭蚁灵。",
+      "exemptions_zh": "无常规产品豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "2385-85-5",
+          "name_zh": "灭蚁灵",
+          "name_en": "Mirex",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "20",
+      "name_zh": "毒杀芬",
+      "name_en": "Toxaphene",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用毒杀芬。",
+      "exemptions_zh": "无常规产品豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "8001-35-2",
+          "name_zh": "毒杀芬",
+          "name_en": "Toxaphene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "21",
+      "name_zh": "六溴联苯",
+      "name_en": "Hexabromobiphenyl",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_FLAME_RETARDANTS_OTHER",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用六溴联苯。",
+      "exemptions_zh": "无常规产品豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "36355-01-8",
+          "name_zh": "六溴联苯",
+          "name_en": "Hexabromobiphenyl",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_FLAME_RETARDANTS_OTHER",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "22",
+      "name_zh": "六溴环十二烷",
+      "name_en": "Hexabromocyclododecane (HBCDD)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2024/2555",
+      "recommended_group_code": "GRP_POPS_HBCDD",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 75.0,
+      "limit_display": "≤ 75 mg/kg (75 ppm，物质/混合物/一般制品)；用于建筑保温材料的再生聚苯乙烯限值保留 100 mg/kg",
+      "effective_date": "2024-10-17（(EU) 2024/2555 由原100 ppm收紧至75 ppm）",
+      "scope_zh": "Annex I Part A：经2024/2555号法规修订，将六溴环十二烷及各立体异构体在一般物质、混合物和制品中的非刻意痕迹上限降至75毫克每千克。",
+      "exemptions_zh": "2016至2018年前已安装使用的聚苯乙烯建筑保温板豁免；专门用于建筑保温的再生EPS/XPS聚苯乙烯限值为100毫克每千克。",
+      "cas_count": 5,
+      "cas_items": [
+        {
+          "cas_no": "25637-99-4",
+          "name_zh": "六溴环十二烷",
+          "name_en": "Hexabromocyclododecane",
+          "limit_value_ppm": 75.0,
+          "limit_display": "≤ 75 mg/kg (75 ppm，物质/混合物/一般制品)；用于建筑保温材料的再生聚苯乙烯限值保留 100 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_HBCDD",
+          "note_zh": "混合异构体主CAS"
+        },
+        {
+          "cas_no": "3194-55-6",
+          "name_zh": "1,2,5,6,9,10-六溴环十二烷",
+          "name_en": "1,2,5,6,9,10-Hexabromocyclododecane",
+          "limit_value_ppm": 75.0,
+          "limit_display": "≤ 75 mg/kg (75 ppm，物质/混合物/一般制品)；用于建筑保温材料的再生聚苯乙烯限值保留 100 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_HBCDD",
+          "note_zh": "明确位置异构体CAS"
+        },
+        {
+          "cas_no": "134237-50-6",
+          "name_zh": "α-六溴环十二烷",
+          "name_en": "alpha-Hexabromocyclododecane",
+          "limit_value_ppm": 75.0,
+          "limit_display": "≤ 75 mg/kg (75 ppm，物质/混合物/一般制品)；用于建筑保温材料的再生聚苯乙烯限值保留 100 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_HBCDD",
+          "note_zh": "α非对映异构体"
+        },
+        {
+          "cas_no": "134237-51-7",
+          "name_zh": "β-六溴环十二烷",
+          "name_en": "beta-Hexabromocyclododecane",
+          "limit_value_ppm": 75.0,
+          "limit_display": "≤ 75 mg/kg (75 ppm，物质/混合物/一般制品)；用于建筑保温材料的再生聚苯乙烯限值保留 100 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_HBCDD",
+          "note_zh": "β非对映异构体"
+        },
+        {
+          "cas_no": "134237-52-8",
+          "name_zh": "γ-六溴环十二烷",
+          "name_en": "gamma-Hexabromocyclododecane",
+          "limit_value_ppm": 75.0,
+          "limit_display": "≤ 75 mg/kg (75 ppm，物质/混合物/一般制品)；用于建筑保温材料的再生聚苯乙烯限值保留 100 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_HBCDD",
+          "note_zh": "γ非对映异构体"
+        }
+      ]
+    },
+    {
+      "entry_no": "23",
+      "name_zh": "六氯丁二烯",
+      "name_en": "Hexachlorobutadiene (HCBD)",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_CHLOROBENZENES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用六氯丁二烯。",
+      "exemptions_zh": "2012年7月10日前已在用的旧制品允许继续使用。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "87-68-3",
+          "name_zh": "六氯丁二烯",
+          "name_en": "Hexachlorobutadiene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_CHLOROBENZENES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "24",
+      "name_zh": "五氯苯酚及其盐和酯",
+      "name_en": "Pentachlorophenol and its salts and esters (PCP)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2021/277",
+      "recommended_group_code": "GRP_POPS_PCP_SUM",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 5.0,
+      "limit_display": "五氯苯酚及其盐和酯总和 ≤ 5 mg/kg (5 ppm)",
+      "effective_date": "2021-03-15（(EU) 2021/277 确立5 ppm上限）",
+      "scope_zh": "Annex I Part A：禁止生产、投放市场与使用五氯苯酚及其盐和酯（常见于木材防腐与皮革纺织防霉），非刻意痕迹总和不得超过5毫克每千克。",
+      "exemptions_zh": "不超过5毫克每千克的微量非刻意杂质可豁免。",
+      "cas_count": 6,
+      "cas_items": [
+        {
+          "cas_no": "87-86-5",
+          "name_zh": "五氯苯酚",
+          "name_en": "Pentachlorophenol",
+          "limit_value_ppm": 5.0,
+          "limit_display": "五氯苯酚及其盐和酯总和 ≤ 5 mg/kg (5 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PCP_SUM",
+          "note_zh": "PCP 游离酚"
+        },
+        {
+          "cas_no": "131-52-2",
+          "name_zh": "五氯酚钠",
+          "name_en": "Sodium pentachlorophenate",
+          "limit_value_ppm": 5.0,
+          "limit_display": "五氯苯酚及其盐和酯总和 ≤ 5 mg/kg (5 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PCP_SUM",
+          "note_zh": "PCP 钠盐"
+        },
+        {
+          "cas_no": "27735-64-4",
+          "name_zh": "一水合五氯酚钠",
+          "name_en": "Sodium pentachlorophenate monohydrate",
+          "limit_value_ppm": 5.0,
+          "limit_display": "五氯苯酚及其盐和酯总和 ≤ 5 mg/kg (5 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PCP_SUM",
+          "note_zh": "PCP 钠盐水合物"
+        },
+        {
+          "cas_no": "3772-94-9",
+          "name_zh": "月桂酸五氯苯酯",
+          "name_en": "Pentachlorophenyl laurate",
+          "limit_value_ppm": 5.0,
+          "limit_display": "五氯苯酚及其盐和酯总和 ≤ 5 mg/kg (5 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PCP_SUM",
+          "note_zh": "PCP 常见防霉酯类衍生物"
+        },
+        {
+          "cas_no": "7778-73-6",
+          "name_zh": "五氯酚钾",
+          "name_en": "Potassium pentachlorophenate",
+          "limit_value_ppm": 5.0,
+          "limit_display": "五氯苯酚及其盐和酯总和 ≤ 5 mg/kg (5 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PCP_SUM",
+          "note_zh": "PCP 钾盐"
+        },
+        {
+          "cas_no": "2917-32-0",
+          "name_zh": "双(五氯苯酚)锌",
+          "name_en": "Zinc bis(pentachlorophenolate)",
+          "limit_value_ppm": 5.0,
+          "limit_display": "五氯苯酚及其盐和酯总和 ≤ 5 mg/kg (5 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PCP_SUM",
+          "note_zh": "PCP 锌盐"
+        }
+      ]
+    },
+    {
+      "entry_no": "25",
+      "name_zh": "多氯萘",
+      "name_en": "Polychlorinated naphthalenes (PCNs)",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_PCBS_PCNS",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。",
+      "exemptions_zh": "2012年7月10日前已在用的旧制品允许继续使用。",
+      "cas_count": 12,
+      "cas_items": [
+        {
+          "cas_no": "70776-03-3",
+          "name_zh": "多氯萘",
+          "name_en": "Polychlorinated naphthalenes",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "多氯萘混剂主CAS"
+        },
+        {
+          "cas_no": "90-13-1",
+          "name_zh": "1-氯萘",
+          "name_en": "1-Chloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "单氯萘同系物"
+        },
+        {
+          "cas_no": "91-58-7",
+          "name_zh": "2-氯萘",
+          "name_en": "2-Chloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "单氯萘同系物"
+        },
+        {
+          "cas_no": "2198-75-6",
+          "name_zh": "1,3-二氯萘",
+          "name_en": "1,3-Dichloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "二氯萘代表物"
+        },
+        {
+          "cas_no": "2198-77-8",
+          "name_zh": "2,7-二氯萘",
+          "name_en": "2,7-Dichloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "二氯萘代表物"
+        },
+        {
+          "cas_no": "1825-30-5",
+          "name_zh": "1,5-二氯萘",
+          "name_en": "1,5-Dichloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "二氯萘代表物"
+        },
+        {
+          "cas_no": "1825-31-6",
+          "name_zh": "1,4-二氯萘",
+          "name_en": "1,4-Dichloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "二氯萘代表物"
+        },
+        {
+          "cas_no": "1321-65-9",
+          "name_zh": "三氯萘",
+          "name_en": "Trichloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "三氯萘同系物"
+        },
+        {
+          "cas_no": "1335-88-2",
+          "name_zh": "四氯萘",
+          "name_en": "Tetrachloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "四氯萘同系物"
+        },
+        {
+          "cas_no": "1321-64-8",
+          "name_zh": "五氯萘",
+          "name_en": "Pentachloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "五氯萘同系物"
+        },
+        {
+          "cas_no": "1335-87-1",
+          "name_zh": "六氯萘",
+          "name_en": "Hexachloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "六氯萘同系物"
+        },
+        {
+          "cas_no": "2234-13-1",
+          "name_zh": "八氯萘",
+          "name_en": "Octachloronaphthalene",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（含1至8氯代萘全系同系物）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_PCBS_PCNS",
+          "note_zh": "八氯萘同系物"
+        }
+      ]
+    },
+    {
+      "entry_no": "26",
+      "name_zh": "短链氯化石蜡",
+      "name_en": "Alkanes C10-C13, chloro (SCCPs)",
+      "amending_regulations": "(EU) 2019/1021",
+      "recommended_group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": 1500.0,
+      "limit_display": "制品中 ≤ 1,500 mg/kg (0.15% w/w)；物质或混合物中 ≤ 10,000 mg/kg (1% w/w)",
+      "effective_date": "2019-07-15",
+      "scope_zh": "Annex I Part A：禁止生产、投放市场与使用C10至C13短链氯化石蜡；一般消费品和工业制品中含量不得达到或超过1500毫克每千克。",
+      "exemptions_zh": "2015年12月4日前已在用的矿用输送带及水坝密封胶、以及2012年7月10日前已在用的其他旧制品豁免；物质或配制品杂质上限1%。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "85535-84-8",
+          "name_zh": "短链氯化石蜡 (C10-C13 氯代烷)",
+          "name_en": "Alkanes, C10-13, chloro (SCCPs)",
+          "limit_value_ppm": 1500.0,
+          "limit_display": "制品中 ≤ 1,500 mg/kg (0.15% w/w)；物质或混合物中 ≤ 10,000 mg/kg (1% w/w)",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "27",
+      "name_zh": "全氟辛酸及其盐类",
+      "name_en": "Perfluorooctanoic acid (PFOA) and its salts",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2020/784; (EU) 2023/866; (EU) 2025/1399",
+      "recommended_group_code": "GRP_POPS_PFOA_SALTS",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.025,
+      "limit_display": "PFOA及其盐类 ≤ 0.025 mg/kg (25 ppb)；PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+      "effective_date": "2020-07-04（2025年7月/12月多数工业临时豁免已到期；(EU) 2025/1399 清理消防泡沫与PTFE微粉条款）",
+      "scope_zh": "Annex I Part A 第27项：严格限制全氟辛酸及其异构体与盐类，物质、混合物和制品中限值为0.025毫克每千克。",
+      "exemptions_zh": "半导体光刻蚀刻（2025年7月4日到期）、劳动防护服（2025年12月3日到期）等多数过渡豁免已届满；含全氟辛基碘的全氟辛基溴制药用途豁免至2026年12月31日；2020年7月4日前已在用旧制品豁免。",
+      "cas_count": 4,
+      "cas_items": [
+        {
+          "cas_no": "335-67-1",
+          "name_zh": "全氟辛酸 (PFOA)",
+          "name_en": "Perfluorooctanoic acid (PFOA)",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOA及其盐类 ≤ 0.025 mg/kg (25 ppb)；PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOA_SALTS",
+          "note_zh": "PFOA 酸本体"
+        },
+        {
+          "cas_no": "3825-26-1",
+          "name_zh": "全氟辛酸铵 (APFO)",
+          "name_en": "Ammonium perfluorooctanoate (APFO)",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOA及其盐类 ≤ 0.025 mg/kg (25 ppb)；PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOA_SALTS",
+          "note_zh": "PFOA 铵盐"
+        },
+        {
+          "cas_no": "335-95-5",
+          "name_zh": "全氟辛酸钠 (PFOA-Na)",
+          "name_en": "Sodium perfluorooctanoate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOA及其盐类 ≤ 0.025 mg/kg (25 ppb)；PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOA_SALTS",
+          "note_zh": "PFOA 钠盐"
+        },
+        {
+          "cas_no": "2395-00-8",
+          "name_zh": "全氟辛酸钾 (PFOA-K)",
+          "name_en": "Potassium perfluorooctanoate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFOA及其盐类 ≤ 0.025 mg/kg (25 ppb)；PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOA_SALTS",
+          "note_zh": "PFOA 钾盐"
+        }
+      ]
+    },
+    {
+      "entry_no": "27b",
+      "name_zh": "全氟辛酸相关化合物",
+      "name_en": "PFOA-related compounds (C7F15-C- precursors)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2020/784; (EU) 2023/866; (EU) 2025/1399",
+      "recommended_group_code": "GRP_POPS_PFOA_REL",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 1.0,
+      "limit_display": "PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+      "effective_date": "2020-07-04（(EU) 2025/1399 修订至 2025年）",
+      "scope_zh": "Annex I Part A 第27项相关前体组：涵盖可降解生成PFOA的8:2氟调聚醇、丙烯酸酯及磺酸等C7F15-C-结构化合物，限值1毫克每千克。",
+      "exemptions_zh": "同PFOA条款过渡期规定（含PFOB制药豁免至2026年底）。",
+      "cas_count": 5,
+      "cas_items": [
+        {
+          "cas_no": "678-39-7",
+          "name_zh": "8:2 氟调聚醇 (8:2 FTOH)",
+          "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecan-1-ol",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOA_REL",
+          "note_zh": "典型 PFOA 前体"
+        },
+        {
+          "cas_no": "2043-53-0",
+          "name_zh": "8:2 氟调聚碘 (8:2 FTI)",
+          "name_en": "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8-Heptadecafluoro-10-iododecane",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOA_REL",
+          "note_zh": "典型 PFOA 前体"
+        },
+        {
+          "cas_no": "27905-45-9",
+          "name_zh": "8:2 氟调聚丙烯酸酯 (8:2 FTA)",
+          "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecyl acrylate",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOA_REL",
+          "note_zh": "典型 PFOA 丙烯酸酯前体"
+        },
+        {
+          "cas_no": "1996-88-9",
+          "name_zh": "8:2 氟调聚甲基丙烯酸酯 (8:2 FTMA)",
+          "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecyl methacrylate",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOA_REL",
+          "note_zh": "典型 PFOA 甲基丙烯酸酯前体"
+        },
+        {
+          "cas_no": "39108-34-4",
+          "name_zh": "8:2 氟调聚磺酸 (8:2 FTS)",
+          "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecanesulphonic acid",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFOA相关物质单项或总和 ≤ 1 mg/kg (1 ppm)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFOA_REL",
+          "note_zh": "典型 PFOA 磺酸前体"
+        }
+      ]
+    },
+    {
+      "entry_no": "28",
+      "name_zh": "三氯杀螨醇",
+      "name_en": "Dicofol",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2020/1204",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": null,
+      "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+      "effective_date": "2020-09-07",
+      "scope_zh": "Annex I Part A：全面禁止生产、投放市场与使用三氯杀螨醇。",
+      "exemptions_zh": "无任何豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "115-32-2",
+          "name_zh": "三氯杀螨醇",
+          "name_en": "Dicofol",
+          "limit_value_ppm": null,
+          "limit_display": "全面禁止（未设非刻意痕迹数值豁免）",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "29",
+      "name_zh": "全氟己烷磺酸及其盐类",
+      "name_en": "Perfluorohexane sulfonic acid (PFHxS) and its salts",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2023/1608",
+      "recommended_group_code": "GRP_POPS_PFHXS_SALTS",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.025,
+      "limit_display": "PFHxS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关物质 ≤ 1 mg/kg；浓缩消防泡沫 ≤ 0.1 mg/kg",
+      "effective_date": "2023-08-28",
+      "scope_zh": "Annex I Part A 第29项：全面禁止全氟己烷磺酸及其支链异构体与盐类，物质、混合物和制品中限值0.025毫克每千克。",
+      "exemptions_zh": "未设定特定豁免，仅执行上述低浓度非刻意痕迹限值。",
+      "cas_count": 5,
+      "cas_items": [
+        {
+          "cas_no": "355-46-4",
+          "name_zh": "全氟己烷磺酸 (PFHxS)",
+          "name_en": "Perfluorohexane sulfonic acid (PFHxS)",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFHxS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关物质 ≤ 1 mg/kg；浓缩消防泡沫 ≤ 0.1 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFHXS_SALTS",
+          "note_zh": "PFHxS 酸本体"
+        },
+        {
+          "cas_no": "3871-99-6",
+          "name_zh": "全氟己烷磺酸钾 (PFHxS-K)",
+          "name_en": "Potassium perfluorohexane-1-sulphonate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFHxS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关物质 ≤ 1 mg/kg；浓缩消防泡沫 ≤ 0.1 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFHXS_SALTS",
+          "note_zh": "PFHxS 钾盐"
+        },
+        {
+          "cas_no": "68259-08-5",
+          "name_zh": "全氟己烷磺酸铵 (PFHxS-NH4)",
+          "name_en": "Ammonium perfluorohexane-1-sulphonate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFHxS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关物质 ≤ 1 mg/kg；浓缩消防泡沫 ≤ 0.1 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFHXS_SALTS",
+          "note_zh": "PFHxS 铵盐"
+        },
+        {
+          "cas_no": "55120-77-9",
+          "name_zh": "全氟己烷磺酸锂 (PFHxS-Li)",
+          "name_en": "Lithium perfluorohexane-1-sulphonate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFHxS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关物质 ≤ 1 mg/kg；浓缩消防泡沫 ≤ 0.1 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFHXS_SALTS",
+          "note_zh": "PFHxS 锂盐"
+        },
+        {
+          "cas_no": "82382-12-5",
+          "name_zh": "全氟己烷磺酸钠 (PFHxS-Na)",
+          "name_en": "Sodium perfluorohexane-1-sulphonate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "PFHxS及其盐类总和 ≤ 0.025 mg/kg (25 ppb)；相关物质 ≤ 1 mg/kg；浓缩消防泡沫 ≤ 0.1 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFHXS_SALTS",
+          "note_zh": "PFHxS 钠盐"
+        }
+      ]
+    },
+    {
+      "entry_no": "29b",
+      "name_zh": "全氟己烷磺酸相关化合物",
+      "name_en": "PFHxS-related compounds (C6F13SO2- moiety)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2023/1608",
+      "recommended_group_code": "GRP_POPS_PFHXS_REL",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 1.0,
+      "limit_display": "PFHxS相关化合物总和 ≤ 1 mg/kg (1 ppm)；浓缩消防泡沫混合物（含PFHxS、盐及相关物总和）≤ 0.1 mg/kg",
+      "effective_date": "2023-08-28",
+      "scope_zh": "Annex I Part A 第29项相关前体组：涵盖含有C6F13SO2-结构单元并可能降解为PFHxS的相关磺酰胺与盐类衍生物，限值1毫克每千克。",
+      "exemptions_zh": "无特定豁免。",
+      "cas_count": 3,
+      "cas_items": [
+        {
+          "cas_no": "41997-13-1",
+          "name_zh": "全氟己烷磺酰胺 (PFHxSA)",
+          "name_en": "Perfluorohexanesulfonamide",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFHxS相关化合物总和 ≤ 1 mg/kg (1 ppm)；浓缩消防泡沫混合物（含PFHxS、盐及相关物总和）≤ 0.1 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFHXS_REL",
+          "note_zh": "典型 PFHxS 磺酰胺前体"
+        },
+        {
+          "cas_no": "70225-16-0",
+          "name_zh": "十三氟己烷磺酸二乙醇铵",
+          "name_en": "Diethanolamine perfluorohexanesulfonate",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFHxS相关化合物总和 ≤ 1 mg/kg (1 ppm)；浓缩消防泡沫混合物（含PFHxS、盐及相关物总和）≤ 0.1 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFHXS_REL",
+          "note_zh": "PFHxS 胺盐前体"
+        },
+        {
+          "cas_no": "34455-03-3",
+          "name_zh": "N-乙基-N-(2-羟乙基)全氟己烷磺酰胺",
+          "name_en": "N-ethyl-N-(2-hydroxyethyl)perfluorohexanesulfonamide",
+          "limit_value_ppm": 1.0,
+          "limit_display": "PFHxS相关化合物总和 ≤ 1 mg/kg (1 ppm)；浓缩消防泡沫混合物（含PFHxS、盐及相关物总和）≤ 0.1 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_PFHXS_REL",
+          "note_zh": "PFHxS 乙醇胺前体"
+        }
+      ]
+    },
+    {
+      "entry_no": "30",
+      "name_zh": "甲氧滴滴涕（甲氧氯）",
+      "name_en": "Methoxychlor",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2024/2570",
+      "recommended_group_code": "GRP_POPS_METHOXYCHLOR",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.01,
+      "limit_display": "≤ 0.01 mg/kg (10 ppb)",
+      "effective_date": "2024-10-17（(EU) 2024/2570 新增）",
+      "scope_zh": "Annex I Part A（2024/2570新增）：禁止生产、投放市场与使用甲氧滴滴涕及其二甲氧基二苯基三氯乙烷异构体，物质、混合物和制品中限值0.01毫克每千克。",
+      "exemptions_zh": "无任何豁免。",
+      "cas_count": 7,
+      "cas_items": [
+        {
+          "cas_no": "72-43-5",
+          "name_zh": "对,对'-甲氧滴滴涕",
+          "name_en": "Methoxychlor (p,p'-isomer)",
+          "limit_value_ppm": 0.01,
+          "limit_display": "≤ 0.01 mg/kg (10 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_METHOXYCHLOR",
+          "note_zh": "主异构体"
+        },
+        {
+          "cas_no": "30667-99-3",
+          "name_zh": "邻,对'-甲氧滴滴涕",
+          "name_en": "o,p'-Methoxychlor",
+          "limit_value_ppm": 0.01,
+          "limit_display": "≤ 0.01 mg/kg (10 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_METHOXYCHLOR",
+          "note_zh": "欧盟POPs法规列明异构体"
+        },
+        {
+          "cas_no": "76733-77-2",
+          "name_zh": "邻,邻'-甲氧滴滴涕",
+          "name_en": "o,o'-Methoxychlor",
+          "limit_value_ppm": 0.01,
+          "limit_display": "≤ 0.01 mg/kg (10 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_METHOXYCHLOR",
+          "note_zh": "欧盟POPs法规列明异构体"
+        },
+        {
+          "cas_no": "255065-25-9",
+          "name_zh": "间,对'-甲氧滴滴涕",
+          "name_en": "m,p'-Methoxychlor",
+          "limit_value_ppm": 0.01,
+          "limit_display": "≤ 0.01 mg/kg (10 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_METHOXYCHLOR",
+          "note_zh": "欧盟POPs法规列明异构体"
+        },
+        {
+          "cas_no": "255065-26-0",
+          "name_zh": "邻,间'-甲氧滴滴涕",
+          "name_en": "o,m'-Methoxychlor",
+          "limit_value_ppm": 0.01,
+          "limit_display": "≤ 0.01 mg/kg (10 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_METHOXYCHLOR",
+          "note_zh": "欧盟POPs法规列明异构体"
+        },
+        {
+          "cas_no": "59424-81-6",
+          "name_zh": "间,间'-甲氧滴滴涕",
+          "name_en": "m,m'-Methoxychlor",
+          "limit_value_ppm": 0.01,
+          "limit_display": "≤ 0.01 mg/kg (10 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_METHOXYCHLOR",
+          "note_zh": "欧盟POPs法规列明异构体"
+        },
+        {
+          "cas_no": "1348358-72-4",
+          "name_zh": "二甲氧基二苯基三氯乙烷异构体混合物",
+          "name_en": "Dimethoxydiphenyltrichloroethane (unspecified isomers)",
+          "limit_value_ppm": 0.01,
+          "limit_display": "≤ 0.01 mg/kg (10 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_METHOXYCHLOR",
+          "note_zh": "欧盟POPs法规列明混配CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "31",
+      "name_zh": "紫外线吸收剂 UV-328",
+      "name_en": "UV-328 (2-(2H-benzotriazol-2-yl)-4,6-ditertpentylphenol)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2025/843",
+      "recommended_group_code": "GRP_POPS_UV328",
+      "recommended_rule_mode": "CONDITIONAL",
+      "limit_value_ppm": 100.0,
+      "limit_display": "分阶段痕迹限值：2025-08-04起 ≤ 100 ppm；2027-08-04起 ≤ 10 ppm；2029-08-04起 ≤ 1 ppm",
+      "effective_date": "2025-08-04（(EU) 2025/843 生效；2027/2029阶梯收紧）",
+      "scope_zh": "Annex I Part A（2025/843新增）：禁止生产、投放市场与使用UV-328；非刻意痕迹上限按2025年100毫克每千克、2027年8月10毫克每千克、2029年8月1毫克每千克分阶段收紧。",
+      "exemptions_zh": "2030年8月4日前特定豁免：液晶显示器偏光片、相纸、医疗采血管及陆用机动车和工业机械备件（部分在役车辆备件至使用寿命结束或2044年）；2025年8月4日前已使用制品除外。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "25973-55-1",
+          "name_zh": "2-(2'-羟基-3',5'-二叔戊基苯基)苯并三唑 (UV-328)",
+          "name_en": "2-(2H-benzotriazol-2-yl)-4,6-di-tert-pentylphenol (UV-328)",
+          "limit_value_ppm": 100.0,
+          "limit_display": "分阶段痕迹限值：2025-08-04起 ≤ 100 ppm；2027-08-04起 ≤ 10 ppm；2029-08-04起 ≤ 1 ppm",
+          "rule_mode": "CONDITIONAL",
+          "group_code": "GRP_POPS_UV328",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "32",
+      "name_zh": "得克隆",
+      "name_en": "Dechlorane Plus (and syn- and anti-isomers)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2025/1930",
+      "recommended_group_code": "GRP_POPS_DECHLORANE_PLUS",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 1000.0,
+      "limit_display": "2028-04-15前总和 ≤ 1,000 mg/kg (0.1%)；自2028-04-15起总和 ≤ 1 mg/kg (0.0001%)",
+      "effective_date": "2025-10-15（(EU) 2025/1930 生效；2028-04-15 收紧至 1 ppm）",
+      "scope_zh": "Annex I Part A（2025/1930新增）：禁止生产、投放市场与使用得克隆及其顺式和反式异构体；2028年4月15日前临时杂质限值为1000毫克每千克，之后收紧至1毫克每千克。",
+      "exemptions_zh": "航空航天、国防、医学影像与放疗设备及特定车辆、农林机械、海洋工业设备和电器设备备件设有定时豁免（通常至2030年2月26日或设备寿终）。",
+      "cas_count": 3,
+      "cas_items": [
+        {
+          "cas_no": "13560-89-9",
+          "name_zh": "得克隆 (Dechlorane Plus)",
+          "name_en": "Dechlorane Plus",
+          "limit_value_ppm": 1000.0,
+          "limit_display": "2028-04-15前总和 ≤ 1,000 mg/kg (0.1%)；自2028-04-15起总和 ≤ 1 mg/kg (0.0001%)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_DECHLORANE_PLUS",
+          "note_zh": "母体混合物CAS"
+        },
+        {
+          "cas_no": "135821-03-3",
+          "name_zh": "顺式得克隆 (syn-DP)",
+          "name_en": "syn-Dechlorane Plus",
+          "limit_value_ppm": 1000.0,
+          "limit_display": "2028-04-15前总和 ≤ 1,000 mg/kg (0.1%)；自2028-04-15起总和 ≤ 1 mg/kg (0.0001%)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_DECHLORANE_PLUS",
+          "note_zh": "顺式异构体"
+        },
+        {
+          "cas_no": "135821-74-8",
+          "name_zh": "反式得克隆 (anti-DP)",
+          "name_en": "anti-Dechlorane Plus",
+          "limit_value_ppm": 1000.0,
+          "limit_display": "2028-04-15前总和 ≤ 1,000 mg/kg (0.1%)；自2028-04-15起总和 ≤ 1 mg/kg (0.0001%)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_DECHLORANE_PLUS",
+          "note_zh": "反式异构体"
+        }
+      ]
+    },
+    {
+      "entry_no": "33",
+      "name_zh": "毒死蜱",
+      "name_en": "Chlorpyrifos",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2026/1423",
+      "recommended_group_code": "GRP_POPS_BANNED_PESTICIDES",
+      "recommended_rule_mode": "BLACKLIST",
+      "limit_value_ppm": 0.01,
+      "limit_display": "≤ 0.01 mg/kg (10 ppb)",
+      "effective_date": "2026-09-30（(EU) 2026/1423 生效）",
+      "scope_zh": "Annex I Part A（2026/1423新增）：自2026年9月30日起全面禁止生产、投放市场与使用毒死蜱，物质、混合物和制品中非刻意杂质上限为0.01毫克每千克。",
+      "exemptions_zh": "无任何豁免。",
+      "cas_count": 1,
+      "cas_items": [
+        {
+          "cas_no": "2921-88-2",
+          "name_zh": "毒死蜱",
+          "name_en": "Chlorpyrifos",
+          "limit_value_ppm": 0.01,
+          "limit_display": "≤ 0.01 mg/kg (10 ppb)",
+          "rule_mode": "BLACKLIST",
+          "group_code": "GRP_POPS_BANNED_PESTICIDES",
+          "note_zh": "Annex I 法定CAS"
+        }
+      ]
+    },
+    {
+      "entry_no": "34",
+      "name_zh": "长链全氟羧酸 (C9至C21) 及其盐类",
+      "name_en": "Long-chain perfluorocarboxylic acids (C9-C21 PFCAs) and their salts",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2026/1972",
+      "recommended_group_code": "GRP_POPS_LCPFCA_ACIDS",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.025,
+      "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+      "effective_date": "2026-12-16（(EU) 2026/1972 生效）",
+      "scope_zh": "Annex I Part A（2026/1972新增）：将原REACH第68项C9至C14管控扩展为全链长C9至C21全氟羧酸及其盐类，总和上限为0.025毫克每千克。",
+      "exemptions_zh": "在用B类消防泡沫豁免至2028年8月3日；含全氟烷氧基的氟塑料/氟弹性体及PTFE微粉过渡上限至2030年12月16日；部分电子备件与半导体及2026年12月16日前已在用的C15至C21制品豁免。",
+      "cas_count": 17,
+      "cas_items": [
+        {
+          "cas_no": "375-95-1",
+          "name_zh": "全氟壬酸 (PFNA, C9)",
+          "name_en": "Perfluorononanoic acid (PFNA)",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C9 全氟羧酸"
+        },
+        {
+          "cas_no": "21049-39-8",
+          "name_zh": "全氟壬酸钠 (PFNA-Na)",
+          "name_en": "Sodium heptadecafluorononanoate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C9 钠盐"
+        },
+        {
+          "cas_no": "4149-60-4",
+          "name_zh": "全氟壬酸铵 (PFNA-NH4)",
+          "name_en": "Ammonium perfluorononanoate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C9 铵盐"
+        },
+        {
+          "cas_no": "335-76-2",
+          "name_zh": "全氟癸酸 (PFDA, C10)",
+          "name_en": "Perfluorodecanoic acid (PFDA)",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C10 全氟羧酸"
+        },
+        {
+          "cas_no": "3830-45-3",
+          "name_zh": "全氟癸酸钠 (PFDA-Na)",
+          "name_en": "Sodium nonadecafluorodecanoate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C10 钠盐"
+        },
+        {
+          "cas_no": "3108-42-7",
+          "name_zh": "全氟癸酸铵 (PFDA-NH4)",
+          "name_en": "Ammonium nonadecafluorodecanoate",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C10 铵盐"
+        },
+        {
+          "cas_no": "2058-94-8",
+          "name_zh": "全氟十一酸 (PFUnDA, C11)",
+          "name_en": "Henicosafluoroundecanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C11 全氟羧酸"
+        },
+        {
+          "cas_no": "307-55-1",
+          "name_zh": "全氟十二酸 (PFDoDA, C12)",
+          "name_en": "Tricosafluorododecanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C12 全氟羧酸"
+        },
+        {
+          "cas_no": "72629-94-8",
+          "name_zh": "全氟十三酸 (PFTrDA, C13)",
+          "name_en": "Pentacosafluorotridecanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C13 全氟羧酸"
+        },
+        {
+          "cas_no": "376-06-7",
+          "name_zh": "全氟十四酸 (PFTeDA, C14)",
+          "name_en": "Heptacosafluorotetradecanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C14 全氟羧酸"
+        },
+        {
+          "cas_no": "141074-63-7",
+          "name_zh": "全氟十五酸 (PFPeDA, C15)",
+          "name_en": "Perfluoropentadecanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C15 全氟羧酸"
+        },
+        {
+          "cas_no": "67905-19-5",
+          "name_zh": "全氟十六酸 (PFHxDA, C16)",
+          "name_en": "Perfluorohexadecanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C16 全氟羧酸"
+        },
+        {
+          "cas_no": "57475-95-3",
+          "name_zh": "全氟十七酸 (PFHpDA, C17)",
+          "name_en": "Perfluoroheptadecanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C17 全氟羧酸"
+        },
+        {
+          "cas_no": "16517-11-6",
+          "name_zh": "全氟十八酸 (PFODA, C18)",
+          "name_en": "Perfluorooctadecanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C18 全氟羧酸"
+        },
+        {
+          "cas_no": "133921-38-7",
+          "name_zh": "全氟十九酸 (PFNoDA, C19)",
+          "name_en": "Perfluorononadecanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C19 全氟羧酸"
+        },
+        {
+          "cas_no": "68310-12-3",
+          "name_zh": "全氟二十酸 (PFEcDA, C20)",
+          "name_en": "Perfluoroeicosanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C20 全氟羧酸"
+        },
+        {
+          "cas_no": "2920913-30-8",
+          "name_zh": "全氟二十一酸 (PFHenDA, C21)",
+          "name_en": "Perfluoroheneicosanoic acid",
+          "limit_value_ppm": 0.025,
+          "limit_display": "C9-C21 全氟羧酸及其盐总和 ≤ 0.025 mg/kg (25 ppb)；相关化合物总和 ≤ 0.26 mg/kg (260 ppb)",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_ACIDS",
+          "note_zh": "C21 全氟羧酸"
+        }
+      ]
+    },
+    {
+      "entry_no": "34b",
+      "name_zh": "长链全氟羧酸 (C9至C21) 相关物质",
+      "name_en": "C9-C21 PFCA-related compounds",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2026/1972",
+      "recommended_group_code": "GRP_POPS_LCPFCA_REL",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 0.26,
+      "limit_display": "C9-C21 相关化合物总和 ≤ 0.26 mg/kg (260 ppb)；C6以下氟化工密闭中间体 ≤ 10 mg/kg",
+      "effective_date": "2026-12-16（(EU) 2026/1972 生效）",
+      "scope_zh": "Annex I Part A 第34项相关前体组：涵盖可降解为C9至C21全氟羧酸的10:2至18:2氟调聚醇及其丙烯酸酯聚合物等前体物（注：8:2氟调聚醇既属PFOA亦属C9全氟壬酸前体）。",
+      "exemptions_zh": "密闭受控中间体上限10毫克每千克；PTFE微粉及氟塑料过渡豁免至2030年12月16日。",
+      "cas_count": 4,
+      "cas_items": [
+        {
+          "cas_no": "865-86-1",
+          "name_zh": "10:2 氟调聚醇 (10:2 FTOH)",
+          "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,12-Heneicosafluorododecan-1-ol",
+          "limit_value_ppm": 0.26,
+          "limit_display": "C9-C21 相关化合物总和 ≤ 0.26 mg/kg (260 ppb)；C6以下氟化工密闭中间体 ≤ 10 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_REL",
+          "note_zh": "典型 C10-C11 前体"
+        },
+        {
+          "cas_no": "65104-67-8",
+          "name_zh": "16:2 氟调聚醇 (16:2 FTOH)",
+          "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,18-Tritriacontafluoro-1-octadecanol",
+          "limit_value_ppm": 0.26,
+          "limit_display": "C9-C21 相关化合物总和 ≤ 0.26 mg/kg (260 ppb)；C6以下氟化工密闭中间体 ≤ 10 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_REL",
+          "note_zh": "长链 C16-C17 前体"
+        },
+        {
+          "cas_no": "65104-65-6",
+          "name_zh": "18:2 氟调聚醇 (18:2 FTOH)",
+          "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,20-Heptatriacontafluoro-1-eicosanol",
+          "limit_value_ppm": 0.26,
+          "limit_display": "C9-C21 相关化合物总和 ≤ 0.26 mg/kg (260 ppb)；C6以下氟化工密闭中间体 ≤ 10 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_REL",
+          "note_zh": "长链 C18-C19 前体"
+        },
+        {
+          "cas_no": "65104-45-2",
+          "name_zh": "全氟烷基甲基丙烯酸酯共聚物 (含C8-C14链段)",
+          "name_en": "2-Methyl-2-propenoic acid fluoroalkyl ester copolymer",
+          "limit_value_ppm": 0.26,
+          "limit_display": "C9-C21 相关化合物总和 ≤ 0.26 mg/kg (260 ppb)；C6以下氟化工密闭中间体 ≤ 10 mg/kg",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_LCPFCA_REL",
+          "note_zh": "含长链氟调聚酯基的高分子共聚物"
+        }
+      ]
+    },
+    {
+      "entry_no": "35",
+      "name_zh": "中链氯化石蜡 (C14至C17)",
+      "name_en": "Medium-chain chlorinated paraffins (MCCPs, linear C14-C17 chloroalkanes)",
+      "amending_regulations": "(EU) 2019/1021; (EU) 2026/2035",
+      "recommended_group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
+      "recommended_rule_mode": "GROUP_SUM",
+      "limit_value_ppm": 1000.0,
+      "limit_display": "C14至C17线型氯化烷烃总和 ≤ 1,000 mg/kg (0.1% w/w)；电缆回收料用于道路隔离墩等临时放宽至 20,000 mg/kg（至2028-12-16）",
+      "effective_date": "2026-12-16（(EU) 2026/2035 生效）",
+      "scope_zh": "Annex I Part A（2026/2035新增）：全面限制含规定氯化度的C14至C17线型中链氯化石蜡，物质、混合物和制品中非刻意痕迹总和不得超过1000毫克每千克。",
+      "exemptions_zh": "2028年12月16日前电缆回收料用于道路护栏/围栏底座限值放宽至2%；闭环重型金属加工液极压添加剂豁免至2036年12月31日；机动车、农林机械、医疗体外诊断及航空航天聚合物/橡胶备件豁免至使用寿命结束或2041年12月31日。",
+      "cas_count": 3,
+      "cas_items": [
+        {
+          "cas_no": "85535-85-9",
+          "name_zh": "C14-17 氯代烷 (MCCP)",
+          "name_en": "Alkanes, C14-17, chloro (MCCP)",
+          "limit_value_ppm": 1000.0,
+          "limit_display": "C14至C17线型氯化烷烃总和 ≤ 1,000 mg/kg (0.1% w/w)；电缆回收料用于道路隔离墩等临时放宽至 20,000 mg/kg（至2028-12-16）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
+          "note_zh": "主代表UVCB CAS"
+        },
+        {
+          "cas_no": "198840-65-2",
+          "name_zh": "中链氯化石蜡 (C14-C17 线型氯代烷)",
+          "name_en": "Alkanes, C14-17, chloro, linear (MCCP)",
+          "limit_value_ppm": 1000.0,
+          "limit_display": "C14至C17线型氯化烷烃总和 ≤ 1,000 mg/kg (0.1% w/w)；电缆回收料用于道路隔离墩等临时放宽至 20,000 mg/kg（至2028-12-16）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
+          "note_zh": "线型MCCP代表CAS"
+        },
+        {
+          "cas_no": "1372804-76-6",
+          "name_zh": "中链氯化石蜡 (C14-C17 氯代烷混配)",
+          "name_en": "Medium-chain chlorinated paraffins (C14-C17)",
+          "limit_value_ppm": 1000.0,
+          "limit_display": "C14至C17线型氯化烷烃总和 ≤ 1,000 mg/kg (0.1% w/w)；电缆回收料用于道路隔离墩等临时放宽至 20,000 mg/kg（至2028-12-16）",
+          "rule_mode": "GROUP_SUM",
+          "group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
+          "note_zh": "MCCP混配代表CAS"
+        }
+      ]
+    }
+  ],
+  "open_class_and_no_single_cas_notes": [
+    {
+      "entry": "01–04 (Tetra/Penta/Hexa/HeptaBDE)",
+      "reason_zh": "法规按四/五/六/七溴二苯醚同系物通式定义（涵盖数十种异构体），底稿已展开19个欧盟官方主CAS及典型工业同系物CAS，不伪造未列明异构体CAS。",
+      "handling_zh": "保留已展开的典型同系物并注明按总溴代二苯醚定量分析。"
+    },
+    {
+      "entry": "06 & 06b (PFOS及衍生物)",
+      "reason_zh": "法规通式 C8F17SO2X 涵盖金属盐、卤化物、酰胺及聚合物等开放衍生物家族，底稿已展开欧盟Annex I原表全部12个明确CAS及PFOSA。",
+      "handling_zh": "纳入上述13个核心CAS并在profile注明以总PFOS检测口径兜底。"
+    },
+    {
+      "entry": "18 & 25 (PCBs / PCNs)",
+      "reason_zh": "多氯联苯理论同系物209种、多氯萘75种，底稿分别展开混剂主CAS加7项国际指示PCB与11项典型氯萘同系物。",
+      "handling_zh": "严禁伪造未确认CAS，其余同系物在profile说明按总量或指示物法检测。"
+    },
+    {
+      "entry": "24 (PCP及其盐和酯)",
+      "reason_zh": "覆盖五氯苯酚全部盐类与酯类，底稿已展开最核心的6个法定CAS（游离酚、钠盐、水合物、月桂酸酯、钾盐、锌盐）。",
+      "handling_zh": "按总五氯苯酚及衍生物加和5毫克每千克控制。"
+    },
+    {
+      "entry": "26 & 35 (SCCPs / MCCPs)",
+      "reason_zh": "属于按碳链长度（C10-C13 / C14-C17）和氯化度定义的UVCB氯化烷烃族，底稿纳入官方主代表CAS（SCCP 1个，MCCP 3个）。",
+      "handling_zh": "在profile注明氯化度条件（如MCCP针对C14/C15氯原子≥5以及C16/C17氯原子≥6）。"
+    },
+    {
+      "entry": "27 & 29 & 34 (PFOA / PFHxS / C9-C21 PFCAs)",
+      "reason_zh": "均含直链与支链异构体、任意盐类及数百种氟调聚相关前体物，底稿全面展开C8/C6及C9-C21全部线性母酸（共34个高覆盖代表CAS）。",
+      "handling_zh": "配合欧盟2026/1972及REACH第68项总氟与靶向LC-MS/MS检测判定。"
+    },
+    {
+      "entry": "Annex III（无意排放清单说明）",
+      "reason_zh": "PCDD/PCDF（二噁英与呋喃）属于EU POPs Annex III非刻意工业副产排放物，不属于Annex I禁用产品/物质清单，故不列入Annex I规则条目，以免与Annex I混淆。",
+      "handling_zh": "在profile说明中备注Annex III排放管控范围。"
+    }
+  ],
+  "unique_cas_catalog": [
+    {
+      "cas_no": "115-29-7",
+      "name_zh": "硫丹",
+      "name_en": "Endosulfan",
+      "entries": [
+        "13"
+      ]
+    },
+    {
+      "cas_no": "115-32-2",
+      "name_zh": "三氯杀螨醇",
+      "name_en": "Dicofol",
+      "entries": [
+        "28"
+      ]
+    },
+    {
+      "cas_no": "1163-19-5",
+      "name_zh": "十溴二苯醚",
+      "name_en": "Bis(pentabromophenyl) ether (DecaBDE)",
+      "entries": [
+        "05"
+      ]
+    },
+    {
+      "cas_no": "118-74-1",
+      "name_zh": "六氯苯",
+      "name_en": "Hexachlorobenzene",
+      "entries": [
+        "14"
+      ]
+    },
+    {
+      "cas_no": "131-52-2",
+      "name_zh": "五氯酚钠",
+      "name_en": "Sodium pentachlorophenate",
+      "entries": [
+        "24"
+      ]
+    },
+    {
+      "cas_no": "1321-64-8",
+      "name_zh": "五氯萘",
+      "name_en": "Pentachloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "1321-65-9",
+      "name_zh": "三氯萘",
+      "name_en": "Trichloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "1335-87-1",
+      "name_zh": "六氯萘",
+      "name_en": "Hexachloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "1335-88-2",
+      "name_zh": "四氯萘",
+      "name_en": "Tetrachloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "1336-36-3",
+      "name_zh": "多氯联苯 (PCBs)",
+      "name_en": "Polychlorinated biphenyls",
+      "entries": [
+        "18"
+      ]
+    },
+    {
+      "cas_no": "133921-38-7",
+      "name_zh": "全氟十九酸 (PFNoDA, C19)",
+      "name_en": "Perfluorononadecanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "134237-50-6",
+      "name_zh": "α-六溴环十二烷",
+      "name_en": "alpha-Hexabromocyclododecane",
+      "entries": [
+        "22"
+      ]
+    },
+    {
+      "cas_no": "134237-51-7",
+      "name_zh": "β-六溴环十二烷",
+      "name_en": "beta-Hexabromocyclododecane",
+      "entries": [
+        "22"
+      ]
+    },
+    {
+      "cas_no": "134237-52-8",
+      "name_zh": "γ-六溴环十二烷",
+      "name_en": "gamma-Hexabromocyclododecane",
+      "entries": [
+        "22"
+      ]
+    },
+    {
+      "cas_no": "1348358-72-4",
+      "name_zh": "二甲氧基二苯基三氯乙烷异构体混合物",
+      "name_en": "Dimethoxydiphenyltrichloroethane (unspecified isomers)",
+      "entries": [
+        "30"
+      ]
+    },
+    {
+      "cas_no": "13560-89-9",
+      "name_zh": "得克隆 (Dechlorane Plus)",
+      "name_en": "Dechlorane Plus",
+      "entries": [
+        "32"
+      ]
+    },
+    {
+      "cas_no": "135821-03-3",
+      "name_zh": "顺式得克隆 (syn-DP)",
+      "name_en": "syn-Dechlorane Plus",
+      "entries": [
+        "32"
+      ]
+    },
+    {
+      "cas_no": "135821-74-8",
+      "name_zh": "反式得克隆 (anti-DP)",
+      "name_en": "anti-Dechlorane Plus",
+      "entries": [
+        "32"
+      ]
+    },
+    {
+      "cas_no": "1372804-76-6",
+      "name_zh": "中链氯化石蜡 (C14-C17 氯代烷混配)",
+      "name_en": "Medium-chain chlorinated paraffins (C14-C17)",
+      "entries": [
+        "35"
+      ]
+    },
+    {
+      "cas_no": "141074-63-7",
+      "name_zh": "全氟十五酸 (PFPeDA, C15)",
+      "name_en": "Perfluoropentadecanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "143-50-0",
+      "name_zh": "十氯酮",
+      "name_en": "Chlordecone",
+      "entries": [
+        "15"
+      ]
+    },
+    {
+      "cas_no": "16517-11-6",
+      "name_zh": "全氟十八酸 (PFODA, C18)",
+      "name_en": "Perfluorooctadecanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "1691-99-2",
+      "name_zh": "N-乙基-N-(2-羟乙基)全氟辛烷磺酰胺 (EtFOSE)",
+      "name_en": "N-ethyl-N-(2-hydroxyethyl)perfluorooctylsulphonamide",
+      "entries": [
+        "06b"
+      ]
+    },
+    {
+      "cas_no": "1763-23-1",
+      "name_zh": "全氟辛烷磺酸 (PFOS)",
+      "name_en": "Perfluorooctane sulfonic acid (PFOS)",
+      "entries": [
+        "06"
+      ]
+    },
+    {
+      "cas_no": "182346-21-0",
+      "name_zh": "2,2',3,4,4'-五溴二苯醚",
+      "name_en": "2,2',3,4,4'-Pentabromodiphenyl ether (BDE-85)",
+      "entries": [
+        "02"
+      ]
+    },
+    {
+      "cas_no": "1825-30-5",
+      "name_zh": "1,5-二氯萘",
+      "name_en": "1,5-Dichloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "1825-31-6",
+      "name_zh": "1,4-二氯萘",
+      "name_en": "1,4-Dichloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "182677-30-1",
+      "name_zh": "2,2',3,4,4',5'-六溴二苯醚",
+      "name_en": "2,2',3,4,4',5'-Hexabromodiphenyl ether (BDE-138)",
+      "entries": [
+        "03"
+      ]
+    },
+    {
+      "cas_no": "189084-61-5",
+      "name_zh": "2,3',4,4'-四溴二苯醚",
+      "name_en": "2,3',4,4'-Tetrabromodiphenyl ether (BDE-66)",
+      "entries": [
+        "01"
+      ]
+    },
+    {
+      "cas_no": "189084-62-6",
+      "name_zh": "2,3',4',6-四溴二苯醚",
+      "name_en": "2,3',4',6-Tetrabromodiphenyl ether (BDE-71)",
+      "entries": [
+        "01"
+      ]
+    },
+    {
+      "cas_no": "189084-64-8",
+      "name_zh": "2,2',4,4',6-五溴二苯醚",
+      "name_en": "2,2',4,4',6-Pentabromodiphenyl ether (BDE-100)",
+      "entries": [
+        "02"
+      ]
+    },
+    {
+      "cas_no": "189084-67-1",
+      "name_zh": "2,2',3,4,4',5,6-七溴二苯醚",
+      "name_en": "2,2',3,4,4',5,6-Heptabromodiphenyl ether (BDE-181)",
+      "entries": [
+        "04"
+      ]
+    },
+    {
+      "cas_no": "198840-65-2",
+      "name_zh": "中链氯化石蜡 (C14-C17 线型氯代烷)",
+      "name_en": "Alkanes, C14-17, chloro, linear (MCCP)",
+      "entries": [
+        "35"
+      ]
+    },
+    {
+      "cas_no": "1996-88-9",
+      "name_zh": "8:2 氟调聚甲基丙烯酸酯 (8:2 FTMA)",
+      "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecyl methacrylate",
+      "entries": [
+        "27b"
+      ]
+    },
+    {
+      "cas_no": "2043-53-0",
+      "name_zh": "8:2 氟调聚碘 (8:2 FTI)",
+      "name_en": "1,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8-Heptadecafluoro-10-iododecane",
+      "entries": [
+        "27b"
+      ]
+    },
+    {
+      "cas_no": "2058-94-8",
+      "name_zh": "全氟十一酸 (PFUnDA, C11)",
+      "name_en": "Henicosafluoroundecanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "207122-15-4",
+      "name_zh": "2,2',4,4',5,6'-六溴二苯醚",
+      "name_en": "2,2',4,4',5,6'-Hexabromodiphenyl ether (BDE-154)",
+      "entries": [
+        "03"
+      ]
+    },
+    {
+      "cas_no": "207122-16-5",
+      "name_zh": "2,2',3,4,4',5',6-七溴二苯醚",
+      "name_en": "2,2',3,4,4',5',6-Heptabromodiphenyl ether (BDE-183)",
+      "entries": [
+        "04"
+      ]
+    },
+    {
+      "cas_no": "21049-39-8",
+      "name_zh": "全氟壬酸钠 (PFNA-Na)",
+      "name_en": "Sodium heptadecafluorononanoate",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "2198-75-6",
+      "name_zh": "1,3-二氯萘",
+      "name_en": "1,3-Dichloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "2198-77-8",
+      "name_zh": "2,7-二氯萘",
+      "name_en": "2,7-Dichloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "2234-13-1",
+      "name_zh": "八氯萘",
+      "name_en": "Octachloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "2385-85-5",
+      "name_zh": "灭蚁灵",
+      "name_en": "Mirex",
+      "entries": [
+        "19"
+      ]
+    },
+    {
+      "cas_no": "2395-00-8",
+      "name_zh": "全氟辛酸钾 (PFOA-K)",
+      "name_en": "Potassium perfluorooctanoate",
+      "entries": [
+        "27"
+      ]
+    },
+    {
+      "cas_no": "243982-82-3",
+      "name_zh": "2,2',4,5'-四溴二苯醚",
+      "name_en": "2,2',4,5'-Tetrabromodiphenyl ether (BDE-49)",
+      "entries": [
+        "01"
+      ]
+    },
+    {
+      "cas_no": "24448-09-7",
+      "name_zh": "N-甲基-N-(2-羟乙基)全氟辛烷磺酰胺 (MeFOSE)",
+      "name_en": "N-methyl-N-(2-hydroxyethyl)perfluorooctane sulfonamide",
+      "entries": [
+        "06b"
+      ]
+    },
+    {
+      "cas_no": "251099-16-8",
+      "name_zh": "双(2-羟乙基)甲基氯化铵与全氟辛磺酸反应盐",
+      "name_en": "Didecyldimethylammonium perfluorooctanesulfonate",
+      "entries": [
+        "06"
+      ]
+    },
+    {
+      "cas_no": "255065-25-9",
+      "name_zh": "间,对'-甲氧滴滴涕",
+      "name_en": "m,p'-Methoxychlor",
+      "entries": [
+        "30"
+      ]
+    },
+    {
+      "cas_no": "255065-26-0",
+      "name_zh": "邻,间'-甲氧滴滴涕",
+      "name_en": "o,m'-Methoxychlor",
+      "entries": [
+        "30"
+      ]
+    },
+    {
+      "cas_no": "25637-99-4",
+      "name_zh": "六溴环十二烷",
+      "name_en": "Hexabromocyclododecane",
+      "entries": [
+        "22"
+      ]
+    },
+    {
+      "cas_no": "25973-55-1",
+      "name_zh": "2-(2'-羟基-3',5'-二叔戊基苯基)苯并三唑 (UV-328)",
+      "name_en": "2-(2H-benzotriazol-2-yl)-4,6-di-tert-pentylphenol (UV-328)",
+      "entries": [
+        "31"
+      ]
+    },
+    {
+      "cas_no": "27735-64-4",
+      "name_zh": "一水合五氯酚钠",
+      "name_en": "Sodium pentachlorophenate monohydrate",
+      "entries": [
+        "24"
+      ]
+    },
+    {
+      "cas_no": "27905-45-9",
+      "name_zh": "8:2 氟调聚丙烯酸酯 (8:2 FTA)",
+      "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecyl acrylate",
+      "entries": [
+        "27b"
+      ]
+    },
+    {
+      "cas_no": "2795-39-3",
+      "name_zh": "全氟辛烷磺酸钾 (PFOS-K)",
+      "name_en": "Potassium perfluorooctanesulfonate",
+      "entries": [
+        "06"
+      ]
+    },
+    {
+      "cas_no": "29081-56-9",
+      "name_zh": "全氟辛烷磺酸铵 (PFOS-NH4)",
+      "name_en": "Ammonium perfluorooctanesulfonate",
+      "entries": [
+        "06"
+      ]
+    },
+    {
+      "cas_no": "2917-32-0",
+      "name_zh": "双(五氯苯酚)锌",
+      "name_en": "Zinc bis(pentachlorophenolate)",
+      "entries": [
+        "24"
+      ]
+    },
+    {
+      "cas_no": "2920913-30-8",
+      "name_zh": "全氟二十一酸 (PFHenDA, C21)",
+      "name_en": "Perfluoroheneicosanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "2921-88-2",
+      "name_zh": "毒死蜱",
+      "name_en": "Chlorpyrifos",
+      "entries": [
+        "33"
+      ]
+    },
+    {
+      "cas_no": "29457-72-5",
+      "name_zh": "全氟辛烷磺酸锂 (PFOS-Li)",
+      "name_en": "Lithium perfluorooctanesulfonate",
+      "entries": [
+        "06"
+      ]
+    },
+    {
+      "cas_no": "30667-99-3",
+      "name_zh": "邻,对'-甲氧滴滴涕",
+      "name_en": "o,p'-Methoxychlor",
+      "entries": [
+        "30"
+      ]
+    },
+    {
+      "cas_no": "307-35-7",
+      "name_zh": "全氟辛烷磺酰氟 (PFOSF)",
+      "name_en": "Perfluorooctane sulfonyl fluoride",
+      "entries": [
+        "06b"
+      ]
+    },
+    {
+      "cas_no": "307-55-1",
+      "name_zh": "全氟十二酸 (PFDoDA, C12)",
+      "name_en": "Tricosafluorododecanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "309-00-2",
+      "name_zh": "艾氏剂",
+      "name_en": "Aldrin",
+      "entries": [
+        "16"
+      ]
+    },
+    {
+      "cas_no": "3108-42-7",
+      "name_zh": "全氟癸酸铵 (PFDA-NH4)",
+      "name_en": "Ammonium nonadecafluorodecanoate",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "31506-32-8",
+      "name_zh": "N-甲基全氟辛烷磺酰胺 (MeFOSA)",
+      "name_en": "N-methylperfluorooctane sulfonamide",
+      "entries": [
+        "06b"
+      ]
+    },
+    {
+      "cas_no": "31508-00-6",
+      "name_zh": "2,3',4,4',5-五氯联苯 (PCB 118)",
+      "name_en": "2,3',4,4',5-Pentachlorobiphenyl",
+      "entries": [
+        "18"
+      ]
+    },
+    {
+      "cas_no": "319-84-6",
+      "name_zh": "α-六六六",
+      "name_en": "alpha-Hexachlorocyclohexane (alpha-HCH)",
+      "entries": [
+        "09"
+      ]
+    },
+    {
+      "cas_no": "319-85-7",
+      "name_zh": "β-六六六",
+      "name_en": "beta-Hexachlorocyclohexane (beta-HCH)",
+      "entries": [
+        "09"
+      ]
+    },
+    {
+      "cas_no": "319-86-8",
+      "name_zh": "δ-六六六",
+      "name_en": "delta-Hexachlorocyclohexane (delta-HCH)",
+      "entries": [
+        "09"
+      ]
+    },
+    {
+      "cas_no": "3194-55-6",
+      "name_zh": "1,2,5,6,9,10-六溴环十二烷",
+      "name_en": "1,2,5,6,9,10-Hexabromocyclododecane",
+      "entries": [
+        "22"
+      ]
+    },
+    {
+      "cas_no": "32534-81-9",
+      "name_zh": "五溴二苯醚（商业混剂）",
+      "name_en": "Pentabromodiphenyl ether (commercial PentaBDE)",
+      "entries": [
+        "02"
+      ]
+    },
+    {
+      "cas_no": "33213-65-9",
+      "name_zh": "β-硫丹",
+      "name_en": "beta-Endosulfan",
+      "entries": [
+        "13"
+      ]
+    },
+    {
+      "cas_no": "335-67-1",
+      "name_zh": "全氟辛酸 (PFOA)",
+      "name_en": "Perfluorooctanoic acid (PFOA)",
+      "entries": [
+        "27"
+      ]
+    },
+    {
+      "cas_no": "335-76-2",
+      "name_zh": "全氟癸酸 (PFDA, C10)",
+      "name_en": "Perfluorodecanoic acid (PFDA)",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "335-95-5",
+      "name_zh": "全氟辛酸钠 (PFOA-Na)",
+      "name_en": "Sodium perfluorooctanoate",
+      "entries": [
+        "27"
+      ]
+    },
+    {
+      "cas_no": "34455-03-3",
+      "name_zh": "N-乙基-N-(2-羟乙基)全氟己烷磺酰胺",
+      "name_en": "N-ethyl-N-(2-hydroxyethyl)perfluorohexanesulfonamide",
+      "entries": [
+        "29b"
+      ]
+    },
+    {
+      "cas_no": "35065-27-1",
+      "name_zh": "2,2',4,4',5,5'-六氯联苯 (PCB 153)",
+      "name_en": "2,2',4,4',5,5'-Hexachlorobiphenyl",
+      "entries": [
+        "18"
+      ]
+    },
+    {
+      "cas_no": "35065-28-2",
+      "name_zh": "2,2',3,4,4',5'-六氯联苯 (PCB 138)",
+      "name_en": "2,2',3,4,4',5'-Hexachlorobiphenyl",
+      "entries": [
+        "18"
+      ]
+    },
+    {
+      "cas_no": "35065-29-3",
+      "name_zh": "2,2',3,4,4',5,5'-七氯联苯 (PCB 180)",
+      "name_en": "2,2',3,4,4',5,5'-Heptachlorobiphenyl",
+      "entries": [
+        "18"
+      ]
+    },
+    {
+      "cas_no": "355-46-4",
+      "name_zh": "全氟己烷磺酸 (PFHxS)",
+      "name_en": "Perfluorohexane sulfonic acid (PFHxS)",
+      "entries": [
+        "29"
+      ]
+    },
+    {
+      "cas_no": "35693-99-3",
+      "name_zh": "2,2',5,5'-四氯联苯 (PCB 52)",
+      "name_en": "2,2',5,5'-Tetrachlorobiphenyl",
+      "entries": [
+        "18"
+      ]
+    },
+    {
+      "cas_no": "36355-01-8",
+      "name_zh": "六溴联苯",
+      "name_en": "Hexabromobiphenyl",
+      "entries": [
+        "21"
+      ]
+    },
+    {
+      "cas_no": "36483-60-0",
+      "name_zh": "六溴二苯醚",
+      "name_en": "Hexabromodiphenyl ether",
+      "entries": [
+        "03"
+      ]
+    },
+    {
+      "cas_no": "366791-32-4",
+      "name_zh": "3,3',4,4',5-五溴二苯醚",
+      "name_en": "3,3',4,4',5-Pentabromodiphenyl ether (BDE-126)",
+      "entries": [
+        "02"
+      ]
+    },
+    {
+      "cas_no": "375-95-1",
+      "name_zh": "全氟壬酸 (PFNA, C9)",
+      "name_en": "Perfluorononanoic acid (PFNA)",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "376-06-7",
+      "name_zh": "全氟十四酸 (PFTeDA, C14)",
+      "name_en": "Heptacosafluorotetradecanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "37680-73-2",
+      "name_zh": "2,2',4,5,5'-五氯联苯 (PCB 101)",
+      "name_en": "2,2',4,5,5'-Pentachlorobiphenyl",
+      "entries": [
+        "18"
+      ]
+    },
+    {
+      "cas_no": "3772-94-9",
+      "name_zh": "月桂酸五氯苯酯",
+      "name_en": "Pentachlorophenyl laurate",
+      "entries": [
+        "24"
+      ]
+    },
+    {
+      "cas_no": "3825-26-1",
+      "name_zh": "全氟辛酸铵 (APFO)",
+      "name_en": "Ammonium perfluorooctanoate (APFO)",
+      "entries": [
+        "27"
+      ]
+    },
+    {
+      "cas_no": "3830-45-3",
+      "name_zh": "全氟癸酸钠 (PFDA-Na)",
+      "name_en": "Sodium nonadecafluorodecanoate",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "3871-99-6",
+      "name_zh": "全氟己烷磺酸钾 (PFHxS-K)",
+      "name_en": "Potassium perfluorohexane-1-sulphonate",
+      "entries": [
+        "29"
+      ]
+    },
+    {
+      "cas_no": "39108-34-4",
+      "name_zh": "8:2 氟调聚磺酸 (8:2 FTS)",
+      "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecanesulphonic acid",
+      "entries": [
+        "27b"
+      ]
+    },
+    {
+      "cas_no": "40088-47-9",
+      "name_zh": "四溴二苯醚",
+      "name_en": "Tetrabromodiphenyl ether",
+      "entries": [
+        "01"
+      ]
+    },
+    {
+      "cas_no": "405237-85-6",
+      "name_zh": "2,3,3',4,4',5-六溴二苯醚",
+      "name_en": "2,3,3',4,4',5-Hexabromodiphenyl ether (BDE-156)",
+      "entries": [
+        "03"
+      ]
+    },
+    {
+      "cas_no": "4149-60-4",
+      "name_zh": "全氟壬酸铵 (PFNA-NH4)",
+      "name_en": "Ammonium perfluorononanoate",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "4151-50-2",
+      "name_zh": "N-乙基全氟辛烷磺酰胺 (EtFOSA / 氟虫胺)",
+      "name_en": "N-ethylperfluorooctane sulfonamide (Sulfluramid)",
+      "entries": [
+        "06b"
+      ]
+    },
+    {
+      "cas_no": "41997-13-1",
+      "name_zh": "全氟己烷磺酰胺 (PFHxSA)",
+      "name_en": "Perfluorohexanesulfonamide",
+      "entries": [
+        "29b"
+      ]
+    },
+    {
+      "cas_no": "446255-22-7",
+      "name_zh": "2,2',3,3',4,5',6-七溴二苯醚",
+      "name_en": "2,2',3,3',4,5',6-Heptabromodiphenyl ether (BDE-175)",
+      "entries": [
+        "04"
+      ]
+    },
+    {
+      "cas_no": "50-29-3",
+      "name_zh": "滴滴涕",
+      "name_en": "DDT (1,1,1-trichloro-2,2-bis(4-chlorophenyl)ethane)",
+      "entries": [
+        "07"
+      ]
+    },
+    {
+      "cas_no": "5436-43-1",
+      "name_zh": "2,2',4,4'-四溴二苯醚",
+      "name_en": "2,2',4,4'-Tetrabromodiphenyl ether (BDE-47)",
+      "entries": [
+        "01"
+      ]
+    },
+    {
+      "cas_no": "55120-77-9",
+      "name_zh": "全氟己烷磺酸锂 (PFHxS-Li)",
+      "name_en": "Lithium perfluorohexane-1-sulphonate",
+      "entries": [
+        "29"
+      ]
+    },
+    {
+      "cas_no": "56773-42-3",
+      "name_zh": "全氟辛烷磺酸四乙基铵",
+      "name_en": "Tetraethylammonium perfluorooctanesulfonate",
+      "entries": [
+        "06"
+      ]
+    },
+    {
+      "cas_no": "57-74-9",
+      "name_zh": "氯丹",
+      "name_en": "Chlordane",
+      "entries": [
+        "08"
+      ]
+    },
+    {
+      "cas_no": "57475-95-3",
+      "name_zh": "全氟十七酸 (PFHpDA, C17)",
+      "name_en": "Perfluoroheptadecanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "58-89-9",
+      "name_zh": "林丹 (γ-六六六)",
+      "name_en": "Lindane (gamma-HCH)",
+      "entries": [
+        "09"
+      ]
+    },
+    {
+      "cas_no": "59424-81-6",
+      "name_zh": "间,间'-甲氧滴滴涕",
+      "name_en": "m,m'-Methoxychlor",
+      "entries": [
+        "30"
+      ]
+    },
+    {
+      "cas_no": "60-57-1",
+      "name_zh": "狄氏剂",
+      "name_en": "Dieldrin",
+      "entries": [
+        "10"
+      ]
+    },
+    {
+      "cas_no": "60348-60-9",
+      "name_zh": "2,2',4,4',5-五溴二苯醚",
+      "name_en": "2,2',4,4',5-Pentabromodiphenyl ether (BDE-99)",
+      "entries": [
+        "02"
+      ]
+    },
+    {
+      "cas_no": "608-73-1",
+      "name_zh": "混合六六六 (工业六氯环己烷)",
+      "name_en": "Hexachlorocyclohexane (technical mixture)",
+      "entries": [
+        "09"
+      ]
+    },
+    {
+      "cas_no": "608-93-5",
+      "name_zh": "五氯苯",
+      "name_en": "Pentachlorobenzene",
+      "entries": [
+        "17"
+      ]
+    },
+    {
+      "cas_no": "65104-45-2",
+      "name_zh": "全氟烷基甲基丙烯酸酯共聚物 (含C8-C14链段)",
+      "name_en": "2-Methyl-2-propenoic acid fluoroalkyl ester copolymer",
+      "entries": [
+        "34b"
+      ]
+    },
+    {
+      "cas_no": "65104-65-6",
+      "name_zh": "18:2 氟调聚醇 (18:2 FTOH)",
+      "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,20-Heptatriacontafluoro-1-eicosanol",
+      "entries": [
+        "34b"
+      ]
+    },
+    {
+      "cas_no": "65104-67-8",
+      "name_zh": "16:2 氟调聚醇 (16:2 FTOH)",
+      "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,18-Tritriacontafluoro-1-octadecanol",
+      "entries": [
+        "34b"
+      ]
+    },
+    {
+      "cas_no": "678-39-7",
+      "name_zh": "8:2 氟调聚醇 (8:2 FTOH)",
+      "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,10-Heptadecafluorodecan-1-ol",
+      "entries": [
+        "27b"
+      ]
+    },
+    {
+      "cas_no": "67905-19-5",
+      "name_zh": "全氟十六酸 (PFHxDA, C16)",
+      "name_en": "Perfluorohexadecanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "68259-08-5",
+      "name_zh": "全氟己烷磺酸铵 (PFHxS-NH4)",
+      "name_en": "Ammonium perfluorohexane-1-sulphonate",
+      "entries": [
+        "29"
+      ]
+    },
+    {
+      "cas_no": "68310-12-3",
+      "name_zh": "全氟二十酸 (PFEcDA, C20)",
+      "name_en": "Perfluoroeicosanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "68631-49-2",
+      "name_zh": "2,2',4,4',5,5'-六溴二苯醚",
+      "name_en": "2,2',4,4',5,5'-Hexabromodiphenyl ether (BDE-153)",
+      "entries": [
+        "03"
+      ]
+    },
+    {
+      "cas_no": "68928-80-3",
+      "name_zh": "七溴二苯醚",
+      "name_en": "Heptabromodiphenyl ether",
+      "entries": [
+        "04"
+      ]
+    },
+    {
+      "cas_no": "7012-37-5",
+      "name_zh": "2,4,4'-三氯联苯 (PCB 28)",
+      "name_en": "2,4,4'-Trichlorobiphenyl",
+      "entries": [
+        "18"
+      ]
+    },
+    {
+      "cas_no": "70225-14-8",
+      "name_zh": "全氟辛烷磺酸二乙醇铵 (PFOS-DEA)",
+      "name_en": "Diethanolamine perfluorooctanesulfonate",
+      "entries": [
+        "06"
+      ]
+    },
+    {
+      "cas_no": "70225-16-0",
+      "name_zh": "十三氟己烷磺酸二乙醇铵",
+      "name_en": "Diethanolamine perfluorohexanesulfonate",
+      "entries": [
+        "29b"
+      ]
+    },
+    {
+      "cas_no": "70776-03-3",
+      "name_zh": "多氯萘",
+      "name_en": "Polychlorinated naphthalenes",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "72-20-8",
+      "name_zh": "异狄氏剂",
+      "name_en": "Endrin",
+      "entries": [
+        "11"
+      ]
+    },
+    {
+      "cas_no": "72-43-5",
+      "name_zh": "对,对'-甲氧滴滴涕",
+      "name_en": "Methoxychlor (p,p'-isomer)",
+      "entries": [
+        "30"
+      ]
+    },
+    {
+      "cas_no": "72629-94-8",
+      "name_zh": "全氟十三酸 (PFTrDA, C13)",
+      "name_en": "Pentacosafluorotridecanoic acid",
+      "entries": [
+        "34"
+      ]
+    },
+    {
+      "cas_no": "754-91-6",
+      "name_zh": "全氟辛烷磺酰胺 (PFOSA)",
+      "name_en": "Perfluorooctanesulfonamide",
+      "entries": [
+        "06b"
+      ]
+    },
+    {
+      "cas_no": "76-44-8",
+      "name_zh": "七氯",
+      "name_en": "Heptachlor",
+      "entries": [
+        "12"
+      ]
+    },
+    {
+      "cas_no": "76733-77-2",
+      "name_zh": "邻,邻'-甲氧滴滴涕",
+      "name_en": "o,o'-Methoxychlor",
+      "entries": [
+        "30"
+      ]
+    },
+    {
+      "cas_no": "7778-73-6",
+      "name_zh": "五氯酚钾",
+      "name_en": "Potassium pentachlorophenate",
+      "entries": [
+        "24"
+      ]
+    },
+    {
+      "cas_no": "8001-35-2",
+      "name_zh": "毒杀芬",
+      "name_en": "Toxaphene",
+      "entries": [
+        "20"
+      ]
+    },
+    {
+      "cas_no": "82382-12-5",
+      "name_zh": "全氟己烷磺酸钠 (PFHxS-Na)",
+      "name_en": "Sodium perfluorohexane-1-sulphonate",
+      "entries": [
+        "29"
+      ]
+    },
+    {
+      "cas_no": "85535-84-8",
+      "name_zh": "短链氯化石蜡 (C10-C13 氯代烷)",
+      "name_en": "Alkanes, C10-13, chloro (SCCPs)",
+      "entries": [
+        "26"
+      ]
+    },
+    {
+      "cas_no": "85535-85-9",
+      "name_zh": "C14-17 氯代烷 (MCCP)",
+      "name_en": "Alkanes, C14-17, chloro (MCCP)",
+      "entries": [
+        "35"
+      ]
+    },
+    {
+      "cas_no": "865-86-1",
+      "name_zh": "10:2 氟调聚醇 (10:2 FTOH)",
+      "name_en": "3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,12-Heneicosafluorododecan-1-ol",
+      "entries": [
+        "34b"
+      ]
+    },
+    {
+      "cas_no": "87-68-3",
+      "name_zh": "六氯丁二烯",
+      "name_en": "Hexachlorobutadiene",
+      "entries": [
+        "23"
+      ]
+    },
+    {
+      "cas_no": "87-86-5",
+      "name_zh": "五氯苯酚",
+      "name_en": "Pentachlorophenol",
+      "entries": [
+        "24"
+      ]
+    },
+    {
+      "cas_no": "90-13-1",
+      "name_zh": "1-氯萘",
+      "name_en": "1-Chloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "91-58-7",
+      "name_zh": "2-氯萘",
+      "name_en": "2-Chloronaphthalene",
+      "entries": [
+        "25"
+      ]
+    },
+    {
+      "cas_no": "93703-48-1",
+      "name_zh": "3,3',4,4'-四溴二苯醚",
+      "name_en": "3,3',4,4'-Tetrabromodiphenyl ether (BDE-77)",
+      "entries": [
+        "01"
+      ]
+    },
+    {
+      "cas_no": "959-98-8",
+      "name_zh": "α-硫丹",
+      "name_en": "alpha-Endosulfan",
+      "entries": [
+        "13"
+      ]
+    }
+  ]
+}
