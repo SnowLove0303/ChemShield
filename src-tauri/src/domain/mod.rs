@@ -1,2 +1,3 @@
 pub mod regulation_pack;
+pub mod report_service;
 pub mod sync;
