@@ -113,7 +113,7 @@ export function App() {
       }));
       setDataRevision((n) => n + 1);
       setFeedbackMsg(
-        `同步完成：更新 ${applied.applied_regulations.length} 部法规，词典处理 ${applied.catalog_rows_synced} 条`,
+        `已更新 ${applied.applied_regulations.length} 部法规，词典 ${applied.catalog_rows_synced} 条`,
       );
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : String(err));
@@ -141,7 +141,7 @@ export function App() {
     try {
       const updated = await saveSyncPreferences(autoSync, customBaseUrl);
       setSyncStatus(updated);
-      setFeedbackMsg("更新偏好已保存，将按新设置重新检测");
+      setFeedbackMsg("设置已保存");
       void runUpdateCheck(false);
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : String(err));

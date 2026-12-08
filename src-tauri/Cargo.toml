@@ -1,6 +1,6 @@
 [package]
 name = "universal-compliance-shell"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 default-run = "ChemShield"
 

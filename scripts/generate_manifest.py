@@ -73,7 +73,8 @@ def main() -> int:
         return 0
 
     manifest = build_manifest(root)
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    with manifest_path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(f"Generated {manifest_path} ({len(manifest['regulations'])} regulations, catalog {manifest['catalog']['line_count']} lines)")
     return 0
 

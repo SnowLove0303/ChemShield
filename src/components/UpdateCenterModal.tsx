@@ -138,19 +138,19 @@ export function UpdateCenterModal({
           {feedbackMsg && <div className="upd-alert upd-alert-ok">{feedbackMsg}</div>}
           {errorMsg && <div className="upd-alert upd-alert-err">{errorMsg}</div>}
 
-          <section className="upd-section" aria-label="法规库与词典热更新">
+          <section className="upd-section" aria-label="法规库与词典">
             <div className="upd-section-head">
               <div>
-                <h3 className="upd-section-title">法规库与 CAS 词典热更新</h3>
+                <h3 className="upd-section-title">法规库与词典</h3>
                 <div className="upd-meta-line">
-                  本地已载入 {status?.local_pack_count ?? 4} 部法规
+                  已载入 {status?.local_pack_count ?? 5} 部法规
                   {status?.last_synced_at ? ` · 上次同步 ${status.last_synced_at}` : ""}
                 </div>
               </div>
               {ruleCheck && !ruleCheck.reachable ? (
                 <span className="upd-state-text upd-state-offline">
                   <WifiOff size={13} aria-hidden="true" />
-                  <span>离线运行中</span>
+                  <span>离线</span>
                 </span>
               ) : pendingCount > 0 ? (
                 <button
@@ -160,7 +160,7 @@ export function UpdateCenterModal({
                   onClick={onApplyRules}
                 >
                   <Download size={13} aria-hidden="true" />
-                  <span>{syncingRules ? "正在校验同步…" : `同步更新 (${pendingCount})`}</span>
+                  <span>{syncingRules ? "同步中…" : `同步更新 (${pendingCount})`}</span>
                 </button>
               ) : (
                 <span className="upd-state-text upd-state-ok">
@@ -170,11 +170,8 @@ export function UpdateCenterModal({
               )}
             </div>
 
-            {ruleCheck?.active_source && (
-              <div className="upd-source-note">当前连接源：{ruleCheck.active_source}</div>
-            )}
-            {ruleCheck && !ruleCheck.reachable && ruleCheck.offline_reason && (
-              <div className="upd-source-note">未连网或更新源暂不可达，已保持本地法规离线可用。</div>
+            {ruleCheck && !ruleCheck.reachable && (
+              <div className="upd-source-note">无法连接更新源</div>
             )}
 
             {ruleCheck && (ruleCheck.pending_regulations.length > 0 || ruleCheck.catalog_update_available) && (
@@ -182,32 +179,29 @@ export function UpdateCenterModal({
                 {ruleCheck.pending_regulations.map((item) => (
                   <li key={item.code} className="upd-list-item">
                     <span className="upd-item-name">
-                      [{item.update_kind === "NEW" ? "新增" : "修订"}] {item.name_zh} ({item.code})
+                      [{item.update_kind === "NEW" ? "新增" : "更新"}] {item.name_zh}
                     </span>
-                    <span className="upd-item-meta">
-                      {item.current_version ? `${item.current_version} → ` : ""}
-                      {item.remote_version} · {item.remote_rule_count} 条规则
-                    </span>
+                    <span className="upd-item-meta">{item.remote_rule_count} 条规则</span>
                   </li>
                 ))}
                 {ruleCheck.catalog_update_available && (
                   <li className="upd-list-item">
-                    <span className="upd-item-name">离线 CAS 中文词典增量</span>
-                    <span className="upd-item-meta">保留手工覆盖，仅追加补充条目</span>
+                    <span className="upd-item-name">CAS 中文词典</span>
+                    <span className="upd-item-meta">待更新</span>
                   </li>
                 )}
               </ul>
             )}
           </section>
 
-          <section className="upd-section" aria-label="客户端程序升级">
+          <section className="upd-section" aria-label="客户端软件">
             <div className="upd-section-head">
               <div>
-                <h3 className="upd-section-title">客户端软件版本</h3>
+                <h3 className="upd-section-title">客户端软件</h3>
                 <div className="upd-meta-line">
-                  当前版本 v{appCheck?.current_version ?? status?.app_version ?? "1.0.0"}
+                  v{appCheck?.current_version ?? status?.app_version ?? "1.0.2"}
                   {appCheck?.available && appCheck.latest_version
-                    ? ` · 发现新版本 v${appCheck.latest_version}`
+                    ? ` · 新版 v${appCheck.latest_version}`
                     : ""}
                 </div>
               </div>
@@ -220,7 +214,7 @@ export function UpdateCenterModal({
                     onClick={onInstallApp}
                   >
                     <Download size={13} aria-hidden="true" />
-                    <span>{installingApp ? "正在下载安装…" : "下载安装并重启"}</span>
+                    <span>{installingApp ? "下载安装中…" : "更新并重启"}</span>
                   </button>
                 ) : (
                   <a
@@ -230,12 +224,12 @@ export function UpdateCenterModal({
                     rel="noreferrer"
                   >
                     <ExternalLink size={13} aria-hidden="true" />
-                    <span>前往下载新版</span>
+                    <span>前往下载</span>
                   </a>
                 )
               ) : (
                 <span className="upd-state-text">
-                  {appCheck?.offline_reason ? "暂未检测到新版" : "当前为最新客户端"}
+                  {appCheck?.offline_reason ? "未检测到新版" : "已是最新"}
                 </span>
               )}
             </div>
@@ -258,11 +252,11 @@ export function UpdateCenterModal({
             )}
           </section>
 
-          <section className="upd-section" aria-label="更新偏好与镜像源设置">
+          <section className="upd-section" aria-label="设置">
             <div className="upd-section-head">
               <div className="upd-title-inline">
                 <Settings2 size={14} aria-hidden="true" />
-                <h3 className="upd-section-title">同步设置与镜像源</h3>
+                <h3 className="upd-section-title">设置</h3>
               </div>
             </div>
             <label className="upd-checkbox-row">
@@ -271,11 +265,11 @@ export function UpdateCenterModal({
                 checked={autoSync}
                 onChange={(e) => setAutoSync(e.target.checked)}
               />
-              <span>启动时后台自动拉取最新法规库与 CAS 词典</span>
+              <span>启动时自动检查法规更新</span>
             </label>
             <div className="upd-field">
               <label htmlFor="upd-custom-source" className="upd-field-label">
-                自定义更新源根地址（可选，留空则按内置多源自动容灾）
+                自定义镜像源（可选）
               </label>
               <div className="upd-input-row">
                 <input
@@ -284,7 +278,7 @@ export function UpdateCenterModal({
                   className="upd-input"
                   value={customSource}
                   onChange={(e) => setCustomSource(e.target.value)}
-                  placeholder="https://raw.githubusercontent.com/SnowLove0303/ChemShield/main"
+                  placeholder="留空使用默认源"
                 />
                 <button
                   type="button"
@@ -292,13 +286,10 @@ export function UpdateCenterModal({
                   disabled={savingPrefs}
                   onClick={() => onSavePreferences(autoSync, customSource.trim() || null)}
                 >
-                  {savingPrefs ? "保存中…" : "保存设置"}
+                  {savingPrefs ? "保存中…" : "保存"}
                 </button>
               </div>
             </div>
-            {status?.data_dir && (
-              <div className="upd-source-note">数据目录：{status.data_dir}</div>
-            )}
           </section>
         </div>
       </div>
