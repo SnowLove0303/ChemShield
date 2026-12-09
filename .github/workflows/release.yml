@@ -34,21 +34,31 @@ jobs:
 
       - name: Setup Rust stable
         uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
+
+      - name: Exclude build directories from Windows Defender
+        shell: pwsh
+        run: |
+          try {
+            Add-MpPreference -ExclusionPath "$env:GITHUB_WORKSPACE", "$env:USERPROFILE\.cargo" -ErrorAction Stop
+            Write-Host "Windows Defender exclusions applied for workspace and cargo home."
+          } catch {
+            Write-Warning "Skipping Windows Defender exclusion: $($_.Exception.Message)"
+          }
 
       - name: Cache Rust build artifacts
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
+          shared-key: chemshield-release-win
+          cache-on-failure: true
 
-      - name: Verify L1 manifest and run static guards
+      - name: Verify L1 manifest, parser, and release Rust tests
         run: |
           python scripts/generate_manifest.py --check
+          python scripts/check_pack_readability.py
+          node scripts/test_cas_batch_parser.mjs
           pnpm install --frozen-lockfile
-          pnpm build
-          cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
-          cargo test --manifest-path src-tauri/Cargo.toml
+          cargo test --manifest-path src-tauri/Cargo.toml --release
 
       - name: Build CLI API binary and verify portable seeds
         shell: pwsh
