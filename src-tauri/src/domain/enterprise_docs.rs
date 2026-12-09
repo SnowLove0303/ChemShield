@@ -79,6 +79,23 @@ pub struct SaveEnterpriseDocInput {
     pub content_markdown: String,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EnterpriseDocAttachmentPayload {
+    pub doc_id: String,
+    pub file_name: String,
+    pub mime_type: String,
+    pub size_bytes: u64,
+    pub content_base64: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct UpdateEnterpriseDocAttachmentInput {
+    pub doc_id: String,
+    pub content_base64: String,
+    #[serde(default)]
+    pub content_markdown: Option<String>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ImportEnterpriseDocFileInput {
     pub file_name: String,
@@ -448,6 +465,105 @@ pub fn resolve_enterprise_doc_attachment_path(
     Ok(full)
 }
 
+fn infer_mime_type(file_name: &str) -> &'static str {
+    let ext = Path::new(file_name)
+        .extension()
+        .and_then(|s| s.to_str())
+        .map(str::to_ascii_lowercase)
+        .unwrap_or_default();
+    match ext.as_str() {
+        "pdf" => "application/pdf",
+        "docx" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "doc" => "application/msword",
+        "xlsx" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "xls" => "application/vnd.ms-excel",
+        "zip" => "application/zip",
+        "md" => "text/markdown; charset=utf-8",
+        "txt" => "text/plain; charset=utf-8",
+        "csv" => "text/csv; charset=utf-8",
+        _ => "application/octet-stream",
+    }
+}
+
+pub fn read_enterprise_doc_attachment_base64(
+    data_dir: &Path,
+    doc_id: &str,
+) -> Result<EnterpriseDocAttachmentPayload, String> {
+    let Some(doc) = get_enterprise_doc(data_dir, doc_id)? else {
+        return Err("未找到指定企业法规文档".to_owned());
+    };
+    let full = resolve_enterprise_doc_attachment_path(data_dir, doc_id)?;
+    let bytes = fs::read(&full).map_err(|e| format!("读取附件内容失败: {e}"))?;
+    let file_name = doc
+        .attachment_name
+        .unwrap_or_else(|| "document.bin".to_owned());
+    Ok(EnterpriseDocAttachmentPayload {
+        doc_id: doc.id,
+        mime_type: infer_mime_type(&file_name).to_owned(),
+        file_name,
+        size_bytes: bytes.len() as u64,
+        content_base64: encode_base64(&bytes),
+    })
+}
+
+pub fn update_enterprise_doc_attachment_base64(
+    data_dir: &Path,
+    input: UpdateEnterpriseDocAttachmentInput,
+) -> Result<EnterpriseDocRecord, String> {
+    let bytes = decode_base64(&input.content_base64)?;
+    if bytes.is_empty() {
+        return Err("保存的附件内容不能为空".to_owned());
+    }
+    if bytes.len() > MAX_IMPORT_BYTES {
+        return Err("保存的附件不能超过 30 MB".to_owned());
+    }
+
+    let full = resolve_enterprise_doc_attachment_path(data_dir, &input.doc_id)?;
+    let tmp = full.with_extension("tmp_write");
+    fs::write(&tmp, &bytes).map_err(|e| format!("写入附件临时文件失败: {e}"))?;
+    fs::rename(&tmp, &full).map_err(|e| format!("更新附件原件失败: {e}"))?;
+
+    let mut idx = load_index(data_dir)?;
+    let target = input.doc_id.trim();
+    let Some(doc) = idx.docs.iter_mut().find(|d| d.id == target) else {
+        return Err("未找到指定企业法规文档索引".to_owned());
+    };
+    doc.attachment_size_bytes = Some(bytes.len() as u64);
+    if let Some(md) = input.content_markdown {
+        doc.content_markdown = md;
+    }
+    doc.updated_at = now_timestamp();
+    let updated = doc.clone();
+    save_index(data_dir, &idx)?;
+    Ok(updated)
+}
+
+fn encode_base64(bytes: &[u8]) -> String {
+    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
+    let mut i = 0;
+    while i < bytes.len() {
+        let b0 = bytes[i];
+        let b1 = if i + 1 < bytes.len() { bytes[i + 1] } else { 0 };
+        let b2 = if i + 2 < bytes.len() { bytes[i + 2] } else { 0 };
+        let n = (u32::from(b0) << 16) | (u32::from(b1) << 8) | u32::from(b2);
+        out.push(TABLE[((n >> 18) & 0x3F) as usize] as char);
+        out.push(TABLE[((n >> 12) & 0x3F) as usize] as char);
+        if i + 1 < bytes.len() {
+            out.push(TABLE[((n >> 6) & 0x3F) as usize] as char);
+        } else {
+            out.push('=');
+        }
+        if i + 2 < bytes.len() {
+            out.push(TABLE[(n & 0x3F) as usize] as char);
+        } else {
+            out.push('=');
+        }
+        i += 3;
+    }
+    out
+}
+
 fn decode_base64(input: &str) -> Result<Vec<u8>, String> {
     let mut out = Vec::with_capacity((input.len() * 3) / 4);
     let mut buf: u32 = 0;
@@ -516,6 +632,21 @@ mod tests {
         assert_eq!(imported.content_markdown, "不含有害物质保证书");
         let att_path = resolve_enterprise_doc_attachment_path(&tmp, &imported.id).expect("att");
         assert!(att_path.is_file());
+
+        // 2b. Read & write-back attachment base64 roundtrip
+        let read_back = read_enterprise_doc_attachment_base64(&tmp, &imported.id).expect("read b64");
+        assert_eq!(read_back.file_name, "不含有害物质保证书.md");
+        assert_eq!(decode_base64(&read_back.content_base64).expect("dec"), "不含有害物质保证书".as_bytes());
+        let updated_att = update_enterprise_doc_attachment_base64(
+            &tmp,
+            UpdateEnterpriseDocAttachmentInput {
+                doc_id: imported.id.clone(),
+                content_base64: encode_base64("修订版保证书".as_bytes()),
+                content_markdown: Some("修订版保证书".into()),
+            },
+        )
+        .expect("update att");
+        assert_eq!(updated_att.content_markdown, "修订版保证书");
 
         // 3. Filter by category & keyword
         let list_all = list_enterprise_docs(&tmp, None, None).expect("list all");

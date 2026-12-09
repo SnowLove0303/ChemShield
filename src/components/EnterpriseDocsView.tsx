@@ -23,6 +23,7 @@ import {
   type EnterpriseDocRecord,
   type EnterpriseDocSummary,
 } from "../services/enterpriseDocs";
+import { EnterpriseDocOfficeViewer } from "./EnterpriseDocOfficeViewer";
 
 export interface EnterpriseDocsViewProps {
   workspaceLabel?: string;
@@ -627,7 +628,7 @@ export function EnterpriseDocsView({ workspaceLabel }: EnterpriseDocsViewProps) 
                     onClick={handleStartEdit}
                   >
                     <Edit3 size={13} strokeWidth={1.75} aria-hidden="true" />
-                    <span>编辑</span>
+                    <span>{activeDoc.attachment_name ? "编辑信息" : "编辑"}</span>
                   </button>
                   {confirmDeleteId === activeDoc.id ? (
                     <>
@@ -683,12 +684,21 @@ export function EnterpriseDocsView({ workspaceLabel }: EnterpriseDocsViewProps) 
               )}
 
               <div className="edoc-reader-body">
-                {activeDoc.content_markdown.trim() ? (
-                  <pre className="edoc-content-pre">{activeDoc.content_markdown}</pre>
+                {activeDoc.attachment_name ? (
+                  <EnterpriseDocOfficeViewer
+                    doc={activeDoc}
+                    onOpenExternal={() => void handleOpenAttachment(activeDoc.id)}
+                    onAttachmentSaved={(updated) => {
+                      setActiveDoc(updated);
+                      void refreshList(updated.id);
+                    }}
+                  />
+                ) : activeDoc.content_markdown.trim() ? (
+                  <pre className="edoc-content-pre edoc-text-scroll">
+                    {activeDoc.content_markdown}
+                  </pre>
                 ) : (
-                  <div className="edoc-no-body">
-                    当前尚未录入可检索正文（若为 Word / PDF / Excel 原件，可直接点击上方「打开原件」查阅，或点击「编辑」补充关键条款摘要以便全文检索）。
-                  </div>
+                  <div className="edoc-no-body">暂无正文，可点击上方「编辑」录入内容。</div>
                 )}
               </div>
 

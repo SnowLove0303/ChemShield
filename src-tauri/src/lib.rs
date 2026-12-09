@@ -14,8 +14,10 @@ use crate::core::cas::{validate_cas_batch, CasBatchValidation, CasInputRow};
 use crate::core::report::{CasNameMetadata, ComplianceReport, ScenarioProfile};
 use crate::domain::enterprise_docs::{
     delete_enterprise_doc, get_enterprise_doc, import_enterprise_doc_file, list_enterprise_docs,
-    resolve_enterprise_doc_attachment_path, save_enterprise_doc, EnterpriseDocListResponse,
-    EnterpriseDocRecord, ImportEnterpriseDocFileInput, SaveEnterpriseDocInput,
+    read_enterprise_doc_attachment_base64, resolve_enterprise_doc_attachment_path,
+    save_enterprise_doc, update_enterprise_doc_attachment_base64, EnterpriseDocAttachmentPayload,
+    EnterpriseDocListResponse, EnterpriseDocRecord, ImportEnterpriseDocFileInput,
+    SaveEnterpriseDocInput, UpdateEnterpriseDocAttachmentInput,
 };
 use crate::domain::project_service::{
     archive_compliance_evaluation_with_options, clear_all_user_project_records,
@@ -1018,6 +1020,24 @@ fn delete_enterprise_doc_cmd(
 }
 
 #[tauri::command]
+fn read_enterprise_doc_attachment_base64_cmd(
+    state: tauri::State<'_, AppDbState>,
+    doc_id: String,
+) -> Result<EnterpriseDocAttachmentPayload, String> {
+    let paths = active_paths(&state)?;
+    read_enterprise_doc_attachment_base64(&paths.data_dir, &doc_id)
+}
+
+#[tauri::command]
+fn update_enterprise_doc_attachment_base64_cmd(
+    state: tauri::State<'_, AppDbState>,
+    input: UpdateEnterpriseDocAttachmentInput,
+) -> Result<EnterpriseDocRecord, String> {
+    let paths = active_paths(&state)?;
+    update_enterprise_doc_attachment_base64(&paths.data_dir, input)
+}
+
+#[tauri::command]
 fn open_enterprise_doc_attachment_cmd(
     state: tauri::State<'_, AppDbState>,
     doc_id: String,
@@ -1082,6 +1102,8 @@ pub fn run() {
             save_enterprise_doc_cmd,
             import_enterprise_doc_file_cmd,
             delete_enterprise_doc_cmd,
+            read_enterprise_doc_attachment_base64_cmd,
+            update_enterprise_doc_attachment_base64_cmd,
             open_enterprise_doc_attachment_cmd,
             validate_cas_inputs,
             resolve_cas_names,

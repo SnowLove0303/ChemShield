@@ -54,6 +54,20 @@ export interface ImportEnterpriseDocFileInput {
   version?: string | null;
 }
 
+export interface EnterpriseDocAttachmentPayload {
+  doc_id: string;
+  file_name: string;
+  mime_type: string;
+  size_bytes: number;
+  content_base64: string;
+}
+
+export interface UpdateEnterpriseDocAttachmentInput {
+  doc_id: string;
+  content_base64: string;
+  content_markdown?: string | null;
+}
+
 export const PRESET_ENTERPRISE_CATEGORIES = [
   "冲突矿产",
   "保证书与声明",
@@ -108,6 +122,41 @@ export async function deleteEnterpriseDoc(docId: string): Promise<boolean> {
 export async function openEnterpriseDocAttachment(docId: string): Promise<void> {
   ensureDesktopRuntime();
   await invoke("open_enterprise_doc_attachment_cmd", { docId });
+}
+
+export async function readEnterpriseDocAttachmentBase64(
+  docId: string,
+): Promise<EnterpriseDocAttachmentPayload> {
+  ensureDesktopRuntime();
+  return invoke<EnterpriseDocAttachmentPayload>("read_enterprise_doc_attachment_base64_cmd", {
+    docId,
+  });
+}
+
+export async function updateEnterpriseDocAttachmentBase64(
+  input: UpdateEnterpriseDocAttachmentInput,
+): Promise<EnterpriseDocRecord> {
+  ensureDesktopRuntime();
+  return invoke<EnterpriseDocRecord>("update_enterprise_doc_attachment_base64_cmd", { input });
+}
+
+export function base64ToUint8Array(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+export function uint8ArrayToBase64(bytes: Uint8Array): string {
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    const slice = bytes.subarray(i, i + chunkSize);
+    binary += String.fromCharCode(...slice);
+  }
+  return btoa(binary);
 }
 
 export function fileToBase64(file: File): Promise<string> {
