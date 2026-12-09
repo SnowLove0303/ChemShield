@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { BrandWordmark } from "./components/BrandWordmark";
 import { CasCheckView } from "./components/CasCheckView";
+import { CasLookupView } from "./components/CasLookupView";
 import { EnterpriseDocsView } from "./components/EnterpriseDocsView";
 import { ProjectRecordsView } from "./components/ProjectRecordsView";
 import { RegulationLibraryView } from "./components/RegulationLibraryView";
@@ -331,6 +332,29 @@ export function App() {
             <EnterpriseDocsView
               key={`edoc-${recordsRevision}`}
               workspaceLabel={storageStatus?.active_workspace_label}
+            />
+          )}
+          {activePrimaryId === "cas-lookup" && (
+            <CasLookupView
+              mode={activeSubId === "batch" ? "batch" : "single"}
+              onSendToComplianceCheck={(rows) => {
+                const nonce = launchCounter;
+                setLaunchCounter((c) => c + 1);
+                setLaunchContext({
+                  projectId: "",
+                  projectName: "",
+                  customerName: null,
+                  modelCode: "",
+                  preferredRegIds: [],
+                  initialRows: rows,
+                  launchNonce: nonce,
+                });
+                setActivePrimaryId("compliance");
+                setActiveSubByPrimary((prev) => ({
+                  ...prev,
+                  compliance: "cas-check",
+                }));
+              }}
             />
           )}
         </main>

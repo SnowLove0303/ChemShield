@@ -44,6 +44,23 @@ pub struct MissingCasNameRecord {
     pub resolved_at: Option<String>,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CasNameSearchHit {
+    pub cas_no: String,
+    pub name_zh: Option<String>,
+    pub name_en: Option<String>,
+    pub aliases_zh: Option<String>,
+    pub source: String,
+    pub controlled_reg_count: usize,
+    pub controlled_reg_names: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BatchCasNameSearchItem {
+    pub query: String,
+    pub hits: Vec<CasNameSearchHit>,
+}
+
 /// Initializes the companion CAS chemical name catalog database.
 pub fn open_and_init_catalog(path: &Path) -> DbResult<Connection> {
     let conn = open_connection(path)?;
@@ -485,6 +502,191 @@ pub fn list_missing_cas_names(
     Ok(out)
 }
 
+/// Enriches a slice of CAS search hits with controlled regulation counts & sample names from `compliance.db`.
+pub fn enrich_hits_with_controlled_counts(
+    compliance_conn: &Connection,
+    hits: &mut [CasNameSearchHit],
+) -> DbResult<()> {
+    if hits.is_empty() {
+        return Ok(());
+    }
+    let cas_list: Vec<String> = hits.iter().map(|h| h.cas_no.clone()).collect();
+    let unique = dedupe_cas(&cas_list);
+    if unique.is_empty() {
+        return Ok(());
+    }
+
+    let mut reg_map: HashMap<String, Vec<String>> = HashMap::new();
+    for chunk in unique.chunks(200) {
+        let placeholders = vec!["?"; chunk.len()].join(", ");
+        let sql = format!(
+            "SELECT DISTINCT rr.cas_no, r.name_zh
+             FROM regulation_rules rr
+             JOIN regulations r ON r.id = rr.regulation_id
+             WHERE rr.cas_no IN ({placeholders})
+             ORDER BY r.name_zh ASC"
+        );
+        let values: Vec<Value> = chunk.iter().cloned().map(Value::Text).collect();
+        let mut stmt = compliance_conn.prepare(&sql)?;
+        let rows = stmt.query_map(rusqlite::params_from_iter(values), |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+        })?;
+        for r in rows {
+            let (cas_no, reg_name) = r?;
+            reg_map.entry(cas_no).or_default().push(reg_name);
+        }
+    }
+
+    for hit in hits.iter_mut() {
+        if let Some(names) = reg_map.get(&hit.cas_no) {
+            hit.controlled_reg_count = names.len();
+            hit.controlled_reg_names = names.iter().take(4).cloned().collect();
+        }
+    }
+    Ok(())
+}
+
+fn score_name_match(
+    q_lower: &str,
+    cas_no: &str,
+    name_zh: Option<&str>,
+    name_en: Option<&str>,
+    aliases_zh: Option<&str>,
+) -> (u8, usize) {
+    let zh = name_zh.unwrap_or("").trim();
+    let en = name_en.unwrap_or("").trim();
+    let al = aliases_zh.unwrap_or("").trim();
+    let zh_l = zh.to_ascii_lowercase();
+    let en_l = en.to_ascii_lowercase();
+
+    if cas_no.eq_ignore_ascii_case(q_lower) || zh_l == q_lower || en_l == q_lower {
+        return (0, zh.chars().count());
+    }
+    if !al.is_empty() {
+        for tok in al.split([';', '；', '、', ',', '，']) {
+            let t = tok.trim().to_ascii_lowercase();
+            if t == q_lower {
+                return (1, zh.chars().count());
+            }
+        }
+    }
+    if zh_l.starts_with(q_lower) || en_l.starts_with(q_lower) {
+        return (2, zh.chars().count());
+    }
+    if !al.is_empty() {
+        for tok in al.split([';', '；', '、', ',', '，']) {
+            if tok.trim().to_ascii_lowercase().starts_with(q_lower) {
+                return (3, zh.chars().count());
+            }
+        }
+    }
+    let len_metric = if !zh.is_empty() {
+        zh.chars().count()
+    } else {
+        en.chars().count()
+    };
+    (4, len_metric)
+}
+
+fn escape_like_pattern(input: &str) -> String {
+    let mut out = String::with_capacity(input.len() + 4);
+    for ch in input.chars() {
+        match ch {
+            '%' | '_' | '\\' => {
+                out.push('\\');
+                out.push(ch);
+            }
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
+/// Offline ranked search by Chinese name, English name, industry abbreviation/alias, or CAS number.
+pub fn search_cas_catalog_by_name(
+    catalog_conn: &Connection,
+    compliance_conn: Option<&Connection>,
+    raw_query: &str,
+    limit: usize,
+) -> DbResult<Vec<CasNameSearchHit>> {
+    let q = raw_query.trim();
+    if q.is_empty() {
+        return Ok(Vec::new());
+    }
+    let max_out = limit.clamp(1, 50);
+    let q_lower = q.to_ascii_lowercase();
+    let escaped = escape_like_pattern(q);
+    let like_pat = format!("%{escaped}%");
+    let fetch_cap = (max_out * 6).clamp(60, 240) as i64;
+
+    let mut stmt = catalog_conn.prepare(
+        "SELECT cas_no, name_zh, name_en, aliases_zh, source
+         FROM cas_catalog
+         WHERE cas_no = ?1
+            OR LOWER(COALESCE(name_zh, '')) = ?2
+            OR LOWER(COALESCE(name_en, '')) = ?2
+            OR COALESCE(name_zh, '') LIKE ?3 ESCAPE '\\'
+            OR COALESCE(aliases_zh, '') LIKE ?3 ESCAPE '\\'
+            OR COALESCE(name_en, '') LIKE ?3 ESCAPE '\\'
+         LIMIT ?4",
+    )?;
+    let rows = stmt.query_map(params![q, q_lower, like_pat, fetch_cap], |row| {
+        Ok(CasNameSearchHit {
+            cas_no: row.get(0)?,
+            name_zh: row.get(1)?,
+            name_en: row.get(2)?,
+            aliases_zh: row.get(3)?,
+            source: row.get(4)?,
+            controlled_reg_count: 0,
+            controlled_reg_names: Vec::new(),
+        })
+    })?;
+
+    let mut scored: Vec<((u8, usize), CasNameSearchHit)> = Vec::new();
+    for r in rows {
+        let hit = r?;
+        let score = score_name_match(
+            &q_lower,
+            &hit.cas_no,
+            hit.name_zh.as_deref(),
+            hit.name_en.as_deref(),
+            hit.aliases_zh.as_deref(),
+        );
+        scored.push((score, hit));
+    }
+
+    scored.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cas_no.cmp(&b.1.cas_no)));
+    let mut hits: Vec<CasNameSearchHit> = scored.into_iter().take(max_out).map(|(_, h)| h).collect();
+
+    if let Some(comp) = compliance_conn {
+        enrich_hits_with_controlled_counts(comp, &mut hits)?;
+    }
+
+    Ok(hits)
+}
+
+/// Batch offline name-to-CAS search for a list of chemical names/abbreviations.
+pub fn batch_search_cas_catalog_by_names(
+    catalog_conn: &Connection,
+    compliance_conn: Option<&Connection>,
+    queries: &[String],
+    per_query_limit: usize,
+) -> DbResult<Vec<BatchCasNameSearchItem>> {
+    let mut out = Vec::new();
+    for raw in queries {
+        let q = raw.trim();
+        if q.is_empty() {
+            continue;
+        }
+        let hits = search_cas_catalog_by_name(catalog_conn, compliance_conn, q, per_query_limit)?;
+        out.push(BatchCasNameSearchItem {
+            query: q.to_owned(),
+            hits,
+        });
+    }
+    Ok(out)
+}
+
 fn dedupe_cas(cas_list: &[String]) -> Vec<String> {
     let mut seen = HashSet::new();
     let mut out = Vec::new();
@@ -657,5 +859,42 @@ mod tests {
         let resolved = list_missing_cas_names(&catalog, Some("RESOLVED")).unwrap();
         assert_eq!(resolved.len(), 1);
         assert!(resolved[0].resolved_at.is_some());
+    }
+
+    #[test]
+    fn searches_cas_by_name_alias_and_enriches_controlled_counts() {
+        let compliance = open_in_memory().unwrap();
+        crate::infra::db::init_schema(&compliance).unwrap();
+
+        let mut catalog = open_in_memory().unwrap();
+        init_catalog_schema(&catalog).unwrap();
+        let tsv = concat!(
+            "7732-18-5\t水\tWater\t去离子水;纯水\tIECSC\n",
+            "111-76-2\t2-丁氧基乙醇\t2-Butoxyethanol\tBCS;乙二醇丁醚;防白水\tIECSC\n",
+            "919-30-2\t3-氨丙基三乙氧基硅烷\t3-Aminopropyltriethoxysilane\tKH-550;硅烷偶联剂\tIECSC\n",
+            "100-99-2\t三异丁基铝水溶液\tTriisobutylaluminum water\t\tIECSC\n"
+        );
+        sync_catalog_from_tsv_str(&mut catalog, tsv).unwrap();
+
+        // Exact match "水" must rank before longer compound containing "水"
+        let water_hits = search_cas_catalog_by_name(&catalog, Some(&compliance), "水", 10).unwrap();
+        assert!(!water_hits.is_empty());
+        assert_eq!(water_hits[0].cas_no, "7732-18-5");
+
+        // Industry abbreviation "KH-550" and "BCS" must resolve directly to rank #1
+        let kh_hits = search_cas_catalog_by_name(&catalog, Some(&compliance), "KH-550", 5).unwrap();
+        assert_eq!(kh_hits.len(), 1);
+        assert_eq!(kh_hits[0].cas_no, "919-30-2");
+
+        let batch = batch_search_cas_catalog_by_names(
+            &catalog,
+            Some(&compliance),
+            &["BCS".into(), "不存在的化学品XYZ".into()],
+            5,
+        )
+        .unwrap();
+        assert_eq!(batch.len(), 2);
+        assert_eq!(batch[0].hits[0].cas_no, "111-76-2");
+        assert!(batch[1].hits.is_empty());
     }
 }

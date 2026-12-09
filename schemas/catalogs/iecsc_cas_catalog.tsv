@@ -26,7 +26,7 @@
 100-39-0	溴化苄	Benzyl bromide	溴甲基苯；苄基溴	IECSC
 100-40-3	4-乙烯基环己烯	Cyclohexene, 4-ethenyl-	4-乙烯基-1-环己烯	IECSC
 100-41-4	乙苯	Ethyl benzene	乙基苯；苯乙烷	IECSC
-100-42-5	苯乙烯	Styrene	乙烯基苯	IECSC
+100-42-5	苯乙烯	Styrene	乙烯基苯;SM	IECSC
 100-43-6	4-乙烯基吡啶	Pyridine, 4-ethenyl-		IECSC
 100-44-7	氯化苄	Benzyl chloride	一氯化苄；氯代甲苯；苄基氯；氯甲苯	IECSC
 100-46-9	苄胺	Benzylamine	苯甲胺	IECSC
@@ -418,7 +418,7 @@
 10094-45-8	N-十八烷基-13-二十二酰胺	13-Docosenamide, N-octadecyl-, (Z)-		IECSC
 100962-89-8	2-十二烯醛缩二甲醇	2-Dodecenal, dimethyl acetal		IECSC
 1009636-22-9	六氧化碳			WIKIDATA
-10097-02-6	2,2-双(羟甲基)丁酸	Butanoic acid, 2,2-bis(hydroxymethyl)-	2,2-二羟甲基丁酸	IECSC
+10097-02-6	2,2-双(羟甲基)丁酸	Butanoic acid, 2,2-bis(hydroxymethyl)-	2;2-二羟甲基丁酸;DMBA;亲水扩链剂	IECSC
 10097-09-3	N,N''-(亚甲基二-4,1-亚苯基)二(N',N'-二甲基脲)	N,N''-(methylenedi-4,1-phenylene)bis[N',N'-dimethyl urea]		IECSC
 10097-28-6	一氧化硅	Silicon oxide		IECSC
 10098-89-2	L-赖氨酸盐酸盐	L-Lysine hydrochloride	盐酸赖氨酸	IECSC
@@ -471,7 +471,7 @@
 101-62-2	非那米丁			WIKIDATA
 101-65-5	N,N'-[亚甲基二(4,1-亚苯基)]二氨基甲酸二苯(酚)酯	Carbamic acid, (methylenedi-4,1-phenylene)bis-, diphenyl ester		IECSC
 101-67-7	4-辛基-N-(4-辛基苯基)苯胺	Benzenamine, 4-octyl-N-(4-octylphenyl)-		IECSC
-101-68-8	二苯基甲烷-4,4'-二异氰酸酯	Diphenyl methane-4,4'-diisocyanate	1,1-亚甲基双(4-异氰酸根合苯)	IECSC
+101-68-8	二苯基甲烷-4,4'-二异氰酸酯	Diphenyl methane-4,4'-diisocyanate	1;1-亚甲基双(4-异氰酸根合苯);MDI;纯MDI	IECSC
 101-69-9	凡拉明 B 色基	Benzenediazonium, 4-[(4-methoxyphenyl)amino]-, chloride	安安蓝 B 色基	IECSC
 101-72-4	N-(1-甲基乙基)-N'-苯基-1,4-苯二胺	1,4-Benzenediamine, N-(1-methylethyl)-N'-phenyl-	防老剂 4010NA；N-异丙基-N'-苯基对苯二胺；4-异丙氨基二苯胺	IECSC
 101-74-6	4-[[4-(苯氨基)苯基]氨基]苯酚	Phenol, 4-[[4-(phenylamino)phenyl]amino]-		IECSC
@@ -2123,7 +2123,7 @@
 107-12-0	丙腈	n-Propionitrile	氰乙烷	IECSC
 107-13-1	丙烯腈	Vinyl cyanide	2-丙烯腈；乙烯基氰	IECSC
 107-14-2	氯乙腈	Acetonitrile, chloro-		IECSC
-107-15-3	1,2-二氨基乙烷	1,2-Diaminoethane	1,2-乙二胺；乙二胺	IECSC
+107-15-3	1,2-二氨基乙烷	1,2-Diaminoethane	1;2-乙二胺;乙二胺;EDA	IECSC
 107-16-4	羟基乙腈			WIKIDATA
 107-18-6	烯丙醇	Allyl alcohol	蒜醇	IECSC
 107-19-7	炔丙醇	Propynol	2-丙炔醇	IECSC
@@ -2317,7 +2317,7 @@
 107976-34-1	N-[2-(1-哌嗪基)乙基]-1-哌嗪乙胺	1-Piperazine ethanamine, N-[2-(1-piperazinyl) ethyl]-		IECSC
 107987-23-5	α-[3-(十二烷基二甲基铵基)-2-羟丙基]-ω-羟基聚环氧乙烷氯化物与纤维素的醚化物	Cellulose, ether withα-[3-(dodecyldimethylammonio)-2-hydroxypropyl]-ω-hydroxy-poly(oxy-1,2-ethanediyl)chloride		IECSC
 1079993-84-2	氯化磷腈均聚物与甲酚、苯酚的反应产物	Homopolymer of phosphonitrile chloride, reaction products with cresol and phenol		IECSC
-108-01-0	2-(二甲氨基)乙醇	2-(Dimethylamine)ethanol	N,N-二甲基乙醇胺；二甲基乙醇胺；地亚诺；二(甲胺基)乙醇	IECSC
+108-01-0	2-(二甲氨基)乙醇	2-(Dimethylamine)ethanol	N;N-二甲基乙醇胺;二甲基乙醇胺;地亚诺;二(甲胺基)乙醇;DMEA	IECSC
 108-03-2	1-硝基丙烷	1-Nitropropane		IECSC
 108-05-4	乙酸乙烯酯	Vinyl acetate	醋酸乙烯酯	IECSC
 108-08-7	2,4-二甲基戊烷	2,4-Dimethylpentane		IECSC
@@ -2364,7 +2364,7 @@
 108-62-3	低聚乙醛	1,3,5,7-Tetroxocane, 2,4,6,8-tetramethyl-	密达；四聚乙醛	IECSC
 108-63-4	己二酸二(1-甲基庚基)酯	Hexanedioic acid, bis(1-methylheptyl) ester	己二酸二辛酯	IECSC
 108-64-5	异戊酸乙酯	Ethyl isovalerate	乙基-3-甲基丁酸酯	IECSC
-108-65-6	乙酸-1-甲氧基-2-丙基酯	2-Propanol, 1-methoxy-, acetate	1,2-丙二醇甲醚乙酸酯	IECSC
+108-65-6	乙酸-1-甲氧基-2-丙基酯	2-Propanol, 1-methoxy-, acetate	1;2-丙二醇甲醚乙酸酯;PMA;PGMEA	IECSC
 108-67-8	1,3,5-三甲苯	sym-Trimethylbenzene	均三甲苯	IECSC
 108-68-9	3,5-二甲酚	3,5-Xylenol	3,5-二甲基苯酚	IECSC
 108-69-0	3,5-二甲苯胺	Benzenamine, 3,5-dimethyl-	3,5-二甲基苯胺	IECSC
@@ -2907,13 +2907,13 @@
 111-34-2	乙烯基丁醚	n-Butyl vinyl ether	1-(乙烯氧基)丁烷；丁氧基乙烯；乙烯基丁基醚	IECSC
 111-35-3	3-乙氧基丙-1-醇	3-Ethoxypropane-1-ol		IECSC
 111-36-4	异氰酸丁基酯	1-Isocyanatobutane	1-异氰基丁烷；异氰酸丁酯	IECSC
-111-40-0	N-(2-氨基乙基)-1,2-乙二胺	1,2-Ethanediamine, N-(2-aminoethyl)-	二乙烯三胺；二亚乙基三胺；二(2-氨基乙基)胺	IECSC
+111-40-0	N-(2-氨基乙基)-1,2-乙二胺	1,2-Ethanediamine, N-(2-aminoethyl)-	二乙烯三胺;二亚乙基三胺;二(2-氨基乙基)胺;DETA	IECSC
 111-41-1	N-(2-氨基乙基)乙醇胺	N-(2-Aminoethyl)ethanolamine	N-(2-羟乙基)乙二胺；N-羟乙基乙二胺	IECSC
 111-42-2	二乙醇胺	Dihydroxyethyl amine	2,2'-亚氨基二乙醇；二羟基二乙胺	IECSC
 111-43-3	正丙醚	n-Propyl ether	1,1'-氧(代)二正丙烷；二丙醚	IECSC
 111-44-4	2,2'-二氯乙醚	2,2'-Dichloroethyl ether	2,2'-二氯二乙醚；1,1'-氧二(2-氯乙烷)	IECSC
 111-45-5	2-(2-丙烯氧)乙醇	Ethanol, 2-(2-propenyloxy)-		IECSC
-111-46-6	二甘醇	Diglycol	一缩二乙二醇；2,2'-氧代二乙醇	IECSC
+111-46-6	二甘醇	Diglycol	一缩二乙二醇;2;2'-氧代二乙醇;DEG;二乙二醇	IECSC
 111-47-7	二丙硫醚			WIKIDATA
 111-48-8	2,2'-硫基-二乙醇	Ethanol, 2,2'-thiobis-	硫二甘醇	IECSC
 111-49-9	氮杂卓	1H-Azepine, hexahydro-	氮杂环庚烷	IECSC
@@ -2935,7 +2935,7 @@
 111-70-6	庚醇	1-Heptanol	1-庚醇；正庚醇	IECSC
 111-71-7	庚醛	n-Heptaldehyde	正庚醛	IECSC
 111-75-1	2-丁氨基乙醇	Ethanol, 2-(butylamino)-		IECSC
-111-76-2	2-丁氧基乙醇	2-Butoxyethanol	乙二醇单丁醚；乙二醇一丁醚；丁基溶纤剂；丁氧基乙醇	IECSC
+111-76-2	2-丁氧基乙醇	2-Butoxyethanol	乙二醇单丁醚;乙二醇一丁醚;丁基溶纤剂;丁氧基乙醇;BCS;乙二醇丁醚;防白水	IECSC
 111-77-3	二乙二醇单甲醚	Diethylene glycol monomethyl ether	2-(2-甲氧基乙氧基)乙醇；二乙二醇一甲醚；甲基二乙二醇醚；二甘醇一甲醚	IECSC
 111-78-4	1,5-环辛二烯	1,5-Cyclooctadiene		IECSC
 111-79-5	2-壬烯酸甲酯	2-Nonenoic acid, methyl ester	博弗泰特	IECSC
@@ -3211,9 +3211,9 @@
 112-17-4	乙酸癸酯	Acetic acid, decyl ester		IECSC
 112-18-5	N,N-二甲基-1-十二胺	N,N-Dimethyl dodecylamine	十二叔胺；二甲基十二烷基胺	IECSC
 112-19-6	乙酸-10-十一烯-1-醇酯	10-Undecen-1-ol, acetate		IECSC
-112-24-3	三亚乙基四胺	Triethylene tetramine	三乙烯四胺	IECSC
+112-24-3	三亚乙基四胺	Triethylene tetramine	三乙烯四胺;TETA	IECSC
 112-25-4	2-(己氧基)乙醇	Ethanol, 2-(hexyloxy)-	2-己氧基乙醇	IECSC
-112-27-6	二缩三(乙二醇)	Triethylene glycol	三乙二醇；三甘醇	IECSC
+112-27-6	二缩三(乙二醇)	Triethylene glycol	三乙二醇;三甘醇;TEG	IECSC
 112-28-7	N,N-二甲基十二烷胺	N,N-Dimethyl laurylamine		IECSC
 112-29-8	溴代癸烷	n-Decyl bromide	1-溴癸烷	IECSC
 112-30-1	正癸醇	n-Decanol	1-癸醇	IECSC
@@ -5075,7 +5075,7 @@
 121-34-6	4-羟基-3-甲氧基苯甲酸	4-Hydroxy-3-methoxy benzoic acid	香草酸	IECSC
 121-39-1	3-苯基环氧乙烷甲酸乙酯	Oxiranecarboxylic acid, 3-phenyl-, ethyl ester		IECSC
 121-43-7	硼酸三甲酯	Trimethyl borate	硼酸甲酯	IECSC
-121-44-8	三乙胺	Triethylamine	N,N-二乙基乙胺	IECSC
+121-44-8	三乙胺	Triethylamine	N;N-二乙基乙胺;TEA;中和剂	IECSC
 121-45-9	亚磷酸三甲酯	Phosphorous acid, trimethyl ester		IECSC
 121-46-0	二环[2.2.1]庚-2,5-二烯	Bicyclo[2.2.1]hepta-2,5-diene	2,5-降冰片二烯；降冰片二烯	IECSC
 121-47-1	间氨基苯磺酸	3-Aminobenzenesulfonic acid	3-氨基苯磺酸	IECSC
@@ -6064,7 +6064,7 @@
 124-63-0	甲基磺酰氯	Mesyl chloride	甲烷磺酰氯	IECSC
 124-64-1	四羟甲基氯化鏻	Phosphonium, tetrakis(hydroxymethyl)-, chloride		IECSC
 124-65-2	二甲基胂酸钠	Sodium dimethylarsinate		WIKIDATA
-124-68-5	2-氨基-2-甲基-1-丙醇	2-Amino-2-methyl-1-propanol		IECSC
+124-68-5	2-氨基-2-甲基-1-丙醇	2-Amino-2-methyl-1-propanol	AMP-95;AMP95;多功能助剂	IECSC
 124-70-9	甲基乙烯基二氯硅烷	Methylvinyldichlorosilane	二氯乙烯基甲基硅烷	IECSC
 124-73-2	1,1,2,2-四氟-1,2-二溴乙烷	1,2-Dibromotetrafluoroethane	1,2-二溴四氟乙烷；氟利昂 114B-2；二溴四氟乙烷	IECSC
 124-76-5	异冰片	Isoborneol	异龙脑；异莰酸-2	IECSC
@@ -6557,7 +6557,7 @@
 127-09-3	乙酸钠	Sodium acetate	醋酸钠	IECSC
 127-17-3	丙酮酸	Pyruvic acid	2-氧代丙酸；乙酰甲酸	IECSC
 127-18-4	四氯乙烯	Tetrachloroethylene	全氯乙烯；过氯乙烯	IECSC
-127-19-5	N,N-二甲基乙酰胺	N,N-Dimethylacetamide	二甲基乙酰胺	IECSC
+127-19-5	N,N-二甲基乙酰胺	N,N-Dimethylacetamide	二甲基乙酰胺;DMAC	IECSC
 127-25-3	1,4a-二甲基-7-(1-甲基乙基)-1,2,3,4,4a,4b,5,6,10,10a-十氢-1-菲羧酸甲酯	1-Phenanthrenecarboxylic acid, 1,2,3,4,4a,4b,5,6, 10,10a-decahydro-1,4a-dimethyl-7-(1-methylethyl)-, methyl ester, [1R-( 1α,4aβ, 4bα,10aα)]-	枞酸甲酯	IECSC
 127-27-5	海松酸			WIKIDATA
 127-33-3	地美环素			WIKIDATA
@@ -6726,7 +6726,7 @@
 128-21-2	表孕烷醇酮			WIKIDATA
 128-23-4	5β-双氢孕酮			WIKIDATA
 128-33-6	酵母甾醇			WIKIDATA
-128-37-0	2,6-二叔丁基对甲基苯酚	2,6-Ditert-butyl-4-methyl phenol	防老剂 264；抗氧防胶剂 T501	IECSC
+128-37-0	2,6-二叔丁基对甲基苯酚	2,6-Ditert-butyl-4-methyl phenol	防老剂 264;抗氧防胶剂 T501;BHT;抗氧剂264	IECSC
 128-39-2	2,6-二叔丁基苯酚	2,6-Ditertbutyl phenol	2,6-二(1,1-二甲基乙基)苯酚	IECSC
 128-42-7	5,5'-二硝基二苯乙烯-2,2'-二磺酸	Benzenesulfonic acid, 2,2'-(1,2-ethenediyl) bis[5-nitro-		IECSC
 128-44-9	1,1-二氧代-1,2-苯并异噻唑-3(2H)-酮,钠盐	1,2-Benzisothiazol-3(2H)-one, 1,1-dioxide, sodium salt	糖精	IECSC
@@ -9735,7 +9735,7 @@
 141-25-3	3,7-二甲基-7-辛烯醇	7-Octen-1-ol, 3,7-dimethyl-	玫瑰醇	IECSC
 141-27-5	(E)-3,7-二甲基-2,6-辛二烯醛	2,6-Octadienal, 3,7-dimethyl-, (E)-		IECSC
 141-28-6	己二酸二乙酯	Diethyl adipate		IECSC
-141-32-2	丙烯酸丁酯	Butyl acrylate	2-丙烯酸丁酯	IECSC
+141-32-2	丙烯酸丁酯	Butyl acrylate	2-丙烯酸丁酯;BA	IECSC
 141-33-3	二硫代碳酸正丁酯钠盐	Sodium n-butyl xanthate	正丁基黄原酸钠；丁基黄药；黄药	IECSC
 141-38-8	3-辛基环氧化乙烷辛酸-2-乙基己酯	Oxiraneoctanoic acid, 3-octyl-, 2-ethylhexyl ester		IECSC
 141-43-5	2-氨基乙醇	2-Aminoethanol	乙醇胺；2-羟基乙胺	IECSC
@@ -11255,7 +11255,7 @@
 150-60-7	二苄基二硫	Dibenzyl disulfide	二(苯基甲基)二硫化物；抗磨剂T-302	IECSC
 150-68-5	N'-(4-氯苯基)-N,N-二甲基脲	Urea, N'-(4-chlorophenyl)-N,N-dimethyl-	3-(对氯苯基)-1,1-二甲基脲；蒙纽郎；灭草隆	IECSC
 150-69-6	甘素			WIKIDATA
-150-76-5	对羟基苯甲醚	4-Hydroxyanisole	4-甲氧基苯酚；对甲氧基苯酚；对苯二酚单甲醚	IECSC
+150-76-5	对羟基苯甲醚	4-Hydroxyanisole	4-甲氧基苯酚;对甲氧基苯酚;对苯二酚单甲醚;MEHQ;阻聚剂	IECSC
 150-77-6	N,N,N,N-四乙基乙丁二胺	1,2-Ethanediamine, N,N,N',N'-tetraethyl-		IECSC
 150-78-7	对苯二酚二甲醚	1,4-Dimethoxybenzene	对甲氧基苯；1,4-二甲氧基苯	IECSC
 150-84-5	乙酸（3,7-二甲基-6-辛烯-1-醇）酯	6-Octen-1-ol, 3,7-dimethyl-, acetate		IECSC
@@ -12111,7 +12111,7 @@
 15622-42-1	三碘化铼			WIKIDATA
 1562268-85-2	N,N-二异硬脂基-1,3-丙二胺与草酸二甲酯的反应产物	Reaction product of N, N-diisostearyl-1,3-pr opanediamine and dimethyl oxalate		IECSC
 15623-45-7	镭-223			WIKIDATA
-15625-89-5	三甲基丙烷三酰基化物	2-Propenoic acid, 2-ethyl-2-[[(1-oxo-2-propenyl)oxy]methyl]-1,3-propanediyl ester	二(2-丙烯酸)-2-乙基-2-(丙烯酰氧甲基)-1,3-丙二醇酯；三羟甲基丙烷三丙烯酸酯	IECSC
+15625-89-5	三甲基丙烷三酰基化物	2-Propenoic acid, 2-ethyl-2-[[(1-oxo-2-propenyl)oxy]methyl]-1,3-propanediyl ester	二(2-丙烯酸)-2-乙基-2-(丙烯酰氧甲基)-1;3-丙二醇酯;三羟甲基丙烷三丙烯酸酯;TMPTA;UV单体	IECSC
 156281-30-0	康唑醇K			WIKIDATA
 15629-92-2	二氯化［1,3-二(二苯基膦基)丙烷］镍			WIKIDATA
 156291-01-9	2-氨基-4-[4-氰基氨基-6-(3-磺基-苯基氨基)-[1,3,5]三嗪-2-基氨基]-5-[4-(2-砜基-乙磺酰基)-苯基偶氮]-苯磺酸	2-Amino-4-[4-cyanoamino-6-(3-sulfo- phenylamino)-[1,3,5]triazin-2-ylamino]-5- [4-(2-sulfooxy-ethanesulfonyl)-phenylazo]- benzenesulfonic acid	C.I.活性黄148	IECSC
@@ -19023,7 +19023,7 @@
 25265-71-8	丙醇醚	Propanol, oxybis-	氧化二丙醇；一缩二丙二醇	IECSC
 25265-75-2	丁二醇	Butanediol		IECSC
 25265-76-3	苯二胺			WIKIDATA
-25265-77-4	(2-甲基-丙酸、2,2,4-三甲基-1,3-戊二醇)单酯	Propanoic acid, 2-methyl-, monoester with 2,2,4-trimethyl-1,3-pentanediol	2,2,4-三甲基-1,3-戊二醇异丁基	IECSC
+25265-77-4	(2-甲基-丙酸、2,2,4-三甲基-1,3-戊二醇)单酯	Propanoic acid, 2-methyl-, monoester with 2,2,4-trimethyl-1,3-pentanediol	2;4-三甲基-1;3-戊二醇异丁基;Texanol;十二碳醇酯;成膜助剂	IECSC
 25265-78-5	四丙烯苯	Benzene, tetrapropylene-		IECSC
 25265-90-1	2-丙烯酸-2-乙基己酯与氯乙烯的聚合物	2-Propenoic acid, 2-ethylhexyl ester, polymer with chloroethene		IECSC
 25265-97-8	马来酸酐与丙烯酸 2-羟基乙酯和苯乙烯的聚合物	Maleic anhydride, polymer with 2-hydroxy-ethyl acrylate and styrene		IECSC
@@ -19070,8 +19070,8 @@
 253-72-5	1,6-萘啶			WIKIDATA
 253-82-7	喹唑啉			WIKIDATA
 253-93-0	4氢-3,1-苯并𫫇嗪			WIKIDATA
-2530-83-8	2,3-环氧丙基丙基三甲氧基硅烷	2,3-Epoxy propoxy propyltrimethoxysilicane	硅烷偶联剂KH-560	IECSC
-2530-85-0	2-甲基-2-丙烯酸[3-(三甲氧基甲硅烷基)丙基]酯	2-Propenoic acid, 2-methyl-, 3-(trimethoxysilyl)propyl ester	硅烷偶联剂G-570；γ-甲基丙烯酰氧基丙基三甲氧基硅烷	IECSC
+2530-83-8	2,3-环氧丙基丙基三甲氧基硅烷	2,3-Epoxy propoxy propyltrimethoxysilicane	硅烷偶联剂KH-560;KH-560;KH560;硅烷偶联剂	IECSC
+2530-85-0	2-甲基-2-丙烯酸[3-(三甲氧基甲硅烷基)丙基]酯	2-Propenoic acid, 2-methyl-, 3-(trimethoxysilyl)propyl ester	硅烷偶联剂G-570;γ-甲基丙烯酰氧基丙基三甲氧基硅烷;KH-570;KH570	IECSC
 2530-86-1	N,N-二甲基-3-三甲氧基甲硅烷基-1-丙胺	1-Propanamine, N,N-dimethyl-3-(trimethoxysilyl)-		IECSC
 2530-87-2	3-氯丙基三甲氧硅烷	Silane, (3-chloropropyl)trimethoxy-		IECSC
 25300-64-5	2-顺丁烯二酸与乙烯基苯的聚合物	2-Butenedioic acid (Z)-, polymer with ethenylbenzene		IECSC
@@ -19875,7 +19875,7 @@
 26338-45-4	氮丙啶的均聚物盐酸盐	Aziridine, homopolymer, hydrochloride		IECSC
 26338-61-4	2-呋喃甲醛与苯酚的聚合物	2-Furancarboxaldehyde, polymer with phenol	苯酚糠醛树脂；糠酚树脂	IECSC
 26338-66-9	N-(羟甲基)-2-丙烯酰胺与 2-丙烯酰胺的聚合物	2-Propenamide, N-(hydroxymethyl)-, polymer with 2-propenamide		IECSC
-2634-33-5	1,2-苯并异噻唑基-3(2H)-酮	1,2-Benzisothiazol-3(2H)-one		IECSC
+2634-33-5	1,2-苯并异噻唑基-3(2H)-酮	1,2-Benzisothiazol-3(2H)-one	BIT;罐内防腐剂	IECSC
 2634-45-9	(Z,Z)-9,12-十八烯酸丁酯	9,12-Octadecenoic acid(Z,Z)-, butyl ester		IECSC
 263407-43-8	6,3',4'-三羟基黄酮			WIKIDATA
 263407-44-9	7,8,2'-三羟基黄酮			WIKIDATA
@@ -20235,7 +20235,7 @@
 26811-96-1	(2S)-2-羟基丙酸均聚物	Propanoic acid, 2-hydroxy-, (2S)-, homopolymer		IECSC
 26813-14-9	1,3-戊二烯与 2-甲基-2-丁烯的聚合物	1,3-Pentadiene, polymer with 2-methyl-2-butene		IECSC
 26814-38-0	五碘化钽			WIKIDATA
-2682-20-4	2-甲基-3(2H)-异噻唑啉酮	3(2H)-Isothiazolone, 2-methyl-	甲基异噻唑啉酮	IECSC
+2682-20-4	2-甲基-3(2H)-异噻唑啉酮	3(2H)-Isothiazolone, 2-methyl-	甲基异噻唑啉酮;MIT;水性防腐剂	IECSC
 2682-45-3	2-甲基萘并[1,2-d]噻唑	Naphtho[1,2-d] thiazole, 2-methyl-	2-甲基-β-萘并噻唑	IECSC
 268225-63-4	己二酸与 1,3-双(1-异氰酸根合-1-甲基乙基)苯、1,4-丁二醇、1,2-乙二胺和 3-羟基-2-羟甲基-2-甲基丙酸的聚合物	Hexanedioic acid, polymer with 1,3-bis(1-isocyanato-1-methylethyl)benzene, 1,4-butanediol, 1,2-ethanediamine and 3-hydroxy-2-(hydroxymethyl)-2-methylpropanoic acid		IECSC
 268225-64-5	己二酸与 1,3-二(1-异氰酸根合-1-甲乙基)苯、1,4-丁二醇、1,2-乙二胺和3-羟基-2-羟甲基-2-甲基丙酸的聚合物与N,N-二乙基乙胺的反应产物	Hexanedioic acid, polymer with 1,3-bis(1-isocyanato-1-methylethyl) benzene, 1,4-butanediol, 1,2-ethanediamine and 3-hydroxy-2-(hydroxymethyl)-2-methylpropanoic acid, compd. with N,N-diethylethanamine		IECSC
@@ -20720,7 +20720,7 @@
 2767-84-2	(1S)-1,7,7-三甲基-二环[2.2.1]庚烷-2,3-二酮	Bicyclo[2.2.1]heptane-2,3-dione, 1,7,7-trimethyl-, (1S)-	(1S)-(+)-樟脑醌	IECSC
 27675-39-4	木防己碱			WIKIDATA
 27676-62-6	1,3,5-三(3,5-二叔丁基-4-羟基苄基)-1,3,5-三嗪-2,4,6(1H,3H,5H)-三酮	1,3,5-Triazine-2,4,6(1H,3H,5H)-trione, 1,3,5-tris[[3,5-bis(1,1-dimethylethyl)-4-hydroxyphenyl] methyl]-		IECSC
-2768-02-7	乙烯基三甲氧基硅烷	Silane, ethenyltrimethoxy-	乙烯基三甲氧硅烷	IECSC
+2768-02-7	乙烯基三甲氧基硅烷	Silane, ethenyltrimethoxy-	乙烯基三甲氧硅烷;A-171;A171;硅烷偶联剂	IECSC
 2768-90-3	1-乙基-2-[3-[1-乙基-2-(1 H)-喹啉亚基]-1-丙烯基]喹啉翁氯	Quinolinium, 1-ethyl-2-[3-(1-ethyl-2(1H)-quinolinylidene)- 1-propenyl]-, chloride		IECSC
 276869-34-2	氢化 C18 不饱和脂肪酸二聚体与己二酸和新戊二醇的聚合物	Fatty acids, C18-unsatd., dimers, hydrogenated, polymers with adipic acid and neopentyl glycol		IECSC
 2768769-08-8	甘油三锂			WIKIDATA
@@ -21810,7 +21810,7 @@
 2991-28-8	2,5-二氟苯甲酸	2,5-Difluorobenzoic acid		IECSC
 2991-51-7	N-乙基-N-[(十七烷氟辛基)磺酰基]-甘氨酸钾盐	Glycine, N-ethyl-N-[(heptadecafluorooctyl)sulfonyl]-, potassium salt		IECSC
 29911-27-1	1-(1-甲基-2-丙氧基乙氧基)-2-丙醇	2-Propanol, 1-(1-methyl-2-propoxyethoxy)-		IECSC
-29911-28-2	1-(2-丁氧基-1-甲基乙氧基)-2-丙醇	2-Propanol, 1-(2-butoxy-1-methylethoxy)-	二丙二醇单丁醚	IECSC
+29911-28-2	1-(2-丁氧基-1-甲基乙氧基)-2-丙醇	2-Propanol, 1-(2-butoxy-1-methylethoxy)-	二丙二醇单丁醚;DPnB	IECSC
 299171-71-4	2-甲基-2-丙烯酸与α-(2-甲基-1-氧-2-丙烯基)-ω-甲基氧聚(氧-1,2-乙二基)和 2-甲基-2-丙烯酸十八基酯的聚合物	2-Propenoic acid, 2-methyl-, polymer withα-(2-methyl-1-oxo-2-propenyl)-ω-methoxypoly (oxy-1,2-ethanediyl) and octadecyl 2-methyl-2-propenoate		IECSC
 29918-57-8	O,O-二异丙基硫代磷酸铵	Ammonium O,O-diisopropylthiophosphate		IECSC
 29920-31-8	5-[[1-[[(2,3-二氢-2-氧代-1H-苯并咪唑-5-基)氨基]羰基]-2-氧代丙基]偶氮]-1,3-苯二甲酸二甲酯	1,3-Benzenedicarboxylic acid, 5-[[1-[[(2,3-dihydro-2-oxo-1H-benzimidazol-5-yl) amino]carbonyl]-2-oxopropyl]azo]-, dimethyl ester	颜料黄 120；PV 坚牢黄 H2G	IECSC
@@ -23728,7 +23728,7 @@
 3458-72-8	柠檬酸三铵	Triammonium citrate	柠檬酸铵	IECSC
 34580-13-7	酮替芬			WIKIDATA
 3459-18-5	对硝基苯-2-乙酸胺-2-脱氧-b-D-吡喃葡萄糖苷	p-Nitrophenyl-2-acetamido-2-deoxy-b-D-glucopyranoside		IECSC
-34590-94-8	一缩二丙二醇一甲醚	Propanol, 1(or 2)-(2-methoxymethylethoxy)-	一缩二丙二醇单甲醚	IECSC
+34590-94-8	一缩二丙二醇一甲醚	Propanol, 1(or 2)-(2-methoxymethylethoxy)-	一缩二丙二醇单甲醚;DPM;二丙二醇单甲醚	IECSC
 345953-92-6	1,3-异苯并呋喃二酮与 2-乙基-2-羟甲基-1,3-丙二醇和[(1-甲基-1,2-亚乙基)双(氧基)]双丙醇的聚合物	1,3-Isobenzofurandione, polymer with 2-ethyl-2-(hydroxymethyl)-1,3-propanediol and [(1-methyl-1,2-ethanediyl)bis(oxy)]bis[propanol]		IECSC
 34598-33-9	七氟支链十一酸衍生物	4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,11-Heptadecafluoroundecanoic acid		WIKIDATA
 346-18-9	泊利噻嗪			WIKIDATA
@@ -26235,7 +26235,7 @@
 4097-89-6	N,N-二(2-氨乙基)-1,2-乙二胺	1,2-Ethanediamine, N,N-bis(2-aminoethyl)-	三(2-氨基乙基)胺	IECSC
 4097-90-9	N,N'-双[[2-(2-氨乙基)氨基]乙基]-1,2-乙二胺	1,2-Ethanediamine, N,N'-bis[[2-(2-aminoethyl)amino]ethyl]-		IECSC
 4098-30-0	十二甲基环己硅烷	Cyclohexasilane, dodecamethyl-		IECSC
-4098-71-9	1,3,3-三甲基-5-异氰酸基-1-异氰酸(基)甲基环己烷	Cyclohexane, 5-isocyanato-1-(isocyanatomethyl)-1,3,3-trimethyl-	异佛尔酮二异氰酸酯	IECSC
+4098-71-9	1,3,3-三甲基-5-异氰酸基-1-异氰酸(基)甲基环己烷	Cyclohexane, 5-isocyanato-1-(isocyanatomethyl)-1,3,3-trimethyl-	异佛尔酮二异氰酸酯;IPDI	IECSC
 40989-36-4	己二酸与 2,2'-亚氨基双乙醇的聚合物	Hexanedioic acid, polymer with 2,2'-iminobis[ethanol]		IECSC
 40992-09-4	4-溴-2-甲氧基-5-甲基苯酚			WIKIDATA
 41004-19-7	1-碘-3-甲基-2-丁烯			WIKIDATA
@@ -27697,7 +27697,7 @@
 476181-74-5	戈利木单抗			WIKIDATA
 476304-39-9	3-[(3,3,4,4,5,5,6,6,7,7,8,8,8,9,9,10,10,10-十七氟癸基)硫代]-2-甲基丙酸锂盐	Propanoic acid, 3-[(3,3,4,4,5,5,6,6,7,7,8,8, 9,9,10,10,10-heptadecafluorodecyl)thio]-2-methyl-, lithium salt		IECSC
 4766-57-8	硅酸四丁酯	Silicic acid, tetrabutyl ester		IECSC
-4767-03-7	3-羟基-2-(羟甲基)-2-甲基丙酸	Propanoic acid, 3-hydroxy-2-(hydroxymethyl)-2-methyl-		IECSC
+4767-03-7	3-羟基-2-(羟甲基)-2-甲基丙酸	Propanoic acid, 3-hydroxy-2-(hydroxymethyl)-2-methyl-	DMPA;亲水扩链剂	IECSC
 4768-87-0	硒氰酸钠			WIKIDATA
 477-17-8	朱顶红碱		小星蒜碱	WIKIDATA
 477-19-0	石蒜烯碱			WIKIDATA
@@ -28897,7 +28897,7 @@
 51235-04-2	环嗪酮	1,3,5-Triazine-2,4(1H,3H)-dione, 3-cyclohexyl-6-(dimethylamino)-1-methyl-	3-环己基-6-二甲氨基-1-甲基-1,3,5-三嗪-2,4(1H,3H)二酮；3-环己基-6-二甲氨基-1-甲基-1,3,5-三嗪-2,4-二酮	IECSC
 51238-95-0	戊二酸二戊酯			WIKIDATA
 5124-25-4	分散黄 SE-FL	Disperse yellow SE-FL	分散黄 M-FL；分散黄 FL；分散黄 GW；分散黄42	IECSC
-5124-30-1	1,1'-亚甲二(4-异氰酸基环己烷)	Cyclohexane, 1,1'-methylenebis[4-isocyanato-	二环己基甲烷二异氰酸酯	IECSC
+5124-30-1	1,1'-亚甲二(4-异氰酸基环己烷)	Cyclohexane, 1,1'-methylenebis[4-isocyanato-	二环己基甲烷二异氰酸酯;HMDI;H12MDI	IECSC
 51240-95-0	2-过氧化新癸烷酸-2,4,4-三甲基戊基酯	2,4,4-Trimethylpentyl-2-peroxyneodecanoate		IECSC
 51241-84-0	三苯基碲化膦			WIKIDATA
 51243-47-1	2-丙烯酸丁酯与乙烯苯和 2-丙烯酸乙酯的聚合物	2-Propenoic acid, butyl ester, polymer with ethenylbenzene and ethyl 2-propenoate		IECSC
@@ -28948,7 +28948,7 @@
 51301-55-4	甲酸与 2,3,4,6,7,8,9,10-八氢嘧啶并[1,2-a]氮杂卓的化合物(1:1)	Formic acid, compd. with 2,3,4,6,7,8,9,10-octahydropyrimido[1,2-a]azepine (1:1)		IECSC
 51309-30-9	1,4-丁二醇与α-氢-ω-羟基聚(氧-1,4-丁二基)、α-氢-ω-羟基聚[氧(甲基-1,2-乙二基)]和 1,1-亚甲基双(4-异氰酸根合苯)的聚合物	1,4-Butanediol, polymer withα-hydro-ω-hydroxy-poly(oxy-1,4-butanediyl)		IECSC
 5131-58-8	4-硝基间苯二胺	1,3-Benzenediamine, 4-nitro-		IECSC
-5131-66-8	1-丁氧基-2-丙醇	2-Propanol, 1-butoxy-	1,2-丙二醇-1-单丁基醚；3-丁氧基-2-丙醇；丙二醇单丁基醚	IECSC
+5131-66-8	1-丁氧基-2-丙醇	2-Propanol, 1-butoxy-	1;2-丙二醇-1-单丁基醚;3-丁氧基-2-丙醇;丙二醇单丁基醚;PnB;丙二醇单丁醚	IECSC
 51311-17-2	氟化碳	Carbon fluoride	一氟化碳	IECSC
 51317-24-9	硝基间苯二酚铅盐	Nitroresorcinol, lead salt		WIKIDATA
 51321-79-0	N-膦乙酰基-L-天冬氨酸			WIKIDATA
@@ -31207,7 +31207,7 @@
 55954-19-3	N-[3-[[(六氢化-2-氧代-1H-氮杂卓-1-基羰基)氨基]甲基]-3,5,5-三甲基环己基]六氢化-2-氧代-1H-氮杂卓-1-酰胺	1H-Azepine-1-carboxamide,N-[3-[[[(hexahydro-2-oxo-1H-azepin-1-yl)carbonyl]amino]methyl]-3,5,5-trimethylcyclohexyl]hexahydro-2-oxo-		IECSC
 55963-27-4	甲基环氧乙烷与环氧乙烷的聚合物和二十二烷酸的酯	Oxirane, methyl-, polymer with oxirane, didocosanoate		IECSC
 55963-33-2	磷酸氢化淀粉酯	Starch, hydrogen phosphate		IECSC
-55965-84-9	5-氯-2-甲基-3(2H)异噻唑酮、2-甲基3(2H)异噻唑酮混合物	3(2H)-Isothiazolone, 5-chloro-2-methyl-, mixt. with 2-methyl-3(2H)-isothiazolone		IECSC
+55965-84-9	5-氯-2-甲基-3(2H)异噻唑酮、2-甲基3(2H)异噻唑酮混合物	3(2H)-Isothiazolone, 5-chloro-2-methyl-, mixt. with 2-methyl-3(2H)-isothiazolone	CMIT/MIT;卡松;Kathon	IECSC
 55973-76-7	丙烯酸酯的共聚物	Acrylic ester co-polymer		IECSC
 55977-09-8	3,3'-二羟基黄酮			WIKIDATA
 5598-13-0	硫代磷酸[( O,O-二甲基)[O-(3,5,6-三氯-2-吡啶基)]]酯	Phosphorothioic acid, O,O-dimethylO-(3,5,6-trichloro-2-pyridyl) ester	甲基毒死蜱	IECSC
@@ -32172,7 +32172,7 @@
 584-42-9	茜素黄 GG	Alizarin yellow GG	2-羟基-5-[(3-硝基苯基)偶氮]苯甲酸单钠盐；间硝基苯偶氮水杨酸钠	IECSC
 584-45-2	亚苄基丙二酸			WIKIDATA
 584-79-2	2,2-二甲基-3-(2-甲基-1-丙烯基)环丙烷羧酸[2-甲基-4-氧代-3-(2-丙烯基)-2-环戊烯-1-基]酯	Cyclopropanecarboxylic acid, 2,2-dimethyl-3-(2-methyl-1-propenyl)-,2-methyl-4-oxo-3-(2-propenyl)-2-cyclopenten-1-yl ester		IECSC
-584-84-9	2,4-二异氰酸基甲苯	Benzene, 2,4-diisocyanato-1-methyl-	甲苯-2,4-二异氰酸酯；二异氰酸甲苯酯	IECSC
+584-84-9	2,4-二异氰酸基甲苯	Benzene, 2,4-diisocyanato-1-methyl-	甲苯-2;4-二异氰酸酯;二异氰酸甲苯酯;TDI;2;4-TDI	IECSC
 584-85-0	鹅肌肽			WIKIDATA
 584-94-1	2,3-二甲基己烷	2,3-Dimethylhexane		IECSC
 5840-41-5	3-硝基二苯甲烷		(3-硝基苯基)苯基甲烷；1-苄基-3-硝基苯	WIKIDATA
@@ -37465,7 +37465,7 @@
 68-04-2	枸橼酸钠	Sodium citrate	柠檬酸钠；2-羟基-1,2,3-丙三羧酸三钠；2-羟基丙烷-1,2,3-三羧酸钠	IECSC
 68-05-3	四乙基碘化铵	Tetraethyl ammonium iodide	N,N,N-三乙基乙铵碘化物	IECSC
 68-11-1	氢硫基乙酸	Acetic acid, mercapto-	巯基乙酸	IECSC
-68-12-2	N,N-二甲基甲酰胺	N,N-Dimethylformamide	甲酰二甲胺；N-甲酰二甲胺；二甲基甲酰胺	IECSC
+68-12-2	N,N-二甲基甲酰胺	N,N-Dimethylformamide	甲酰二甲胺;N-甲酰二甲胺;二甲基甲酰胺;DMF	IECSC
 68-19-9	维生素 B12	Vitamin B12	维生素B12	IECSC
 68-22-4	炔诺酮			WIKIDATA
 68-23-5	异炔诺酮			WIKIDATA
@@ -44606,7 +44606,7 @@
 77-52-1	3-羟基-(3β)-乌索 12-烯-28-酸	Urs-12-en-28-oic acid, 3-hydroxy-, (3.beta.)-	熊果酸	IECSC
 77-53-2	[3R-(3α,3aβ,6α,7β,8aα)]-八氢-3,6,8,8-四甲基 1H-3a,7-亚甲基甘菊环-6-醇	1H-3a,7-Methanoazulen-6-ol, octahydro-3,6,8,8-tetramethyl-, [3R-(3α,3aβ,6α,7β,8aα)]-	雪松醇	IECSC
 77-54-3	八氢-3,6,8,8-四甲基-1H-3a,7-亚甲基甘菊环-6-醇乙酸酯	1H-3a,7-Methanoazulen-6-ol, octahydro-3,6,8,8-tetramethyl-, acetate, [3R- (3α,3aβ,6α,7β,8aα)]-		IECSC
-77-58-7	二丁基二月桂酸锡	Ditin butyl dilaurate	二月桂酸二正丁基锡；二丁基二(十二酸)锡；二丁基双(1-氧代十二烷氧基)锡	IECSC
+77-58-7	二丁基二月桂酸锡	Ditin butyl dilaurate	二月桂酸二正丁基锡;二丁基二(十二酸)锡;二丁基双(1-氧代十二烷氧基)锡;DBTDL;T-12;有机锡催化剂	IECSC
 77-59-8	番茄元碱			WIKIDATA
 77-62-3	2,2'-亚甲基二[4-甲基-6-(1-甲基环己基)]苯酚	Phenol, 2,2'-methylene bis[4-methyl-6-(1-methylcyclohexyl)-		IECSC
 77-63-4	2,4,6,8-四甲基-2,4,6,8-四苯基环四硅氧烷	Cyclotetrasiloxane, 2,4,6,8-tetramethyl-2,4,6,8-tetraphenyl-		IECSC
@@ -45432,7 +45432,7 @@
 79-07-2	2-氯乙酰胺	Chloroacetamide	氯乙酰胺；2-氯代乙酰胺	IECSC
 79-08-3	溴乙酸	Bromoacetic acid		IECSC
 79-09-4	丙酸	Propionic acid		IECSC
-79-10-7	丙烯酸	Propenoic acid	2-丙烯酸；败酯酸	IECSC
+79-10-7	丙烯酸	Propenoic acid	2-丙烯酸;败酯酸;AA	IECSC
 79-11-8	氯乙酸	Chloroacetic acid	一氯乙酸	IECSC
 79-14-1	羟基乙酸	Glycolic acid	乙醇酸；甘醇酸	IECSC
 79-15-2	N-溴代乙酰胺			WIKIDATA
@@ -45455,7 +45455,7 @@
 79-38-9	三氟氯乙烯	Chlorotrifluoroethylene		IECSC
 79-39-0	甲基丙烯酰胺	Methylacrylamide	2-甲基-2-丙烯酰胺	IECSC
 79-40-3	二硫代草酰胺		二硫代乙二酰二胺；红氨酸	WIKIDATA
-79-41-4	α-甲基丙烯酸	α-Methylacrylic acid	2-甲基-2-丙烯酸；甲基丙烯酸	IECSC
+79-41-4	α-甲基丙烯酸	α-Methylacrylic acid	2-甲基-2-丙烯酸;甲基丙烯酸;MAA	IECSC
 79-42-5	2-巯基丙酸	Propanoic acid, 2-mercapto-		IECSC
 79-43-6	二氯乙酸	Dichloroacetic acid		IECSC
 79-44-7	二甲氨基甲酰氯	N,N-Dimethylchloroformamide		IECSC
@@ -45705,7 +45705,7 @@
 80-58-0	2-溴丁酸	2-Bromobutyric acid	α-溴丁酸	IECSC
 80-59-1	(E)-2-甲基-2-丁烯酸	2-Butenoic acid, 2-methyl-, (E)-	惕格酸	IECSC
 80-60-4	Α-氨基丁酸			WIKIDATA
-80-62-6	甲基丙烯酸甲酯	Methyl methacrylate	2-甲基-2-丙烯酸甲酯	IECSC
+80-62-6	甲基丙烯酸甲酯	Methyl methacrylate	2-甲基-2-丙烯酸甲酯;MMA	IECSC
 80-63-7	2-氯丙烯酸甲酯			WIKIDATA
 80-68-2	苏氨酸	Threonine		IECSC
 80-69-3	丙醇二酸			WIKIDATA
@@ -46543,7 +46543,7 @@
 82199-01-7	1,6-二甲基-萘磺酸钠盐与甲醛的聚合物	Naphthalenesulfonic acid, 1,6-dimethyl-, sodium salt, polymer with formaldehyde		IECSC
 82199-07-3	[2-(磺基硫代)乙基]氨基甲酸-C-(3,3,4,4,5,5,6,6,7,7,8,8,8-十三氟辛基)酯单钠盐	Carbamic acid, [2-(sulfothio)ethyl]-,C-(3,3,4,4,5,5,6,6,7,7,8,8,8-tridecafluorooctyl) ester, monosodium salt		IECSC
 82199-12-0	N-(2,3-二氢-2-氧代-1H-苯并咪唑-5-基)-2-[(2-甲氧基苯基)偶氮]-3-氧代-丁酰胺	Butanamide, N-(2,3-dihydro-2-oxo-1H-benzimidazol-5-yl)-2-[(2-methoxyphenyl)azo]-3-oxo-		IECSC
-822-06-0	1,6-二异氰酰己烷	Hexane, 1,6-diisocyanato-	1,6-亚己基二异氰酸酯；六亚甲基二异氰酸酯	IECSC
+822-06-0	1,6-二异氰酰己烷	Hexane, 1,6-diisocyanato-	1;6-亚己基二异氰酸酯;六亚甲基二异氰酸酯;HDI	IECSC
 822-12-8	十四烷酸钠盐	Tetradecanoic acid, sodium salt		IECSC
 822-13-9	1-氯十三烷	Tridecane, 1-chloro-		IECSC
 822-16-2	十八酸钠盐	Octadecanoic acid, sodium salt	硬脂酸钠；十八酸钠	IECSC
@@ -48644,7 +48644,7 @@
 868-14-4	酒石酸氢钾	Potassium bitartrate	2,3-二羟基-(R-(R*,R*))-丁二酸单钾盐	IECSC
 868-18-8	酒石酸钠	Sodium tartrate	2,3-二羟基-[R-(R*,R*)]-丁二酸二钠盐	IECSC
 868-57-5	2-甲基丁酸甲酯	Butanoic acid, 2-methyl-, methyl ester		IECSC
-868-77-9	2-甲基-2-丙烯酸（2-羟基乙基）酯	2-Propenoic acid, 2-methyl-, 2-hydroxyethyl ester	甲基丙烯酸羟乙酯；乙二醇单甲基丙烯酸酯	IECSC
+868-77-9	2-甲基-2-丙烯酸（2-羟基乙基）酯	2-Propenoic acid, 2-methyl-, 2-hydroxyethyl ester	甲基丙烯酸羟乙酯;乙二醇单甲基丙烯酸酯;HEMA;羟乙酯	IECSC
 868-85-9	亚磷酸二甲酯	Phosphonic acid, dimethyl ester		IECSC
 86803-90-9	八氢-5-甲氧基-4,7-亚甲基-1H-茚-2-甲醛	4,7-Methano-1H-indene-2-carboxaldehyde, octahydro-5-methoxy-		IECSC
 86811-09-8	利托西汀			WIKIDATA
@@ -48787,7 +48787,7 @@
 872-35-5	咪唑-2-硫酮			WIKIDATA
 872-36-6	1,3-二氧杂环戊烯-2-酮	1,3-Dioxol-2-one	碳酸亚乙烯酯	IECSC
 872-45-7	2,3-二氢-1-甲基-1-氧化-1H-膦杂环二烯	1H-Phosphole, 2,3-dihydro-1-methyl-, 1-oxide		IECSC
-872-50-4	1-甲基-2-吡咯烷酮	2-Pyrrolidinone, 1-methyl-	N-甲基吡咯烷酮；NMP	IECSC
+872-50-4	1-甲基-2-吡咯烷酮	2-Pyrrolidinone, 1-methyl-	N-甲基吡咯烷酮;NMP	IECSC
 872-55-9	2-乙基噻吩			WIKIDATA
 872-71-9	1-吡咯烷二硫代甲酸钠盐	1-Pyrrolidinecarbodithioic acid, sodium salt	吡咯烷二硫代氨基甲酸钠	IECSC
 872-85-5	4-吡啶甲醛	4-Pyridinecarboxaldehyde	吡啶-4-甲醛	IECSC
@@ -50943,7 +50943,7 @@
 91865-54-2	2,2'-(亚甲基二-4,1-亚苯基)双[3a,4,7,7a-四氢(2-丙烯基)-4,7-亚甲基-1H-异吲哚-1,3(2H)-二酮]	4,7-Methano-1H-isoindole-1,3(2H)-dione,2, 2'-(methylenedi-4,1-phenylene)bis[3a,4,7, 7a-tetrahydro(2-propenyl)-		IECSC
 918659-56-0	毛壳菌胺			WIKIDATA
 919-16-4	2-羟基-1,2,3-丙三羧酸三锂盐	1,2,3-Propanetricarboxylic acid, 2-hydroxytrilithium salt	柠檬酸锂；枸橼酸锂	IECSC
-919-30-2	3-三乙氧基甲硅烷基-1-丙胺	1-Propanamine, 3-triethoxysilyl-	γ-氨丙基三乙氧硅烷；氨丙基三乙氧基硅烷	IECSC
+919-30-2	3-三乙氧基甲硅烷基-1-丙胺	1-Propanamine, 3-triethoxysilyl-	γ-氨丙基三乙氧硅烷;氨丙基三乙氧基硅烷;KH-550;KH550;硅烷偶联剂	IECSC
 919-31-3	3-三乙氧硅基丙腈	Propanenitrile, 3-triethoxysilyl-		IECSC
 919-86-8	甲基内吸磷			WIKIDATA
 919-94-8	乙基叔戊基醚			WIKIDATA

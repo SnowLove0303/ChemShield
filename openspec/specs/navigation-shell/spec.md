@@ -59,3 +59,10 @@ The Enterprise Compliance Document Library (`企业法规库`) SHALL support in-
 #### Scenario: Legacy `.doc` files preview and edit seamlessly inside the compact zoomable reader
 - **WHEN** the user selects a legacy `.doc` document in `企业法规库`
 - **THEN** the application renders a high-fidelity preview via cached silent local conversion (or falls back to pure-Rust offline text extraction on bare machines), provides a single compact top control bar with convenient zoom controls, and upgrades the saved file to `.docx` when edited in-app.
+
+### Requirement: Peer Primary Navigation Module for Name-to-CAS Lookup
+The desktop application SHALL provide a top-level primary navigation module `名称查 CAS` peer to `合规筛查`, offering instant offline ranked search over the local CAS catalog (Chinese name, English name, and industry abbreviations), controlled-regulation hit counts, batch name-to-CAS resolution, online authoritative lookup fallback (PubChem / Wikidata) with local caching, and one-click handoff into the compliance screening input table.
+
+#### Scenario: Searching by Chinese name or industry abbreviation and sending to compliance check
+- **WHEN** the user switches to `名称查 CAS` in the primary navigation bar and enters a chemical name or abbreviation (single or batch)
+- **THEN** the application returns ranked CAS matches with controlled-regulation counts, allows online authoritative fallback if unmatched offline, and lets the user send selected CAS numbers directly into `合规筛查` for testing.

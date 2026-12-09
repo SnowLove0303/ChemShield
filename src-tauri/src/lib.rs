@@ -40,9 +40,10 @@ use crate::domain::sync::{
     SyncStatusSummary,
 };
 use crate::infra::db::catalog::{
-    list_missing_cas_names, open_and_init_catalog, record_missing_cas_names,
-    resolve_cas_metadata_combined, seed_catalog_from_tsv_if_empty, upsert_catalog_entry,
-    MissingCasNameRecord,
+    batch_search_cas_catalog_by_names, enrich_hits_with_controlled_counts, list_missing_cas_names,
+    open_and_init_catalog, record_missing_cas_names, resolve_cas_metadata_combined,
+    search_cas_catalog_by_name, seed_catalog_from_tsv_if_empty, upsert_catalog_entry,
+    BatchCasNameSearchItem, CasNameSearchHit, MissingCasNameRecord,
 };
 use crate::infra::db::open_and_init;
 use crate::infra::db::repo::{
@@ -729,6 +730,200 @@ fn list_missing_cas_names_cmd(
 }
 
 #[tauri::command]
+fn search_cas_by_name_cmd(
+    state: tauri::State<'_, AppDbState>,
+    query: String,
+    limit: Option<usize>,
+) -> Result<Vec<CasNameSearchHit>, String> {
+    let paths = active_paths(&state)?;
+    let catalog_conn =
+        open_and_init_catalog(&paths.catalog_db_path).map_err(|err| err.to_string())?;
+    let compliance_conn = open_and_init(&paths.db_path).ok();
+    search_cas_catalog_by_name(&catalog_conn, compliance_conn.as_ref(), &query, limit.unwrap_or(25))
+        .map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn batch_search_cas_by_names_cmd(
+    state: tauri::State<'_, AppDbState>,
+    queries: Vec<String>,
+    per_query_limit: Option<usize>,
+) -> Result<Vec<BatchCasNameSearchItem>, String> {
+    let paths = active_paths(&state)?;
+    let catalog_conn =
+        open_and_init_catalog(&paths.catalog_db_path).map_err(|err| err.to_string())?;
+    let compliance_conn = open_and_init(&paths.db_path).ok();
+    batch_search_cas_catalog_by_names(
+        &catalog_conn,
+        compliance_conn.as_ref(),
+        &queries,
+        per_query_limit.unwrap_or(6),
+    )
+    .map_err(|err| err.to_string())
+}
+
+fn percent_encode_uri(input: &str) -> String {
+    let mut out = String::with_capacity(input.len() * 2);
+    for b in input.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
+}
+
+#[tauri::command]
+async fn lookup_cas_online_by_name_cmd(
+    state: tauri::State<'_, AppDbState>,
+    query: String,
+) -> Result<Vec<CasNameSearchHit>, String> {
+    let q = query.trim().to_owned();
+    if q.is_empty() {
+        return Ok(Vec::new());
+    }
+    let db_path = active_paths(&state)?.db_path;
+    let client = reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(8))
+        .user_agent("ChemShield/1.0")
+        .build()
+        .map_err(|e| format!("初始化网络客户端失败: {e}"))?;
+
+    let mut hits: Vec<CasNameSearchHit> = Vec::new();
+    let mut seen_cas = std::collections::HashSet::<String>::new();
+
+    // Source 1: PubChem PUG-REST (authoritative NIH database, no API key required)
+    let encoded = percent_encode_uri(&q);
+    let pubchem_url = format!(
+        "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{encoded}/synonyms/JSON"
+    );
+    if let Ok(resp) = client.get(&pubchem_url).send().await {
+        if resp.status().is_success() {
+            if let Ok(body) = resp.text().await {
+                if let Ok(val) = serde_json::from_str::<serde_json::Value>(&body) {
+                if let Some(infos) = val
+                    .get("InformationList")
+                    .and_then(|v| v.get("Information"))
+                    .and_then(|v| v.as_array())
+                {
+                    for info in infos.iter().take(5) {
+                        if let Some(syns) = info.get("Synonym").and_then(|v| v.as_array()) {
+                            let mut found_cas: Option<String> = None;
+                            let mut en_name: Option<String> = None;
+                            for syn in syns {
+                                let Some(s) = syn.as_str().map(str::trim) else {
+                                    continue;
+                                };
+                                if found_cas.is_none() {
+                                    if let Ok(canon) = normalize_cas(s) {
+                                        found_cas = Some(canon);
+                                        continue;
+                                    }
+                                }
+                                if en_name.is_none() && !s.is_empty() && s.len() <= 80 && !s.starts_with("SCHEMBL") && !s.starts_with("DTXSID") {
+                                    en_name = Some(s.to_owned());
+                                }
+                            }
+                            if let Some(cas) = found_cas {
+                                if seen_cas.insert(cas.clone()) {
+                                    hits.push(CasNameSearchHit {
+                                        cas_no: cas,
+                                        name_zh: q.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c)).then(|| q.clone()),
+                                        name_en: en_name.or_else(|| Some(q.clone())),
+                                        aliases_zh: None,
+                                        source: "PUBCHEM".to_owned(),
+                                        controlled_reg_count: 0,
+                                        controlled_reg_names: Vec::new(),
+                                    });
+                                }
+                            }
+                        }
+                    }
+                }
+                }
+            }
+        }
+    }
+
+    // Source 2: Wikidata chemical entity search -> P231 (CAS Registry Number)
+    let wd_lang = if q.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c)) {
+        "zh"
+    } else {
+        "en"
+    };
+    let wd_search_url = format!(
+        "https://www.wikidata.org/w/api.php?action=wbsearchentities&search={encoded}&language={wd_lang}&format=json&limit=5"
+    );
+    if let Ok(resp) = client.get(&wd_search_url).send().await {
+        if resp.status().is_success() {
+            if let Ok(body) = resp.text().await {
+                if let Ok(val) = serde_json::from_str::<serde_json::Value>(&body) {
+                let ids: Vec<String> = val
+                    .get("search")
+                    .and_then(|v| v.as_array())
+                    .map(|arr| {
+                        arr.iter()
+                            .filter_map(|it| it.get("id").and_then(|s| s.as_str()).map(ToOwned::to_owned))
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                if !ids.is_empty() {
+                    let ids_param = ids.join("|");
+                    let ent_url = format!(
+                        "https://www.wikidata.org/w/api.php?action=wbgetentities&ids={ids_param}&props=labels|claims&languages=zh|en&format=json"
+                    );
+                    if let Ok(ent_resp) = client.get(&ent_url).send().await {
+                        if let Ok(ent_body) = ent_resp.text().await {
+                            if let Ok(ent_val) = serde_json::from_str::<serde_json::Value>(&ent_body) {
+                            if let Some(entities) = ent_val.get("entities").and_then(|v| v.as_object()) {
+                                for ent in entities.values() {
+                                    let cas_opt = ent
+                                        .pointer("/claims/P231/0/mainsnak/datavalue/value")
+                                        .and_then(|v| v.as_str())
+                                        .and_then(|raw| normalize_cas(raw).ok());
+                                    if let Some(cas) = cas_opt {
+                                        if seen_cas.insert(cas.clone()) {
+                                            let zh = ent
+                                                .pointer("/labels/zh/value")
+                                                .and_then(|v| v.as_str())
+                                                .map(ToOwned::to_owned);
+                                            let en = ent
+                                                .pointer("/labels/en/value")
+                                                .and_then(|v| v.as_str())
+                                                .map(ToOwned::to_owned);
+                                            hits.push(CasNameSearchHit {
+                                                cas_no: cas,
+                                                name_zh: zh,
+                                                name_en: en,
+                                                aliases_zh: None,
+                                                source: "WIKIDATA".to_owned(),
+                                                controlled_reg_count: 0,
+                                                controlled_reg_names: Vec::new(),
+                                            });
+                                        }
+                                    }
+                                }
+                            }
+                            }
+                        }
+                    }
+                }
+                }
+            }
+        }
+    }
+
+    if !hits.is_empty() {
+        if let Ok(comp_conn) = open_and_init(&db_path) {
+            let _ = enrich_hits_with_controlled_counts(&comp_conn, &mut hits);
+        }
+    }
+
+    Ok(hits)
+}
+
+#[tauri::command]
 fn save_cas_catalog_entry(
     state: tauri::State<'_, AppDbState>,
     cas_no: String,
@@ -1162,6 +1357,9 @@ pub fn run() {
             validate_cas_inputs,
             resolve_cas_names,
             list_missing_cas_names_cmd,
+            search_cas_by_name_cmd,
+            batch_search_cas_by_names_cmd,
+            lookup_cas_online_by_name_cmd,
             save_cas_catalog_entry,
             generate_compliance_report,
             list_project_records,
