@@ -905,7 +905,7 @@ export function CasCheckView({
                 <th className="cas-col-cas">CAS 号</th>
                 <th className="cas-col-val">含量</th>
                 <th className="cas-col-unit">单位</th>
-                <th className="cas-col-note">原料 / 备注</th>
+                <th className="cas-col-note">原料名</th>
                 <th className="cas-col-zhname">中文名称</th>
                 <th className="cas-col-status">状态</th>
                 <th className="cas-col-basis">核算</th>
@@ -986,7 +986,7 @@ export function CasCheckView({
                           })
                         }
                         onKeyDown={(event) => handleRowKeyDown(event, idx)}
-                        placeholder={idx === 0 ? "原料 / 助剂" : undefined}
+                        placeholder={idx === 0 ? "选填" : undefined}
                         aria-label={`第 ${idx + 1} 行备注`}
                       />
                     </td>
@@ -1381,7 +1381,7 @@ export function CasCheckView({
                         <th className="prj-col-cas">CAS 号</th>
                         <th className="prj-col-input">含量</th>
                         <th className="prj-col-worst">单位</th>
-                        <th>原料 / 备注</th>
+                        <th>原料名</th>
                       </tr>
                     </thead>
                     <tbody>

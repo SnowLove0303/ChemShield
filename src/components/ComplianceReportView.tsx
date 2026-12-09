@@ -602,7 +602,6 @@ export function ComplianceReportView({
                               <th className="rpt-col-idx">序号</th>
                               <th className="rpt-col-cas">CAS 号</th>
                               <th className="rpt-col-zhname">中文名称</th>
-                              <th className="rpt-col-note">原料 / 备注</th>
                               <th className="rpt-col-input">录入含量</th>
                               <th className="rpt-col-hit">命中物质 / 管控组</th>
                               <th className="rpt-col-limit">法规限值</th>
@@ -636,7 +635,6 @@ export function ComplianceReportView({
                                     onCatalogUpdated={onCatalogUpdated}
                                   />
                                 </td>
-                                <td className="rpt-col-note">{item.material_note ?? "—"}</td>
                                 <td className="rpt-col-input">
                                   <div className="rpt-cell-main">{item.input_display}</div>
                                   {showConverted && (
@@ -759,7 +757,6 @@ export function ComplianceReportView({
                       </span>
                       <span className="rpt-group-meta">
                         {aliasesPreview.length > 0 ? `常用名：${aliasesPreview.join(" / ")}，` : ""}
-                        {inputRow.material_note ? `${inputRow.material_note}，` : ""}
                         {inputRow.input_display}
                         {inputRow.converted_ppm_display &&
                         !inputRow.input_display.endsWith(" ppm") &&

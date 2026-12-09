@@ -733,22 +733,25 @@ export function parseCasBatchText(
       }
     }
 
-    // 3. Remaining non-empty descriptive columns -> material_note
+    // 3. Keep only the primary concise raw-material name (discard verbose trailing remark columns)
     const noteParts: string[] = [];
     if (casCellRemainder) {
       noteParts.push(casCellRemainder);
     }
-    for (let col = 0; col < entry.cells.length; col += 1) {
-      if (col === casCol || col === contentColUsed || col === unitColUsed || col === indexCol) {
-        continue;
-      }
-      const rawCell = entry.cells[col].trim();
-      if (!rawCell || EC_NUMBER_ONLY_RE.test(normalizeFullWidth(rawCell))) {
-        continue;
-      }
-      const cleaned = cleanMaterialText(rawCell);
-      if (cleaned) {
-        noteParts.push(cleaned);
+    if (noteParts.length === 0) {
+      for (let col = 0; col < entry.cells.length; col += 1) {
+        if (col === casCol || col === contentColUsed || col === unitColUsed || col === indexCol) {
+          continue;
+        }
+        const rawCell = entry.cells[col].trim();
+        if (!rawCell || EC_NUMBER_ONLY_RE.test(normalizeFullWidth(rawCell))) {
+          continue;
+        }
+        const cleaned = cleanMaterialText(rawCell);
+        if (cleaned) {
+          noteParts.push(cleaned);
+          break;
+        }
       }
     }
 
