@@ -228,8 +228,8 @@ export function App() {
         ? `新版 v${appCheck.latest_version}`
         : `法规更新 (${pendingRuleCount})`
       : (ruleCheck && !ruleCheck.reachable) || hasAppOffline
-        ? `v${syncStatus?.app_version ?? "1.0.13"}（离线）`
-        : `v${syncStatus?.app_version ?? "1.0.13"}（已同步）`;
+        ? `v${syncStatus?.app_version ?? "1.0.14"}（离线）`
+        : `v${syncStatus?.app_version ?? "1.0.14"}（已同步）`;
 
   const handleSelectSub = (subId: string) => {
     setActiveSubByPrimary((prev) => ({
