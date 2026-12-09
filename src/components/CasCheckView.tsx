@@ -147,36 +147,51 @@ export function CasCheckView({
   const [batchNotice, setBatchNotice] = useState<string | null>(null);
   const [scenarioAudience, setScenarioAudience] = useState<string>("");
   const [scenarioSector, setScenarioSector] = useState<string>("");
-  const [scenarioSkinContact, setScenarioSkinContact] = useState<boolean>(false);
-  const [scenarioFoodMouth, setScenarioFoodMouth] = useState<boolean>(false);
 
   const activeScenarioProfile = useMemo<ScenarioProfile | null>(() => {
-    const hasFilter =
-      Boolean(scenarioAudience) ||
-      Boolean(scenarioSector) ||
-      scenarioSkinContact ||
-      scenarioFoodMouth;
-    if (!hasFilter) return null;
+    if (!scenarioAudience && !scenarioSector) return null;
 
     const dimensions: Record<string, string[]> = {};
-    if (scenarioAudience) {
-      dimensions.audience = [scenarioAudience];
+    switch (scenarioAudience) {
+      case "industrial_b2b":
+        dimensions.audience = ["industrial"];
+        break;
+      case "consumer_general":
+        dimensions.audience = ["consumer"];
+        break;
+      case "consumer_skin":
+        dimensions.audience = ["consumer"];
+        dimensions.contact = ["skin_contact"];
+        break;
+      case "children_toy":
+        dimensions.audience = ["consumer"];
+        dimensions.contact = ["skin_contact", "food_or_mouth"];
+        break;
+      case "food_contact":
+        dimensions.audience = ["consumer", "industrial"];
+        dimensions.contact = ["food_or_mouth"];
+        break;
+      default:
+        break;
     }
+
     if (scenarioSector) {
-      dimensions.sector = [scenarioSector];
-    }
-    const contacts: string[] = [];
-    if (scenarioSkinContact) contacts.push("skin_contact");
-    if (scenarioFoodMouth) contacts.push("food_or_mouth");
-    if (contacts.length > 0) {
-      dimensions.contact = contacts;
+      if (scenarioSector === "adhesive_ink") {
+        dimensions.sector = ["adhesive", "coating_ink"];
+      } else if (scenarioSector === "polymer_plastic") {
+        dimensions.sector = ["plastic_rubber", "polymer"];
+      } else {
+        dimensions.sector = [scenarioSector];
+      }
+    } else if (scenarioAudience === "children_toy") {
+      dimensions.sector = ["consumer_toy"];
     }
 
     return {
       dimensions,
       closed_dimensions: ["contact"],
     };
-  }, [scenarioAudience, scenarioSector, scenarioSkinContact, scenarioFoodMouth]);
+  }, [scenarioAudience, scenarioSector]);
 
   const batchPreview = useMemo(
     () => parseCasBatchText(batchText, batchDefaultUnit),
@@ -1076,15 +1091,18 @@ export function CasCheckView({
 
             <div className="cas-scenario-bar" aria-label="产品应用场景筛选（可选）">
               <label className="cas-bind-label">
-                <span>销售对象</span>
+                <span>适用对象</span>
                 <select
                   className="reg-select-control"
                   value={scenarioAudience}
                   onChange={(e) => setScenarioAudience(e.target.value)}
                 >
                   <option value="">不限（全量核查）</option>
-                  <option value="industrial">工业 / 专业用途</option>
-                  <option value="consumer">面向公众消费品</option>
+                  <option value="industrial_b2b">工业 / 专业制造（B2B 非接触）</option>
+                  <option value="consumer_general">普通消费品 / 零售成品（非直接接触）</option>
+                  <option value="consumer_skin">贴肤接触消费品（家具 / 鞋服 / 穿戴）</option>
+                  <option value="children_toy">儿童 / 玩具 / 婴童用品（可入口与贴肤）</option>
+                  <option value="food_contact">食品接触材料 / 食品包装涂层</option>
                 </select>
               </label>
               <label className="cas-bind-label">
@@ -1095,30 +1113,14 @@ export function CasCheckView({
                   onChange={(e) => setScenarioSector(e.target.value)}
                 >
                   <option value="">不限领域</option>
-                  <option value="coating_ink">涂料 / 油墨</option>
-                  <option value="adhesive">胶粘剂</option>
-                  <option value="electronics">电子电气</option>
-                  <option value="textile_leather">纺织 / 皮革 / 鞋服</option>
-                  <option value="plastic_rubber">塑料 / 橡胶</option>
-                  <option value="wood_water">木材防腐 / 防污 / 水处理</option>
-                  <option value="other_specialized">特殊专用品</option>
+                  <option value="coating_ink">涂料与水性材料</option>
+                  <option value="adhesive_ink">胶粘剂与油墨</option>
+                  <option value="consumer_toy">消费品与玩具</option>
+                  <option value="polymer_plastic">高分子与塑胶</option>
+                  <option value="electronics">电子电器</option>
+                  <option value="textile_leather">纺织与皮革</option>
+                  <option value="wood_water">木材防腐与水处理</option>
                 </select>
-              </label>
-              <label className="cas-archive-toggle">
-                <input
-                  type="checkbox"
-                  checked={scenarioSkinContact}
-                  onChange={(e) => setScenarioSkinContact(e.target.checked)}
-                />
-                <span>接触皮肤</span>
-              </label>
-              <label className="cas-archive-toggle">
-                <input
-                  type="checkbox"
-                  checked={scenarioFoodMouth}
-                  onChange={(e) => setScenarioFoodMouth(e.target.checked)}
-                />
-                <span>食品/儿童可入口</span>
               </label>
               {activeScenarioProfile && (
                 <button
@@ -1127,8 +1129,6 @@ export function CasCheckView({
                   onClick={() => {
                     setScenarioAudience("");
                     setScenarioSector("");
-                    setScenarioSkinContact(false);
-                    setScenarioFoodMouth(false);
                   }}
                 >
                   重置场景

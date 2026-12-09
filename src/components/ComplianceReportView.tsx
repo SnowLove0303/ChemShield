@@ -188,6 +188,43 @@ export function ComplianceReportView({
     }));
   };
 
+  const isSectionControlled = (sec: (typeof sections)[number]) =>
+    sec.summary.has_findings ||
+    sec.items.some((it) => it.outcome !== "NOT_LISTED" && it.outcome !== "NOT_APPLICABLE");
+
+  const allSectionsExpanded =
+    sections.length > 0 && sections.every((sec) => !collapsedRegIds[sec.regulation_id]);
+
+  const controlledOnlyExpanded =
+    sections.length > 0 &&
+    sections.every((sec) =>
+      isSectionControlled(sec)
+        ? !collapsedRegIds[sec.regulation_id]
+        : Boolean(collapsedRegIds[sec.regulation_id]),
+    );
+
+  const handleToggleAllSections = () => {
+    if (allSectionsExpanded) {
+      const next: Record<string, boolean> = {};
+      for (const sec of sections) {
+        next[sec.regulation_id] = true;
+      }
+      setCollapsedRegIds(next);
+    } else {
+      setCollapsedRegIds({});
+    }
+  };
+
+  const handleExpandControlledOnly = () => {
+    const next: Record<string, boolean> = {};
+    for (const sec of sections) {
+      if (!isSectionControlled(sec)) {
+        next[sec.regulation_id] = true;
+      }
+    }
+    setCollapsedRegIds(next);
+  };
+
   const handleOpenOrQuickArchive = async () => {
     setArchiveError(null);
     if (!archiveEnabled) {
@@ -364,6 +401,27 @@ export function ComplianceReportView({
               仅受控
             </button>
           </div>
+
+          {groupMode === "by-regulation" && sections.length > 0 && (
+            <div className="rpt-seg-group" role="group" aria-label="法规展开折叠控制">
+              <button
+                type="button"
+                className="rpt-seg-btn"
+                aria-pressed={allSectionsExpanded}
+                onClick={handleToggleAllSections}
+              >
+                {allSectionsExpanded ? "全部折叠" : "全部展开"}
+              </button>
+              <button
+                type="button"
+                className="rpt-seg-btn"
+                aria-pressed={controlledOnlyExpanded && !allSectionsExpanded}
+                onClick={handleExpandControlledOnly}
+              >
+                仅展开受控项
+              </button>
+            </div>
+          )}
 
           <div className="rpt-seg-group" role="group" aria-label="展示视角">
             <button
