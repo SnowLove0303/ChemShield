@@ -841,7 +841,7 @@ export function ProjectRecordsView({
                       data-outcome={gw.outcome}
                     >
                       <div className="rpt-warning-text">
-                        {gw.regulation_name_zh} · {gw.label}（CAS：{gw.cas_list.join("、")}，限值{" "}
+                        {gw.regulation_name_zh}：{gw.label}（CAS：{gw.cas_list.join("、")}，限值{" "}
                         {gw.limit_display}，结论：{gw.outcome_label}）
                       </div>
                     </li>
@@ -897,9 +897,9 @@ export function ProjectRecordsView({
                               <strong>{v.regulation_name_zh}</strong>
                               <span>：{v.outcome_label}</span>
                               {v.primary_group_name && <span>（{v.primary_group_name}）</span>}
-                              {v.limit_display !== "—" && <span> · {v.limit_display}</span>}
+                              {v.limit_display !== "—" && <span>（限值：{v.limit_display}）</span>}
                               {v.matched_rules.length > 1 && (
-                                <span> · 共命中 {v.matched_rules.length} 组条款</span>
+                                <span>，共命中 {v.matched_rules.length} 组条款</span>
                               )}
                               {!inspectedEval.snapshot.sanitized && v.explanation && (
                                 <div className="prj-verdict-explain">{v.explanation}</div>
@@ -1123,7 +1123,7 @@ export function ProjectRecordsView({
             <div className="prj-section-block">
               <div className="prj-block-head">
                 <h3 className="prj-block-title">
-                  检测历史记录{modelFilter ? ` · ${modelFilter}` : ""}
+                  检测历史记录{modelFilter ? `（型号：${modelFilter}）` : ""}
                 </h3>
                 {detail.history.length >= 2 && (
                   <button

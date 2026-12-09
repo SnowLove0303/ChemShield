@@ -201,27 +201,103 @@ function isMarkdownDividerLine(line: string): boolean {
   return t.length >= 3 && /^[\s|:\-—–]+$/.test(t);
 }
 
+function stripBalancedOuterParens(raw: string): string {
+  let text = raw.trim();
+  const pairs: ReadonlyArray<[string, string]> = [
+    ["(", ")"],
+    ["（", "）"],
+    ["[", "]"],
+    ["【", "】"],
+  ];
+  let changed = true;
+  while (changed && text.length >= 2) {
+    changed = false;
+    for (const [open, close] of pairs) {
+      if (text.startsWith(open) && text.endsWith(close)) {
+        let depth = 0;
+        let wrapsAll = true;
+        for (let i = 0; i < text.length; i += 1) {
+          if (text[i] === open) depth += 1;
+          else if (text[i] === close) depth -= 1;
+          if (depth === 0 && i < text.length - 1) {
+            wrapsAll = false;
+            break;
+          }
+        }
+        if (wrapsAll && depth === 0) {
+          text = text.slice(1, -1).trim();
+          changed = true;
+        }
+      }
+    }
+  }
+  return text;
+}
+
+function stripUnmatchedEdgeParens(raw: string): string {
+  let text = raw.trim();
+  const openCount = (s: string, ch: string) => s.split(ch).length - 1;
+  // Strip unmatched leading closing brackets
+  while (/^[)\]）】]/.test(text)) {
+    text = text.slice(1).trim();
+  }
+  // Strip unmatched trailing opening brackets
+  while (/[(\[（【]$/.test(text)) {
+    text = text.slice(0, -1).trim();
+  }
+  // Strip unmatched single leading '(' or '（' if there is no matching closer
+  if (text.startsWith("(") && openCount(text, "(") > openCount(text, ")")) {
+    text = text.slice(1).trim();
+  }
+  if (text.startsWith("（") && openCount(text, "（") > openCount(text, "）")) {
+    text = text.slice(1).trim();
+  }
+  if (text.endsWith(")") && openCount(text, ")") > openCount(text, "(")) {
+    text = text.slice(0, -1).trim();
+  }
+  if (text.endsWith("）") && openCount(text, "）") > openCount(text, "（")) {
+    text = text.slice(0, -1).trim();
+  }
+  return text;
+}
+
 function cleanMaterialText(raw: string): string | null {
   let text = raw
     .replace(/\bCAS(?:\s*(?:No\.?|Number|#|号|编号))?\s*[:：]?\s*/gi, " ")
-    .replace(/(?:含量|浓度|质量分数|配比|备注)\s*[:：]\s*/g, " ")
-    .replace(/^[(\[（【\s,，;；:：\-—–/]+/, "")
-    .replace(/[)\]）】\s,，;；:：\-—–/]+$/, "")
-    .replace(/\(\s*\)|（\s*）|\[\s*\]/g, "")
+    .replace(/(?:含量|占比|浓度|质量分数|配比|比例|备注|余量约|余量|约占|约为)\s*[:：]?\s*(?=$|[\s,，;；(（\[【])/g, " ")
+    .replace(/(?:^|[\s,，;；])约(?=$|[\s,，;；(（\[【])/g, " ")
+    .replace(/\b(?:content|conc\.?|weight|wt\s*%|w\s*\/\s*w)\s*[:：]?\s*(?=$|[\s,，;；(（\[【])/gi, " ")
+    .replace(/\(\s*\)|（\s*）|\[\s*\]|【\s*】/g, "")
+    .replace(/^[\s,，;；:：\-—–/]+/, "")
+    .replace(/[\s,，;；:：\-—–/]+$/, "")
     .replace(/\s{2,}/g, " ")
+    .trim();
+
+  text = stripUnmatchedEdgeParens(text);
+  text = stripBalancedOuterParens(text);
+  text = text
+    .replace(/^[\s,，;；:：\-—–/]+/, "")
+    .replace(/[\s,，;；:：\-—–/]+$/, "")
     .trim();
 
   if (!text || QUALITATIVE_ONLY_RE.test(text) || PURE_INDEX_RE.test(text)) {
     return null;
   }
-  // Remove unbalanced outer wrapper parens if whole string is wrapped
-  if (
-    (text.startsWith("(") && text.endsWith(")")) ||
-    (text.startsWith("（") && text.endsWith("）"))
-  ) {
-    text = text.slice(1, -1).trim();
+  return text;
+}
+
+function joinMaterialNoteParts(parts: string[]): string | null {
+  const unique: string[] = [];
+  for (const part of parts) {
+    const clean = part.trim();
+    if (!clean) continue;
+    if (!unique.includes(clean)) {
+      unique.push(clean);
+    }
   }
-  return text || null;
+  if (unique.length === 0) return null;
+  if (unique.length === 1) return unique[0];
+  return `${unique[0]}（${unique.slice(1).join("，")}）`;
 }
 
 function parseCellConcentration(
@@ -316,6 +392,12 @@ function parseFreeTextSegment(
   let left = norm.slice(0, anchor.start).replace(LEADING_LIST_INDEX_RE, "");
   let right = norm.slice(anchor.end);
 
+  // Strip matched wrapper brackets directly enclosing the CAS token, e.g. "去离子水(7732-18-5)"
+  if (/[(\[（【]\s*$/.test(left) && /^\s*[)\]）】]/.test(right)) {
+    left = left.replace(/[(\[（【]\s*$/, "");
+    right = right.replace(/^\s*[)\]）】]/, "");
+  }
+
   let contentRaw: string | null = null;
   let explicitUnit: ConcentrationUnit | null = null;
 
@@ -377,7 +459,7 @@ function parseFreeTextSegment(
   const leftNote = cleanMaterialText(left);
   const rightNote = cleanMaterialText(right);
   const noteParts = [leftNote, rightNote].filter((part): part is string => Boolean(part));
-  const materialNote = noteParts.length > 0 ? noteParts.join(" · ") : null;
+  const materialNote = joinMaterialNoteParts(noteParts);
 
   const resolvedUnit: ConcentrationUnit = explicitUnit ?? headerUnit ?? defaultUnit;
   const unitSource: ParsedCasBatchRow["unit_source"] = explicitUnit
@@ -682,7 +764,7 @@ export function parseCasBatchText(
       cas_no: casMatch.cas,
       content_raw: contentRaw,
       unit: resolvedUnit,
-      material_note: noteParts.length > 0 ? noteParts.join(" · ") : null,
+      material_note: joinMaterialNoteParts(noteParts),
       source_line: entry.num,
       unit_source: unitSource,
     });

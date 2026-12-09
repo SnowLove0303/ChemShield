@@ -114,7 +114,7 @@ const { parseCasBatchText } = await import(modUrl);
   assert.equal(res.rows[0].cas_no, "7439-92-1");
   assert.equal(res.rows[0].content_raw, "0.05-0.15");
   assert.equal(res.rows[0].unit, "%");
-  assert.equal(res.rows[0].material_note, "铅 · 颜料");
+  assert.equal(res.rows[0].material_note, "铅（颜料）");
 
   assert.equal(res.rows[1].cas_no, "117-81-7");
   assert.equal(res.rows[1].content_raw, "600");
@@ -162,6 +162,27 @@ const { parseCasBatchText } = await import(modUrl);
   assert.equal(res.rows[1].cas_no, "7732-18-5");
   assert.equal(res.rows[1].content_raw, null);
   assert.equal(res.rows[1].material_note, "Water");
+}
+
+// 6. Real-world free-text notes with wrapped CAS parens and concentration introducers (no middle dot or broken parens)
+{
+  const input = [
+    "聚丙烯酸树脂 CAS: 9003-01-4 占比 35%（非受控）",
+    "去离子水(7732-18-5) 余量约 60%",
+    "防腐剂MIT 2682-20-4 含量 0.004%（等于 40 ppm，测欧盟 BPR/CLP）",
+    "颜料含铅 7439-92-1 <= 110 ppm（测中东/非洲 90 ppm 临界超标）",
+    "增塑剂 DEHP 117-81-7，0.05-0.12%（区间跨越 1000 ppm 测风险提示 + 加州65具体安全港）",
+  ].join("\n");
+  const res = parseCasBatchText(input, "%");
+  assert.equal(res.rows.length, 5);
+  assert.equal(res.rows[0].material_note, "聚丙烯酸树脂（非受控）");
+  assert.equal(res.rows[1].material_note, "去离子水");
+  assert.equal(res.rows[2].material_note, "防腐剂MIT（等于 40 ppm,测欧盟 BPR/CLP）");
+  assert.equal(res.rows[3].material_note, "颜料含铅（测中东/非洲 90 ppm 临界超标）");
+  assert.equal(res.rows[4].material_note, "增塑剂 DEHP（区间跨越 1000 ppm 测风险提示 + 加州65具体安全港）");
+  for (const row of res.rows) {
+    assert.ok(!row.material_note?.includes("·"), `unexpected middle dot in: ${row.material_note}`);
+  }
 }
 
 console.log("PASS: All casBatchParser assertions passed cleanly.");

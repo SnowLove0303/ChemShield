@@ -332,7 +332,7 @@ export function ComplianceReportView({
               onClick={() => onJumpToRecords?.(archivedInfo.projectId)}
             >
               <Check size={12} strokeWidth={2} aria-hidden="true" />
-              <span>已完整归档 · 查看历史</span>
+              <span>已完整归档（查看历史）</span>
             </button>
           )}
         </div>
@@ -396,7 +396,7 @@ export function ComplianceReportView({
         <div className="rpt-verdict-main">
           <strong className="rpt-verdict-title">{summary.verdict_label}</strong>
           <span className="rpt-verdict-scope">
-            {summary.regulation_count} 部法规 · {summary.cas_count} 项 CAS
+            共核查 {summary.regulation_count} 部法规、{summary.cas_count} 项 CAS
           </span>
         </div>
 
@@ -448,7 +448,7 @@ export function ComplianceReportView({
                 data-outcome={warning.outcome}
               >
                 <div className="rpt-warning-text">
-                  <strong>{warning.regulation_name_zh}</strong> · {warning.message}
+                  <strong>{warning.regulation_name_zh}</strong>：{warning.message}
                 </div>
               </li>
             ))}
@@ -489,7 +489,7 @@ export function ComplianceReportView({
                     <div className="rpt-group-title-wrap">
                       <span className="rpt-group-title">{sec.regulation_name_zh}</span>
                       <span className="rpt-group-meta">
-                        {sec.country_region} · {sec.industry} · {sec.version}
+                        {sec.country_region} / {sec.industry}（{sec.version}）
                       </span>
                     </div>
                     <div className="rpt-group-tallies">
@@ -648,7 +648,7 @@ export function ComplianceReportView({
                                           {item.matched_rules.map((mr) => (
                                             <li key={mr.rule_id} data-outcome={mr.outcome}>
                                               <strong>{mr.limit_display}</strong>
-                                              {mr.scope ? ` · ${mr.scope}` : ""} — {mr.explanation}
+                                              {mr.scope ? `（${mr.scope}）` : ""}：{mr.explanation}
                                             </li>
                                           ))}
                                         </ul>
@@ -697,11 +697,11 @@ export function ComplianceReportView({
                       <span className="rpt-group-title">
                         {String(inputRow.row_number).padStart(2, "0")}{" "}
                         <span className="rpt-mono">{inputRow.cas_no}</span>
-                        {inputRow.substance_name_zh ? ` · ${inputRow.substance_name_zh}` : ""}
+                        {inputRow.substance_name_zh ? `（${inputRow.substance_name_zh}）` : ""}
                       </span>
                       <span className="rpt-group-meta">
-                        {aliasesPreview.length > 0 ? `常用名：${aliasesPreview.join(" / ")} · ` : ""}
-                        {inputRow.material_note ? `${inputRow.material_note} · ` : ""}
+                        {aliasesPreview.length > 0 ? `常用名：${aliasesPreview.join(" / ")}，` : ""}
+                        {inputRow.material_note ? `${inputRow.material_note}，` : ""}
                         {inputRow.input_display}
                         {inputRow.converted_ppm_display &&
                         !inputRow.input_display.endsWith(" ppm") &&
@@ -727,7 +727,7 @@ export function ComplianceReportView({
                       <thead>
                         <tr>
                           <th className="rpt-col-reg">法律法规</th>
-                          <th className="rpt-col-region">国家 · 行业</th>
+                          <th className="rpt-col-region">市场 / 行业</th>
                           <th className="rpt-col-hit">命中物质 / 管控组</th>
                           <th className="rpt-col-limit">法规限值</th>
                           <th className="rpt-col-outcome">核查结论</th>
@@ -738,7 +738,7 @@ export function ComplianceReportView({
                           <tr key={`${inputRow.row_id}-${regulationId}`} data-outcome={item.outcome}>
                             <td className="rpt-col-reg">{regulationName}</td>
                             <td className="rpt-col-region">
-                              {countryRegion} · {industry}
+                              {countryRegion} / {industry}
                             </td>
                             <td className="rpt-col-hit">
                               {item.matched_rule_count === 0 ? (

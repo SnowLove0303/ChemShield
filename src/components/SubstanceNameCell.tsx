@@ -57,7 +57,7 @@ export function buildSubstanceTooltip(
     sourceLabel ? `来源：${sourceLabel}` : null,
   ]
     .filter(Boolean)
-    .join(" · ");
+    .join("，");
 }
 
 export interface SubstanceNameCellProps {

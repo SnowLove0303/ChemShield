@@ -138,7 +138,7 @@ export function UpdateCenterModal({
           <div className="cas-modal-title-group">
             <h2 id="upd-modal-title" className="upd-title">更新中心</h2>
             <span className="upd-mode-label">
-              v{currentVersion} · {isInstalled ? "安装版" : "便携版"}
+              v{currentVersion}（{isInstalled ? "安装版" : "便携版"}）
             </span>
           </div>
           <div className="upd-header-actions">

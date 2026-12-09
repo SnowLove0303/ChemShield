@@ -797,7 +797,7 @@ export function CasCheckView({
             </span>
           ) : activeBinding ? (
             <span className="cas-bind-hint">
-              检测后将自动完整留档至 {activeBinding.projectName} · {activeBinding.modelCode}
+              检测后将自动完整留档至 {activeBinding.projectName}（型号：{activeBinding.modelCode}）
               {workspaceLabel ? `（${workspaceLabel}）` : ""}
             </span>
           ) : null}
@@ -1057,11 +1057,11 @@ export function CasCheckView({
                 </h2>
                 <span
                   className="cas-modal-submeta"
-                  title={`查限值 ${qualCount} 项 · 判超标 ${quantCount} 项${
-                    duplicateCount > 0 ? ` · 重复 ${duplicateCount} 项` : ""
+                  title={`查限值 ${qualCount} 项，判超标 ${quantCount} 项${
+                    duplicateCount > 0 ? `，重复 ${duplicateCount} 项` : ""
                   }`}
                 >
-                  已选 {selectedRegIds.length}/{allRegulations.length} · 待检 {validCount} 项
+                  已选 {selectedRegIds.length}/{allRegulations.length} 部法规，待检 {validCount} 项
                 </span>
               </div>
               <button
@@ -1240,7 +1240,7 @@ export function CasCheckView({
                           {reg.name_zh}
                         </span>
                         <span className="cas-reg-meta">
-                          {reg.country_region} · {reg.industry}
+                          {reg.country_region} / {reg.industry}
                         </span>
                       </label>
                     );

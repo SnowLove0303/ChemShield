@@ -329,7 +329,7 @@ export function RegulationDetailView({
         {detail && (
           <div className="reg-detail-meta-strip">
             <span className="reg-meta-item">
-              {detail.groups.length} 组 · {detail.regulation.rule_count} 条
+              共 {detail.groups.length} 组、{detail.regulation.rule_count} 条
             </span>
             <span className="reg-meta-item" title={detail.regulation.updated_at}>
               {formatUpdatedDate(detail.regulation.updated_at)}
@@ -457,7 +457,7 @@ export function RegulationDetailView({
         <div className="reg-toolbar-meta">
           <span className="reg-count-pill">
             {viewMode === "grouped"
-              ? `${sections.length} 组 · ${detail?.rules.length ?? 0} 条`
+              ? `共 ${sections.length} 组、${detail?.rules.length ?? 0} 条`
               : `当前显示 ${detail?.rules.length ?? 0} 条`}
           </span>
 

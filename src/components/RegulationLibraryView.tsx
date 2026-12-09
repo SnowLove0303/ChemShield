@@ -20,7 +20,7 @@ function formatIndustries(raw: string): string {
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean)
-    .join(" · ");
+    .join("、");
 }
 
 function formatUpdatedDate(raw: string): string {

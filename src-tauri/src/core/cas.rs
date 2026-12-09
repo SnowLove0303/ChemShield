@@ -310,7 +310,7 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
                 (Some(AssessmentMode::Quantitative), Some(bounds)) => {
                     Some(format_assessment_basis(bounds))
                 }
-                _ => Some("定性 · 仅查限值".to_owned()),
+                _ => Some("定性（仅查限值）".to_owned()),
             }
         };
 
@@ -610,13 +610,13 @@ fn format_concentration_summary(bounds: &NormalizedConcentration) -> String {
 fn format_assessment_basis(bounds: &NormalizedConcentration) -> String {
     let ppm_expr = format_bounds_ppm(bounds);
     match bounds.kind {
-        ConcentrationInputKind::Exact => format!("定量 · 折算 {ppm_expr}"),
-        ConcentrationInputKind::Range => format!("按区间定量 · {ppm_expr}"),
+        ConcentrationInputKind::Exact => format!("定量（折算 {ppm_expr}）"),
+        ConcentrationInputKind::Range => format!("按区间定量（{ppm_expr}）"),
         ConcentrationInputKind::GreaterThan | ConcentrationInputKind::GreaterOrEqual => {
-            format!("按下界定量 · {ppm_expr}")
+            format!("按下界定量（{ppm_expr}）")
         }
         ConcentrationInputKind::LessThan | ConcentrationInputKind::LessOrEqual => {
-            format!("按上界定量 · {ppm_expr}")
+            format!("按上界定量（{ppm_expr}）")
         }
     }
 }
@@ -816,12 +816,12 @@ mod tests {
         assert_eq!(res.rows[0].status_label, "通过");
         assert_eq!(
             res.rows[0].assessment_summary.as_deref(),
-            Some("按区间定量 · 10000 ~ 50000 ppm")
+            Some("按区间定量（10000 ~ 50000 ppm）")
         );
         assert_eq!(res.rows[1].status_label, "通过");
         assert_eq!(
             res.rows[1].assessment_summary.as_deref(),
-            Some("按下界定量 · > 400000 ppm")
+            Some("按下界定量（> 400000 ppm）")
         );
 
         let b0 = res.rows[0].concentration_bounds.as_ref().unwrap();
