@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Edit3,
-  ExternalLink,
   FileText,
   Paperclip,
   Plus,
@@ -64,12 +63,6 @@ function draftFromRecord(doc: EnterpriseDocRecord): EditorDraft {
     summary: doc.summary ?? "",
     content_markdown: doc.content_markdown,
   };
-}
-
-function formatFileSize(bytes: number | null): string {
-  if (!bytes || bytes <= 0) return "";
-  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
 function inferCategoryFromFilename(fileName: string): string {
@@ -603,32 +596,36 @@ export function EnterpriseDocsView({ workspaceLabel }: EnterpriseDocsViewProps) 
                 </button>
               </div>
             </div>
+          ) : activeDoc.attachment_name ? (
+            <EnterpriseDocOfficeViewer
+              doc={activeDoc}
+              submitting={submitting}
+              onEditMeta={handleStartEdit}
+              onDeleteDoc={() => void handleDelete(activeDoc.id)}
+              onOpenExternal={() => void handleOpenAttachment(activeDoc.id)}
+              onAttachmentSaved={(updated) => {
+                setActiveDoc(updated);
+                void refreshList(updated.id);
+              }}
+            />
           ) : (
-            <div className="edoc-reader">
-              <div className="edoc-reader-head">
-                <div className="edoc-reader-title-wrap">
-                  <div className="edoc-reader-badges">
-                    <span className="edoc-item-cat">{activeDoc.category}</span>
-                    {activeDoc.version && <span className="edoc-meta-pill">版本：{activeDoc.version}</span>}
-                    {activeDoc.effective_date && (
-                      <span className="edoc-meta-pill">日期：{activeDoc.effective_date}</span>
-                    )}
-                    {activeDoc.customer_or_market && (
-                      <span className="edoc-meta-pill">适用：{activeDoc.customer_or_market}</span>
-                    )}
-                  </div>
-                  <h3 className="edoc-reader-title">{activeDoc.title}</h3>
-                  {activeDoc.summary && <p className="edoc-reader-summary">{activeDoc.summary}</p>}
+            <div className="edoc-viewer-root">
+              <div className="edoc-compact-bar">
+                <div className="edoc-compact-title-group">
+                  <span className="edoc-item-cat">{activeDoc.category}</span>
+                  <h3 className="edoc-compact-title">{activeDoc.title}</h3>
+                  {activeDoc.version && (
+                    <span className="edoc-compact-size">{activeDoc.version}</span>
+                  )}
                 </div>
-
-                <div className="edoc-reader-actions">
+                <div className="edoc-compact-actions">
                   <button
                     type="button"
-                    className="cas-secondary-btn"
+                    className="cas-secondary-btn edoc-bar-btn"
                     onClick={handleStartEdit}
                   >
                     <Edit3 size={13} strokeWidth={1.75} aria-hidden="true" />
-                    <span>{activeDoc.attachment_name ? "编辑信息" : "编辑"}</span>
+                    <span>编辑</span>
                   </button>
                   {confirmDeleteId === activeDoc.id ? (
                     <>
@@ -655,55 +652,20 @@ export function EnterpriseDocsView({ workspaceLabel }: EnterpriseDocsViewProps) 
                       aria-label="删除文档"
                       onClick={() => setConfirmDeleteId(activeDoc.id)}
                     >
-                      <Trash2 size={14} strokeWidth={1.75} aria-hidden="true" />
+                      <Trash2 size={13} strokeWidth={1.75} aria-hidden="true" />
                     </button>
                   )}
                 </div>
               </div>
 
-              {activeDoc.attachment_name && (
-                <div className="edoc-attachment-bar">
-                  <div className="edoc-att-info">
-                    <Paperclip size={14} strokeWidth={1.75} aria-hidden="true" />
-                    <span className="edoc-att-name">{activeDoc.attachment_name}</span>
-                    {activeDoc.attachment_size_bytes && (
-                      <span className="edoc-att-size">
-                        （{formatFileSize(activeDoc.attachment_size_bytes)}）
-                      </span>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    className="cas-secondary-btn"
-                    onClick={() => void handleOpenAttachment(activeDoc.id)}
-                  >
-                    <ExternalLink size={13} strokeWidth={1.75} aria-hidden="true" />
-                    <span>打开原件</span>
-                  </button>
-                </div>
-              )}
-
-              <div className="edoc-reader-body">
-                {activeDoc.attachment_name ? (
-                  <EnterpriseDocOfficeViewer
-                    doc={activeDoc}
-                    onOpenExternal={() => void handleOpenAttachment(activeDoc.id)}
-                    onAttachmentSaved={(updated) => {
-                      setActiveDoc(updated);
-                      void refreshList(updated.id);
-                    }}
-                  />
-                ) : activeDoc.content_markdown.trim() ? (
-                  <pre className="edoc-content-pre edoc-text-scroll">
+              <div className="edoc-viewer-stage">
+                {activeDoc.content_markdown.trim() ? (
+                  <pre className="edoc-content-pre edoc-text-pad">
                     {activeDoc.content_markdown}
                   </pre>
                 ) : (
-                  <div className="edoc-no-body">暂无正文，可点击上方「编辑」录入内容。</div>
+                  <div className="edoc-viewer-state">暂无正文</div>
                 )}
-              </div>
-
-              <div className="edoc-reader-foot">
-                <span>最后更新：{activeDoc.updated_at}</span>
               </div>
             </div>
           )}

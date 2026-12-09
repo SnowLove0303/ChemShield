@@ -4,14 +4,21 @@
 
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
+
+#[cfg(target_os = "windows")]
+use std::os::windows::process::CommandExt;
 
 use serde::{Deserialize, Serialize};
 
 const INDEX_FILE_NAME: &str = "index.json";
 const ATTACHMENTS_DIR_NAME: &str = "attachments";
+const PREVIEW_CACHE_DIR_NAME: &str = ".preview_cache";
 const MAX_IMPORT_BYTES: usize = 30 * 1024 * 1024; // 30 MiB per attachment
+#[cfg(target_os = "windows")]
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 static ID_SEQ: AtomicU64 = AtomicU64::new(1);
 
@@ -83,6 +90,8 @@ pub struct SaveEnterpriseDocInput {
 pub struct EnterpriseDocAttachmentPayload {
     pub doc_id: String,
     pub file_name: String,
+    pub effective_format: String,
+    pub converted_from_doc: bool,
     pub mime_type: String,
     pub size_bytes: u64,
     pub content_base64: String,
@@ -94,6 +103,8 @@ pub struct UpdateEnterpriseDocAttachmentInput {
     pub content_base64: String,
     #[serde(default)]
     pub content_markdown: Option<String>,
+    #[serde(default)]
+    pub target_file_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -485,6 +496,249 @@ fn infer_mime_type(file_name: &str) -> &'static str {
     }
 }
 
+fn infer_effective_format(file_name: &str) -> &'static str {
+    let ext = Path::new(file_name)
+        .extension()
+        .and_then(|s| s.to_str())
+        .map(str::to_ascii_lowercase)
+        .unwrap_or_default();
+    match ext.as_str() {
+        "pdf" => "pdf",
+        "docx" => "docx",
+        "doc" => "doc",
+        "xlsx" | "xls" | "csv" => "excel",
+        "zip" => "zip",
+        "md" | "txt" | "json" | "tsv" => "text",
+        _ => "other",
+    }
+}
+
+fn preview_cache_dir(data_dir: &Path) -> PathBuf {
+    docs_root(data_dir).join(PREVIEW_CACHE_DIR_NAME)
+}
+
+fn clear_preview_cache_for_doc(data_dir: &Path, doc_id: &str) {
+    let cache_dir = preview_cache_dir(data_dir);
+    let prefix = format!("{doc_id}_");
+    if let Ok(entries) = fs::read_dir(&cache_dir) {
+        for entry in entries.flatten() {
+            if let Some(name) = entry.file_name().to_str() {
+                if name.starts_with(&prefix) {
+                    let _ = fs::remove_file(entry.path());
+                }
+            }
+        }
+    }
+}
+
+fn run_hidden_command(program: &str, args: &[&str]) -> bool {
+    let mut cmd = Command::new(program);
+    cmd.args(args);
+    #[cfg(target_os = "windows")]
+    {
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    cmd.output().map(|out| out.status.success()).unwrap_or(false)
+}
+
+fn try_convert_legacy_doc_to_docx(src: &Path, cache_dst: &Path) -> Option<Vec<u8>> {
+    if let Some(parent) = cache_dst.parent() {
+        let _ = fs::create_dir_all(parent);
+    }
+    let tmp_dir = std::env::temp_dir().join(format!("chemshield-doc-conv-{}", next_doc_id()));
+    if fs::create_dir_all(&tmp_dir).is_err() {
+        return None;
+    }
+
+    // Tier 1a: LibreOffice headless conversion (fast, zero UI popups)
+    let src_str = src.to_string_lossy().to_string();
+    let tmp_str = tmp_dir.to_string_lossy().to_string();
+    if run_hidden_command(
+        "soffice",
+        &["--headless", "--convert-to", "docx", "--outdir", &tmp_str, &src_str],
+    ) {
+        if let Ok(entries) = fs::read_dir(&tmp_dir) {
+            for entry in entries.flatten() {
+                let p = entry.path();
+                if p.extension().and_then(|e| e.to_str()).map(|s| s.eq_ignore_ascii_case("docx"))
+                    == Some(true)
+                {
+                    if let Ok(bytes) = fs::read(&p) {
+                        if !bytes.is_empty() {
+                            let _ = fs::write(cache_dst, &bytes);
+                            let _ = fs::remove_dir_all(&tmp_dir);
+                            return Some(bytes);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Tier 1b: Windows COM automation (Microsoft Word / WPS Writer)
+    #[cfg(target_os = "windows")]
+    {
+        let out_docx = tmp_dir.join("converted.docx");
+        let ps_src = src_str.replace('\'', "''");
+        let ps_dst = out_docx.to_string_lossy().replace('\'', "''");
+        let ps_script = format!(
+            "$ErrorActionPreference='Stop'; \
+             $src='{ps_src}'; $dst='{ps_dst}'; \
+             foreach ($prog in @('Word.Application','KWPS.Application')) {{ \
+               $app = $null; $doc = $null; \
+               try {{ \
+                 $app = New-Object -ComObject $prog; \
+                 $app.Visible = $false; \
+                 try {{ $app.DisplayAlerts = 0 }} catch {{}}; \
+                 $doc = $app.Documents.Open($src, $false, $true); \
+                 $doc.SaveAs2($dst, 16); \
+                 $doc.Close($false); $app.Quit(); \
+                 if (Test-Path $dst) {{ exit 0 }} \
+               }} catch {{ \
+                 if ($doc) {{ try {{ $doc.Close($false) }} catch {{}} }}; \
+                 if ($app) {{ try {{ $app.Quit() }} catch {{}} }} \
+               }} \
+             }}; exit 1"
+        );
+        if run_hidden_command(
+            "powershell",
+            &["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", &ps_script],
+        ) {
+            if let Ok(bytes) = fs::read(&out_docx) {
+                if !bytes.is_empty() {
+                    let _ = fs::write(cache_dst, &bytes);
+                    let _ = fs::remove_dir_all(&tmp_dir);
+                    return Some(bytes);
+                }
+            }
+        }
+    }
+
+    let _ = fs::remove_dir_all(&tmp_dir);
+    None
+}
+
+fn extract_legacy_doc_fallback_text(bytes: &[u8]) -> String {
+    // 1. RTF disguised as .doc
+    if bytes.starts_with(b"{\\rtf") {
+        let raw = String::from_utf8_lossy(bytes);
+        let mut out = String::new();
+        let mut chars = raw.chars().peekable();
+        while let Some(c) = chars.next() {
+            match c {
+                '{' | '}' => {}
+                '\\' => {
+                    if let Some(&next) = chars.peek() {
+                        if next == '\'' {
+                            let _ = chars.next();
+                            let _ = chars.next();
+                            let _ = chars.next();
+                        } else if next == '\n' || next == '\r' {
+                            let _ = chars.next();
+                            out.push('\n');
+                        } else {
+                            let mut word = String::new();
+                            while let Some(&ch) = chars.peek() {
+                                if ch.is_ascii_alphabetic() {
+                                    word.push(ch);
+                                    chars.next();
+                                } else {
+                                    break;
+                                }
+                            }
+                            while let Some(&ch) = chars.peek() {
+                                if ch.is_ascii_digit() || ch == '-' {
+                                    chars.next();
+                                } else {
+                                    break;
+                                }
+                            }
+                            if chars.peek() == Some(&' ') {
+                                chars.next();
+                            }
+                            if word == "par" || word == "line" {
+                                out.push('\n');
+                            }
+                        }
+                    }
+                }
+                _ => out.push(c),
+            }
+        }
+        let trimmed = out.trim();
+        if !trimmed.is_empty() {
+            return trimmed.to_owned();
+        }
+    }
+
+    // 2. HTML disguised as .doc
+    let sample_head = String::from_utf8_lossy(&bytes[..bytes.len().min(512)]).to_ascii_lowercase();
+    if sample_head.contains("<html") || sample_head.contains("<body") || sample_head.contains("<!doctype") {
+        let raw = String::from_utf8_lossy(bytes);
+        let mut out = String::new();
+        let mut in_tag = false;
+        for ch in raw.chars() {
+            match ch {
+                '<' => in_tag = true,
+                '>' => {
+                    in_tag = false;
+                    out.push(' ');
+                }
+                _ if !in_tag => out.push(ch),
+                _ => {}
+            }
+        }
+        let cleaned = out
+            .lines()
+            .map(str::trim)
+            .filter(|l| !l.is_empty())
+            .collect::<Vec<_>>()
+            .join("\n");
+        if !cleaned.is_empty() {
+            return cleaned;
+        }
+    }
+
+    // 3. OLE2 binary Word 97-2003: scan UTF-16LE readable runs (CJK + printable ASCII)
+    let mut lines: Vec<String> = Vec::new();
+    let mut current = String::new();
+    let mut i = 0;
+    while i + 1 < bytes.len() {
+        let code = u16::from_le_bytes([bytes[i], bytes[i + 1]]);
+        let ch_opt = char::from_u32(u32::from(code));
+        let is_good = match ch_opt {
+            Some(c) if ('\u{4E00}'..='\u{9FFF}').contains(&c) => true,
+            Some(c) if ('\u{3000}'..='\u{303F}').contains(&c) || ('\u{FF00}'..='\u{FFEF}').contains(&c) => true,
+            Some(c) if c.is_ascii_graphic() || c == ' ' || c == '\t' => true,
+            _ => false,
+        };
+        if is_good {
+            if let Some(c) = ch_opt {
+                current.push(c);
+            }
+        } else {
+            let trimmed = current.trim();
+            if trimmed.chars().count() >= 4
+                && trimmed.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c) || c.is_ascii_alphabetic())
+            {
+                lines.push(trimmed.to_owned());
+            }
+            current.clear();
+        }
+        i += 2;
+    }
+    let trimmed = current.trim();
+    if trimmed.chars().count() >= 4 {
+        lines.push(trimmed.to_owned());
+    }
+
+    if lines.is_empty() {
+        "未能提取旧版 .doc 文本，请点击右上角「打开原件」查阅。".to_owned()
+    } else {
+        lines.join("\n")
+    }
+}
+
 pub fn read_enterprise_doc_attachment_base64(
     data_dir: &Path,
     doc_id: &str,
@@ -497,8 +751,76 @@ pub fn read_enterprise_doc_attachment_base64(
     let file_name = doc
         .attachment_name
         .unwrap_or_else(|| "document.bin".to_owned());
+    let fmt = infer_effective_format(&file_name);
+
+    if fmt == "doc" {
+        // Tier 0: ZIP-backed .docx saved with .doc extension
+        if bytes.starts_with(b"PK\x03\x04") {
+            return Ok(EnterpriseDocAttachmentPayload {
+                doc_id: doc.id,
+                file_name,
+                effective_format: "docx".to_owned(),
+                converted_from_doc: true,
+                mime_type: infer_mime_type("converted.docx").to_owned(),
+                size_bytes: bytes.len() as u64,
+                content_base64: encode_base64(&bytes),
+            });
+        }
+
+        // Tier 1: Cached silent headless conversion (.doc -> .docx)
+        let mtime_secs = fs::metadata(&full)
+            .and_then(|m| m.modified())
+            .ok()
+            .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        let cache_path = preview_cache_dir(data_dir)
+            .join(format!("{}_{}_{}.docx", doc.id, bytes.len(), mtime_secs));
+        if cache_path.is_file() {
+            if let Ok(cached) = fs::read(&cache_path) {
+                if !cached.is_empty() {
+                    return Ok(EnterpriseDocAttachmentPayload {
+                        doc_id: doc.id,
+                        file_name,
+                        effective_format: "docx".to_owned(),
+                        converted_from_doc: true,
+                        mime_type: infer_mime_type("converted.docx").to_owned(),
+                        size_bytes: bytes.len() as u64,
+                        content_base64: encode_base64(&cached),
+                    });
+                }
+            }
+        }
+        if let Some(converted) = try_convert_legacy_doc_to_docx(&full, &cache_path) {
+            return Ok(EnterpriseDocAttachmentPayload {
+                doc_id: doc.id,
+                file_name,
+                effective_format: "docx".to_owned(),
+                converted_from_doc: true,
+                mime_type: infer_mime_type("converted.docx").to_owned(),
+                size_bytes: bytes.len() as u64,
+                content_base64: encode_base64(&converted),
+            });
+        }
+
+        // Tier 2: Pure-Rust offline text extraction fallback (zero external dependencies)
+        let extracted = extract_legacy_doc_fallback_text(&bytes);
+        let text_bytes = extracted.into_bytes();
+        return Ok(EnterpriseDocAttachmentPayload {
+            doc_id: doc.id,
+            file_name,
+            effective_format: "text".to_owned(),
+            converted_from_doc: true,
+            mime_type: "text/plain; charset=utf-8".to_owned(),
+            size_bytes: bytes.len() as u64,
+            content_base64: encode_base64(&text_bytes),
+        });
+    }
+
     Ok(EnterpriseDocAttachmentPayload {
         doc_id: doc.id,
+        effective_format: fmt.to_owned(),
+        converted_from_doc: false,
         mime_type: infer_mime_type(&file_name).to_owned(),
         file_name,
         size_bytes: bytes.len() as u64,
@@ -518,16 +840,54 @@ pub fn update_enterprise_doc_attachment_base64(
         return Err("保存的附件不能超过 30 MB".to_owned());
     }
 
-    let full = resolve_enterprise_doc_attachment_path(data_dir, &input.doc_id)?;
-    let tmp = full.with_extension("tmp_write");
-    fs::write(&tmp, &bytes).map_err(|e| format!("写入附件临时文件失败: {e}"))?;
-    fs::rename(&tmp, &full).map_err(|e| format!("更新附件原件失败: {e}"))?;
-
+    let old_full = resolve_enterprise_doc_attachment_path(data_dir, &input.doc_id)?;
     let mut idx = load_index(data_dir)?;
     let target = input.doc_id.trim();
     let Some(doc) = idx.docs.iter_mut().find(|d| d.id == target) else {
         return Err("未找到指定企业法规文档索引".to_owned());
     };
+
+    let desired_name = input
+        .target_file_name
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(sanitize_filename);
+
+    if let Some(new_name) = desired_name {
+        if doc.attachment_name.as_deref() != Some(new_name.as_str()) {
+            let att_dir = attachments_dir(data_dir);
+            fs::create_dir_all(&att_dir).map_err(|e| format!("创建附件存储目录失败: {e}"))?;
+            let stored_file_name = format!("{}_{}", doc.id, new_name);
+            let new_full = att_dir.join(&stored_file_name);
+            let tmp = new_full.with_extension("tmp_write");
+            fs::write(&tmp, &bytes).map_err(|e| format!("写入附件临时文件失败: {e}"))?;
+            fs::rename(&tmp, &new_full).map_err(|e| format!("升级写入附件原件失败: {e}"))?;
+            if old_full != new_full && old_full.is_file() {
+                let _ = fs::remove_file(&old_full);
+            }
+            doc.attachment_name = Some(new_name.clone());
+            doc.attachment_rel_path = Some(format!("{ATTACHMENTS_DIR_NAME}/{stored_file_name}"));
+            if doc
+                .summary
+                .as_deref()
+                .map(|s| s.starts_with("已归档原件："))
+                .unwrap_or(false)
+            {
+                doc.summary = None;
+            }
+        } else {
+            let tmp = old_full.with_extension("tmp_write");
+            fs::write(&tmp, &bytes).map_err(|e| format!("写入附件临时文件失败: {e}"))?;
+            fs::rename(&tmp, &old_full).map_err(|e| format!("更新附件原件失败: {e}"))?;
+        }
+    } else {
+        let tmp = old_full.with_extension("tmp_write");
+        fs::write(&tmp, &bytes).map_err(|e| format!("写入附件临时文件失败: {e}"))?;
+        fs::rename(&tmp, &old_full).map_err(|e| format!("更新附件原件失败: {e}"))?;
+    }
+
+    clear_preview_cache_for_doc(data_dir, &doc.id);
     doc.attachment_size_bytes = Some(bytes.len() as u64);
     if let Some(md) = input.content_markdown {
         doc.content_markdown = md;
@@ -643,10 +1003,39 @@ mod tests {
                 doc_id: imported.id.clone(),
                 content_base64: encode_base64("修订版保证书".as_bytes()),
                 content_markdown: Some("修订版保证书".into()),
+                target_file_name: None,
             },
         )
         .expect("update att");
         assert_eq!(updated_att.content_markdown, "修订版保证书");
+
+        // 2c. Legacy .doc fallback extraction (RTF + binary) & upgrade to .docx on save
+        let rtf_doc = import_enterprise_doc_file(
+            &tmp,
+            ImportEnterpriseDocFileInput {
+                file_name: "旧版声明.doc".into(),
+                content_base64: encode_base64(b"{\\rtf1\\ansi Hello Compliance\\par Line 2}"),
+                category: Some("保证书与声明".into()),
+                customer_or_market: None,
+                version: None,
+            },
+        )
+        .expect("import legacy doc");
+        let rtf_preview = read_enterprise_doc_attachment_base64(&tmp, &rtf_doc.id).expect("preview doc");
+        assert!(rtf_preview.converted_from_doc);
+        assert!(matches!(rtf_preview.effective_format.as_str(), "docx" | "text"));
+        let upgraded = update_enterprise_doc_attachment_base64(
+            &tmp,
+            UpdateEnterpriseDocAttachmentInput {
+                doc_id: rtf_doc.id.clone(),
+                content_base64: encode_base64(b"PK\x03\x04upgraded-docx-bytes"),
+                content_markdown: Some("升级后的正文".into()),
+                target_file_name: Some("旧版声明.docx".into()),
+            },
+        )
+        .expect("upgrade doc");
+        assert_eq!(upgraded.attachment_name.as_deref(), Some("旧版声明.docx"));
+        assert!(delete_enterprise_doc(&tmp, &rtf_doc.id).expect("delete rtf doc"));
 
         // 3. Filter by category & keyword
         let list_all = list_enterprise_docs(&tmp, None, None).expect("list all");

@@ -57,6 +57,8 @@ export interface ImportEnterpriseDocFileInput {
 export interface EnterpriseDocAttachmentPayload {
   doc_id: string;
   file_name: string;
+  effective_format: "pdf" | "docx" | "excel" | "zip" | "text" | "other";
+  converted_from_doc: boolean;
   mime_type: string;
   size_bytes: number;
   content_base64: string;
@@ -66,6 +68,7 @@ export interface UpdateEnterpriseDocAttachmentInput {
   doc_id: string;
   content_base64: string;
   content_markdown?: string | null;
+  target_file_name?: string | null;
 }
 
 export const PRESET_ENTERPRISE_CATEGORIES = [
