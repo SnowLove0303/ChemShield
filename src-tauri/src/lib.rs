@@ -1020,12 +1020,16 @@ fn delete_enterprise_doc_cmd(
 }
 
 #[tauri::command]
-fn read_enterprise_doc_attachment_base64_cmd(
+async fn read_enterprise_doc_attachment_base64_cmd(
     state: tauri::State<'_, AppDbState>,
     doc_id: String,
 ) -> Result<EnterpriseDocAttachmentPayload, String> {
-    let paths = active_paths(&state)?;
-    read_enterprise_doc_attachment_base64(&paths.data_dir, &doc_id)
+    let data_dir = active_paths(&state)?.data_dir;
+    tauri::async_runtime::spawn_blocking(move || {
+        read_enterprise_doc_attachment_base64(&data_dir, &doc_id)
+    })
+    .await
+    .map_err(|e| format!("读取附件任务异常: {e}"))?
 }
 
 #[tauri::command]

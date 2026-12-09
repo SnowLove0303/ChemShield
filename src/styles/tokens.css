@@ -4329,6 +4329,40 @@ body,
   border: 1px solid var(--color-border-subtle);
 }
 
+.edoc-doc-paper {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 36px 44px;
+  background: #ffffff;
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  color: var(--color-fg-primary);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.edoc-doc-p {
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.edoc-doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.edoc-doc-table td {
+  border: 1px solid var(--color-border-emphasis);
+  padding: 6px 8px;
+  vertical-align: top;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 .edoc-office-textarea {
   flex: 1;
   min-height: 0;

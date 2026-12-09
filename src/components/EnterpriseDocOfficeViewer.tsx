@@ -23,6 +23,7 @@ import {
   type EnterpriseDocAttachmentPayload,
   type EnterpriseDocRecord,
 } from "../services/enterpriseDocs";
+import { parseLegacyDocBytes, type LegacyDocBlock } from "../services/legacyDocParser";
 
 export interface EnterpriseDocOfficeViewerProps {
   doc: EnterpriseDocRecord;
@@ -33,7 +34,7 @@ export interface EnterpriseDocOfficeViewerProps {
   onAttachmentSaved: (updated: EnterpriseDocRecord) => void;
 }
 
-type EffectiveKind = "pdf" | "docx" | "excel" | "zip" | "text" | "other";
+type EffectiveKind = "pdf" | "docx" | "doc" | "excel" | "zip" | "text" | "other";
 
 interface ZipEntryRow {
   path: string;
@@ -106,7 +107,10 @@ export function EnterpriseDocOfficeViewer({
   // ZIP entries state
   const [zipEntries, setZipEntries] = useState<ZipEntryRow[]>([]);
 
-  // Text preview/edit state (also handles bare-machine .doc text fallback)
+  // Legacy .doc parsed blocks (instant zero-process MS-DOC parser)
+  const [legacyDocBlocks, setLegacyDocBlocks] = useState<LegacyDocBlock[]>([]);
+
+  // Text preview/edit state
   const [textDraft, setTextDraft] = useState<string>("");
   const [textEditMode, setTextEditMode] = useState<boolean>(false);
 
@@ -114,7 +118,7 @@ export function EnterpriseDocOfficeViewer({
   const isLegacyDoc = Boolean(doc.attachment_name?.toLowerCase().endsWith(".doc"));
   const canZoom =
     !loading &&
-    ((kind === "docx" && !docxEditMode) ||
+    (((kind === "docx" || kind === "doc") && !docxEditMode) ||
       kind === "excel" ||
       (kind === "text" && !textEditMode));
 
@@ -247,6 +251,14 @@ export function EnterpriseDocOfficeViewer({
 
     if (payload.effective_format === "docx") {
       setDocxDraftText(doc.content_markdown);
+      setLegacyDocBlocks([]);
+      return;
+    }
+
+    if (payload.effective_format === "doc") {
+      const parsed = parseLegacyDocBytes(bytes);
+      setLegacyDocBlocks(parsed.blocks);
+      setDocxDraftText(parsed.plainText || doc.content_markdown);
     }
   }, [payload, doc.content_markdown]);
 
@@ -533,7 +545,7 @@ export function EnterpriseDocOfficeViewer({
             </div>
           )}
 
-          {!loading && kind === "docx" && (
+          {!loading && (kind === "docx" || kind === "doc") && (
             docxEditMode ? (
               <>
                 <button
@@ -730,9 +742,7 @@ export function EnterpriseDocOfficeViewer({
       )}
 
       {loading ? (
-        <div className="edoc-viewer-state">
-          {isLegacyDoc ? "正在转换旧版 .doc 预览…" : "正在加载预览…"}
-        </div>
+        <div className="edoc-viewer-state">正在加载预览…</div>
       ) : (
         <div className="edoc-viewer-stage" onWheel={handleWheelZoom}>
           {kind === "pdf" && pdfUrl && (
@@ -742,6 +752,40 @@ export function EnterpriseDocOfficeViewer({
               className="edoc-pdf-frame"
             />
           )}
+
+          {kind === "doc" &&
+            (docxEditMode ? (
+              <textarea
+                className="edoc-office-textarea"
+                value={docxDraftText}
+                onChange={(e) => setDocxDraftText(e.target.value)}
+                placeholder="在此编辑 Word 文档正文…"
+              />
+            ) : (
+              <div className="edoc-docx-canvas">
+                <article className="edoc-doc-paper" style={{ zoom: `${zoomPct}%` }}>
+                  {legacyDocBlocks.map((block, idx) =>
+                    block.type === "paragraph" ? (
+                      <p key={idx} className="edoc-doc-p">
+                        {block.text}
+                      </p>
+                    ) : (
+                      <table key={idx} className="edoc-doc-table">
+                        <tbody>
+                          {block.rows.map((row, rIdx) => (
+                            <tr key={rIdx}>
+                              {row.map((cell, cIdx) => (
+                                <td key={cIdx}>{cell}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ),
+                  )}
+                </article>
+              </div>
+            ))}
 
           {kind === "docx" &&
             (docxEditMode ? (
