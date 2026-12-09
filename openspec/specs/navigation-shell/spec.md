@@ -36,3 +36,11 @@ The Update Center modal (`UpdateCenterModal`) MUST adhere strictly to the minima
 #### Scenario: 安装版识别、客户端离线区分与便携直链交互完备
 - **WHEN** 用户在正式安装版或便携版下打开「更新中心」检查更新，或遇到客户端检查端点不可达
 - **THEN** 安装版准确识别为 `installed` 并呈现「更新并重启」（支持多镜像下载与 Minisign 验签），便携版呈现精准直链跳转与复制按钮；客户端检更失败时明确呈现「离线」而非误报「已是最新」。
+
+### Requirement: Enterprise Non-CAS Document Library Navigation & Workspace Isolation
+The navigation bar MUST expose a `企业法规库` (`enterprise-docs`) workspace tab allowing users to store, browse, search, import local files, and edit non-CAS compliance documents (such as conflict minerals declarations, guarantee letters, and customer specifications) stored privately inside the active user workspace directory.
+
+#### Scenario: User creates, edits, imports, and searches enterprise compliance documents
+- **WHEN** a user opens `企业法规库` and creates a structured compliance document or imports a local file
+- **THEN** the document and optional original attachment are persisted inside the active workspace's isolated `enterprise_docs/` folder without modifying the 5 SQLite tables
+- **AND** the user can filter by category, search by keyword, edit metadata and content inline, open the original attachment, or delete the document.

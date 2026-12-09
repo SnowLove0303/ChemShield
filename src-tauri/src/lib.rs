@@ -12,6 +12,11 @@ use tauri_plugin_updater::UpdaterExt;
 
 use crate::core::cas::{validate_cas_batch, CasBatchValidation, CasInputRow};
 use crate::core::report::{CasNameMetadata, ComplianceReport, ScenarioProfile};
+use crate::domain::enterprise_docs::{
+    delete_enterprise_doc, get_enterprise_doc, import_enterprise_doc_file, list_enterprise_docs,
+    resolve_enterprise_doc_attachment_path, save_enterprise_doc, EnterpriseDocListResponse,
+    EnterpriseDocRecord, ImportEnterpriseDocFileInput, SaveEnterpriseDocInput,
+};
 use crate::domain::project_service::{
     archive_compliance_evaluation_with_options, clear_all_user_project_records,
     compare_evaluation_history, create_project, get_evaluation_history_detail,
@@ -966,6 +971,85 @@ fn search_regulation_source_docs_cmd(
         .map_err(|err| err.to_string())
 }
 
+#[tauri::command]
+fn list_enterprise_docs_cmd(
+    state: tauri::State<'_, AppDbState>,
+    category: Option<String>,
+    keyword: Option<String>,
+) -> Result<EnterpriseDocListResponse, String> {
+    let paths = active_paths(&state)?;
+    list_enterprise_docs(&paths.data_dir, category.as_deref(), keyword.as_deref())
+}
+
+#[tauri::command]
+fn get_enterprise_doc_cmd(
+    state: tauri::State<'_, AppDbState>,
+    doc_id: String,
+) -> Result<Option<EnterpriseDocRecord>, String> {
+    let paths = active_paths(&state)?;
+    get_enterprise_doc(&paths.data_dir, &doc_id)
+}
+
+#[tauri::command]
+fn save_enterprise_doc_cmd(
+    state: tauri::State<'_, AppDbState>,
+    input: SaveEnterpriseDocInput,
+) -> Result<EnterpriseDocRecord, String> {
+    let paths = active_paths(&state)?;
+    save_enterprise_doc(&paths.data_dir, input)
+}
+
+#[tauri::command]
+fn import_enterprise_doc_file_cmd(
+    state: tauri::State<'_, AppDbState>,
+    input: ImportEnterpriseDocFileInput,
+) -> Result<EnterpriseDocRecord, String> {
+    let paths = active_paths(&state)?;
+    import_enterprise_doc_file(&paths.data_dir, input)
+}
+
+#[tauri::command]
+fn delete_enterprise_doc_cmd(
+    state: tauri::State<'_, AppDbState>,
+    doc_id: String,
+) -> Result<bool, String> {
+    let paths = active_paths(&state)?;
+    delete_enterprise_doc(&paths.data_dir, &doc_id)
+}
+
+#[tauri::command]
+fn open_enterprise_doc_attachment_cmd(
+    state: tauri::State<'_, AppDbState>,
+    doc_id: String,
+) -> Result<(), String> {
+    let paths = active_paths(&state)?;
+    let full_path = resolve_enterprise_doc_attachment_path(&paths.data_dir, &doc_id)?;
+    #[cfg(target_os = "windows")]
+    {
+        std::process::Command::new("cmd")
+            .args(["/C", "start", "", &full_path.to_string_lossy()])
+            .spawn()
+            .map_err(|e| format!("打开原件失败: {e}"))?;
+        Ok(())
+    }
+    #[cfg(target_os = "macos")]
+    {
+        std::process::Command::new("open")
+            .arg(&full_path)
+            .spawn()
+            .map_err(|e| format!("打开原件失败: {e}"))?;
+        Ok(())
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        std::process::Command::new("xdg-open")
+            .arg(&full_path)
+            .spawn()
+            .map_err(|e| format!("打开原件失败: {e}"))?;
+        Ok(())
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -993,6 +1077,12 @@ pub fn run() {
             get_regulation_detail,
             get_regulation_source_docs,
             search_regulation_source_docs_cmd,
+            list_enterprise_docs_cmd,
+            get_enterprise_doc_cmd,
+            save_enterprise_doc_cmd,
+            import_enterprise_doc_file_cmd,
+            delete_enterprise_doc_cmd,
+            open_enterprise_doc_attachment_cmd,
             validate_cas_inputs,
             resolve_cas_names,
             save_cas_catalog_entry,

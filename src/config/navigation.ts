@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { FileCheck2, FlaskConical, FolderKanban, Scale } from "lucide-react";
+import { BookMarked, FileCheck2, FlaskConical, FolderKanban, Scale } from "lucide-react";
 
 export const APP_BRAND_NAME = "ChemShield";
 
@@ -31,6 +31,7 @@ export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
       { id: "cas-check", label: "CAS输入与核查报告", icon: FileCheck2 },
       { id: "records", label: "项目记录", icon: FolderKanban },
       { id: "regulations", label: "法规库", icon: Scale },
+      { id: "enterprise-docs", label: "企业法规库", icon: BookMarked },
     ],
   },
 ];

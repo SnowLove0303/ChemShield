@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { BrandWordmark } from "./components/BrandWordmark";
 import { CasCheckView } from "./components/CasCheckView";
+import { EnterpriseDocsView } from "./components/EnterpriseDocsView";
 import { ProjectRecordsView } from "./components/ProjectRecordsView";
 import { RegulationLibraryView } from "./components/RegulationLibraryView";
 import { SidebarNav } from "./components/SidebarNav";
@@ -227,7 +228,7 @@ export function App() {
         : `法规更新 (${pendingRuleCount})`
       : (ruleCheck && !ruleCheck.reachable) || hasAppOffline
         ? `v${syncStatus?.app_version ?? "1.0.6"} · 离线`
-        : `v${syncStatus?.app_version ?? "1.0.6"} · 已同步`;
+        : `v${syncStatus?.app_version ?? "1.0.11"}（已同步）`;
 
   const handleSelectSub = (subId: string) => {
     setActiveSubByPrimary((prev) => ({
@@ -325,6 +326,12 @@ export function App() {
           )}
           {activePrimaryId === "compliance" && activeSubId === "regulations" && (
             <RegulationLibraryView key={`reg-${dataRevision}`} />
+          )}
+          {activePrimaryId === "compliance" && activeSubId === "enterprise-docs" && (
+            <EnterpriseDocsView
+              key={`edoc-${recordsRevision}`}
+              workspaceLabel={storageStatus?.active_workspace_label}
+            />
           )}
         </main>
       </div>
