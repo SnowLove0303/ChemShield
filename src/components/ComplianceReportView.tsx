@@ -46,6 +46,15 @@ const RULE_MODE_LABELS: Record<string, string> = {
   CONDITIONAL: "条件限制",
 };
 
+const CONTROL_TYPE_LABELS: Record<string, string> = {
+  EXPOSURE_LABEL: "暴露量警示",
+  CUSTOMER_LIST: "企业管控清单",
+  SCENARIO_BAN: "特定用途禁用",
+  TRAINING_OR_PROCESS: "工艺/培训要求",
+  TIERED_LIMIT: "多品类分级",
+  BAN: "全面禁用",
+};
+
 function isIssueOutcome(outcome: CheckOutcome): boolean {
   return (
     outcome === "FAIL" ||
@@ -59,7 +68,59 @@ function isIssueOutcome(outcome: CheckOutcome): boolean {
 function matchesFilter(item: ComplianceCheckItem, filterMode: ReportFilterMode): boolean {
   if (filterMode === "all") return true;
   if (filterMode === "issues") return isIssueOutcome(item.outcome);
-  return item.outcome !== "NOT_LISTED";
+  return item.outcome !== "NOT_LISTED" && item.outcome !== "NOT_APPLICABLE";
+}
+
+function formatControlOrMode(mode: string | null, controlType?: string | null): string {
+  if (controlType && CONTROL_TYPE_LABELS[controlType]) {
+    return CONTROL_TYPE_LABELS[controlType];
+  }
+  return formatRuleMode(mode);
+}
+
+const CONTROL_TYPE_LIMIT_DISPLAY: Record<string, string> = {
+  EXPOSURE_LABEL: "按暴露量贴标",
+  CUSTOMER_LIST: "按客户规格",
+  SCENARIO_BAN: "特定用途禁用",
+  TRAINING_OR_PROCESS: "工艺/培训要求",
+  TIERED_LIMIT: "按品类分级",
+  BAN: "全面禁用",
+};
+
+const CONTROL_TYPE_ACTION_PREFIX: Record<string, string> = {
+  EXPOSURE_LABEL: "暴露量警示清单（不按质量百分比判超标，须按暴露量评估是否贴警示标签）",
+  CUSTOMER_LIST: "企业受控清单命中（请对照客户规格书限值确认）",
+  SCENARIO_BAN: "特定用途受限（若产品落入下述用途即不符合，非该用途可免控）",
+  TRAINING_OR_PROCESS: "工艺/培训要求（达到阈值须落实对应安全/合规措施）",
+  TIERED_LIMIT: "多品类分级限值（请按具体产品类别对照对应档位限值）",
+};
+
+function formatDisplayLimit(limitDisplay: string, controlType?: string | null): string {
+  if (
+    (limitDisplay === "按适用条件" || limitDisplay === "条件限制") &&
+    controlType &&
+    CONTROL_TYPE_LIMIT_DISPLAY[controlType]
+  ) {
+    return CONTROL_TYPE_LIMIT_DISPLAY[controlType];
+  }
+  return limitDisplay;
+}
+
+function formatOutcomeHeadline(item: ComplianceCheckItem): string {
+  if (
+    item.outcome === "REVIEW_REQUIRED" &&
+    item.primary_control_type &&
+    CONTROL_TYPE_ACTION_PREFIX[item.primary_control_type]
+  ) {
+    return CONTROL_TYPE_ACTION_PREFIX[item.primary_control_type];
+  }
+  return item.explanation;
+}
+
+function shouldShowSeparateScope(item: ComplianceCheckItem): boolean {
+  if (!item.scope_note || item.outcome === "NOT_APPLICABLE") return false;
+  const headline = formatOutcomeHeadline(item);
+  return !headline.includes(item.scope_note.slice(0, 18));
 }
 
 function formatRuleMode(mode: string | null): string {
@@ -99,6 +160,10 @@ export function ComplianceReportView({
     projectId: string;
     modelCode: string;
   } | null>(initialArchivedInfo);
+  const [expandedRulesByKey, setExpandedRulesByKey] = useState<Record<string, boolean>>({});
+  const toggleExpandedRules = (rowKey: string) => {
+    setExpandedRulesByKey((prev) => ({ ...prev, [rowKey]: !prev[rowKey] }));
+  };
   const [collapsedRegIds, setCollapsedRegIds] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
     if (report.sections.length > 3) {
@@ -354,6 +419,11 @@ export function ComplianceReportView({
           <span className="rpt-kpi-item" data-tone={summary.pass_count > 0 ? "pass" : "muted"}>
             达标 {summary.pass_count}
           </span>
+          {(summary.not_applicable_count ?? 0) > 0 && (
+            <span className="rpt-kpi-item" data-tone="muted">
+              场景不适用 {summary.not_applicable_count}
+            </span>
+          )}
           <span className="rpt-kpi-item" data-tone="muted">
             未受控 {summary.not_listed_count}
           </span>
@@ -448,6 +518,11 @@ export function ComplianceReportView({
                           达标 {sec.summary.pass_count}
                         </span>
                       )}
+                      {(sec.summary.not_applicable_count ?? 0) > 0 && (
+                        <span className="rpt-kpi-item" data-tone="muted">
+                          不适用 {sec.summary.not_applicable_count}
+                        </span>
+                      )}
                       {sec.summary.not_listed_count > 0 && (
                         <span className="rpt-kpi-item" data-tone="muted">
                           未受控 {sec.summary.not_listed_count}
@@ -528,10 +603,18 @@ export function ComplianceReportView({
                                   )}
                                 </td>
                                 <td className="rpt-col-limit">
-                                  <div className="rpt-cell-main">{item.limit_display}</div>
-                                  {showSpecialRuleMode && (
+                                  <div className="rpt-cell-main">
+                                    {formatDisplayLimit(
+                                      item.limit_display,
+                                      item.primary_control_type,
+                                    )}
+                                  </div>
+                                  {(showSpecialRuleMode || item.primary_control_type) && (
                                     <div className="rpt-cell-sub">
-                                      {formatRuleMode(item.primary_rule_mode)}
+                                      {formatControlOrMode(
+                                        item.primary_rule_mode,
+                                        item.primary_control_type,
+                                      )}
                                     </div>
                                   )}
                                 </td>
@@ -540,10 +623,37 @@ export function ComplianceReportView({
                                     <strong>{item.outcome_label}</strong>
                                   </div>
                                   {item.outcome !== "NOT_LISTED" && item.outcome !== "PASS" && (
-                                    <div className="rpt-outcome-note">{item.explanation}</div>
+                                    <div className="rpt-outcome-note">
+                                      {formatOutcomeHeadline(item)}
+                                    </div>
                                   )}
-                                  {item.scope_note && (
+                                  {shouldShowSeparateScope(item) && (
                                     <div className="rpt-cell-scope">条件：{item.scope_note}</div>
+                                  )}
+                                  {item.matched_rules.length > 1 && (
+                                    <div className="rpt-multi-rules">
+                                      <button
+                                        type="button"
+                                        className="rpt-multi-toggle"
+                                        onClick={() =>
+                                          toggleExpandedRules(`${sec.regulation_id}-${item.row_id}`)
+                                        }
+                                      >
+                                        {expandedRulesByKey[`${sec.regulation_id}-${item.row_id}`]
+                                          ? "收起"
+                                          : `展开全部 ${item.matched_rules.length} 条命中条款`}
+                                      </button>
+                                      {expandedRulesByKey[`${sec.regulation_id}-${item.row_id}`] && (
+                                        <ul className="rpt-multi-list">
+                                          {item.matched_rules.map((mr) => (
+                                            <li key={mr.rule_id} data-outcome={mr.outcome}>
+                                              <strong>{mr.limit_display}</strong>
+                                              {mr.scope ? ` · ${mr.scope}` : ""} — {mr.explanation}
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      )}
+                                    </div>
                                   )}
                                 </td>
                               </tr>
@@ -645,10 +755,16 @@ export function ComplianceReportView({
                               )}
                             </td>
                             <td className="rpt-col-limit">
-                              <div className="rpt-cell-main">{item.limit_display}</div>
-                              {item.primary_rule_mode && item.primary_rule_mode !== "BLACKLIST" && (
+                              <div className="rpt-cell-main">
+                                {formatDisplayLimit(item.limit_display, item.primary_control_type)}
+                              </div>
+                              {((item.primary_rule_mode && item.primary_rule_mode !== "BLACKLIST") ||
+                                item.primary_control_type) && (
                                 <div className="rpt-cell-sub">
-                                  {formatRuleMode(item.primary_rule_mode)}
+                                  {formatControlOrMode(
+                                    item.primary_rule_mode,
+                                    item.primary_control_type,
+                                  )}
                                 </div>
                               )}
                             </td>
@@ -657,9 +773,11 @@ export function ComplianceReportView({
                                 <strong>{item.outcome_label}</strong>
                               </div>
                               {item.outcome !== "NOT_LISTED" && item.outcome !== "PASS" && (
-                                <div className="rpt-outcome-note">{item.explanation}</div>
+                                <div className="rpt-outcome-note">
+                                  {formatOutcomeHeadline(item)}
+                                </div>
                               )}
-                              {item.scope_note && (
+                              {shouldShowSeparateScope(item) && (
                                 <div className="rpt-cell-scope">条件：{item.scope_note}</div>
                               )}
                             </td>

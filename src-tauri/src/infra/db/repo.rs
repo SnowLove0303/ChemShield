@@ -108,6 +108,21 @@ pub struct RegulationSummaryRecord {
     pub rule_count: usize,
 }
 
+/// Structured L1 per-rule control type & scenario applicability metadata.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RuleMeta {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub control_type: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub applicable_tags: Vec<String>,
+}
+
+impl RuleMeta {
+    pub fn is_empty(&self) -> bool {
+        self.control_type.is_none() && self.applicable_tags.is_empty()
+    }
+}
+
 /// Rule projection enriched with its optional substance group display fields.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct RegulationRuleDetailRecord {
@@ -121,6 +136,10 @@ pub struct RegulationRuleDetailRecord {
     pub limit_value: Option<f64>,
     pub limit_unit: String,
     pub scope: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub control_type: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub applicable_tags: Vec<String>,
 }
 
 /// Complete detail view payload for one regulation and its dynamically discovered rule facets.
@@ -159,6 +178,10 @@ pub struct RegulationRuleRecord {
     pub limit_value: Option<f64>,
     pub limit_unit: String,
     pub scope: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub control_type: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub applicable_tags: Vec<String>,
 }
 
 pub fn upsert_project(conn: &Connection, project: &ProjectRecord) -> DbResult<()> {
@@ -564,6 +587,23 @@ fn parse_profile_json(raw: Option<String>) -> Option<RegulationProfile> {
         .filter(|p| !p.is_empty())
 }
 
+fn serialize_rule_meta(control_type: Option<&str>, applicable_tags: &[String]) -> Option<String> {
+    let meta = RuleMeta {
+        control_type: control_type.map(ToOwned::to_owned),
+        applicable_tags: applicable_tags.to_vec(),
+    };
+    if meta.is_empty() {
+        None
+    } else {
+        serde_json::to_string(&meta).ok()
+    }
+}
+
+fn parse_rule_meta_json(raw: Option<String>) -> RuleMeta {
+    raw.and_then(|json| serde_json::from_str::<RuleMeta>(&json).ok())
+        .unwrap_or_default()
+}
+
 /// Extracts distinct country/region and industry tokens dynamically from persisted regulations.
 pub fn list_regulation_facets(conn: &Connection) -> DbResult<RegulationFacets> {
     let mut stmt = conn.prepare(
@@ -668,10 +708,11 @@ pub fn list_substance_groups(conn: &Connection) -> DbResult<Vec<SubstanceGroupRe
 }
 
 pub fn upsert_regulation_rule(conn: &Connection, rule: &RegulationRuleRecord) -> DbResult<()> {
+    let meta_json = serialize_rule_meta(rule.control_type.as_deref(), &rule.applicable_tags);
     conn.execute(
         "INSERT INTO regulation_rules (
-           id, regulation_id, group_id, cas_no, substance_name, rule_mode, limit_value, limit_unit, scope
-         ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+           id, regulation_id, group_id, cas_no, substance_name, rule_mode, limit_value, limit_unit, scope, rule_meta_json
+         ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
          ON CONFLICT(id) DO UPDATE SET
            regulation_id = excluded.regulation_id,
            group_id = excluded.group_id,
@@ -680,7 +721,8 @@ pub fn upsert_regulation_rule(conn: &Connection, rule: &RegulationRuleRecord) ->
            rule_mode = excluded.rule_mode,
            limit_value = excluded.limit_value,
            limit_unit = excluded.limit_unit,
-           scope = excluded.scope",
+           scope = excluded.scope,
+           rule_meta_json = excluded.rule_meta_json",
         params![
             rule.id,
             rule.regulation_id,
@@ -691,6 +733,7 @@ pub fn upsert_regulation_rule(conn: &Connection, rule: &RegulationRuleRecord) ->
             rule.limit_value,
             rule.limit_unit,
             rule.scope,
+            meta_json,
         ],
     )?;
     Ok(())
@@ -717,12 +760,13 @@ pub fn list_rules_by_regulation(
     regulation_id: &str,
 ) -> DbResult<Vec<RegulationRuleRecord>> {
     let mut stmt = conn.prepare(
-        "SELECT id, regulation_id, group_id, cas_no, substance_name, rule_mode, limit_value, limit_unit, scope
+        "SELECT id, regulation_id, group_id, cas_no, substance_name, rule_mode, limit_value, limit_unit, scope, rule_meta_json
          FROM regulation_rules
          WHERE regulation_id = ?1
          ORDER BY cas_no ASC, id ASC",
     )?;
     collect_rows(&mut stmt, params![regulation_id], |row| {
+        let meta = parse_rule_meta_json(row.get(9)?);
         Ok(RegulationRuleRecord {
             id: row.get(0)?,
             regulation_id: row.get(1)?,
@@ -733,6 +777,8 @@ pub fn list_rules_by_regulation(
             limit_value: row.get(6)?,
             limit_unit: row.get(7)?,
             scope: row.get(8)?,
+            control_type: meta.control_type,
+            applicable_tags: meta.applicable_tags,
         })
     })
 }
@@ -812,7 +858,7 @@ pub fn query_regulation_detail(
 
     let sql = format!(
         "SELECT rr.id, rr.regulation_id, g.code, g.name_zh, rr.cas_no, rr.substance_name,
-                rr.rule_mode, rr.limit_value, rr.limit_unit, rr.scope
+                rr.rule_mode, rr.limit_value, rr.limit_unit, rr.scope, rr.rule_meta_json
          FROM regulation_rules rr
          LEFT JOIN substance_groups g ON g.id = rr.group_id
          WHERE {}
@@ -822,6 +868,7 @@ pub fn query_regulation_detail(
 
     let mut stmt = conn.prepare(&sql)?;
     let rules = collect_rows(&mut stmt, rusqlite::params_from_iter(values), |row| {
+        let meta = parse_rule_meta_json(row.get(10)?);
         Ok(RegulationRuleDetailRecord {
             id: row.get(0)?,
             regulation_id: row.get(1)?,
@@ -833,6 +880,8 @@ pub fn query_regulation_detail(
             limit_value: row.get(7)?,
             limit_unit: row.get(8)?,
             scope: row.get(9)?,
+            control_type: meta.control_type,
+            applicable_tags: meta.applicable_tags,
         })
     })?;
 

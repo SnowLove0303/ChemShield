@@ -95,7 +95,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1988-01-01）；NSRL 310 ug/day; MADL 410 ug/day (成人经口) 与 4200 ug/day (成人静脉)。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1988-01-01）；NSRL 310 ug/day; MADL 410 ug/day (成人经口) 与 4200 ug/day (成人静脉)。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PHTHALATES",
@@ -104,7 +105,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育及雄雌生殖毒性（列名日期：2005-12-02）；MADL 8.7 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育及雄雌生殖毒性（列名日期：2005-12-02）；MADL 8.7 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PHTHALATES",
@@ -113,7 +115,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：2005-12-02）；MADL 1200 ug/day (经口)。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：2005-12-02）；MADL 1200 ug/day (经口)。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PHTHALATES",
@@ -122,7 +125,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2013-12-20）；NSRL 146 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2013-12-20）；NSRL 146 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PHTHALATES",
@@ -131,7 +135,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：2007-04-20）；MADL 2200 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：2007-04-20）；MADL 2200 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PHTHALATES",
@@ -140,7 +145,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为雄雌生殖及发育毒性（列名日期：2005-12-02）；未设官方安全港限量。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为雄雌生殖及发育毒性（列名日期：2005-12-02）；未设官方安全港限量。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_BPA_BPS_PFAS",
@@ -149,7 +155,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为雌性生殖及发育毒性（列名日期：2015-05-11）；MADL 3 ug/day (经皮固体制品)。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为雌性生殖及发育毒性（列名日期：2015-05-11）；MADL 3 ug/day (经皮固体制品)。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_BPA_BPS_PFAS",
@@ -158,7 +165,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为雌性生殖、雄性生殖（2025年1月）及发育毒性（2025年12月）（列名日期：2023-12-29 / 2025-12-08）；发育毒性警告强制期自2026年12月8日起生效。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为雌性生殖、雄性生殖（2025年1月）及发育毒性（2025年12月）（列名日期：2023-12-29 / 2025-12-08）；发育毒性警告强制期自2026年12月8日起生效。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_BPA_BPS_PFAS",
@@ -167,7 +175,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（2017年）与致癌（2022年）（列名日期：2017-11-10 / 2022-02-25）；未设官方安全港限量，供应链常设严格禁用或痕量筛查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（2017年）与致癌（2022年）（列名日期：2017-11-10 / 2022-02-25）；未设官方安全港限量，供应链常设严格禁用或痕量筛查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_BPA_BPS_PFAS",
@@ -176,7 +185,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（2017年）与致癌（2021年）（列名日期：2017-11-10 / 2021-12-24）；未设官方安全港限量。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（2017年）与致癌（2021年）（列名日期：2017-11-10 / 2021-12-24）；未设官方安全港限量。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_BPA_BPS_PFAS",
@@ -185,7 +195,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为雄性生殖毒性（列名日期：2021-12-31）；未设官方安全港限量。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为雄性生殖毒性（列名日期：2021-12-31）；未设官方安全港限量。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -194,7 +205,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 1992-10-01）；MADL 0.5 ug/day（生殖）；NSRL 15 ug/day（口服致癌）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 1992-10-01）；MADL 0.5 ug/day（生殖）；NSRL 15 ug/day（口服致癌）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -203,7 +215,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（含铅及铅化合物生殖毒性）（列名日期：1988-01-01）；受铅及铅化合物条款共同覆盖，MADL 0.5 ug/day（以铅计）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（含铅及铅化合物生殖毒性）（列名日期：1988-01-01）；受铅及铅化合物条款共同覆盖，MADL 0.5 ug/day（以铅计）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -212,7 +225,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（铅及铅化合物）（列名日期：1987-02-27 / 1992-10-01）；受铅及铅化合物条款覆盖，MADL 0.5 ug/day（以铅计）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（铅及铅化合物）（列名日期：1987-02-27 / 1992-10-01）；受铅及铅化合物条款覆盖，MADL 0.5 ug/day（以铅计）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -221,7 +235,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（含铅及铅化合物生殖毒性）（列名日期：1988-04-01）；受铅及铅化合物条款覆盖，MADL 0.5 ug/day（以铅计）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（含铅及铅化合物生殖毒性）（列名日期：1988-04-01）；受铅及铅化合物条款覆盖，MADL 0.5 ug/day（以铅计）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -230,7 +245,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（铅及铅化合物）（列名日期：1987-02-27 / 1992-10-01）；受铅及铅化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（铅及铅化合物）（列名日期：1987-02-27 / 1992-10-01）；受铅及铅化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -239,7 +255,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（铅及铅化合物）（列名日期：1987-02-27 / 1992-10-01）；受铅及铅化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（铅及铅化合物）（列名日期：1987-02-27 / 1992-10-01）；受铅及铅化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -248,7 +265,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（兼属六价铬与铅化合物）（列名日期：1987-02-27 / 2008-12-19）；兼触发六价铬与铅暴露警示判定。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（兼属六价铬与铅化合物）（列名日期：1987-02-27 / 2008-12-19）；兼触发六价铬与铅暴露警示判定。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -257,7 +275,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1987-10-01 / 1997-05-01）；NSRL 0.05 ug/day（吸入）；MADL 4.1 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1987-10-01 / 1997-05-01）；NSRL 0.05 ug/day（吸入）；MADL 4.1 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -266,7 +285,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1987-10-01 / 1997-05-01）；受镉及镉化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1987-10-01 / 1997-05-01）；受镉及镉化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -275,7 +295,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1987-10-01 / 1997-05-01）；受镉及镉化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1987-10-01 / 1997-05-01）；受镉及镉化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -284,7 +305,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；NSRL 0.001 ug/day（吸入）；MADL 8.2 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；NSRL 0.001 ug/day（吸入）；MADL 8.2 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -293,7 +315,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -302,7 +325,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -311,7 +335,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -320,7 +345,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -329,7 +355,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -338,7 +365,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -347,7 +375,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -356,7 +385,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及生殖毒性（列名日期：1987-02-27 / 2008-12-19）；受六价铬化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -365,7 +395,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-02-27 / 1997-05-01）；NSRL 0.06 ug/day（吸入）与 10 ug/day（除吸入外）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-02-27 / 1997-05-01）；NSRL 0.06 ug/day（吸入）与 10 ug/day（除吸入外）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -374,7 +405,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-02-27 / 1997-05-01）；受无机砷化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-02-27 / 1997-05-01）；受无机砷化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -383,7 +415,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-02-27 / 1997-05-01）；受无机砷化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-02-27 / 1997-05-01）；受无机砷化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -392,7 +425,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-02-27 / 1997-05-01）；受无机砷化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-02-27 / 1997-05-01）；受无机砷化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -401,7 +435,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：1990-07-01）；含元素汞及无机有机汞化合物类目，未设单一口服安全港值。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：1990-07-01）；含元素汞及无机有机汞化合物类目，未设单一口服安全港值。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -410,7 +445,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：1990-07-01）；受汞及汞化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：1990-07-01）；受汞及汞化合物条款覆盖。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -419,7 +455,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（金属镍及特定镍化合物）（列名日期：1989-10-01）；可溶性镍盐另有生殖毒性条款（2018年），需结合暴露形态评估。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（金属镍及特定镍化合物）（列名日期：1989-10-01）；可溶性镍盐另有生殖毒性条款（2018年），需结合暴露形态评估。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -428,7 +465,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（金属钴粉）（列名日期：1992-07-01）；含部分氧化钴、硫酸钴等特定化合物条款。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（金属钴粉）（列名日期：1992-07-01）；含部分氧化钴、硫酸钴等特定化合物条款。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -437,7 +475,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 0.1 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 0.1 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HEAVY_METALS",
@@ -446,7 +485,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-10-01）；仅限可吸入氧化锑粉尘暴露风险；固化塑料包埋态需结合粉尘释放评估。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-10-01）；仅限可吸入氧化锑粉尘暴露风险；固化塑料包埋态需结合粉尘释放评估。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PARTICLES",
@@ -455,7 +495,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2011-09-02）；仅限空气中未结合的可吸入粒径粉尘；液态涂料、树脂包埋态不直接触发粉尘暴露警示。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2011-09-02）；仅限空气中未结合的可吸入粒径粉尘；液态涂料、树脂包埋态不直接触发粉尘暴露警示。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PARTICLES",
@@ -464,7 +505,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2003-02-21）；仅限空气中未结合的可吸入粒径粉尘；成品油墨及高分子共混包埋态通常免于粉尘暴露。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2003-02-21）；仅限空气中未结合的可吸入粒径粉尘；成品油墨及高分子共混包埋态通常免于粉尘暴露。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PARTICLES",
@@ -473,7 +515,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-10-01）；仅限空气中可吸入结晶态粉尘暴露。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-10-01）；仅限空气中可吸入结晶态粉尘暴露。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PARTICLES",
@@ -482,7 +525,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 100 根可吸入纤维每天。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 100 根可吸入纤维每天。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PAHS",
@@ -491,7 +535,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.06 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.06 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PAHS",
@@ -500,7 +545,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.033 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.033 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PAHS",
@@ -509,7 +555,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.096 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.096 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PAHS",
@@ -518,7 +565,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；多环芳烃致癌项，常与总PAHs共同评估。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；多环芳烃致癌项，常与总PAHs共同评估。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PAHS",
@@ -527,7 +575,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 0.35 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 0.35 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PAHS",
@@ -536,7 +585,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 0.2 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 0.2 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PAHS",
@@ -545,7 +595,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；多环芳烃致癌项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；多环芳烃致癌项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_PAHS",
@@ -554,7 +605,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2002-04-19）；NSRL 5.8 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2002-04-19）；NSRL 5.8 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -563,7 +615,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1987-02-27 / 1997-12-26）；NSRL 6.4 ug/day（口服）与 13 ug/day（吸入）；MADL 24 ug/day（口服）与 49 ug/day（吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1987-02-27 / 1997-12-26）；NSRL 6.4 ug/day（口服）与 13 ug/day（吸入）；MADL 24 ug/day（口服）与 49 ug/day（吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -572,7 +625,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：1991-01-01）；MADL 7000 ug/day（口服与吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：1991-01-01）；MADL 7000 ug/day（口服与吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -581,7 +635,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2004-06-11）；NSRL 54 ug/day（吸入）与 41 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2004-06-11）；NSRL 54 ug/day（吸入）与 41 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -590,7 +645,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2016-04-22）；NSRL 27 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2016-04-22）；NSRL 27 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -599,7 +655,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：2012-03-16）；MADL 47000 ug/day（吸入）与 23000 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：2012-03-16）；MADL 47000 ug/day（吸入）与 23000 ug/day（口服）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -608,7 +665,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（仅限经口摄入途径）（列名日期：2015-06-19）；MADL 8700 ug/day（经口）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（仅限经口摄入途径）（列名日期：2015-06-19）；MADL 8700 ug/day（经口）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -617,7 +675,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2018-10-27）；非刻意残留溶剂重点核查对象。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2018-10-27）；非刻意残留溶剂重点核查对象。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -626,7 +685,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄性生殖毒性（2010年）与致癌（2019年）（列名日期：2010-05-21 / 2019-09-13）；涂装与合成革聚氨酯体系高频管控溶剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄性生殖毒性（2010年）与致癌（2019年）（列名日期：2010-05-21 / 2019-09-13）；涂装与合成革聚氨酯体系高频管控溶剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -635,7 +695,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：2001-06-15）；MADL 3200 ug/day（吸入）与 17000 ug/day（经皮）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：2001-06-15）；MADL 3200 ug/day（吸入）与 17000 ug/day（经皮）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -644,7 +705,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 30 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 30 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -653,7 +715,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄性生殖毒性（列名日期：1989-01-01）；MADL 63 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄性生殖毒性（列名日期：1989-01-01）；MADL 63 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -662,7 +725,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄性生殖毒性（列名日期：1993-01-01）；乙二醇醚类生殖毒性受控项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄性生殖毒性（列名日期：1993-01-01）；乙二醇醚类生殖毒性受控项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -671,7 +735,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄性生殖毒性（列名日期：1989-01-01）；MADL 750 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄性生殖毒性（列名日期：1989-01-01）；MADL 750 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -680,7 +745,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄性生殖毒性（列名日期：1993-01-01）；油墨与涂料行业高频受限溶剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄性生殖毒性（列名日期：1993-01-01）；油墨与涂料行业高频受限溶剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -689,7 +755,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2010-04-06）；芳烃溶剂杂质核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2010-04-06）；芳烃溶剂杂质核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_SOLVENTS_GLYCOLS",
@@ -698,7 +765,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及雄性生殖毒性（列名日期：1997-08-26 / 2010-03-30）；未设安全港限量时需进行暴露评估。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及雄性生殖毒性（列名日期：1997-08-26 / 2010-03-30）；未设安全港限量时需进行暴露评估。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -707,7 +775,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-04-01）；NSRL 200 ug/day（吸入）与 50 ug/day（一般途径）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-04-01）；NSRL 200 ug/day（吸入）与 50 ug/day（一般途径）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -716,7 +785,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1988-04-01 / 2014-01-31）；NSRL 14 ug/day（口服）与 50 ug/day（吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1988-04-01 / 2014-01-31）；NSRL 14 ug/day（口服）与 50 ug/day（吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -725,7 +795,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-04-01）；NSRL 14 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-04-01）；NSRL 14 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -734,7 +805,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-10-01 / 2009-08-07）；NSRL 20 ug/day（口服）与 40 ug/day（吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-10-01 / 2009-08-07）；NSRL 20 ug/day（口服）与 40 ug/day（吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -743,7 +815,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 5 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 5 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -752,7 +825,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 10 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 10 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -761,7 +835,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-10-01）；NSRL 10 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-10-01）；NSRL 10 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -770,7 +845,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 100 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 100 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -779,7 +855,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2017-12-29）；聚合物共聚单体残留风险。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2017-12-29）；聚合物共聚单体残留风险。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -788,7 +865,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1992-10-01）；合成中间体及清洗溶剂杂质。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1992-10-01）；合成中间体及清洗溶剂杂质。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -797,7 +875,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及雄性生殖毒性（列名日期：1987-07-01 / 1987-02-27）；NSRL 0.1 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及雄性生殖毒性（列名日期：1987-07-01 / 1987-02-27）；NSRL 0.1 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -806,7 +885,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1987-07-01 / 1993-05-15）；NSRL 0.2 ug/day（口服）与 3 ug/day（吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1987-07-01 / 1993-05-15）；NSRL 0.2 ug/day（口服）与 3 ug/day（吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -815,7 +895,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄雌生殖毒性（2004年）与致癌（2016年）（列名日期：2004-12-07 / 2016-08-05）；精密清洗替代溶剂高风险项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育与雄雌生殖毒性（2004年）与致癌（2016年）（列名日期：2004-12-07 / 2016-08-05）；精密清洗替代溶剂高风险项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -824,7 +905,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：1993-01-01）；熏蒸及甲基化原料受控项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（列名日期：1993-01-01）；熏蒸及甲基化原料受控项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -833,7 +915,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（2000年）与雄性生殖毒性（2009年）（列名日期：2000-03-10 / 2009-08-07）；气体发泡剂与有机硅中间体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为发育毒性（2000年）与雄性生殖毒性（2009年）（列名日期：2000-03-10 / 2009-08-07）；气体发泡剂与有机硅中间体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -842,7 +925,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-07-01）；NSRL 150 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-07-01）；NSRL 150 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -851,7 +935,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -860,7 +945,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 0.05 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 0.05 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -869,7 +955,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1989-01-01）；NSRL 20 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1989-01-01）；NSRL 20 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_HALOGENATED",
@@ -878,7 +965,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-10-01 / 1989-01-01）；NSRL 0.4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育毒性（列名日期：1987-10-01 / 1989-01-01）；NSRL 0.4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -887,7 +975,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 40 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 40 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -896,7 +985,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-04-01）；NSRL 90 ug/day（吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-04-01）；NSRL 90 ug/day（吸入）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -905,7 +995,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 3 ug/day；聚氯乙烯树脂残留单体核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 3 ug/day；聚氯乙烯树脂残留单体核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -914,7 +1005,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（2025年1月3日列名）（列名日期：2025-01-03）；警告义务自2026年1月3日生效；OEHHA正评估拟议NSRL（胶粘剂与乳液重点排查）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（2025年1月3日列名）（列名日期：2025-01-03）；警告义务自2026年1月3日生效；OEHHA正评估拟议NSRL（胶粘剂与乳液重点排查）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -923,7 +1015,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.7 ug/day；ABS/NBR树脂残留单体核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.7 ug/day；ABS/NBR树脂残留单体核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -932,7 +1025,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1990-01-01 / 2011-02-25）；NSRL 0.2 ug/day；MADL 140 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄性生殖毒性（列名日期：1990-01-01 / 2011-02-25）；NSRL 0.2 ug/day；MADL 140 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -941,7 +1035,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1988-04-01 / 2004-04-16）；NSRL 0.4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1988-04-01 / 2004-04-16）；NSRL 0.4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -950,7 +1045,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-07-01 / 1999-08-27）；NSRL 2 ug/day；MADL 20 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及发育与雄雌生殖毒性（列名日期：1987-07-01 / 1999-08-27）；NSRL 2 ug/day；MADL 20 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -959,7 +1055,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-10-01）；聚醚多元醇单体残留风险。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-10-01）；聚醚多元醇单体残留风险。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -968,7 +1065,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及雄性生殖毒性（列名日期：1987-10-01 / 1991-09-01）；NSRL 9 ug/day；环氧树脂残留单体核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及雄性生殖毒性（列名日期：1987-10-01 / 1991-09-01）；NSRL 9 ug/day；环氧树脂残留单体核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -977,7 +1075,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（含甲苯二异氰酸酯条目）（列名日期：1989-10-01）；NSRL 20 ug/day（TDI）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（含甲苯二异氰酸酯条目）（列名日期：1989-10-01）；NSRL 20 ug/day（TDI）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -986,7 +1085,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（含甲苯二异氰酸酯条目）（列名日期：1989-10-01）；NSRL 20 ug/day（TDI）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（含甲苯二异氰酸酯条目）（列名日期：1989-10-01）；NSRL 20 ug/day（TDI）。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -995,7 +1095,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1989-10-01）；NSRL 20 ug/day；聚氨酯胶粘剂与涂料游离单体排查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1989-10-01）；NSRL 20 ug/day；聚氨酯胶粘剂与涂料游离单体排查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1004,7 +1105,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1989-07-01）；丙烯酸酯共聚乳液残留单体核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1989-07-01）；丙烯酸酯共聚乳液残留单体核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1013,7 +1115,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2021-12-17）；丙烯酸树脂残留单体核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2021-12-17）；丙烯酸树脂残留单体核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1022,7 +1125,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2016-09-30）；铸造树脂与呋喃树脂单体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2016-09-30）；铸造树脂与呋喃树脂单体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1031,7 +1135,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1993-10-01）；工业溶剂与中间体杂质。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1993-10-01）；工业溶剂与中间体杂质。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1040,7 +1145,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1996-05-01）；合成橡胶与压敏胶单体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1996-05-01）；合成橡胶与压敏胶单体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1049,7 +1155,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2012-06-22）；紫外光固化油墨与清漆常用光引发剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2012-06-22）；紫外光固化油墨与清漆常用光引发剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1058,7 +1165,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 10 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 10 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1067,7 +1175,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1989-07-01）；环氧稀释剂与树脂改性剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1989-07-01）；环氧稀释剂与树脂改性剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1076,7 +1185,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-10-01）；环氧活性稀释剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-10-01）；环氧活性稀释剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1085,7 +1195,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及雌雄生殖毒性（列名日期：1990-07-01 / 2008-08-01）；脂环族环氧稀释剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及雌雄生殖毒性（列名日期：1990-07-01 / 2008-08-01）；脂环族环氧稀释剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1094,7 +1205,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；氮丙啶交联剂单体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；氮丙啶交联剂单体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1103,7 +1215,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；交联剂与高分子改性单体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；交联剂与高分子改性单体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1112,7 +1225,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 0.004 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 0.004 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1121,7 +1235,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 0.3 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 0.3 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1130,7 +1245,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；乙基化试剂残留核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；乙基化试剂残留核查项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_MONOMERS_RESINS",
@@ -1139,7 +1255,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.1 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.1 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_FLAME_RETARDANTS",
@@ -1148,7 +1265,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1992-04-01）；聚氨酯泡沫、涂料与胶粘剂常用氯代磷酸酯阻燃剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1992-04-01）；聚氨酯泡沫、涂料与胶粘剂常用氯代磷酸酯阻燃剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_FLAME_RETARDANTS",
@@ -1157,7 +1275,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2011-10-28）；NSRL 5.4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：2011-10-28）；NSRL 5.4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_FLAME_RETARDANTS",
@@ -1166,7 +1285,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.3 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.3 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1175,7 +1295,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 0.001 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 0.001 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1184,7 +1305,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 0.03 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 0.03 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1193,7 +1315,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 0.4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-02-27）；NSRL 0.4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1202,7 +1325,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 0.6 ug/day；部分联苯胺黄颜料裂解或杂质排查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 0.6 ug/day；部分联苯胺黄颜料裂解或杂质排查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1211,7 +1335,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.15 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.15 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1220,7 +1345,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.044 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.044 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1229,7 +1355,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.5 ug/day；聚氨酯弹性体固化剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.5 ug/day；聚氨酯弹性体固化剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1238,7 +1365,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.4 ug/day；环氧树脂胺类固化剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.4 ug/day；环氧树脂胺类固化剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1247,7 +1375,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.6 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.6 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1256,7 +1385,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.2 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.2 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1265,7 +1395,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 4 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1274,7 +1405,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 5 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 5 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1283,7 +1415,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1994-10-01）；NSRL 1.5 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1994-10-01）；NSRL 1.5 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1292,7 +1425,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；含强酸盐条目，NSRL 2.6 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；含强酸盐条目，NSRL 2.6 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1301,7 +1435,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-04-01）；偶氮染料与胺类固化剂管控项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-04-01）；偶氮染料与胺类固化剂管控项。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1310,7 +1445,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 5 ug/day；聚酰亚胺单体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 5 ug/day；聚酰亚胺单体。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1319,7 +1455,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-04-01）；偶氮染料裂解受控胺。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-04-01）；偶氮染料裂解受控胺。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1328,7 +1465,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 5 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 5 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1337,7 +1475,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.2 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-07-01）；NSRL 0.2 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1346,7 +1485,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-10-01）；受控芳香胺。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-10-01）；受控芳香胺。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1355,7 +1495,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.2 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.2 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1364,7 +1505,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 100 ug/day；橡胶防老剂与染料残留核查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 100 ug/day；橡胶防老剂与染料残留核查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1373,7 +1515,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（含强酸盐）（列名日期：1997-10-24）；分散染料助剂及溶剂残留核查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（含强酸盐）（列名日期：1997-10-24）；分散染料助剂及溶剂残留核查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1382,7 +1525,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1989-10-01）；米氏碱，油墨光敏助剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1989-10-01）；米氏碱，油墨光敏助剂。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1391,7 +1535,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.8 ug/day；光引发剂及碱性染料杂质。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.8 ug/day；光引发剂及碱性染料杂质。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1400,7 +1545,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌及雄性生殖毒性（列名日期：1988-07-01 / 1998-08-20）；TDI制造中间体杂质。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌及雄性生殖毒性（列名日期：1988-07-01 / 1998-08-20）；TDI制造中间体杂质。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1409,7 +1555,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.04 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.04 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1418,7 +1565,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 0.04 ug/day；橡胶硫化副产物重点排查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 0.04 ug/day；橡胶硫化副产物重点排查。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1427,7 +1575,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 0.02 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1987-10-01）；NSRL 0.02 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_AMINES_AZO_NITRO",
@@ -1436,7 +1585,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.1 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 0.1 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_CHLOROPHENOLS",
@@ -1445,7 +1595,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 40 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1990-01-01）；NSRL 40 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     },
     {
       "group_code": "GRP_PROP65_CHLOROPHENOLS",
@@ -1454,7 +1605,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 10 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。"
+      "scope": "加州65法案高关注核心物质：毒理终点为致癌（列名日期：1988-01-01）；NSRL 10 ug/day。实际产品是否须贴警示标签取决于真实可接触暴露量，而非单一均质含量百分比。",
+      "control_type": "EXPOSURE_LABEL"
     }
   ]
 }

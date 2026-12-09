@@ -155,6 +155,8 @@ fn regulations_filter_orthogonally_by_country_and_industry_and_validate_checks()
         limit_value: Some(1000.0),
         limit_unit: "ppm".into(),
         scope: Some("SUB_SCOPE_1".into()),
+        control_type: None,
+        applicable_tags: Vec::new(),
     };
     let rule_2 = RegulationRuleRecord {
         id: "rule-2".into(),
@@ -166,6 +168,8 @@ fn regulations_filter_orthogonally_by_country_and_industry_and_validate_checks()
         limit_value: None,
         limit_unit: "ppm".into(),
         scope: Some("Entry X".into()),
+        control_type: None,
+        applicable_tags: Vec::new(),
     };
     upsert_regulation_rule(&conn, &rule_1).expect("upsert rule_1");
     upsert_regulation_rule(&conn, &rule_2).expect("upsert rule_2");
@@ -180,6 +184,8 @@ fn regulations_filter_orthogonally_by_country_and_industry_and_validate_checks()
         limit_value: None,
         limit_unit: "ppm".into(),
         scope: None,
+        control_type: None,
+        applicable_tags: Vec::new(),
     };
     assert!(
         upsert_regulation_rule(&conn, &bad_rule).is_err(),
@@ -279,6 +285,8 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
             limit_value: Some(1000.0),
             limit_unit: "ppm".into(),
             scope: None,
+            control_type: None,
+            applicable_tags: Vec::new(),
         },
         RegulationRuleRecord {
             id: "rl-ax17-pb".into(),
@@ -290,6 +298,8 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
             limit_value: None,
             limit_unit: "ppm".into(),
             scope: Some("Entry 63: 消费品及可触及部件限制".into()),
+            control_type: None,
+            applicable_tags: Vec::new(),
         },
         RegulationRuleRecord {
             id: "rl-ax17-dehp".into(),
@@ -301,6 +311,8 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
             limit_value: Some(1000.0),
             limit_unit: "ppm".into(),
             scope: Some("Entry 51: 四项邻苯总和".into()),
+            control_type: None,
+            applicable_tags: Vec::new(),
         },
         RegulationRuleRecord {
             id: "rl-afps-bap-cat1".into(),
@@ -312,6 +324,8 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
             limit_value: Some(0.2),
             limit_unit: "ppm".into(),
             scope: Some("Category 1".into()),
+            control_type: None,
+            applicable_tags: Vec::new(),
         },
         RegulationRuleRecord {
             id: "rl-afps-bap-sum1".into(),
@@ -323,6 +337,8 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
             limit_value: Some(1.0),
             limit_unit: "ppm".into(),
             scope: Some("Category 1 (15 PAH Sum)".into()),
+            control_type: None,
+            applicable_tags: Vec::new(),
         },
         RegulationRuleRecord {
             id: "rl-gb33372-voc".into(),
@@ -334,6 +350,8 @@ fn stress_test_real_multi_country_industry_regulations_fit_schema() {
             limit_value: Some(50.0),
             limit_unit: "g/L".into(),
             scope: Some("水基型聚氨酯胶粘剂".into()),
+            control_type: None,
+            applicable_tags: Vec::new(),
         },
     ];
     for rule in &rules {
@@ -411,6 +429,8 @@ fn query_regulation_summaries_aggregates_counts_facets_and_escaped_keywords() {
                 limit_value: Some(100.0),
                 limit_unit: "ppm".into(),
                 scope: None,
+                control_type: None,
+                applicable_tags: Vec::new(),
             },
         )
         .expect("insert rule");
@@ -510,6 +530,8 @@ fn updated_at_migrates_legacy_db_and_refreshes_on_rule_mutations_and_detail_quer
             limit_value: Some(1000.0),
             limit_unit: "ppm".into(),
             scope: Some("电子部件".into()),
+            control_type: None,
+            applicable_tags: Vec::new(),
         },
     )
     .expect("insert rule 1");
@@ -535,6 +557,8 @@ fn updated_at_migrates_legacy_db_and_refreshes_on_rule_mutations_and_detail_quer
             limit_value: Some(50.0),
             limit_unit: "g/L".into(),
             scope: None,
+            control_type: None,
+            applicable_tags: Vec::new(),
         },
     )
     .expect("insert rule 2");
@@ -556,6 +580,8 @@ fn updated_at_migrates_legacy_db_and_refreshes_on_rule_mutations_and_detail_quer
             limit_value: Some(50.0),
             limit_unit: "g/L".into(),
             scope: None,
+            control_type: None,
+            applicable_tags: Vec::new(),
         },
     )
     .expect("reinsert rule 2");

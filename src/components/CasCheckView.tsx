@@ -32,6 +32,7 @@ import {
 import {
   generateComplianceReport,
   type ComplianceReport,
+  type ScenarioProfile,
 } from "../services/report";
 import { ComplianceReportView } from "./ComplianceReportView";
 import { SubstanceNameCell } from "./SubstanceNameCell";
@@ -144,6 +145,38 @@ export function CasCheckView({
   const [batchDefaultUnit, setBatchDefaultUnit] = useState<ConcentrationUnit>("%");
   const [batchShowSkipped, setBatchShowSkipped] = useState<boolean>(false);
   const [batchNotice, setBatchNotice] = useState<string | null>(null);
+  const [scenarioAudience, setScenarioAudience] = useState<string>("");
+  const [scenarioSector, setScenarioSector] = useState<string>("");
+  const [scenarioSkinContact, setScenarioSkinContact] = useState<boolean>(false);
+  const [scenarioFoodMouth, setScenarioFoodMouth] = useState<boolean>(false);
+
+  const activeScenarioProfile = useMemo<ScenarioProfile | null>(() => {
+    const hasFilter =
+      Boolean(scenarioAudience) ||
+      Boolean(scenarioSector) ||
+      scenarioSkinContact ||
+      scenarioFoodMouth;
+    if (!hasFilter) return null;
+
+    const dimensions: Record<string, string[]> = {};
+    if (scenarioAudience) {
+      dimensions.audience = [scenarioAudience];
+    }
+    if (scenarioSector) {
+      dimensions.sector = [scenarioSector];
+    }
+    const contacts: string[] = [];
+    if (scenarioSkinContact) contacts.push("skin_contact");
+    if (scenarioFoodMouth) contacts.push("food_or_mouth");
+    if (contacts.length > 0) {
+      dimensions.contact = contacts;
+    }
+
+    return {
+      dimensions,
+      closed_dimensions: ["contact"],
+    };
+  }, [scenarioAudience, scenarioSector, scenarioSkinContact, scenarioFoodMouth]);
 
   const batchPreview = useMemo(
     () => parseCasBatchText(batchText, batchDefaultUnit),
@@ -560,7 +593,7 @@ export function CasCheckView({
     setAutoArchivedInfo(null);
     setAutoArchiveError(null);
     try {
-      const report = await generateComplianceReport(rows, selectedRegIds);
+      const report = await generateComplianceReport(rows, selectedRegIds, activeScenarioProfile);
       if (archiveEnabled && activeBinding) {
         try {
           await archiveProjectEvaluation(
@@ -1039,6 +1072,68 @@ export function CasCheckView({
               >
                 <X size={16} strokeWidth={1.75} aria-hidden="true" />
               </button>
+            </div>
+
+            <div className="cas-scenario-bar" aria-label="产品应用场景筛选（可选）">
+              <label className="cas-bind-label">
+                <span>销售对象</span>
+                <select
+                  className="reg-select-control"
+                  value={scenarioAudience}
+                  onChange={(e) => setScenarioAudience(e.target.value)}
+                >
+                  <option value="">不限（全量核查）</option>
+                  <option value="industrial">工业 / 专业用途</option>
+                  <option value="consumer">面向公众消费品</option>
+                </select>
+              </label>
+              <label className="cas-bind-label">
+                <span>产品领域</span>
+                <select
+                  className="reg-select-control"
+                  value={scenarioSector}
+                  onChange={(e) => setScenarioSector(e.target.value)}
+                >
+                  <option value="">不限领域</option>
+                  <option value="coating_ink">涂料 / 油墨</option>
+                  <option value="adhesive">胶粘剂</option>
+                  <option value="electronics">电子电气</option>
+                  <option value="textile_leather">纺织 / 皮革 / 鞋服</option>
+                  <option value="plastic_rubber">塑料 / 橡胶</option>
+                  <option value="wood_water">木材防腐 / 防污 / 水处理</option>
+                  <option value="other_specialized">特殊专用品</option>
+                </select>
+              </label>
+              <label className="cas-archive-toggle">
+                <input
+                  type="checkbox"
+                  checked={scenarioSkinContact}
+                  onChange={(e) => setScenarioSkinContact(e.target.checked)}
+                />
+                <span>接触皮肤</span>
+              </label>
+              <label className="cas-archive-toggle">
+                <input
+                  type="checkbox"
+                  checked={scenarioFoodMouth}
+                  onChange={(e) => setScenarioFoodMouth(e.target.checked)}
+                />
+                <span>食品/儿童可入口</span>
+              </label>
+              {activeScenarioProfile && (
+                <button
+                  type="button"
+                  className="cas-mini-btn"
+                  onClick={() => {
+                    setScenarioAudience("");
+                    setScenarioSector("");
+                    setScenarioSkinContact(false);
+                    setScenarioFoodMouth(false);
+                  }}
+                >
+                  重置场景
+                </button>
+              )}
             </div>
 
             <div className="cas-modal-filters">

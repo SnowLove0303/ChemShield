@@ -9,7 +9,13 @@ export type CheckOutcome =
   | "CONTROLLED_QUALITATIVE"
   | "RESTRICTED_WARN"
   | "PASS"
+  | "NOT_APPLICABLE"
   | "NOT_LISTED";
+
+export interface ScenarioProfile {
+  dimensions: Record<string, string[]>;
+  closed_dimensions: string[];
+}
 
 export type OverallVerdict =
   | "FAIL"
@@ -24,6 +30,7 @@ export interface MatchedRuleSummary {
   group_name_zh: string | null;
   substance_name: string | null;
   rule_mode: string;
+  control_type?: string | null;
   limit_display: string;
   scope: string | null;
   outcome: CheckOutcome;
@@ -46,6 +53,7 @@ export interface ComplianceCheckItem {
   primary_substance_name: string | null;
   primary_group_name: string | null;
   primary_rule_mode: string | null;
+  primary_control_type?: string | null;
   limit_display: string;
   scope_note: string | null;
   outcome: CheckOutcome;
@@ -77,6 +85,7 @@ export interface RegulationSectionSummary {
   qualitative_count: number;
   warn_count?: number;
   pass_count: number;
+  not_applicable_count?: number;
   not_listed_count: number;
   has_findings: boolean;
 }
@@ -119,6 +128,7 @@ export interface ComplianceReportSummary {
   qualitative_count: number;
   warn_count?: number;
   pass_count: number;
+  not_applicable_count?: number;
   not_listed_count: number;
   group_warning_count: number;
 }
@@ -133,6 +143,7 @@ export interface ComplianceReport {
 export async function generateComplianceReport(
   rows: CasInputRow[],
   regulationIds: string[],
+  scenarioProfile?: ScenarioProfile | null,
 ): Promise<ComplianceReport> {
   if (!isTauri()) {
     throw new Error("Tauri desktop runtime is required to generate compliance reports.");
@@ -141,5 +152,6 @@ export async function generateComplianceReport(
   return invoke<ComplianceReport>("generate_compliance_report", {
     rows,
     regulationIds,
+    scenarioProfile: scenarioProfile ?? null,
   });
 }

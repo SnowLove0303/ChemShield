@@ -3652,3 +3652,44 @@ body,
   color: var(--color-fg-secondary);
   font-size: 12px;
 }
+
+.cas-scenario-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px var(--space-6);
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--color-canvas-subtle);
+}
+
+.rpt-multi-rules {
+  margin-top: 4px;
+}
+
+.rpt-multi-toggle {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-brand-primary);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.rpt-multi-toggle:hover {
+  text-decoration: underline;
+}
+
+.rpt-multi-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  color: var(--color-fg-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rpt-outcome-line[data-outcome="NOT_APPLICABLE"] {
+  color: var(--color-fg-muted);
+}

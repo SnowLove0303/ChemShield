@@ -122,6 +122,7 @@ fn parse_check_payload(
             rows,
             regulations: cli_regs.to_vec(),
             all_regulations: cli_all,
+            scenario_profile: None,
         });
     }
 

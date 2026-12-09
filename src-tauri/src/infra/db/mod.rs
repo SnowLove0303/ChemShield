@@ -22,6 +22,7 @@ const SCHEMA_SQL: &str = include_str!("schema.sql");
 pub fn init_schema(conn: &Connection) -> DbResult<()> {
     conn.execute_batch(SCHEMA_SQL)?;
     migrate_regulations_columns(conn)?;
+    migrate_regulation_rules_columns(conn)?;
     ensure_regulation_triggers(conn)?;
     Ok(())
 }
@@ -57,6 +58,24 @@ fn migrate_regulations_columns(conn: &Connection) -> DbResult<()> {
 
     if !has_profile_json {
         conn.execute("ALTER TABLE regulations ADD COLUMN profile_json TEXT", [])?;
+    }
+    Ok(())
+}
+
+fn migrate_regulation_rules_columns(conn: &Connection) -> DbResult<()> {
+    let mut stmt = conn.prepare("PRAGMA table_info(regulation_rules)")?;
+    let columns = stmt.query_map([], |row| row.get::<_, String>(1))?;
+    let mut has_rule_meta_json = false;
+    for col in columns {
+        if col?.as_str() == "rule_meta_json" {
+            has_rule_meta_json = true;
+        }
+    }
+    if !has_rule_meta_json {
+        conn.execute(
+            "ALTER TABLE regulation_rules ADD COLUMN rule_meta_json TEXT",
+            [],
+        )?;
     }
     Ok(())
 }

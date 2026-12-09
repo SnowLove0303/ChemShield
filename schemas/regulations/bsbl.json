@@ -3308,7 +3308,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "监测"
+      "scope": "监测",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_OTHER",
@@ -5585,7 +5586,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_USAGE_RESTRICTIONS",
@@ -5594,7 +5596,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_USAGE_RESTRICTIONS",
@@ -5603,7 +5606,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_USAGE_RESTRICTIONS",
@@ -5612,7 +5616,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_USAGE_RESTRICTIONS",
@@ -5621,7 +5626,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_USAGE_RESTRICTIONS",
@@ -5630,7 +5636,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_USAGE_RESTRICTIONS",
@@ -5639,7 +5646,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_USAGE_RESTRICTIONS",
@@ -5648,7 +5656,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_USAGE_RESTRICTIONS",
@@ -5657,7 +5666,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "参考"
+      "scope": "参考",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_USAGE_RESTRICTIONS",
@@ -5666,7 +5676,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "禁止作为淡水及工艺水制备中的软水剂；锅炉给水软化允许"
+      "scope": "禁止作为淡水及工艺水制备中的软水剂；锅炉给水软化允许",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_USAGE_RESTRICTIONS",
@@ -5729,7 +5740,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_PHOSPHONATES",
@@ -5738,7 +5750,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_PHOSPHONATES",
@@ -5747,7 +5760,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_PHOSPHONATES",
@@ -5756,7 +5770,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_PHOSPHONATES",
@@ -5765,7 +5780,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_PHOSPHONATES",
@@ -5774,7 +5790,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_PHOSPHONATES",
@@ -5783,7 +5800,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_PHOSPHONATES",
@@ -5792,7 +5810,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "所有产品通用"
+      "scope": "所有产品通用",
+      "control_type": "TIERED_LIMIT"
     },
     {
       "group_code": "GRP_BSBL_TIN_ORGANIC",

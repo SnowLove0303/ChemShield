@@ -23,6 +23,25 @@ pub struct ReportRuleSpec {
     pub limit_value: Option<f64>,
     pub limit_unit: String,
     pub scope: Option<String>,
+    #[serde(default)]
+    pub control_type: Option<String>,
+    #[serde(default)]
+    pub applicable_tags: Vec<String>,
+}
+
+/// Pure orthogonal product scenario filter supplied by caller (L1 dimension:value tokens).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ScenarioProfile {
+    #[serde(default)]
+    pub dimensions: BTreeMap<String, Vec<String>>,
+    #[serde(default)]
+    pub closed_dimensions: Vec<String>,
+}
+
+impl ScenarioProfile {
+    pub fn is_empty(&self) -> bool {
+        self.dimensions.values().all(|vals| vals.is_empty()) && self.closed_dimensions.is_empty()
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -47,6 +66,7 @@ pub enum CheckOutcome {
     ControlledQualitative,
     RestrictedWarn,
     Pass,
+    NotApplicable,
     NotListed,
 }
 
@@ -60,6 +80,7 @@ impl CheckOutcome {
             Self::ControlledQualitative => 3,
             Self::RestrictedWarn => 2,
             Self::Pass => 1,
+            Self::NotApplicable => 0,
             Self::NotListed => 0,
         }
     }
@@ -73,6 +94,7 @@ impl CheckOutcome {
             Self::ControlledQualitative => "受控",
             Self::RestrictedWarn => "受限警示",
             Self::Pass => "达标",
+            Self::NotApplicable => "场景不适用",
             Self::NotListed => "未受控",
         }
     }
@@ -95,6 +117,8 @@ pub struct MatchedRuleSummary {
     pub group_name_zh: Option<String>,
     pub substance_name: Option<String>,
     pub rule_mode: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub control_type: Option<String>,
     pub limit_display: String,
     pub scope: Option<String>,
     pub outcome: CheckOutcome,
@@ -128,6 +152,8 @@ pub struct ComplianceCheckItem {
     pub primary_substance_name: Option<String>,
     pub primary_group_name: Option<String>,
     pub primary_rule_mode: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub primary_control_type: Option<String>,
     pub limit_display: String,
     pub scope_note: Option<String>,
     pub outcome: CheckOutcome,
@@ -162,6 +188,8 @@ pub struct RegulationSectionSummary {
     #[serde(default)]
     pub warn_count: usize,
     pub pass_count: usize,
+    #[serde(default)]
+    pub not_applicable_count: usize,
     pub not_listed_count: usize,
     pub has_findings: bool,
 }
@@ -209,6 +237,8 @@ pub struct ComplianceReportSummary {
     #[serde(default)]
     pub warn_count: usize,
     pub pass_count: usize,
+    #[serde(default)]
+    pub not_applicable_count: usize,
     pub not_listed_count: usize,
     pub group_warning_count: usize,
 }
@@ -247,6 +277,16 @@ pub fn evaluate_compliance_report_with_catalog(
     rows: &[CasInputRow],
     regulations: &[ReportRegulationSpec],
     cas_catalog: &HashMap<String, CasNameMetadata>,
+) -> Result<ComplianceReport, String> {
+    evaluate_compliance_report_with_options(rows, regulations, cas_catalog, None)
+}
+
+/// Evaluates validated CAS rows with an injected CAS dictionary and optional orthogonal scenario filter.
+pub fn evaluate_compliance_report_with_options(
+    rows: &[CasInputRow],
+    regulations: &[ReportRegulationSpec],
+    cas_catalog: &HashMap<String, CasNameMetadata>,
+    scenario_profile: Option<&ScenarioProfile>,
 ) -> Result<ComplianceReport, String> {
     if regulations.is_empty() {
         return Err("请至少选择 1 部比对法律法规".to_owned());
@@ -342,6 +382,7 @@ pub fn evaluate_compliance_report_with_catalog(
         qualitative_count: 0,
         warn_count: 0,
         pass_count: 0,
+        not_applicable_count: 0,
         not_listed_count: 0,
         group_warning_count: 0,
     };
@@ -367,6 +408,7 @@ pub fn evaluate_compliance_report_with_catalog(
             qualitative_count: 0,
             warn_count: 0,
             pass_count: 0,
+            not_applicable_count: 0,
             not_listed_count: 0,
             has_findings: false,
         };
@@ -410,6 +452,7 @@ pub fn evaluate_compliance_report_with_catalog(
                     primary_substance_name: None,
                     primary_group_name: None,
                     primary_rule_mode: None,
+                    primary_control_type: None,
                     limit_display: "—".to_owned(),
                     scope_note: None,
                     outcome,
@@ -420,22 +463,25 @@ pub fn evaluate_compliance_report_with_catalog(
             } else {
                 let mut rule_summaries = Vec::with_capacity(matched.len());
                 for rule in &matched {
-                    let group_bucket = (rule.rule_mode == "GROUP_SUM"
-                        || rule.group_kind.as_deref() == Some("ELEMENT"))
-                        .then_some(rule.group_code.as_deref())
-                        .flatten();
-                    if let Some(group_code) = group_bucket {
-                        group_hits
-                            .entry(group_code.to_owned())
-                            .or_default()
-                            .push((p_idx, entry, *rule));
-                    } else {
-                        duplicate_cas_hits
-                            .entry(entry.cas_no.clone())
-                            .or_default()
-                            .push((p_idx, entry, *rule));
+                    let summary = evaluate_single_rule(entry, rule, scenario_profile);
+                    if summary.outcome != CheckOutcome::NotApplicable {
+                        let group_bucket = (rule.rule_mode == "GROUP_SUM"
+                            || rule.group_kind.as_deref() == Some("ELEMENT"))
+                            .then_some(rule.group_code.as_deref())
+                            .flatten();
+                        if let Some(group_code) = group_bucket {
+                            group_hits
+                                .entry(group_code.to_owned())
+                                .or_default()
+                                .push((p_idx, entry, *rule));
+                        } else {
+                            duplicate_cas_hits
+                                .entry(entry.cas_no.clone())
+                                .or_default()
+                                .push((p_idx, entry, *rule));
+                        }
                     }
-                    rule_summaries.push(evaluate_single_rule(entry, rule));
+                    rule_summaries.push(summary);
                 }
 
                 let primary = rule_summaries
@@ -444,7 +490,12 @@ pub fn evaluate_compliance_report_with_catalog(
                     .expect("matched is non-empty");
                 let scope_note = matched
                     .iter()
-                    .filter_map(|r| r.scope.as_deref().map(str::trim).filter(|s| !s.is_empty()))
+                    .zip(rule_summaries.iter())
+                    .filter(|(_, s)| {
+                        primary.outcome == CheckOutcome::NotApplicable
+                            || s.outcome != CheckOutcome::NotApplicable
+                    })
+                    .filter_map(|(r, _)| r.scope.as_deref().map(str::trim).filter(|s| !s.is_empty()))
                     .collect::<BTreeSet<_>>()
                     .into_iter()
                     .collect::<Vec<_>>();
@@ -465,6 +516,7 @@ pub fn evaluate_compliance_report_with_catalog(
                     primary_substance_name: primary.substance_name.clone(),
                     primary_group_name: primary.group_name_zh.clone(),
                     primary_rule_mode: Some(primary.rule_mode.clone()),
+                    primary_control_type: primary.control_type.clone(),
                     limit_display: primary.limit_display.clone(),
                     scope_note: if scope_note.is_empty() {
                         None
@@ -511,11 +563,106 @@ pub fn evaluate_compliance_report_with_catalog(
     })
 }
 
-fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> MatchedRuleSummary {
+/// Pure set-intersection applicability check between L1 `dimension:value` rule tags
+/// and caller-supplied `ScenarioProfile`. Zero domain literals.
+pub fn rule_matches_scenario(rule_tags: &[String], profile: Option<&ScenarioProfile>) -> bool {
+    let Some(profile) = profile else {
+        return true;
+    };
+    if profile.is_empty() || rule_tags.is_empty() {
+        return true;
+    }
+
+    let mut rule_by_dim: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+    for tag in rule_tags {
+        if let Some((dim, val)) = tag.split_once(':') {
+            let d = dim.trim();
+            let v = val.trim();
+            if !d.is_empty() && !v.is_empty() {
+                rule_by_dim.entry(d).or_default().push(v);
+            }
+        }
+    }
+
+    for (dim, rule_vals) in rule_by_dim {
+        let user_vals = profile
+            .dimensions
+            .iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case(dim))
+            .map(|(_, v)| v);
+        match user_vals {
+            Some(selected) if !selected.is_empty() => {
+                let intersects = rule_vals
+                    .iter()
+                    .any(|rv| selected.iter().any(|uv| uv.eq_ignore_ascii_case(rv)));
+                if !intersects {
+                    return false;
+                }
+            }
+            _ => {
+                if profile
+                    .closed_dimensions
+                    .iter()
+                    .any(|cd| cd.eq_ignore_ascii_case(dim))
+                {
+                    return false;
+                }
+            }
+        }
+    }
+    true
+}
+
+fn build_conditional_explanation(
+    bounds_opt: Option<&NormalizedConcentration>,
+    limit_display: &str,
+    has_numeric_limit: bool,
+    scope: Option<&str>,
+) -> String {
+    let scope_text = scope.map(str::trim).filter(|s| !s.is_empty());
+    let measured = bounds_opt.map(format_bounds_ppm);
+
+    match (measured.as_deref(), has_numeric_limit, scope_text) {
+        (Some(m), true, Some(s)) => format!("实测 {m} 未超 {limit_display}；适用条件：{s}"),
+        (Some(m), true, None) => format!("实测 {m} 未超 {limit_display}，需核对适用条件"),
+        (Some(m), false, Some(s)) => format!("实测 {m}；适用条件：{s}"),
+        (Some(m), false, None) => format!("实测 {m}，需核对适用条件"),
+        (None, true, Some(s)) => format!("限值 {limit_display}（待补含量）；适用条件：{s}"),
+        (None, true, None) => format!("限值 {limit_display}，待补含量并核对适用条件"),
+        (None, false, Some(s)) => format!("适用条件：{s}"),
+        (None, false, None) => "需核对适用条件".to_owned(),
+    }
+}
+
+fn evaluate_single_rule(
+    entry: &PreparedInputRow<'_>,
+    rule: &ReportRuleSpec,
+    scenario_profile: Option<&ScenarioProfile>,
+) -> MatchedRuleSummary {
     let limit_ppm_opt = rule
         .limit_value
         .and_then(|val| unit_scale_to_ppm(&rule.limit_unit).map(|f| (val, val * f)));
     let limit_display = format_rule_limit(rule.limit_value, &rule.limit_unit, &rule.rule_mode);
+
+    if !rule_matches_scenario(&rule.applicable_tags, scenario_profile) {
+        let explanation = match rule.scope.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+            Some(s) => format!("当前产品场景不适用（该条款仅适用于：{s}）"),
+            None => "当前产品场景不适用".to_owned(),
+        };
+        return MatchedRuleSummary {
+            rule_id: rule.rule_id.clone(),
+            group_code: rule.group_code.clone(),
+            group_name_zh: rule.group_name_zh.clone(),
+            substance_name: rule.substance_name.clone(),
+            rule_mode: rule.rule_mode.clone(),
+            control_type: rule.control_type.clone(),
+            limit_display,
+            scope: rule.scope.clone(),
+            outcome: CheckOutcome::NotApplicable,
+            explanation,
+        };
+    }
+
     let is_conditional = rule.rule_mode == "CONDITIONAL";
     let is_whitelist = rule.rule_mode == "WHITELIST";
 
@@ -524,7 +671,7 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
             if is_conditional {
                 (
                     CheckOutcome::ReviewRequired,
-                    format!("列入条件受限清单（限值 {limit_display}），待补含量并核实条件"),
+                    build_conditional_explanation(None, &limit_display, true, rule.scope.as_deref()),
                 )
             } else {
                 (
@@ -542,7 +689,7 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
             } else if is_conditional {
                 (
                     CheckOutcome::ReviewRequired,
-                    "列入条件受限清单，待补含量并核实条件".to_owned(),
+                    build_conditional_explanation(None, &limit_display, false, rule.scope.as_deref()),
                 )
             } else {
                 (
@@ -579,9 +726,11 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
                     } else if is_conditional {
                         (
                             CheckOutcome::ReviewRequired,
-                            format!(
-                                "条件受限（{} / {limit_display}），需核实适用条件",
-                                format_bounds_ppm(bounds)
+                            build_conditional_explanation(
+                                Some(bounds),
+                                &limit_display,
+                                true,
+                                rule.scope.as_deref(),
                             ),
                         )
                     } else {
@@ -605,9 +754,11 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
             } else if is_conditional {
                 (
                     CheckOutcome::ReviewRequired,
-                    format!(
-                        "条件受限（实测 {} / 无单一质量限值），需核实适用条件",
-                        format_bounds_ppm(bounds)
+                    build_conditional_explanation(
+                        Some(bounds),
+                        &limit_display,
+                        false,
+                        rule.scope.as_deref(),
                     ),
                 )
             } else {
@@ -641,6 +792,7 @@ fn evaluate_single_rule(entry: &PreparedInputRow<'_>, rule: &ReportRuleSpec) -> 
         group_name_zh: rule.group_name_zh.clone(),
         substance_name: rule.substance_name.clone(),
         rule_mode: rule.rule_mode.clone(),
+        control_type: rule.control_type.clone(),
         limit_display,
         scope: rule.scope.clone(),
         outcome,
@@ -822,6 +974,10 @@ fn tally_outcome(
             sec.pass_count += 1;
             batch.pass_count += 1;
         }
+        CheckOutcome::NotApplicable => {
+            sec.not_applicable_count += 1;
+            batch.not_applicable_count += 1;
+        }
         CheckOutcome::NotListed => {
             sec.not_listed_count += 1;
             batch.not_listed_count += 1;
@@ -854,8 +1010,8 @@ fn format_rule_limit(limit_value: Option<f64>, limit_unit: &str, rule_mode: &str
     let Some(val) = limit_value else {
         return match rule_mode {
             "WHITELIST" => "准用".to_owned(),
-            "CONDITIONAL" => "条件限制".to_owned(),
-            _ => "禁用".to_owned(),
+            "CONDITIONAL" => "按适用条件".to_owned(),
+            _ => "全面禁用".to_owned(),
         };
     };
 
@@ -898,6 +1054,8 @@ mod tests {
                         limit_value: Some(1000.0),
                         limit_unit: "ppm".into(),
                         scope: Some("均质材料".into()),
+                        control_type: None,
+                        applicable_tags: Vec::new(),
                     },
                     ReportRuleSpec {
                         rule_id: "r-dehp".into(),
@@ -910,6 +1068,8 @@ mod tests {
                         limit_value: Some(0.1),
                         limit_unit: "%".into(),
                         scope: Some("增塑材料".into()),
+                        control_type: None,
+                        applicable_tags: Vec::new(),
                     },
                     ReportRuleSpec {
                         rule_id: "r-pbb-1".into(),
@@ -922,6 +1082,8 @@ mod tests {
                         limit_value: Some(1000.0),
                         limit_unit: "ppm".into(),
                         scope: None,
+                        control_type: None,
+                        applicable_tags: Vec::new(),
                     },
                     ReportRuleSpec {
                         rule_id: "r-pbb-2".into(),
@@ -934,6 +1096,8 @@ mod tests {
                         limit_value: Some(1000.0),
                         limit_unit: "ppm".into(),
                         scope: None,
+                        control_type: None,
+                        applicable_tags: Vec::new(),
                     },
                 ],
             },
@@ -956,6 +1120,8 @@ mod tests {
                     limit_value: None,
                     limit_unit: "ppm".into(),
                     scope: None,
+                    control_type: None,
+                    applicable_tags: Vec::new(),
                 }],
             },
         ]
@@ -1164,6 +1330,8 @@ mod tests {
                     limit_value: None,
                     limit_unit: "ppm".into(),
                     scope: Some("释放量条件".into()),
+                    control_type: Some("SCENARIO_BAN".into()),
+                    applicable_tags: vec!["contact:skin_contact".into()],
                 },
                 ReportRuleSpec {
                     rule_id: "cat-bl-strict".into(),
@@ -1176,6 +1344,8 @@ mod tests {
                     limit_value: Some(1.0),
                     limit_unit: "ppm".into(),
                     scope: Some("子场景A".into()),
+                    control_type: None,
+                    applicable_tags: Vec::new(),
                 },
                 ReportRuleSpec {
                     rule_id: "cat-bl-mild-1".into(),
@@ -1188,6 +1358,8 @@ mod tests {
                     limit_value: Some(75.0),
                     limit_unit: "ppm".into(),
                     scope: Some("子场景B".into()),
+                    control_type: None,
+                    applicable_tags: Vec::new(),
                 },
                 ReportRuleSpec {
                     rule_id: "cat-bl-mild-2".into(),
@@ -1200,6 +1372,8 @@ mod tests {
                     limit_value: Some(3000.0),
                     limit_unit: "ppm".into(),
                     scope: Some("子场景C".into()),
+                    control_type: None,
+                    applicable_tags: Vec::new(),
                 },
             ],
         };
@@ -1258,5 +1432,123 @@ mod tests {
         assert_eq!(dup_report.group_warnings.len(), 1);
         assert_eq!(dup_report.group_warnings[0].aggregation_key, "50-00-0");
         assert_eq!(dup_report.group_warnings[0].outcome, CheckOutcome::Fail);
+    }
+
+    #[test]
+    fn scenario_filter_excludes_disjoint_tags_and_control_types_render_clear_explanations() {
+        let reg = ReportRegulationSpec {
+            id: "reg-scen".into(),
+            code: "TEST_SCEN".into(),
+            name_zh: "场景过滤与直白结论测试".into(),
+            name_en: None,
+            country_region: "EU".into(),
+            industry: "通用".into(),
+            version: "2026".into(),
+            rules: vec![
+                ReportRuleSpec {
+                    rule_id: "r-skin".into(),
+                    group_code: None,
+                    group_name_zh: None,
+                    group_kind: None,
+                    cas_no: "7440-02-0".into(),
+                    substance_name: Some("镍".into()),
+                    rule_mode: "CONDITIONAL".into(),
+                    limit_value: None,
+                    limit_unit: "ppm".into(),
+                    scope: Some("穿刺件与长期接触皮肤制品".into()),
+                    control_type: Some("SCENARIO_BAN".into()),
+                    applicable_tags: vec!["contact:skin_contact".into()],
+                },
+                ReportRuleSpec {
+                    rule_id: "r-label".into(),
+                    group_code: None,
+                    group_name_zh: None,
+                    group_kind: None,
+                    cas_no: "117-81-7".into(),
+                    substance_name: Some("DEHP".into()),
+                    rule_mode: "CONDITIONAL".into(),
+                    limit_value: None,
+                    limit_unit: "ppm".into(),
+                    scope: Some("安全港暴露量阈值 NSRL 310 ug/day".into()),
+                    control_type: Some("EXPOSURE_LABEL".into()),
+                    applicable_tags: Vec::new(),
+                },
+                ReportRuleSpec {
+                    rule_id: "r-ind".into(),
+                    group_code: None,
+                    group_name_zh: None,
+                    group_kind: None,
+                    cas_no: "822-06-0".into(),
+                    substance_name: Some("HDI".into()),
+                    rule_mode: "CONDITIONAL".into(),
+                    limit_value: Some(1000.0),
+                    limit_unit: "ppm".into(),
+                    scope: Some("工业聚氨酯，>=0.1%须培训".into()),
+                    control_type: Some("TRAINING_OR_PROCESS".into()),
+                    applicable_tags: vec!["audience:industrial".into(), "sector:coating_ink".into()],
+                },
+            ],
+        };
+        let rows = vec![
+            CasInputRow {
+                row_id: "r1".into(),
+                cas_no: "7440-02-0".into(),
+                content_raw: Some("500".into()),
+                unit: "ppm".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "r2".into(),
+                cas_no: "117-81-7".into(),
+                content_raw: Some("200".into()),
+                unit: "ppm".into(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "r3".into(),
+                cas_no: "822-06-0".into(),
+                content_raw: Some("500".into()),
+                unit: "ppm".into(),
+                material_note: None,
+            },
+        ];
+
+        let mut profile = ScenarioProfile::default();
+        profile.dimensions.insert("audience".into(), vec!["industrial".into()]);
+        profile.dimensions.insert("sector".into(), vec!["coating_ink".into()]);
+        profile.closed_dimensions.push("contact".into());
+
+        let rep = evaluate_compliance_report_with_options(
+            &rows,
+            std::slice::from_ref(&reg),
+            &HashMap::new(),
+            Some(&profile),
+        )
+        .unwrap();
+
+        assert_eq!(rep.sections[0].items[0].outcome, CheckOutcome::NotApplicable);
+        assert_eq!(rep.summary.not_applicable_count, 1);
+        assert_eq!(rep.sections[0].items[1].outcome, CheckOutcome::ReviewRequired);
+        assert_eq!(
+            rep.sections[0].items[1].primary_control_type.as_deref(),
+            Some("EXPOSURE_LABEL")
+        );
+        assert!(!rep.sections[0].items[1].explanation.contains("无单一质量限值"));
+        assert_eq!(rep.sections[0].items[2].outcome, CheckOutcome::ReviewRequired);
+        assert_eq!(
+            rep.sections[0].items[2].primary_control_type.as_deref(),
+            Some("TRAINING_OR_PROCESS")
+        );
+
+        // Case-insensitive dimension key lookup check ("Contact:skin_contact" vs profile "contact")
+        let mut mixed_case_profile = ScenarioProfile::default();
+        mixed_case_profile
+            .dimensions
+            .insert("Contact".into(), vec!["skin_contact".into()]);
+        mixed_case_profile.closed_dimensions.push("contact".into());
+        assert!(rule_matches_scenario(
+            &["contact:skin_contact".into()],
+            Some(&mixed_case_profile)
+        ));
     }
 }

@@ -11,7 +11,7 @@ use tauri::{Emitter, Manager};
 use tauri_plugin_updater::UpdaterExt;
 
 use crate::core::cas::{validate_cas_batch, CasBatchValidation, CasInputRow};
-use crate::core::report::{CasNameMetadata, ComplianceReport};
+use crate::core::report::{CasNameMetadata, ComplianceReport, ScenarioProfile};
 use crate::domain::project_service::{
     archive_compliance_evaluation_with_options, clear_all_user_project_records,
     compare_evaluation_history, create_project, get_evaluation_history_detail,
@@ -23,7 +23,7 @@ use crate::domain::project_service::{
     WorkspaceStateSummary,
 };
 use crate::domain::regulation_pack::import_regulation_pack_file;
-use crate::domain::report_service::{execute_compliance_check, RegulationSelection};
+use crate::domain::report_service::{execute_compliance_check_with_scenario, RegulationSelection};
 use crate::domain::sync::{
     build_download_candidates, build_streaming_http_client, build_updater_endpoints,
     diff_manifest_against_local, download_pending_assets, fetch_remote_manifest,
@@ -714,13 +714,15 @@ fn generate_compliance_report(
     state: tauri::State<'_, AppDbState>,
     rows: Vec<CasInputRow>,
     regulation_ids: Vec<String>,
+    scenario_profile: Option<ScenarioProfile>,
 ) -> Result<ComplianceReport, String> {
     let paths = active_paths(&state)?;
-    execute_compliance_check(
+    execute_compliance_check_with_scenario(
         &paths.db_path,
         Some(&paths.catalog_db_path),
         &rows,
         RegulationSelection::Refs(regulation_ids),
+        scenario_profile.as_ref(),
     )
 }
 

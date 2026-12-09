@@ -101,7 +101,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 50.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料限值50毫克每千克；水性地坪与水性木器、辐射固化木器涂料限值100毫克每千克；溶剂型及无溶剂型地坪涂料限值500毫克每千克；部分水基建筑胶粘剂限值500毫克每千克。 豁免与适用说明：不同基材与产品类别适用分级限值，评估时按具体涂料或胶粘剂子类别对应判定。"
+      "scope": "建筑水性墙面涂料限值50毫克每千克；水性地坪与水性木器、辐射固化木器涂料限值100毫克每千克；溶剂型及无溶剂型地坪涂料限值500毫克每千克；部分水基建筑胶粘剂限值500毫克每千克。 豁免与适用说明：不同基材与产品类别适用分级限值，评估时按具体涂料或胶粘剂子类别对应判定。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_BENZENE",
@@ -110,7 +115,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "油墨产品生产过程严禁人为添加苯；溶剂型及非水性辐射固化现场涂装工业涂料与溶剂型地坪涂料中苯含量不得超过1000毫克每千克；工厂化涂装用工业涂料不得超过3000毫克每千克；胶粘剂按标准分类一般不超过5000毫克每千克。"
+      "scope": "油墨产品生产过程严禁人为添加苯；溶剂型及非水性辐射固化现场涂装工业涂料与溶剂型地坪涂料中苯含量不得超过1000毫克每千克；工厂化涂装用工业涂料不得超过3000毫克每千克；胶粘剂按标准分类一般不超过5000毫克每千克。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_BTEX_SUM",
@@ -119,7 +129,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 100.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_BTEX_SUM",
@@ -128,7 +142,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 100.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_BTEX_SUM",
@@ -137,7 +155,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 100.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_BTEX_SUM",
@@ -146,7 +168,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 100.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_BTEX_SUM",
@@ -155,7 +181,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 100.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_BTEX_SUM",
@@ -164,7 +194,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 100.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。"
+      "scope": "建筑水性墙面涂料中苯、甲苯、二甲苯（含乙苯）总和不得超过100毫克每千克；水性地坪涂料中该组总和不得超过300毫克每千克；木器涂料亦有严格苯系物总和限值（最严300毫克每千克级）。 豁免与适用说明：溶剂型工业与地坪涂料及油墨体系适用甲苯二甲苯百分含量限值或油墨禁添要求，不直接套用100毫克每千克水基总和线。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_TOLUENE_XYLENE_SUM",
@@ -173,7 +207,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 10000.0,
       "limit_unit": "ppm",
-      "scope": "针对溶剂型及无溶剂型工业涂料、地坪涂料与溶剂型胶粘剂，对甲苯与二甲苯（含乙苯）总和实施分级质量分数管控，无溶剂型地坪限值为10000毫克每千克，油墨中甲苯与二甲苯亦列为严禁人为添加溶剂。"
+      "scope": "针对溶剂型及无溶剂型工业涂料、地坪涂料与溶剂型胶粘剂，对甲苯与二甲苯（含乙苯）总和实施分级质量分数管控，无溶剂型地坪限值为10000毫克每千克，油墨中甲苯与二甲苯亦列为严禁人为添加溶剂。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_TOLUENE_XYLENE_SUM",
@@ -182,7 +221,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 10000.0,
       "limit_unit": "ppm",
-      "scope": "针对溶剂型及无溶剂型工业涂料、地坪涂料与溶剂型胶粘剂，对甲苯与二甲苯（含乙苯）总和实施分级质量分数管控，无溶剂型地坪限值为10000毫克每千克，油墨中甲苯与二甲苯亦列为严禁人为添加溶剂。"
+      "scope": "针对溶剂型及无溶剂型工业涂料、地坪涂料与溶剂型胶粘剂，对甲苯与二甲苯（含乙苯）总和实施分级质量分数管控，无溶剂型地坪限值为10000毫克每千克，油墨中甲苯与二甲苯亦列为严禁人为添加溶剂。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_TOLUENE_XYLENE_SUM",
@@ -191,7 +235,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 10000.0,
       "limit_unit": "ppm",
-      "scope": "针对溶剂型及无溶剂型工业涂料、地坪涂料与溶剂型胶粘剂，对甲苯与二甲苯（含乙苯）总和实施分级质量分数管控，无溶剂型地坪限值为10000毫克每千克，油墨中甲苯与二甲苯亦列为严禁人为添加溶剂。"
+      "scope": "针对溶剂型及无溶剂型工业涂料、地坪涂料与溶剂型胶粘剂，对甲苯与二甲苯（含乙苯）总和实施分级质量分数管控，无溶剂型地坪限值为10000毫克每千克，油墨中甲苯与二甲苯亦列为严禁人为添加溶剂。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
@@ -200,7 +249,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 300.0,
       "limit_unit": "ppm",
-      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
@@ -209,7 +262,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 300.0,
       "limit_unit": "ppm",
-      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
@@ -218,7 +275,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 300.0,
       "limit_unit": "ppm",
-      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
@@ -227,7 +288,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 300.0,
       "limit_unit": "ppm",
-      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
@@ -236,7 +301,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 300.0,
       "limit_unit": "ppm",
-      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
@@ -245,7 +314,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 300.0,
       "limit_unit": "ppm",
-      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_GLYCOL_ETHERS_SUM",
@@ -254,7 +327,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 300.0,
       "limit_unit": "ppm",
-      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。"
+      "scope": "建筑墙面与水性地坪涂料中乙二醇甲醚、乙二醇甲醚乙酸酯、乙二醇乙醚、乙二醇乙醚乙酸酯、乙二醇丁醚及二乙二醇乙醚等乙二醇醚及醚酯总和不得超过300毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
@@ -263,7 +340,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
@@ -272,7 +354,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
@@ -281,7 +368,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
@@ -290,7 +382,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
@@ -299,7 +396,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
@@ -308,7 +410,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
@@ -317,7 +424,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HALOGENATED_SOLVENTS",
@@ -326,7 +438,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。"
+      "scope": "油墨生产过程严禁人为添加卤代烃溶剂；溶剂型与无溶剂型地坪涂料卤代烃总和不得超过1000毫克每千克；建筑与鞋箱包胶粘剂中1,2-二氯乙烷、三氯乙烷等一般不超过5000毫克每千克，特种溶剂型胶二氯甲烷另有专项限值。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -335,7 +452,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -344,7 +465,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -353,7 +478,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -362,7 +491,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -371,7 +504,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -380,7 +517,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -389,7 +530,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -398,7 +543,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -407,7 +556,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -416,7 +569,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -425,7 +582,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -434,7 +595,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -443,7 +608,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -452,7 +621,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -461,7 +634,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -470,7 +647,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_INK_BANNED_SOLVENTS",
@@ -479,7 +660,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 0.0,
       "limit_unit": "ppm",
-      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。"
+      "scope": "依据油墨可挥发性有机化合物限量国家强制标准第8章及规范性附录A表A.1，该溶剂属于油墨生产过程中严禁人为添加的17种特定有机溶剂之一，仅适用于油墨产品配方筛查。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
@@ -488,7 +673,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
@@ -497,7 +686,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
@@ -506,7 +699,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
@@ -515,7 +712,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
@@ -524,7 +725,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
@@ -533,7 +738,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PHTHALATES_SUM",
@@ -542,7 +751,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。"
+      "scope": "玩具涂料、小型游乐设施及与人体密切接触的消费品工业涂料，以及溶剂型和无溶剂型地坪涂料中，7种邻苯二甲酸酯总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PAHS_SUM",
@@ -551,7 +764,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 500.0,
       "limit_unit": "ppm",
-      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PAHS_SUM",
@@ -560,7 +777,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 500.0,
       "limit_unit": "ppm",
-      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PAHS_SUM",
@@ -569,7 +790,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 500.0,
       "limit_unit": "ppm",
-      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PAHS_SUM",
@@ -578,7 +803,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 500.0,
       "limit_unit": "ppm",
-      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PAHS_SUM",
@@ -587,7 +816,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 500.0,
       "limit_unit": "ppm",
-      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PAHS_SUM",
@@ -596,7 +829,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 500.0,
       "limit_unit": "ppm",
-      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PAHS_SUM",
@@ -605,7 +842,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 500.0,
       "limit_unit": "ppm",
-      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PAHS_SUM",
@@ -614,7 +855,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 500.0,
       "limit_unit": "ppm",
-      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_PAHS_SUM",
@@ -623,7 +868,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 500.0,
       "limit_unit": "ppm",
-      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。"
+      "scope": "地坪涂料及特定溶剂型或无溶剂型工业涂料中，多环芳烃（含萘、蒽及重点致癌多环芳烃）总和不得超过500毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_APEO_SUM",
@@ -632,7 +881,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。"
+      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_APEO_SUM",
@@ -641,7 +894,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。"
+      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_APEO_SUM",
@@ -650,7 +907,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。"
+      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_APEO_SUM",
@@ -659,7 +920,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。"
+      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_APEO_SUM",
@@ -668,7 +933,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 1000.0,
       "limit_unit": "ppm",
-      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。"
+      "scope": "建筑水性墙面涂料等产品中，烷基酚聚氧乙烯醚及新纳入的壬基酚、辛基酚总和含量不得超过1000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
@@ -677,7 +946,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 2000.0,
       "limit_unit": "ppm",
-      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。"
+      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
@@ -686,7 +959,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 2000.0,
       "limit_unit": "ppm",
-      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。"
+      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
@@ -695,7 +972,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 2000.0,
       "limit_unit": "ppm",
-      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。"
+      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
@@ -704,7 +985,11 @@
       "rule_mode": "GROUP_SUM",
       "limit_value": 2000.0,
       "limit_unit": "ppm",
-      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。"
+      "scope": "以异氰酸酯为固化剂的聚氨酯地坪、木器与工业涂料及配套固化剂，游离甲苯二异氰酸酯与六亚甲基二异氰酸酯总和不得超过2000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
@@ -713,7 +998,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 10000.0,
       "limit_unit": "ppm",
-      "scope": "以胺类固化剂固化的环氧地坪涂料及配套固化剂，游离态该物质不得超过10000毫克每千克。"
+      "scope": "以胺类固化剂固化的环氧地坪涂料及配套固化剂，游离态该物质不得超过10000毫克每千克。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_ISOCYANATE_MDA_MIT",
@@ -722,7 +1011,11 @@
       "rule_mode": "BLACKLIST",
       "limit_value": 300.0,
       "limit_unit": "ppm",
-      "scope": "2025版建筑涂料新标首次定量管控水性墙面涂料罐内防腐杀菌剂，其中甲基异噻唑啉酮不得超过300毫克每千克；若单一生物杀伤剂超0.1%且属农药管理名录品种须包装明示。"
+      "scope": "2025版建筑涂料新标首次定量管控水性墙面涂料罐内防腐杀菌剂，其中甲基异噻唑啉酮不得超过300毫克每千克；若单一生物杀伤剂超0.1%且属农药管理名录品种须包装明示。",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HEAVY_METALS",
@@ -731,7 +1024,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 90.0,
       "limit_unit": "ppm",
-      "scope": "建筑墙面与地坪色漆以及玩具、小型游乐设施与人体密切接触工业涂料中总铅不得超过90毫克每千克（部分通用工业防腐涂料总铅或可溶性重金属另有1000毫克每千克级分级条款）。"
+      "scope": "建筑墙面与地坪色漆以及玩具、小型游乐设施与人体密切接触工业涂料中总铅不得超过90毫克每千克（部分通用工业防腐涂料总铅或可溶性重金属另有1000毫克每千克级分级条款）。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HEAVY_METALS",
@@ -740,7 +1038,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 60.0,
       "limit_unit": "ppm",
-      "scope": "2025版建筑水性墙面涂料新增长期毒理管控项总砷限量，不得超过60毫克每千克。"
+      "scope": "2025版建筑水性墙面涂料新增长期毒理管控项总砷限量，不得超过60毫克每千克。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HEAVY_METALS",
@@ -749,7 +1052,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 75.0,
       "limit_unit": "ppm",
-      "scope": "建筑色漆、地坪涂料及玩具等与人体密切接触工业涂料可溶性镉限量为75毫克每千克。"
+      "scope": "建筑色漆、地坪涂料及玩具等与人体密切接触工业涂料可溶性镉限量为75毫克每千克。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HEAVY_METALS",
@@ -758,7 +1066,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 60.0,
       "limit_unit": "ppm",
-      "scope": "建筑及地坪色漆与玩具等密切接触工业涂料可溶性铬限量为60毫克每千克；工业防护体系六价铬另有专项总量要求。"
+      "scope": "建筑及地坪色漆与玩具等密切接触工业涂料可溶性铬限量为60毫克每千克；工业防护体系六价铬另有专项总量要求。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     },
     {
       "group_code": "GRP_CN_VOC_HEAVY_METALS",
@@ -767,7 +1080,12 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 60.0,
       "limit_unit": "ppm",
-      "scope": "建筑涂料、地坪涂料及玩具与人体密切接触工业涂料可溶性汞限量为60毫克每千克。"
+      "scope": "建筑涂料、地坪涂料及玩具与人体密切接触工业涂料可溶性汞限量为60毫克每千克。",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
     }
   ]
 }

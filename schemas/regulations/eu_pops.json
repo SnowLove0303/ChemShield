@@ -449,7 +449,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用滴滴涕。 豁免情形：无常规产品或工业豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用滴滴涕。 豁免情形：无常规产品或工业豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -458,7 +459,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用氯丹。 豁免情形：无常规产品或工业豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用氯丹。 豁免情形：无常规产品或工业豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -467,7 +469,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -476,7 +479,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -485,7 +489,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -494,7 +499,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -503,7 +509,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用林丹及各六氯环己烷异构体。 豁免情形：无常规产品或工业豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -512,7 +519,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用狄氏剂。 豁免情形：无常规产品豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用狄氏剂。 豁免情形：无常规产品豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -521,7 +529,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用异狄氏剂。 豁免情形：无常规产品豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用异狄氏剂。 豁免情形：无常规产品豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -530,7 +539,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用七氯。 豁免情形：无常规产品豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用七氯。 豁免情形：无常规产品豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -539,7 +549,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用硫丹及其α/β异构体。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用硫丹及其α/β异构体。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -548,7 +559,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用硫丹及其α/β异构体。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用硫丹及其α/β异构体。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -557,7 +569,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用硫丹及其α/β异构体。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用硫丹及其α/β异构体。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_CHLOROBENZENES",
@@ -575,7 +588,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用十氯酮。 豁免情形：无常规产品豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用十氯酮。 豁免情形：无常规产品豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -584,7 +598,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用艾氏剂。 豁免情形：无常规产品豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用艾氏剂。 豁免情形：无常规产品豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_CHLOROBENZENES",
@@ -593,7 +608,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用五氯苯。 豁免情形：无常规产品豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用五氯苯。 豁免情形：无常规产品豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -602,7 +618,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -611,7 +628,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -620,7 +638,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -629,7 +648,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -638,7 +658,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -647,7 +668,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -656,7 +678,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -665,7 +688,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯联苯；并包含7项代表性指示异构体便于检测对比。 豁免情形：原有合法在役设备按含多氯联苯指令管理，其中高于50 ppm且超0.05升的液体设备最迟已于2025年底退役。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -674,7 +698,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用灭蚁灵。 豁免情形：无常规产品豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用灭蚁灵。 豁免情形：无常规产品豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_BANNED_PESTICIDES",
@@ -683,7 +708,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用毒杀芬。 豁免情形：无常规产品豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用毒杀芬。 豁免情形：无常规产品豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_FLAME_RETARDANTS_OTHER",
@@ -692,7 +718,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用六溴联苯。 豁免情形：无常规产品豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用六溴联苯。 豁免情形：无常规产品豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_HBCDD",
@@ -746,7 +773,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用六氯丁二烯。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用六氯丁二烯。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCP_SUM",
@@ -809,7 +837,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -818,7 +847,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -827,7 +857,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -836,7 +867,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -845,7 +877,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -854,7 +887,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -863,7 +897,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -872,7 +907,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -881,7 +917,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -890,7 +927,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -899,7 +937,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PCBS_PCNS",
@@ -908,7 +947,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用多氯萘系列物质；含代表性单氯至八氯萘明确CAS。 豁免情形：2012年7月10日前已在用的旧制品允许继续使用。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_CHLORINATED_PARAFFINS",
@@ -1007,7 +1047,8 @@
       "rule_mode": "BLACKLIST",
       "limit_value": null,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分：全面禁止生产、投放市场与使用三氯杀螨醇。 豁免情形：无任何豁免。"
+      "scope": "附录I第一部分：全面禁止生产、投放市场与使用三氯杀螨醇。 豁免情形：无任何豁免。",
+      "control_type": "BAN"
     },
     {
       "group_code": "GRP_POPS_PFHXS_SALTS",
@@ -1151,7 +1192,8 @@
       "rule_mode": "CONDITIONAL",
       "limit_value": 100.0,
       "limit_unit": "ppm",
-      "scope": "附录I第一部分（2025/843新增）：禁止生产、投放市场与使用UV-328；非刻意痕迹上限按2025年100毫克每千克、2027年8月10毫克每千克、2029年8月1毫克每千克分阶段收紧。 豁免情形：2030年8月4日前特定豁免：液晶显示器偏光片、相纸、医疗采血管及陆用机动车和工业机械备件（部分在役车辆备件至使用寿命结束或2044年）；2025年8月4日前已使用制品除外。"
+      "scope": "附录I第一部分（2025/843新增）：禁止生产、投放市场与使用UV-328；非刻意痕迹上限按2025年100毫克每千克、2027年8月10毫克每千克、2029年8月1毫克每千克分阶段收紧。 豁免情形：2030年8月4日前特定豁免：液晶显示器偏光片、相纸、医疗采血管及陆用机动车和工业机械备件（部分在役车辆备件至使用寿命结束或2044年）；2025年8月4日前已使用制品除外。",
+      "control_type": "SCENARIO_BAN"
     },
     {
       "group_code": "GRP_POPS_DECHLORANE_PLUS",

@@ -287,6 +287,8 @@ fn imports_eu_reach_svhc_pack_idempotently_with_rohs_and_evaluates_batch36() {
                 limit_value: r.limit_value,
                 limit_unit: r.limit_unit,
                 scope: r.scope,
+                control_type: r.control_type,
+                applicable_tags: r.applicable_tags,
             })
             .collect(),
     };
@@ -457,6 +459,8 @@ fn imports_bsbl_pack_idempotently_with_all_regulations_and_evaluates_scenarios()
                 limit_value: r.limit_value,
                 limit_unit: r.limit_unit,
                 scope: r.scope,
+                control_type: r.control_type,
+                applicable_tags: r.applicable_tags,
             })
             .collect(),
     };
@@ -598,6 +602,8 @@ fn imports_eu_reach_annex_xvii_pack_and_evaluates_waterborne_and_conditional_sce
                     limit_value: r.limit_value,
                     limit_unit: r.limit_unit,
                     scope: r.scope,
+                    control_type: r.control_type,
+                    applicable_tags: r.applicable_tags,
                 }
             })
             .collect(),
@@ -781,6 +787,8 @@ fn imports_all_seven_expanded_packs_and_evaluates_cross_industry_scenarios() {
                     limit_value: r.limit_value,
                     limit_unit: r.limit_unit,
                     scope: r.scope,
+                    control_type: r.control_type,
+                    applicable_tags: r.applicable_tags,
                 })
                 .collect(),
         });

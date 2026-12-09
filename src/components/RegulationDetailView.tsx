@@ -55,9 +55,28 @@ function formatRuleMode(mode: string): string {
   return RULE_MODE_LABELS[mode] ?? mode;
 }
 
-function formatLimit(limitValue: number | null, limitUnit: string): string {
+const CONTROL_TYPE_LIMIT_LABELS: Record<string, string> = {
+  EXPOSURE_LABEL: "按暴露量贴标",
+  CUSTOMER_LIST: "按客户规格",
+  SCENARIO_BAN: "特定用途禁用",
+  TRAINING_OR_PROCESS: "工艺/培训要求",
+  TIERED_LIMIT: "按品类分级",
+  BAN: "全面禁用",
+};
+
+function formatLimit(
+  limitValue: number | null,
+  limitUnit: string,
+  ruleMode?: string,
+  controlType?: string | null,
+): string {
   if (limitValue === null || limitValue === undefined) {
-    return "—";
+    if (controlType && CONTROL_TYPE_LIMIT_LABELS[controlType]) {
+      return CONTROL_TYPE_LIMIT_LABELS[controlType];
+    }
+    if (ruleMode === "WHITELIST") return "准用";
+    if (ruleMode === "CONDITIONAL") return "按适用条件";
+    return "全面禁用";
   }
   const numText = Number.isInteger(limitValue) ? String(limitValue) : String(limitValue);
   return `${numText} ${limitUnit}`;
@@ -91,7 +110,9 @@ export function groupRulesByCategory(rules: RegulationRuleDetail[]): RuleGroupSe
 
   for (const section of sections) {
     const distinctLimits = new Set(
-      section.rules.map((r) => formatLimit(r.limit_value, r.limit_unit)),
+      section.rules.map((r) =>
+        formatLimit(r.limit_value, r.limit_unit, r.rule_mode, r.control_type),
+      ),
     );
     if (distinctLimits.size === 1) {
       const onlyLimit = distinctLimits.values().next().value;
@@ -133,7 +154,7 @@ function renderRulesTable(rules: RegulationRuleDetail[], showGroupColumn: boolea
               <span className="reg-mode-label">{formatRuleMode(rule.rule_mode)}</span>
             </td>
             <td className="col-limit">
-              {formatLimit(rule.limit_value, rule.limit_unit)}
+              {formatLimit(rule.limit_value, rule.limit_unit, rule.rule_mode, rule.control_type)}
             </td>
             <td className="col-scope">{rule.scope ?? "—"}</td>
           </tr>

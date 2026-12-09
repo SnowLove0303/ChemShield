@@ -17,6 +17,15 @@ use crate::infra::db::{
 
 const ALLOWED_GROUP_KINDS: &[&str] = &["GROUP", "ELEMENT"];
 const ALLOWED_RULE_MODES: &[&str] = &["BLACKLIST", "GROUP_SUM", "WHITELIST", "CONDITIONAL"];
+const ALLOWED_CONTROL_TYPES: &[&str] = &[
+    "LIMIT",
+    "BAN",
+    "SCENARIO_BAN",
+    "EXPOSURE_LABEL",
+    "TIERED_LIMIT",
+    "CUSTOMER_LIST",
+    "TRAINING_OR_PROCESS",
+];
 
 #[derive(Debug, Error)]
 pub enum PackError {
@@ -72,6 +81,10 @@ pub struct PackRule {
     pub limit_value: Option<f64>,
     pub limit_unit: Option<String>,
     pub scope: Option<String>,
+    #[serde(default)]
+    pub control_type: Option<String>,
+    #[serde(default)]
+    pub applicable_tags: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -164,6 +177,38 @@ pub fn import_regulation_pack_str(
             )));
         }
 
+        let control_type = rule
+            .control_type
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(|s| s.to_ascii_uppercase());
+        if let Some(ct) = control_type.as_deref() {
+            if !ALLOWED_CONTROL_TYPES.contains(&ct) {
+                return Err(PackError::Validation(format!(
+                    "rules[{idx}].control_type must be one of {ALLOWED_CONTROL_TYPES:?}, got '{ct}'"
+                )));
+            }
+        }
+        let mut applicable_tags = Vec::new();
+        for raw_tag in rule.applicable_tags.as_deref().unwrap_or(&[]) {
+            let trimmed = raw_tag.trim();
+            if trimmed.is_empty() {
+                continue;
+            }
+            let Some((dim, val)) = trimmed.split_once(':') else {
+                return Err(PackError::Validation(format!(
+                    "rules[{idx}].applicable_tags entry '{trimmed}' must use 'dimension:value' format"
+                )));
+            };
+            if dim.trim().is_empty() || val.trim().is_empty() {
+                return Err(PackError::Validation(format!(
+                    "rules[{idx}].applicable_tags entry '{trimmed}' must have non-empty dimension and value"
+                )));
+            }
+            applicable_tags.push(format!("{}:{}", dim.trim().to_ascii_lowercase(), val.trim()));
+        }
+
         normalized_rules.push((
             rule_key,
             group_code,
@@ -177,6 +222,8 @@ pub fn import_regulation_pack_str(
             rule.limit_value,
             unit,
             scope,
+            control_type,
+            applicable_tags,
         ));
     }
 
@@ -214,8 +261,18 @@ pub fn import_regulation_pack_str(
     }
 
     let mut rule_records = Vec::with_capacity(normalized_rules.len());
-    for (rule_id, group_code, cas_no, substance_name, rule_mode, limit_value, limit_unit, scope) in
-        normalized_rules
+    for (
+        rule_id,
+        group_code,
+        cas_no,
+        substance_name,
+        rule_mode,
+        limit_value,
+        limit_unit,
+        scope,
+        control_type,
+        applicable_tags,
+    ) in normalized_rules
     {
         let resolved_group_id = match group_code {
             Some(gc) => {
@@ -243,6 +300,8 @@ pub fn import_regulation_pack_str(
             limit_value,
             limit_unit,
             scope,
+            control_type,
+            applicable_tags,
         });
     }
 

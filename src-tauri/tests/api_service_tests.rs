@@ -133,6 +133,7 @@ fn report_service_evaluates_all_regulations_and_code_selection() {
             rows,
             regulations: vec!["eu_rohs".into()],
             all_regulations: false,
+            scenario_profile: None,
         },
     )
     .expect("execute rohs by code");

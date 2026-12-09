@@ -342,6 +342,7 @@ fn outcome_label_zh(outcome: CheckOutcome) -> &'static str {
         CheckOutcome::ControlledQualitative => "受控",
         CheckOutcome::RestrictedWarn => "受限警示",
         CheckOutcome::Pass => "达标",
+        CheckOutcome::NotApplicable => "场景不适用",
         CheckOutcome::NotListed => "未受控",
     }
 }
@@ -355,6 +356,7 @@ fn outcome_severity(outcome: CheckOutcome) -> u8 {
         CheckOutcome::ControlledQualitative => 3,
         CheckOutcome::RestrictedWarn => 2,
         CheckOutcome::Pass => 1,
+        CheckOutcome::NotApplicable => 0,
         CheckOutcome::NotListed => 0,
     }
 }

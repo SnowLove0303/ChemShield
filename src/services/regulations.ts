@@ -54,6 +54,8 @@ export interface RegulationRuleDetail {
   limit_value: number | null;
   limit_unit: string;
   scope: string | null;
+  control_type?: string | null;
+  applicable_tags?: string[];
 }
 
 export interface RegulationDetailResponse {

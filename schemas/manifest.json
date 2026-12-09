@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-08T06:40:11Z",
+  "generated_at": "2026-12-09T00:56:01Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
     "sha256": "aadd3bcb302be18470401cab8bd2ff5e132bb5aef22536fce4c9ad1c5fbeb400",
@@ -13,7 +13,7 @@
       "version": "AfPS GS 2019:01 PAK (2020年4月10日发布版，2020年7月1日强制生效，截至2026年12月仍为现行有效版本)",
       "rule_count": 128,
       "path": "schemas/regulations/afps_gs_pak.json",
-      "sha256": "dde6b68c0e5e5351f3db30e282d9c5a5a312045c4fb9d186e83b7a34913b995f"
+      "sha256": "e06bcd564a92715b216b5447580f091c8e717796ebbb5d6e4b7d0dca54defa57"
     },
     {
       "code": "BSBL",
@@ -21,7 +21,7 @@
       "version": "v8.0 (2026-08-27)",
       "rule_count": 1403,
       "path": "schemas/regulations/bsbl.json",
-      "sha256": "24f74b2a912a6c8e70468ab08e8a79fb21667dc6e426d10c0186ec9841a2a08e"
+      "sha256": "84f5948b05c22680306a5935da71771a09ab04715b9b399848ab9a2c5a890a21"
     },
     {
       "code": "CN_ROHS",
@@ -37,7 +37,7 @@
       "version": "GB 30981.1-2025 & GB 30981.2-2025（2026年6月1日实施，整合替代7项旧标）+ GB 33372-2020 + GB 38507-2020",
       "rule_count": 75,
       "path": "schemas/regulations/cn_voc_standards.json",
-      "sha256": "025eda1542f5db8b6ad6b4c0c4741907d47d1792f7cf808cc7bb0ae097423e64"
+      "sha256": "e18d422afcf70cdecda080607fce4c70a1b8a5501456498d6ad06b502fa82150"
     },
     {
       "code": "EU_POPS",
@@ -45,7 +45,7 @@
       "version": "Regulation (EU) 2019/1021 附录I第一部分（截至 2026年12月 (EU) 2026/2035，共35项核心条目）",
       "rule_count": 141,
       "path": "schemas/regulations/eu_pops.json",
-      "sha256": "f92a10fadd1f1118836918dd4de4f315c48ba5c6763f38c1f5726422d220b505"
+      "sha256": "341683624324a5e3c30448a0c4ffcdf0a72838df6818ef094fbc1e8b89adb2c3"
     },
     {
       "code": "EU_REACH_ANNEX_XVII",
@@ -53,7 +53,7 @@
       "version": "EC 1907/2006 (截至 2026-11 (EU) 2026/2593 · Entry 01–83 现行79项)",
       "rule_count": 3755,
       "path": "schemas/regulations/eu_reach_annex_xvii.json",
-      "sha256": "c3ca9fe2d443c520673f2982eef547fcc6e9596b8778f33fc20a852b33f2bd66"
+      "sha256": "66939725aff77061a21ec9e5dd472514c2916d4fc8994c3a8f71c8e3c7957169"
     },
     {
       "code": "EU_REACH_SVHC",
@@ -77,7 +77,7 @@
       "version": "HSF 001（30类管控项，172条记录清洗核验，169个唯一有效CAS）",
       "rule_count": 171,
       "path": "schemas/regulations/hsf_001.json",
-      "sha256": "6f7571ce76e98296dec2940b1c4f109dc2d47c59ecfa5cc0f63fabcfbe017eb4"
+      "sha256": "cb30f10d7af88a09378e3c48e769eec4d8d5d7ef29aa5acd84cb29cfe5daf68a"
     },
     {
       "code": "US_CA_PROP65",
@@ -85,7 +85,7 @@
       "version": "OEHHA Proposition 65 List（核验至 2026年12月，高关注工业核心子集 152 项已核验CAS）",
       "rule_count": 152,
       "path": "schemas/regulations/us_ca_prop65.json",
-      "sha256": "15d0a511e7bc0c88775c9529af261a4fcd3efaf4d07ba400c3454dfe57a8f24c"
+      "sha256": "77dff243ae2a5cd7c5da32abb51cb63c3b0c40925e2fd98cfd1122067f529e12"
     },
     {
       "code": "US_TSCA_PBT",
@@ -93,7 +93,7 @@
       "version": "40 CFR Part 751 Subpart E (含 89 FR 91486 修订，核验至 eCFR 2026-12-01)",
       "rule_count": 7,
       "path": "schemas/regulations/us_tsca_pbt.json",
-      "sha256": "736a391f7708763f6733012ab1460de51af945ee489d35b37ec41025b768aa68"
+      "sha256": "9deef4ffab0b85eec86ac47ba0eac7729713e04de10ba9681884408c92cd184b"
     },
     {
       "code": "ZDHC_MRSL",
@@ -101,7 +101,7 @@
       "version": "ZDHC MRSL V3.1 (Dec 2026 官方发布版，Chapter 1 全部 1A–1S 章节)",
       "rule_count": 296,
       "path": "schemas/regulations/zdhc_mrsl.json",
-      "sha256": "ec0d96537bc5ab880beb0e8543c1110571a3e6aa8a52ff2e636f43772bed3294"
+      "sha256": "cd70c85732367eaf44639a3e8eff15a686d9ad22e9f7aacf119d0d775702945c"
     }
   ]
 }

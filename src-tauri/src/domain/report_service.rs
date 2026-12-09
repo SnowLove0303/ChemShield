@@ -6,7 +6,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::core::cas::CasInputRow;
 use crate::core::report::{
-    evaluate_compliance_report_with_catalog, ComplianceReport, ReportRegulationSpec, ReportRuleSpec,
+    evaluate_compliance_report_with_options, ComplianceReport, ReportRegulationSpec,
+    ReportRuleSpec, ScenarioProfile,
 };
 use crate::infra::db::{
     catalog::{open_and_init_catalog, resolve_cas_metadata_combined},
@@ -27,6 +28,8 @@ pub struct ComplianceCheckRequest {
     pub regulations: Vec<String>,
     #[serde(default)]
     pub all_regulations: bool,
+    #[serde(default)]
+    pub scenario_profile: Option<ScenarioProfile>,
 }
 
 impl ComplianceCheckRequest {
@@ -140,6 +143,8 @@ pub fn load_report_regulation_spec(
                     limit_value: r.limit_value,
                     limit_unit: r.limit_unit,
                     scope: r.scope,
+                    control_type: r.control_type,
+                    applicable_tags: r.applicable_tags,
                 }
             })
             .collect(),
@@ -152,6 +157,17 @@ pub fn execute_compliance_check(
     catalog_db_path: Option<&Path>,
     rows: &[CasInputRow],
     selection: RegulationSelection,
+) -> Result<ComplianceReport, String> {
+    execute_compliance_check_with_scenario(db_path, catalog_db_path, rows, selection, None)
+}
+
+/// Executes an end-to-end compliance check with optional orthogonal scenario profile filtering.
+pub fn execute_compliance_check_with_scenario(
+    db_path: &Path,
+    catalog_db_path: Option<&Path>,
+    rows: &[CasInputRow],
+    selection: RegulationSelection,
+    scenario_profile: Option<&ScenarioProfile>,
 ) -> Result<ComplianceReport, String> {
     let conn = open_and_init(db_path).map_err(|err| err.to_string())?;
     let ordered_ids = resolve_regulation_ids(&conn, selection)?;
@@ -167,7 +183,7 @@ pub fn execute_compliance_check(
     let catalog_map = resolve_cas_metadata_combined(&conn, catalog_conn.as_ref(), &cas_list)
         .map_err(|err| err.to_string())?;
 
-    evaluate_compliance_report_with_catalog(rows, &specs, &catalog_map)
+    evaluate_compliance_report_with_options(rows, &specs, &catalog_map, scenario_profile)
 }
 
 /// Convenience wrapper for API/CLI request structs.
@@ -176,5 +192,11 @@ pub fn execute_compliance_check_request(
     catalog_db_path: Option<&Path>,
     request: &ComplianceCheckRequest,
 ) -> Result<ComplianceReport, String> {
-    execute_compliance_check(db_path, catalog_db_path, &request.rows, request.selection())
+    execute_compliance_check_with_scenario(
+        db_path,
+        catalog_db_path,
+        &request.rows,
+        request.selection(),
+        request.scenario_profile.as_ref(),
+    )
 }

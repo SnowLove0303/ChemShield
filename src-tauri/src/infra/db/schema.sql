@@ -55,7 +55,8 @@ CREATE TABLE IF NOT EXISTS regulation_rules (
     rule_mode TEXT NOT NULL CHECK (rule_mode IN ('BLACKLIST', 'GROUP_SUM', 'WHITELIST', 'CONDITIONAL')),
     limit_value REAL,
     limit_unit TEXT NOT NULL DEFAULT 'ppm',
-    scope TEXT
+    scope TEXT,
+    rule_meta_json TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_regulation_rules_regulation_id
