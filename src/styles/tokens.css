@@ -2496,13 +2496,15 @@ body,
 }
 
 .rpt-zhname-row {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .rpt-hover-edit {
+  flex-shrink: 0;
+  white-space: nowrap;
   opacity: 0;
   transition: opacity 140ms ease;
 }
@@ -2516,11 +2518,13 @@ body,
 .zhname-cell {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 2px;
   min-width: 0;
 }
 
 .zhname-primary {
+  min-width: 0;
   color: var(--color-fg-primary);
   font-size: 12.5px;
   line-height: 1.35;
