@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T02:34:21Z",
+  "generated_at": "2026-12-09T07:31:18Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
     "sha256": "aadd3bcb302be18470401cab8bd2ff5e132bb5aef22536fce4c9ad1c5fbeb400",
@@ -40,6 +40,14 @@
       "sha256": "6c03e9821cdbd8183ff77224f612be71a7bde51af7519165a8d41f10f1979f31"
     },
     {
+      "code": "CHEMSEC_SIN_LIST",
+      "name_zh": "ChemSec SIN List 国际高关注替代预警清单",
+      "version": "ChemSec SIN List (含 2025年6月 +45 项 & 2026年4月 ATP23 +10 项最新增补)",
+      "rule_count": 1371,
+      "path": "schemas/regulations/chemsec_sin_list.json",
+      "sha256": "b15f4c22517a389ef7843b39a7d8432bdb45c715e725f09fbd2b738b6681dfe4"
+    },
+    {
       "code": "CN_ROHS",
       "name_zh": "中国电器电子产品有害物质限制使用标准 (中国RoHS)",
       "version": "GB/T 26572-2011 第1号修改单 / GB 26572-2025",
@@ -51,9 +59,9 @@
       "code": "CN_VOC_STANDARDS",
       "name_zh": "中国涂料、胶粘剂与油墨有害物质及VOC强制性国家标准汇编",
       "version": "GB 30981.1-2025 & GB 30981.2-2025（2026年6月1日实施，整合替代7项旧标）+ GB 33372-2020 + GB 38507-2020",
-      "rule_count": 80,
+      "rule_count": 86,
       "path": "schemas/regulations/cn_voc_standards.json",
-      "sha256": "6b57e2888b4538fc74a2745a2f0aa355bda8aed8f1fc7bce1125d3163d4775d8"
+      "sha256": "4c91c0e9f42db53d00b806cc2fb2e37c7060d1e43395d944e177eeaab5facb5e"
     },
     {
       "code": "EU_BPR_CLP_BIOCIDES",
@@ -62,6 +70,14 @@
       "rule_count": 12,
       "path": "schemas/regulations/eu_bpr_clp_biocides.json",
       "sha256": "5ea001fbf8a92c1127317f68618cc61b1d39154c906a3481255593c8126cc048"
+    },
+    {
+      "code": "EU_EN71_3",
+      "name_zh": "欧盟玩具安全标准 EN 71-3 十九大可迁移元素 (2019+A2:2024)",
+      "version": "EN 71-3:2019+A2:2024（2025年6月全面取代旧版，现行有效）",
+      "rule_count": 65,
+      "path": "schemas/regulations/eu_en71_3.json",
+      "sha256": "ccb8fb48a08948fae283cd3e0491462766c50e7f02d6b8dd40a3f8c471607c8b"
     },
     {
       "code": "EU_POPS",
@@ -112,12 +128,36 @@
       "sha256": "0aa4fea71a2b0e642a06a29431bfa335cb7c23b3c487453ef6f687af78ee7af8"
     },
     {
+      "code": "IKEA_IOS_MAT",
+      "name_zh": "宜家 IKEA 涂料、表面处理及儿童/食品接触化学品标准集",
+      "version": "IOS-MAT-0207 AA-2291517-7 (2024-05) & 配套 8 份最新宜家规范",
+      "rule_count": 278,
+      "path": "schemas/regulations/ikea_ios_mat.json",
+      "sha256": "7a6033810e65320e2c4487e3d08f542e424258a4e8325038de052070d7feff0d"
+    },
+    {
+      "code": "MATTEL_HASBRO_BV",
+      "name_zh": "美泰 / 孩之宝玩具与油墨涂层受限物质标准 (QSOP & SRS)",
+      "version": "QSOP 3600 Rev.17 / QSOP 3610 Rev.7 / QSOP 3621 Rev.33 / SRS-018 Rev.I / SRS-046 Rev.AD (2026)",
+      "rule_count": 82,
+      "path": "schemas/regulations/mattel_hasbro_bv.json",
+      "sha256": "ac1c75c24e1600d21f299a77328809e01a6d993bd14541dc39586b4d45e45ae9"
+    },
+    {
       "code": "ME_GCC_SASO_CHEMICALS",
       "name_zh": "中东 GCC / 沙特 SASO 涂料与化学品强制法规",
       "version": "GSO 2530 / SASO 2629 / SASO RoHS (2021-2025)",
       "rule_count": 16,
       "path": "schemas/regulations/me_gcc_saso_chemicals.json",
       "sha256": "6aa540235effb582eaa3ea7ffb0e3b0cf324d6063da6c2a19358e550bff7813b"
+    },
+    {
+      "code": "PPG_RMIR_RSL",
+      "name_zh": "PPG 全球原材料申报与受限物质清单 (RMIR & RSL)",
+      "version": "PPG RMIR Oct 2024 & RSL (1,500+ CAS 核验版)",
+      "rule_count": 1505,
+      "path": "schemas/regulations/ppg_rmir_rsl.json",
+      "sha256": "d9e70a0e956c8e4260348f447b6a7f7c36648812d739afba727976342ff8e48d"
     },
     {
       "code": "US_CA_PROP65",
@@ -178,6 +218,12 @@
       "bytes": 3292
     },
     {
+      "code": "CHEMSEC_SIN_LIST",
+      "path": "schemas/sources/chemsec_sin_list.md",
+      "sha256": "d82562077786ffb07dbc358fd71daf34ba29b2bfd86a4b8fe317427fb5c64b3e",
+      "bytes": 3447
+    },
+    {
       "code": "CN_ROHS",
       "path": "schemas/sources/cn_rohs.md",
       "sha256": "95923e73fb0a4d3ea0242cd25fef10d885b6969c7882d8d563c4cc2bc56ac479",
@@ -194,6 +240,12 @@
       "path": "schemas/sources/eu_bpr_clp_biocides.md",
       "sha256": "8835905ab54784d533fe127c17354419c9187a1e36e7d33e4b8a3f333f897b64",
       "bytes": 3921
+    },
+    {
+      "code": "EU_EN71_3",
+      "path": "schemas/sources/eu_en71_3.md",
+      "sha256": "2ad5b62b4a3398e6ed6cd3d22dc236d914e216ab0e3fbd1ec5a9985238fddff7",
+      "bytes": 3507
     },
     {
       "code": "EU_POPS",
@@ -232,10 +284,28 @@
       "bytes": 22960
     },
     {
+      "code": "IKEA_IOS_MAT",
+      "path": "schemas/sources/ikea_ios_mat.md",
+      "sha256": "d05c2e01ca0b051b94242600170d33f7199af0239ad1b1cc8ca095358050556f",
+      "bytes": 3496
+    },
+    {
+      "code": "MATTEL_HASBRO_BV",
+      "path": "schemas/sources/mattel_hasbro_bv.md",
+      "sha256": "b0a8fc3dc42225a59d7b3625fb4a272e20def30b8aa54b2e075c089cee3b9112",
+      "bytes": 4892
+    },
+    {
       "code": "ME_GCC_SASO_CHEMICALS",
       "path": "schemas/sources/me_gcc_saso_chemicals.md",
       "sha256": "705b3fcc0aeddc622e30e6fed1d3a8819a76a45e5fe82f77677e081a10bf43cc",
       "bytes": 4073
+    },
+    {
+      "code": "PPG_RMIR_RSL",
+      "path": "schemas/sources/ppg_rmir_rsl.md",
+      "sha256": "e31a960846b96b3b0bc6a39d7fd6c0b1f8e87fdf20d25633be530503a1dd7c06",
+      "bytes": 3408
     },
     {
       "code": "US_CA_PROP65",

@@ -1,0 +1,1310 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "MATTEL_HASBRO_BV",
+    "name_zh": "美泰 / 孩之宝玩具与油墨涂层受限物质标准 (QSOP & SRS)",
+    "name_en": "Mattel (QSOP 3600/3610/3621 & RMS 2901) and Hasbro (SRS-018/046/082) Restricted Substances Standard (2026)",
+    "country_region": "全球/企业标准",
+    "industry": "消费品与玩具,胶粘剂与油墨,涂料与水性材料",
+    "version": "QSOP 3600 Rev.17 / QSOP 3610 Rev.7 / QSOP 3621 Rev.33 / SRS-018 Rev.I / SRS-046 Rev.AD (2026)",
+    "profile": {
+      "authority": "Mattel (美泰) & Hasbro (孩之宝) / Bureau Veritas 质量标准",
+      "status": "现行强制供应链准入标准（玩具涂料、油墨、水性树脂必检）",
+      "effective_date": "2026-08-14",
+      "source_ref": "BV-QESR-YMQM-022-A (QSOP 3600 Rev.17, RMS 2901 Rev.7, QSOP 3610 Rev.7, QSOP 3621 Rev.33, SRS-018 Rev.I, SRS-046 Rev.AD, SRS-082 Rev.D)",
+      "applicable_scenarios": "供应美泰、孩之宝及玩具油墨/涂料供应链（如洋紫荆油墨等）的水性树脂、分散体、颜料与助剂。",
+      "controlled_objects": "18 项重金属总量/可溶性限值、22 项邻苯二甲酸酯、QSOP 3621 限量与禁用物质、9 项禁用阻燃剂与有机锡（含 DBTDL），并叠加 MOAH/MOSH 矿物油及 PFAS ≤ 50 ppm 要求。",
+      "core_requirements": "SRS-018 超过 Action 线即判不合格（总铅 ≤ 10 ppm、总汞 ≤ 5 ppm、可溶性镉 ≤ 12 ppm、Cr(VI) ≤ 0.053 ppm）；核心四项邻苯单项及加和 ≤ 50 ppm；QSOP 3621 表2/表3 共 32 项物质完全禁用；印刷包装油墨 MOAH(1-7环)/MOSH(C16-35) ≤ 0.1%，未成年人产品 PFAS < 50 ppm。",
+      "exemption_rules": "QSOP 3600 规定可溶性锡 ≤ 2.5 ppm 时免测气质联用有机锡；含铝材料经审批可放宽至 28,130 ppm。",
+      "calculation_method": "取美泰与孩之宝并行标准中的最严 Action / Required 限值（ppm w/w）进行保守合规筛查。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "mattel_hasbro_bv_authoritative",
+        "title": "美泰 / 孩之宝玩具与油墨涂层受限物质标准（BV-QESR-YMQM-022-A 2026版）权威源文件",
+        "doc_type": "ENTERPRISE_SPEC",
+        "language": "zh-CN / en",
+        "official_ref": "QSOP 3600 Rev.17; RMS 2901 Rev.7; QSOP 3610 Rev.7; QSOP 3621 Rev.33; SRS-018 Rev.I; SRS-046 Rev.AD; SRS-082 Rev.D",
+        "source_url": "https://corporate.mattel.com/",
+        "source_path": "schemas/sources/mattel_hasbro_bv.md",
+        "content_markdown": "# 美泰 / 孩之宝玩具与油墨涂层受限物质标准 (QSOP & SRS)（MATTEL_HASBRO_BV）权威法规源文件\n\n本标准完整收录 `BV-QESR-YMQM-022-A`（2026-08-14 版）美泰/孩之宝供应链保证书全部 7 张正式限值表，涵盖重金属总量与可溶性限值（QSOP 3600/RMS 2901/SRS-018/SRS-082）、增塑剂邻苯 22 项（SRS-046/QSOP 3610）、QSOP 3621 Rev.33 表1–表3 限量与禁用清单，并附印刷包装油墨 MOAH/MOSH（≤ 0.1%）及 PFAS（未成年人产品 < 50 ppm）强制条款。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`MATTEL_HASBRO_BV`\n- **中文名称**：美泰 / 孩之宝玩具与油墨涂层受限物质标准 (QSOP & SRS)\n- **英文名称**：Mattel (QSOP 3600/3610/3621 & RMS 2901) and Hasbro (SRS-018/046/082) Restricted Substances Standard (2026)\n- **适用国家/地区**：全球/企业标准\n- **适用行业**：消费品与玩具,胶粘剂与油墨,涂料与水性材料\n- **当前版本**：QSOP 3600 Rev.17 / QSOP 3610 Rev.7 / QSOP 3621 Rev.33 / SRS-018 Rev.I / SRS-046 Rev.AD (2026)\n- **发布/主管机构**：Mattel (美泰) & Hasbro (孩之宝) / Bureau Veritas 质量标准\n- **生效状态**：现行强制供应链准入标准（玩具涂料、油墨、水性树脂必检）（生效日期：2026-08-14）\n- **官方出处**：BV-QESR-YMQM-022-A (QSOP 3600 Rev.17, RMS 2901 Rev.7, QSOP 3610 Rev.7, QSOP 3621 Rev.33, SRS-018 Rev.I, SRS-046 Rev.AD, SRS-082 Rev.D)\n- **核算/测试方法**：取美泰与孩之宝并行标准中的最严 Action / Required 限值（ppm w/w）进行保守合规筛查。\n- **豁免总则**：QSOP 3600 规定可溶性锡 ≤ 2.5 ppm 时免测气质联用有机锡；含铝材料经审批可放宽至 28,130 ppm。\n\n## 分组汇总（共 7 组，82 条规则）\n\n### 重金属总量与可溶性限值（QSOP 3600 / RMS 2901 / SRS-018 / SRS-082） (`GRP_MH_HEAVY_METALS`)\n- **规则数量**：18 条\n- **代表物质 CAS**：7439-92-1(铅 (Lead)), 7440-43-9(镉 (Cadmium)), 7439-97-6(汞 (Mercury)), 18540-29-9(六价铬 (Chromium VI)), 7440-47-3(总铬 (Chromium)), 7440-36-0(锑 (Antimony)), 7440-38-2(砷 (Arsenic)), 7440-39-3(钡 (Barium))\n\n### 核心邻苯二甲酸酯（SRS-046 限值 ≤ 50 ppm） (`GRP_MH_PHTHALATES_50`)\n- **规则数量**：4 条\n- **代表物质 CAS**：84-69-5(邻苯二甲酸二异丁酯 (DIBP)), 84-74-2(邻苯二甲酸二丁酯 (DBP)), 85-68-7(邻苯二甲酸丁苄酯 (BBP)), 117-81-7(邻苯二甲酸二(2-乙基己基)酯 (DEHP))\n\n### 扩展邻苯二甲酸酯（SRS-046 限值 ≤ 100 ppm） (`GRP_MH_PHTHALATES_100`)\n- **规则数量**：14 条\n- **代表物质 CAS**：117-84-0(邻苯二甲酸二正辛酯 (DNOP)), 26761-40-0(邻苯二甲酸二异癸酯 (DIDP)), 68515-49-1(邻苯二甲酸二异癸酯异构体 (DIDP)), 28553-12-0(邻苯二甲酸二异壬酯 (DINP)), 68515-48-0(邻苯二甲酸二异壬酯异构体 (DINP)), 84-66-2(邻苯二甲酸二乙酯 (DEP)), 84-75-3(邻苯二甲酸二正己酯 (DNHP)), 131-18-0(邻苯二甲酸二戊酯 (DPENP / DPP))\n\n### 其他受限邻苯二甲酸酯（SRS-046 限值 ≤ 500 ppm） (`GRP_MH_PHTHALATES_500`)\n- **规则数量**：7 条\n- **代表物质 CAS**：68515-50-4(支链与直链邻苯二甲酸二己酯), 68515-42-4(邻苯二甲酸二(C7-11支链与直链烷基)酯 (D), 84777-06-0(支链与直链邻苯二甲酸二戊酯), 68648-93-1(邻苯二甲酸混合癸/己/辛二酯), 68515-51-5(邻苯二甲酸二(C6-10烷基)酯), 776297-69-9(邻苯二甲酸正戊基异戊基酯 (NPIPP)), 71850-09-4(邻苯二甲酸二异己酯 (DIHxP))\n\n### QSOP 3621 表1 限量控制化学物质 (`GRP_MH_QSOP3621_T1`)\n- **规则数量**：7 条\n- **代表物质 CAS**：71-43-2(苯 (Benzene)), 3380-34-5(三氯生 (Triclosan)), 624-49-7(富马酸二甲酯 (DMFu)), 1336-36-3(多氯联苯 (PCB)), 85535-84-8(短链氯化石蜡 C10-13 (SCCP)), 75-12-7(甲酰胺 (Formamide)), 131-11-3(邻苯二甲酸二甲酯 (DMP))\n\n### QSOP 3621 表2 严禁含有化学物质（23 项） (`GRP_MH_QSOP3621_T2_BAN`)\n- **规则数量**：23 条\n- **代表物质 CAS**：842-07-9(溶剂黄 14 (C.I. Yellow 14)), 1309-64-4(三氧化二锑 (Antimony Trioxide), 6459-94-5(酸性红 114 (C.I. Red 114)), 95-80-7(2,4-二氨基甲苯 (2,4-Diaminoto), 25154-52-3(壬基酚 (Nonylphenol)), 7646-79-9(氯化钴 (Cobalt Chloride)), 10141-05-6(硝酸钴 (Cobalt Nitrate)), 119-90-4(3,3'-二甲氧基联苯胺 (3,3'-Dimet)\n\n### QSOP 3621 表3 严禁含有阻燃剂与有机锡（9 项） (`GRP_MH_QSOP3621_T3_FR_BAN`)\n- **规则数量**：9 条\n- **代表物质 CAS**：79-94-7(四溴双酚 A (TBBPA)), 115-86-6(磷酸三苯酯 (TPP)), 78-51-3(磷酸三(2-丁氧基乙基)酯 (TBEP)), 78-42-2(磷酸三(2-乙基己基)酯 (TEHP)), 84852-53-9(十溴二苯乙烷 (DBDPE)), 126-73-8(磷酸三丁酯 (TBP)), 77-58-7(二月桂酸二丁基锡 (DBTDL)), 870-08-6(二辛基氧化锡 (DOTO))\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_MH_HEAVY_METALS",
+      "name_zh": "重金属总量与可溶性限值（QSOP 3600 / RMS 2901 / SRS-018 / SRS-082）",
+      "name_en": "Heavy Metals Total & Soluble Limits",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_MH_PHTHALATES_50",
+      "name_zh": "核心邻苯二甲酸酯（SRS-046 限值 ≤ 50 ppm）",
+      "name_en": "Core Phthalates (<= 50 ppm)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_MH_PHTHALATES_100",
+      "name_zh": "扩展邻苯二甲酸酯（SRS-046 限值 ≤ 100 ppm）",
+      "name_en": "Extended Phthalates (<= 100 ppm)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_MH_PHTHALATES_500",
+      "name_zh": "其他受限邻苯二甲酸酯（SRS-046 限值 ≤ 500 ppm）",
+      "name_en": "Other Phthalates (<= 500 ppm)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_MH_QSOP3621_T1",
+      "name_zh": "QSOP 3621 表1 限量控制化学物质",
+      "name_en": "QSOP 3621 Rev.33 Table 1 Restricted Chemicals",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_MH_QSOP3621_T2_BAN",
+      "name_zh": "QSOP 3621 表2 严禁含有化学物质（23 项）",
+      "name_en": "QSOP 3621 Rev.33 Table 2 Banned Chemicals",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_MH_QSOP3621_T3_FR_BAN",
+      "name_zh": "QSOP 3621 表3 严禁含有阻燃剂与有机锡（9 项）",
+      "name_en": "QSOP 3621 Rev.33 Table 3 Banned Flame Retardants & Organotins",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅 (Lead)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 10 ppm（SRS-018 Action 警戒线；Required ≤ 20 ppm；QSOP 3600 总铅 ≤ 40 ppm）",
+      "scope": "SRS-018 Rev.I 超过 Action(10 ppm)即判不合格；RMS 2901 总铅 ≤ 20 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉 (Cadmium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 12.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 12 ppm（可溶性镉 Action 12 ppm；总镉 RMS 2901 ≤ 17 ppm / SRS-018 Action ≤ 28 ppm）",
+      "scope": "RMS 2901 总镉 17–56 ppm 须测可溶性，> 56 ppm 直接判失败",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞 (Mercury)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 5 ppm（SRS-018 总汞与可溶性汞限值；QSOP 3600 ≤ 10 ppm）",
+      "scope": "美泰/孩之宝玩具及油墨涂层严格限汞",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬 (Chromium VI)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.053,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.053 ppm（可溶性 Cr(VI) 限值）",
+      "scope": "QSOP 3600 / SRS-018 六价铬极严迁移上限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-47-3",
+      "substance_name": "总铬 (Chromium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 42.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 42 ppm（SRS-018 可溶性铬 Action；Required ≤ 60 ppm）",
+      "scope": "QSOP 3600 / SRS-018 可溶性铬及三价铬（Action 322 ppm）控制",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-36-0",
+      "substance_name": "锑 (Antimony)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 25.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 25 ppm（RMS 2901 可溶性锑；SRS-018 Action 42 ppm / Required 60 ppm）",
+      "scope": "阻燃协效剂或聚酯催化剂残留锑管控",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-38-2",
+      "substance_name": "砷 (Arsenic)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15 ppm（RMS 2901 可溶性砷；SRS-018 Action 18 ppm / Required 25 ppm）",
+      "scope": "玩具与油墨涂层重金属砷管控",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-39-3",
+      "substance_name": "钡 (Barium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 700.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 700 ppm（SRS-018 Action；RMS 2901 ≤ 750 ppm / Required ≤ 1000 ppm）",
+      "scope": "硫酸钡填料及含钡色粉迁移控制",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-42-8",
+      "substance_name": "硼 (Boron)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 10500 ppm（SRS-018 Action；Required ≤ 15000 ppm）",
+      "scope": "缓冲剂与含硼助剂控制",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-48-4",
+      "substance_name": "钴 (Cobalt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 84.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 84 ppm（RMS 2901 可溶性钴；SRS-018 Action 91 ppm / Required 130 ppm）",
+      "scope": "醇酸催干剂及含钴颜料严格控制",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-50-8",
+      "substance_name": "铜 (Copper)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5390.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 5390 ppm（SRS-018 Action；Required ≤ 7700 ppm）",
+      "scope": "含铜颜料与助剂控制",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7439-96-5",
+      "substance_name": "锰 (Manganese)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 10500 ppm（SRS-018 Action；Required ≤ 15000 ppm）",
+      "scope": "含锰催干剂与颜料控制",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-02-0",
+      "substance_name": "镍 (Nickel)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 651.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 651 ppm（SRS-018 可溶性镍 Action；Required ≤ 930 ppm；总镍 ≤ 7500 ppm）",
+      "scope": "可溶性镍及总镍双重限制",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7782-49-2",
+      "substance_name": "硒 (Selenium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 322.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 322 ppm（SRS-018 Action；Required ≤ 460 ppm）",
+      "scope": "玩具涂层可溶性硒限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-24-6",
+      "substance_name": "锶 (Strontium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 39200.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 39200 ppm（SRS-018 Action；Required ≤ 56000 ppm）",
+      "scope": "玩具涂层可溶性锶限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-31-5",
+      "substance_name": "锡 (Tin)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 2.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 2.5 ppm（可溶性锡筛查线；> 2.5 ppm 须 GC-MS 测有机锡 ≤ 8 ppm）",
+      "scope": "QSOP 3600 / RMS 2901：可溶性锡 ≤ 2.5 ppm 免测有机锡；有机锡 Action ≤ 8 ppm / Required ≤ 12 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7440-66-6",
+      "substance_name": "锌 (Zinc)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 32200.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 32200 ppm（SRS-018 Action；Required ≤ 46000 ppm）",
+      "scope": "玩具涂层可溶性锌限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_HEAVY_METALS",
+      "cas_no": "7429-90-5",
+      "substance_name": "铝 (Aluminium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 19641.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 19641 ppm（SRS-018 Action；Required ≤ 28130 ppm）",
+      "scope": "含铝填料与助剂可溶性铝限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_50",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯 (DIBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 50 ppm（SRS-046；四项加和 ≤ 50 ppm）",
+      "scope": "SRS-046 Rev.AD：DIBP/DBP/BBP/DEHP 单项及加和 ≤ 50 ppm（美泰 ≤ 1000 ppm）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_50",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯 (DBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 50 ppm（SRS-046；四项加和 ≤ 50 ppm）",
+      "scope": "SRS-046 Rev.AD：DIBP/DBP/BBP/DEHP 单项及加和 ≤ 50 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_50",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯 (BBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 50 ppm（SRS-046；四项加和 ≤ 50 ppm）",
+      "scope": "SRS-046 Rev.AD：DIBP/DBP/BBP/DEHP 单项及加和 ≤ 50 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_50",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 50 ppm（SRS-046；四项加和 ≤ 50 ppm）",
+      "scope": "SRS-046 Rev.AD：DIBP/DBP/BBP/DEHP 单项及加和 ≤ 50 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "117-84-0",
+      "substance_name": "邻苯二甲酸二正辛酯 (DNOP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046；DINP+DIDP+DNOP 加和 ≤ 100 ppm）",
+      "scope": "SRS-046 Rev.AD / QSOP 3610 Rev.7",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯 (DIDP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046；美泰 ≤ 1000 ppm）",
+      "scope": "SRS-046 Rev.AD / QSOP 3610 Rev.7",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "68515-49-1",
+      "substance_name": "邻苯二甲酸二异癸酯异构体 (DIDP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046；美泰 ≤ 1000 ppm）",
+      "scope": "SRS-046 Rev.AD / QSOP 3610 Rev.7",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046；美泰 ≤ 1000 ppm）",
+      "scope": "SRS-046 Rev.AD / QSOP 3610 Rev.7",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "68515-48-0",
+      "substance_name": "邻苯二甲酸二异壬酯异构体 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046；美泰 ≤ 1000 ppm）",
+      "scope": "SRS-046 Rev.AD / QSOP 3610 Rev.7",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "84-66-2",
+      "substance_name": "邻苯二甲酸二乙酯 (DEP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046；QSOP 3621 ≤ 1000 ppm）",
+      "scope": "SRS-046 Rev.AD & QSOP 3621 表1",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "84-75-3",
+      "substance_name": "邻苯二甲酸二正己酯 (DNHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046 加和组；美泰 ≤ 1000 ppm）",
+      "scope": "SRS-046 Rev.AD (DIHP+DMEP+DIPP+DPP+DNHP ≤ 100 ppm)",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "131-18-0",
+      "substance_name": "邻苯二甲酸二戊酯 (DPENP / DPP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046；美泰 ≤ 1000 ppm）",
+      "scope": "SRS-046 Rev.AD / QSOP 3610 Rev.7",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "84-61-7",
+      "substance_name": "邻苯二甲酸二环己酯 (DCHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046；美泰 ≤ 1000 ppm）",
+      "scope": "SRS-046 Rev.AD / QSOP 3610 Rev.7",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "117-82-8",
+      "substance_name": "邻苯二甲酸二甲氧基乙酯 (DMEP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "605-50-5",
+      "substance_name": "邻苯二甲酸二异戊酯 (DIPP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "41451-28-9",
+      "substance_name": "邻苯二甲酸二异庚酯 (DIHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "71888-89-6",
+      "substance_name": "支链邻苯二甲酸二异庚酯 (DIHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_100",
+      "cas_no": "26040-51-7",
+      "substance_name": "四溴邻苯二甲酸二(2-乙基己基)酯 (TBPH)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_500",
+      "cas_no": "68515-50-4",
+      "substance_name": "支链与直链邻苯二甲酸二己酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_500",
+      "cas_no": "68515-42-4",
+      "substance_name": "邻苯二甲酸二(C7-11支链与直链烷基)酯 (DHNUP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_500",
+      "cas_no": "84777-06-0",
+      "substance_name": "支链与直链邻苯二甲酸二戊酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_500",
+      "cas_no": "68648-93-1",
+      "substance_name": "邻苯二甲酸混合癸/己/辛二酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_500",
+      "cas_no": "68515-51-5",
+      "substance_name": "邻苯二甲酸二(C6-10烷基)酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_500",
+      "cas_no": "776297-69-9",
+      "substance_name": "邻苯二甲酸正戊基异戊基酯 (NPIPP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_PHTHALATES_500",
+      "cas_no": "71850-09-4",
+      "substance_name": "邻苯二甲酸二异己酯 (DIHxP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（SRS-046）",
+      "scope": "SRS-046 Rev.AD",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T1",
+      "cas_no": "71-43-2",
+      "substance_name": "苯 (Benzene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 5 ppm (0.0005% w/w)",
+      "scope": "QSOP 3621 Rev.33 表1 限量控制化学物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T1",
+      "cas_no": "3380-34-5",
+      "substance_name": "三氯生 (Triclosan)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 5 ppm (0.0005% w/w)",
+      "scope": "QSOP 3621 Rev.33 表1 限量控制化学物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T1",
+      "cas_no": "624-49-7",
+      "substance_name": "富马酸二甲酯 (DMFu)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.1,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.1 ppm (0.1 mg/kg)",
+      "scope": "QSOP 3621 Rev.33 表1 限量控制化学物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T1",
+      "cas_no": "1336-36-3",
+      "substance_name": "多氯联苯 (PCB)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 50 ppm (0.005% w/w)",
+      "scope": "QSOP 3621 Rev.33 表1 限量控制化学物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T1",
+      "cas_no": "85535-84-8",
+      "substance_name": "短链氯化石蜡 C10-13 (SCCP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 50 ppm (0.005% w/w)",
+      "scope": "QSOP 3621 Rev.33 表1 限量控制化学物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T1",
+      "cas_no": "75-12-7",
+      "substance_name": "甲酰胺 (Formamide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 200 ppm (0.02% w/w)",
+      "scope": "QSOP 3621 Rev.33 表1 限量控制化学物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T1",
+      "cas_no": "131-11-3",
+      "substance_name": "邻苯二甲酸二甲酯 (DMP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w)",
+      "scope": "QSOP 3621 Rev.33 表1 限量控制化学物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "842-07-9",
+      "substance_name": "溶剂黄 14 (C.I. Yellow 14)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "1309-64-4",
+      "substance_name": "三氧化二锑 (Antimony Trioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "6459-94-5",
+      "substance_name": "酸性红 114 (C.I. Red 114)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "95-80-7",
+      "substance_name": "2,4-二氨基甲苯 (2,4-Diaminotoluene)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚 (Nonylphenol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "7646-79-9",
+      "substance_name": "氯化钴 (Cobalt Chloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "10141-05-6",
+      "substance_name": "硝酸钴 (Cobalt Nitrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "119-90-4",
+      "substance_name": "3,3'-二甲氧基联苯胺 (3,3'-Dimethoxybenzidine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "120-47-8",
+      "substance_name": "对羟基苯甲酸乙酯 (Ethyl Paraben)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "94-26-8",
+      "substance_name": "对羟基苯甲酸丁酯 (Butyl Paraben)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "94-13-3",
+      "substance_name": "对羟基苯甲酸丙酯 (Propyl Paraben)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "99-76-3",
+      "substance_name": "对羟基苯甲酸甲酯 (Methyl Paraben)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "71839-88-8",
+      "substance_name": "钴络合偶氮染料钠盐",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "12224-98-5",
+      "substance_name": "颜料红 81 (Pigment Red 81)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "136-52-7",
+      "substance_name": "异辛酸钴 (Cobalt isocaprylate / 2-ethylhexanoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "70851-34-2",
+      "substance_name": "酸性黄 220 钴络合染料 (Acid Yellow 220)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "71566-55-7",
+      "substance_name": "钴络合氧杂蒽染料",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "12225-26-2",
+      "substance_name": "活性黑 8 (C.I. Reactive Black 8)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "10026-22-9",
+      "substance_name": "六水合硝酸钴 (Cobalt II Nitrate Hexahydrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "1345-16-0",
+      "substance_name": "钴蓝 (Cobalt Blue)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "1306-23-6",
+      "substance_name": "硫化镉 (Cadmium sulfide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "1326-03-0",
+      "substance_name": "颜料紫 1 (C.I. Pigment Violet 1)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T2_BAN",
+      "cas_no": "13586-82-8",
+      "substance_name": "2-乙基己酸钴盐 (Cobalt 2-ethylhexanoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表2 严禁含有化学物质",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T3_FR_BAN",
+      "cas_no": "79-94-7",
+      "substance_name": "四溴双酚 A (TBBPA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表3 严禁含有阻燃剂",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T3_FR_BAN",
+      "cas_no": "115-86-6",
+      "substance_name": "磷酸三苯酯 (TPP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表3 严禁含有阻燃剂",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T3_FR_BAN",
+      "cas_no": "78-51-3",
+      "substance_name": "磷酸三(2-丁氧基乙基)酯 (TBEP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表3 严禁含有阻燃剂",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T3_FR_BAN",
+      "cas_no": "78-42-2",
+      "substance_name": "磷酸三(2-乙基己基)酯 (TEHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表3 严禁含有阻燃剂",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T3_FR_BAN",
+      "cas_no": "84852-53-9",
+      "substance_name": "十溴二苯乙烷 (DBDPE)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表3 严禁含有阻燃剂",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T3_FR_BAN",
+      "cas_no": "126-73-8",
+      "substance_name": "磷酸三丁酯 (TBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表3 严禁含有阻燃剂",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T3_FR_BAN",
+      "cas_no": "77-58-7",
+      "substance_name": "二月桂酸二丁基锡 (DBTDL)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表3 严禁含有有机锡催化剂",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T3_FR_BAN",
+      "cas_no": "870-08-6",
+      "substance_name": "二辛基氧化锡 (DOTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表3 严禁含有有机锡催化剂",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_MH_QSOP3621_T3_FR_BAN",
+      "cas_no": "71342-77-3",
+      "substance_name": "四溴双酚 A 碳酸酯低聚物 (BC58)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得含有 (0 ppm)",
+      "scope": "QSOP 3621 Rev.33 表3 严禁含有阻燃剂",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    }
+  ]
+}

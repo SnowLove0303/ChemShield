@@ -115,6 +115,12 @@
       "name_zh": "GB 24409-2020 车辆涂料限量",
       "name_en": "GB 24409-2020 Vehicle Coatings Limits",
       "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CNVOC_GB30981_2_2025",
+      "name_zh": "GB 30981.2-2025 工业涂料新增与强化管控项（2026-06-01 实施）",
+      "name_en": "GB 30981.2-2025 Industrial Coatings Mandatory Limits (Effective 2026-06-01)",
+      "kind": "GROUP"
     }
   ],
   "rules": [
@@ -1176,6 +1182,93 @@
       "control_type": "LIMIT",
       "applicable_tags": [
         "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_CNVOC_GB30981_2_2025",
+      "cas_no": "METRIC:CN_GB30981_2_SVOC",
+      "substance_name": "工业水性木器涂料 SVOC（半挥发性有机化合物）含量",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": 100.0,
+      "limit_unit": "g/L",
+      "limit_text": "≤ 100 g/L（水性木器色漆；清漆 ≤ 150 g/L）",
+      "scope": "GB 30981.2-2025 首次引入工业水性木器涂料 SVOC 强制限量（色漆 ≤ 100 g/L，清漆 ≤ 150 g/L）；同步整合替代原 GB 18581/24409/24613/30981/38469 五大旧标",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_CNVOC_GB30981_2_2025",
+      "cas_no": "67-56-1",
+      "substance_name": "甲醇 (Methanol)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 3000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 3000 ppm (0.3% w/w)",
+      "scope": "GB 30981.2-2025 工业涂料及配套稀释剂/辅助材料甲醇含量强制限量（≤ 0.3%）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_CNVOC_GB30981_2_2025",
+      "cas_no": "28159-98-0",
+      "substance_name": "西布曲尼 / 环丁烃 (Cybutryne / Irgarol 1051)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁用 (0 ppm，船舶防污漆严禁添加)",
+      "scope": "GB 30981.2-2025 船舶防污涂料新增强制禁用生物杀伤剂西布曲尼（对接国际海事组织 AFS 公约）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_CNVOC_GB30981_2_2025",
+      "cas_no": "7440-36-0",
+      "substance_name": "可溶性锑 (Soluble Antimony)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 mg/kg（工业木器/玩具等密切接触涂料）",
+      "scope": "GB 30981.2-2025（整合原 GB 24613 / GB 18581）可溶性重金属锑限量 ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_CNVOC_GB30981_2_2025",
+      "cas_no": "7440-39-3",
+      "substance_name": "可溶性钡 (Soluble Barium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 mg/kg（工业木器/玩具等密切接触涂料）",
+      "scope": "GB 30981.2-2025（整合原 GB 24613 / GB 18581）可溶性重金属钡限量 ≤ 1000 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_CNVOC_GB30981_2_2025",
+      "cas_no": "7782-49-2",
+      "substance_name": "可溶性硒 (Soluble Selenium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（工业木器/玩具等密切接触涂料）",
+      "scope": "GB 30981.2-2025（整合原 GB 24613 / GB 18581）可溶性重金属硒限量 ≤ 500 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
       ]
     }
   ]

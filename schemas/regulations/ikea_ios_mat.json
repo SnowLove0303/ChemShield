@@ -1,0 +1,4238 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "IKEA_IOS_MAT",
+    "name_zh": "宜家 IKEA 涂料、表面处理及儿童/食品接触化学品标准集",
+    "name_en": "IKEA IOS-MAT Chemical Requirements (IOS-MAT-0207 v7 / 0054 v15 / 0195 v5 / 0126 v3 / 0221 v2 / PRG-0027 v6)",
+    "country_region": "全球/企业标准",
+    "industry": "涂料与水性材料,消费品与玩具",
+    "version": "IOS-MAT-0207 AA-2291517-7 (2024-05) & 配套 8 份最新宜家规范",
+    "profile": {
+      "authority": "Inter IKEA Systems B.V. / IKEA of Sweden AB",
+      "status": "现行强制供应链准入标准（宜家木器/家具/儿童/食品接触涂层必检）",
+      "effective_date": "2024-09-02（最新修订版 AA-2291517-7 / AA-2019928-3）",
+      "source_ref": "IKEA IOS-MAT-0207 v7, IOS-MAT-0054 v15, IOS-MAT-0195 v5, IOS-MAT-0126 v3, IOS-MAT-0221 v2, IOS-MAT-0241/0242, IOS-PRG-0027 v6",
+      "applicable_scenarios": "出口及供应宜家体系的水性木器漆、表面涂层、儿童/婴童家具涂层、食品接触有机涂层及电子件涂料。",
+      "controlled_objects": "游离甲醛、重金属（铅、镉、汞、六价铬）、双酚 A、异噻唑啉酮防腐剂（MIT/CMIT/Bronopol）、邻苯二甲酸酯、多环芳烃、苯系物、五氯苯酚及阻燃剂。",
+      "core_requirements": "禁止故意添加双酚 A（食品接触/儿童）及高毒重金属；涂层游离甲醛 ≤ 50 ppm、总铅 ≤ 40 ppm、MIT/CMIT ≤ 15 ppm；清单其余受控物质按对应 IOS-MAT 章节限值执行。",
+      "exemption_rules": "食品接触涂层仅适用 IOS-MAT-0126 / 0241 / 0242，儿童产品叠加适用 IOS-MAT-0054 / 0195。",
+      "calculation_method": "按干膜/均质材料质量分数（ppm w/w）核算，罐内防腐剂按湿态涂料质量分数核算。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "ikea_ios_mat_authoritative",
+        "title": "宜家 IKEA IOS-MAT 涂料与化学品合规标准集（9 份官方 PDF 汇总）权威源文件",
+        "doc_type": "ENTERPRISE_SPEC",
+        "language": "zh-CN / en",
+        "official_ref": "IOS-MAT-0207 v7; IOS-MAT-0054 v15; IOS-MAT-0195 v5; IOS-MAT-0126 v3; IOS-MAT-0221 v2; IOS-PRG-0027 v6",
+        "source_url": "https://www.ikea.com/",
+        "source_path": "schemas/sources/ikea_ios_mat.md",
+        "content_markdown": "# 宜家 IKEA 涂料、表面处理及儿童/食品接触化学品标准集（IKEA_IOS_MAT）权威法规源文件\n\n本标准直接提取自宜家官方 9 份最新规范 PDF 汇编（`IOS-MAT-0207 v7` 涂料与表面处理、`IOS-MAT-0195 v5` 婴童、`IOS-MAT-0054 v15` 儿童、`IOS-MAT-0126 v3` 食品接触有机涂层、`IOS-MAT-0221 v2` 木器与天然材料、`IOS-PRG-0027 v6` 电子电气）。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`IKEA_IOS_MAT`\n- **中文名称**：宜家 IKEA 涂料、表面处理及儿童/食品接触化学品标准集\n- **英文名称**：IKEA IOS-MAT Chemical Requirements (IOS-MAT-0207 v7 / 0054 v15 / 0195 v5 / 0126 v3 / 0221 v2 / PRG-0027 v6)\n- **适用国家/地区**：全球/企业标准\n- **适用行业**：涂料与水性材料,消费品与玩具\n- **当前版本**：IOS-MAT-0207 AA-2291517-7 (2024-05) & 配套 8 份最新宜家规范\n- **发布/主管机构**：Inter IKEA Systems B.V. / IKEA of Sweden AB\n- **生效状态**：现行强制供应链准入标准（宜家木器/家具/儿童/食品接触涂层必检）（生效日期：2024-09-02（最新修订版 AA-2291517-7 / AA-2019928-3））\n- **官方出处**：IKEA IOS-MAT-0207 v7, IOS-MAT-0054 v15, IOS-MAT-0195 v5, IOS-MAT-0126 v3, IOS-MAT-0221 v2, IOS-MAT-0241/0242, IOS-PRG-0027 v6\n- **核算/测试方法**：按干膜/均质材料质量分数（ppm w/w）核算，罐内防腐剂按湿态涂料质量分数核算。\n- **豁免总则**：食品接触涂层仅适用 IOS-MAT-0126 / 0241 / 0242，儿童产品叠加适用 IOS-MAT-0054 / 0195。\n\n## 分组汇总（共 5 组，278 条规则）\n\n### IOS-MAT-0207 涂料、涂层与表面处理要求 (`GRP_IKEA_COATING_0207`)\n- **规则数量**：171 条\n- **代表物质 CAS**：100-41-4(乙苯), 100-80-1(宜家受控物质 (100-80-1)), 10043-35-3(硼酸), 101-14-4(4,4'-二氨基-3,3'-二氯二苯基甲烷), 101-61-1(N,N,N'N'-四甲基-4,4'-二氨基二苯甲), 101-77-9(4,4'-二氨基二苯基甲烷), 101-80-4(4,4'-二氨基二苯醚), 106-42-3(对二甲苯)\n\n### IOS-MAT-0054 / 0195 儿童与婴童产品附加化学要求 (`GRP_IKEA_CHILDREN_0054`)\n- **规则数量**：85 条\n- **代表物质 CAS**：100-42-5(苯乙烯), 100-75-4(N-亚硝基哌啶), 101-20-2(N-(4-氯苯基)-N'-(3,4-二氯苯基)脲), 103-65-1(正丙苯), 10595-95-6(宜家受控物质 (10595-95-6)), 108-67-8(1,3,5-三甲苯), 110-54-3(正己烷), 110-80-5(乙二醇单乙醚)\n\n### IOS-MAT-0126 食品接触材料有机涂层要求 (`GRP_IKEA_FOOD_0126`)\n- **规则数量**：5 条\n- **代表物质 CAS**：26172-55-4(5-氯-2-甲基-2H-异噻唑-3-酮), 2682-20-4(2-甲基-3(2H)-异噻唑啉酮), 52-51-7(2-溴-2-硝基-1,3-丙二醇), 55965-84-9(5-氯-2-甲基-3(2H)异噻唑酮、2-甲基3), 80-05-7(双酚 A)\n\n### IOS-MAT-0221 木器与天然材料化学要求 (`GRP_IKEA_WOOD_0221`)\n- **规则数量**：6 条\n- **代表物质 CAS**：148-79-8(2-(4-噻唑基)-1H-苯并咪唑), 35554-44-0(宜家受控物质 (35554-44-0)), 7446-09-5(二氧化硫), 87-86-5(五氯苯酚), 90-43-7(邻苯基酚), 92-52-4(联苯)\n\n### IOS-PRG-0027 电子电气产品化学要求 (`GRP_IKEA_EE_0027`)\n- **规则数量**：11 条\n- **代表物质 CAS**：106-44-5(对甲酚), 108-95-2(苯酚), 110-71-4(乙二醇二甲醚), 1309-64-4(三氧化二锑), 1319-77-3(甲基苯酚), 26761-40-0(邻苯二甲酸二异癸酯), 28553-12-0(邻苯二甲酸二异壬酯), 68515-48-0(邻苯二羧酸-二-C8-10 支链烷基酯(C9 富)\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_IKEA_COATING_0207",
+      "name_zh": "IOS-MAT-0207 涂料、涂层与表面处理要求",
+      "name_en": "Coatings & Surface Treatments (IOS-MAT-0207 v7)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_IKEA_CHILDREN_0054",
+      "name_zh": "IOS-MAT-0054 / 0195 儿童与婴童产品附加化学要求",
+      "name_en": "Children & Childcare Products (IOS-MAT-0054 v15 / 0195 v5)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_IKEA_FOOD_0126",
+      "name_zh": "IOS-MAT-0126 食品接触材料有机涂层要求",
+      "name_en": "Food-Contact Organic Coatings (IOS-MAT-0126 v3)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_IKEA_WOOD_0221",
+      "name_zh": "IOS-MAT-0221 木器与天然材料化学要求",
+      "name_en": "Wood & Natural Materials (IOS-MAT-0221 v2)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_IKEA_EE_0027",
+      "name_zh": "IOS-PRG-0027 电子电气产品化学要求",
+      "name_en": "Electrical & Electronic Products (IOS-PRG-0027 v6)",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "100-41-4",
+      "substance_name": "乙苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "100-42-5",
+      "substance_name": "苯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（苯乙烯残余单体）",
+      "scope": "IOS-MAT-0054 v15 / IOS-MAT-0195 v5 / IOS-MAT-0207 v7：儿童产品与涂层苯乙烯残余单体限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "100-75-4",
+      "substance_name": "N-亚硝基哌啶",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "100-80-1",
+      "substance_name": "宜家受控物质 (100-80-1)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "10043-35-3",
+      "substance_name": "硼酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "101-14-4",
+      "substance_name": "4,4'-二氨基-3,3'-二氯二苯基甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "101-20-2",
+      "substance_name": "N-(4-氯苯基)-N'-(3,4-二氯苯基)脲",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "101-61-1",
+      "substance_name": "N,N,N'N'-四甲基-4,4'-二氨基二苯甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "101-77-9",
+      "substance_name": "4,4'-二氨基二苯基甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "101-80-4",
+      "substance_name": "4,4'-二氨基二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "103-65-1",
+      "substance_name": "正丙苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "10595-95-6",
+      "substance_name": "宜家受控物质 (10595-95-6)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "106-42-3",
+      "substance_name": "对二甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "106-44-5",
+      "substance_name": "对甲酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "106-46-7",
+      "substance_name": "对二氯苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "106-47-8",
+      "substance_name": "对氯苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "108-38-3",
+      "substance_name": "间二甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "108-67-8",
+      "substance_name": "1,3,5-三甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "108-88-3",
+      "substance_name": "甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（甲苯）",
+      "scope": "IOS-MAT-0207 v7：水性与低 VOC 表面涂层甲苯限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "108-95-2",
+      "substance_name": "苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "110-54-3",
+      "substance_name": "正己烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "110-71-4",
+      "substance_name": "乙二醇二甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "110-80-5",
+      "substance_name": "乙二醇单乙醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "110726-28-8",
+      "substance_name": "4,4'-[1-[4-[1-(4-羟基苯基)-1-甲基乙基]苯基]亚乙基]二苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "1116-54-7",
+      "substance_name": "2,2'-(亚硝基亚氨基)双乙醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "115-86-6",
+      "substance_name": "磷酸三苯酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "115-96-8",
+      "substance_name": "三(β-氯乙基)磷酸酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(α-乙基己酯)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（DEHP 邻苯）",
+      "scope": "IOS-MAT-0207 v7 / IOS-MAT-0054 v15：宜家涂层与儿童产品邻苯二甲酸酯受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "118-82-1",
+      "substance_name": "二(4-羟基-3,5-二叔丁基)苯甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "119-15-3",
+      "substance_name": "分散黄1",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "119-61-9",
+      "substance_name": "二苯酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "119-90-4",
+      "substance_name": "3,3'-二甲氧基联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "119-93-7",
+      "substance_name": "3,3'-二甲基联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "120-12-7",
+      "substance_name": "蒽",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "120-71-8",
+      "substance_name": "2-甲氧基-5-甲基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "1207995-62-7",
+      "substance_name": "N-亚硝基二异壬胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "122-99-6",
+      "substance_name": "2-苯氧基乙醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "12222-75-2",
+      "substance_name": "C.I.分散蓝 35",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "12222-97-8",
+      "substance_name": "分散蓝102",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "12223-01-7",
+      "substance_name": "C.I.分散蓝 106",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "12223-33-5",
+      "substance_name": "C.I.分散橙 37",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "12236-29-2",
+      "substance_name": "分散黄39",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "126-00-1",
+      "substance_name": "γ-双(4-羟苯基)-γ-甲基丁酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "127-18-4",
+      "substance_name": "四氯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "127-19-5",
+      "substance_name": "N,N-二甲基乙酰胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "129-00-0",
+      "substance_name": "芘",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "1305-78-8",
+      "substance_name": "氧化钙",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "1309-64-4",
+      "substance_name": "三氧化二锑",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "131-55-5",
+      "substance_name": "2,2',4,4'-四羟基二苯甲酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "131-57-7",
+      "substance_name": "2-羟基-4-甲氧基二苯甲酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "1319-77-3",
+      "substance_name": "甲基苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "1330-20-7",
+      "substance_name": "二甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "13301-61-6",
+      "substance_name": "3-[[4-[(2,6-二氯-4-硝基苯基)偶氮]苯基]乙氨基]-丙腈",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "134-84-9",
+      "substance_name": "(4-甲基苯基)苯基甲酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "13463-41-7",
+      "substance_name": "吡啶硫酮锌",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "13463-67-7",
+      "substance_name": "二氧化钛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "13590-97-1",
+      "substance_name": "十二烷基胍单盐酸盐",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "13595-25-0",
+      "substance_name": "宜家受控物质 (13595-25-0)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "13674-84-5",
+      "substance_name": "三(1-氯化异丙基)磷酸酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "13674-87-8",
+      "substance_name": "三(1,3-二氯异丙基)磷酸酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "13676-82-9",
+      "substance_name": "宜家受控物质 (13676-82-9)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "137-17-7",
+      "substance_name": "2,4,5-三甲基苯胺及其盐",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "139-65-1",
+      "substance_name": "4,4'-二氨基二苯硫醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "1478-61-1",
+      "substance_name": "4,4'-[2,2,2-三氟-1-(三氟甲基)亚乙基]双酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_WOOD_0221",
+      "cas_no": "148-79-8",
+      "substance_name": "2-(4-噻唑基)-1H-苯并咪唑",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止添加 (0 ppm)",
+      "scope": "IOS-MAT-0221 v2：木器材料防霉剂噻菌灵管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "1571-75-1",
+      "substance_name": "苯酚低聚物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "16071-86-6",
+      "substance_name": "直接棕95",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "1694-09-3",
+      "substance_name": "N-[4-[[4-(二甲氨基)苯基][4-[乙基[(3-磺基苯基)甲基]氨基]苯基]亚甲基]-2,5-亚环己二烯-1-基]-N-乙基-3-磺基苯甲铵内盐钠盐",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "1745-89-7",
+      "substance_name": "4,4-(-(1-甲基亚乙基)二[2-(2-丙烯基)]酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "1843-03-4",
+      "substance_name": "1,1,3-三(2-甲基-4-羟基-5-叔丁苯基)丁烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "1843-05-6",
+      "substance_name": "2-羟基-4-正辛氧基二苯酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬（按含量）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.053,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.053 ppm（儿童可迁移 Cr(VI)）",
+      "scope": "IOS-MAT-0054 v15 / IOS-MAT-0195 v5：儿童与婴童产品六价铬迁移限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "189-55-9",
+      "substance_name": "苯并[rst]戊芬",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "189-64-0",
+      "substance_name": "二苯并[b,def]䓛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[ghi]苝",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "191-30-0",
+      "substance_name": "二苯并[def,p]䓛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "192-65-4",
+      "substance_name": "萘并[1,2,3,4-def]䓛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并芘",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "1937-37-7",
+      "substance_name": "直接黑 BN",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并［b］荧蒽",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "206-44-0",
+      "substance_name": "荧蒽",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "208-96-8",
+      "substance_name": "苊烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2081-08-5",
+      "substance_name": "4,4'-亚乙基双苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2128-93-0",
+      "substance_name": "(1,1'-联苯-4-基)苯基甲酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "2303-01-7",
+      "substance_name": "间甲酚紫",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "23355-64-8",
+      "substance_name": "C.I.分散棕 1",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2372-82-9",
+      "substance_name": "N-(3-氨基丙基)-N-十二烷基-1,3-丙二胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2381-21-7",
+      "substance_name": "1-甲基芘",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "24038-68-4",
+      "substance_name": "宜家受控物质 (24038-68-4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2451-62-9",
+      "substance_name": "1,3,5-三(环氧乙烷基甲基)-1,3,5-三嗪-2,4,6(1H,3H,5H)-三酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "24634-61-5",
+      "substance_name": "(E,E)-2,4-己二烯酸钾盐",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2465-27-2",
+      "substance_name": "碱性嫩黄 O",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2475-45-8",
+      "substance_name": "1,4,5,8-四氨基蒽醌",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2475-46-9",
+      "substance_name": "C.I.分散蓝 3",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "25013-15-4",
+      "substance_name": "乙烯基甲基苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "25067-11-2",
+      "substance_name": "聚全氟乙烯-丙烯树脂",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2527-58-4",
+      "substance_name": "2,2'-联二硫基双[N-甲基苯甲酰胺]",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "25321-22-6",
+      "substance_name": "二氯苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2580-56-5",
+      "substance_name": "碱性艳蓝 B",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2581-69-3",
+      "substance_name": "4-[(4-硝基苯基)偶氮]-N-苯基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "25973-55-1",
+      "substance_name": "2-[2-羟基-3,5-二(1,1-二甲基丙基苯基)]-2H-苯并三唑",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2602-46-2",
+      "substance_name": "直接蓝 2B",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_FOOD_0126",
+      "cas_no": "26172-55-4",
+      "substance_name": "5-氯-2-甲基-2H-异噻唑-3-酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15 ppm（CMIT 上限）",
+      "scope": "IOS-MAT-0126 v3：食品接触有机涂层氯甲基异噻唑啉酮限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2634-33-5",
+      "substance_name": "1,2-苯并异噻唑基-3(2H)-酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "26471-62-5",
+      "substance_name": "1,3-二异氰酸基甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "26530-20-1",
+      "substance_name": "2-辛基-3(2H)-异噻唑酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "26655-00-5",
+      "substance_name": "1,1,1,2,2,3,3-七氟-3-[(三氟乙烯基)氧]丙烷与四氟乙烯的聚合物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_FOOD_0126",
+      "cas_no": "2682-20-4",
+      "substance_name": "2-甲基-3(2H)-异噻唑啉酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15 ppm（MIT 防腐剂上限）",
+      "scope": "IOS-MAT-0126 v3 / IOS-MAT-0207 v7：水性食品接触与表面涂层罐内防腐剂 MIT 限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "27208-37-3",
+      "substance_name": "环戊烯并［cd］芘",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "27955-94-8",
+      "substance_name": "4,4',4''-次乙基三苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2832-40-8",
+      "substance_name": "N-[4-[(2-羟基-5-甲苯基)偶氮]苯基]乙酰胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2872-48-2",
+      "substance_name": "1,4-二氨基-2-甲氧基-9,10-蒽二酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "2872-52-8",
+      "substance_name": "2-[乙基[4-[(4-硝基苯基)偶氮]苯基]氨基]乙醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "31127-54-5",
+      "substance_name": "2,3,4,4'-四羟基二苯酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "3179-89-3",
+      "substance_name": "2,2'-[[3-甲基-4-[(4-硝基苯基)偶氮]苯基]亚氨基]双乙醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "3179-90-6",
+      "substance_name": "1,4-二羟基-5,8-二[(2-羟乙基)氨基]-9,10-蒽醌",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "3236-71-3",
+      "substance_name": "4,4'-(9H-芴-9-亚基)双酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "32509-66-3",
+      "substance_name": "3-(1,1-二甲基乙基)-β-[3-(1,1-二甲基乙基)-4-羟苯基]-4-羟基-β-甲基苯甲酸-1,2-亚乙基酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "3380-34-5",
+      "substance_name": "5-氯-2-(2,4-二氯苯氧基)苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_WOOD_0221",
+      "cas_no": "35554-44-0",
+      "substance_name": "宜家受控物质 (35554-44-0)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0221 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "36062-04-1",
+      "substance_name": "宜家受控物质 (36062-04-1)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "36437-37-3",
+      "substance_name": "2-(2'-羟基-3'-仲丁基-5'-叔丁基苯基)苯并三唑",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "3761-53-3",
+      "substance_name": "4-[(2,4-二甲苯基)偶氮]-3-羟基-2,7-萘二磺酸二钠盐",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "3811-73-2",
+      "substance_name": "2-巯基-N-氧化吡啶钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "3846-71-7",
+      "substance_name": "2-(2 H)-苯并三氮唑-2-基)-4,6-双(1,1-二甲基乙基)苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "3860-63-7",
+      "substance_name": "1,5-二羟基-4,8-双(甲基氨基)-9,10-蒽二酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "3864-99-1",
+      "substance_name": "2-(5-氯-2 H-苯并三唑-2-基)-4,6-二(1,1-二甲基乙基)苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "409-21-2",
+      "substance_name": "碳化硅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "4098-71-9",
+      "substance_name": "1,3,3-三甲基-5-异氰酸基-1-异氰酸(基)甲基环己烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "4299-07-4",
+      "substance_name": "2-丁基-1,2-苯并异噻唑-3(2H)-酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "4719-04-4",
+      "substance_name": "1,3,5-三(2-羟乙基)-S-六氢三嗪",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "492-80-8",
+      "substance_name": "4,4'-碳亚氨基二[N,N-二甲基]苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "495-54-5",
+      "substance_name": "4-(苯基偶氮)-1,3-苯二胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 50 ppm（涂层游离甲醛上限）",
+      "scope": "IOS-MAT-0207 v7 / IOS-MAT-0221：表面涂层与木器材料游离甲醛严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "500-38-9",
+      "substance_name": "4,4'-(2,3-四亚甲基)二邻苯二酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "51811-42-8",
+      "substance_name": "C.I.分散橙 76",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "5189-40-2",
+      "substance_name": "宜家受控物质 (5189-40-2)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "519-34-6",
+      "substance_name": "橙桑素",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_FOOD_0126",
+      "cas_no": "52-51-7",
+      "substance_name": "2-溴-2-硝基-1,3-丙二醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（布罗波尔上限）",
+      "scope": "IOS-MAT-0126 v3：食品接触有机涂层罐内防腐剂 Bronopol 限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "52315-07-8",
+      "substance_name": "氰基-(3-苯氧基苯基)甲基-3-(2,2-二氯乙烯基)-2,2-二甲基环丙烷羧酸酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "526-73-8",
+      "substance_name": "1,2,3-三甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "52645-53-1",
+      "substance_name": "二氯苯醚菊酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "52918-63-5",
+      "substance_name": "溴氰菊酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "533-74-4",
+      "substance_name": "棉隆",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "5336-53-8",
+      "substance_name": "N-亚硝基二苄胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "5384-21-4",
+      "substance_name": "4,4'-亚甲基双(2,6-二甲基)苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "541-73-1",
+      "substance_name": "1,3-二氯苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "548-62-9",
+      "substance_name": "碱性紫 5BN",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "54824-37-2",
+      "substance_name": "分散黄49",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "55-18-5",
+      "substance_name": "N-亚硝基二乙胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "552-30-7",
+      "substance_name": "1,3-二氢-1,3-二氧代-5-异苯并呋喃羧酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "55406-53-6",
+      "substance_name": "丁氨基甲酸-3-碘-2-丙炔基酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_FOOD_0126",
+      "cas_no": "55965-84-9",
+      "substance_name": "5-氯-2-甲基-3(2H)异噻唑酮、2-甲基3(2H)异噻唑酮混合物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15 ppm（CMIT/MIT 3:1 上限）",
+      "scope": "IOS-MAT-0126 v3 / IOS-MAT-0207 v7：水性涂层罐内防腐剂卡松 CMIT/MIT 限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "56-23-5",
+      "substance_name": "四氯化碳",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "561-41-1",
+      "substance_name": "α,α-二[(二甲氨基)苯基]-4-甲氨基苯甲醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "563-04-2",
+      "substance_name": "磷酸三(间甲苯基酯)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "569-61-9",
+      "substance_name": "副品红",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "573-58-0",
+      "substance_name": "直接大红 4B",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "58-89-9",
+      "substance_name": "γ-六氯环己烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "59-89-2",
+      "substance_name": "4-亚硝酸吗啉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "60-09-3",
+      "substance_name": "4-氨基偶氮苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "60-11-7",
+      "substance_name": "对二甲氨基偶氮苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "60-82-2",
+      "substance_name": "根皮素",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "601-77-4",
+      "substance_name": "N-亚硝基二异丙胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "603-41-8",
+      "substance_name": "宜家受控物质 (603-41-8)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "611-14-3",
+      "substance_name": "1-乙基-2-甲基苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "611-15-4",
+      "substance_name": "邻甲基苯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "611-99-4",
+      "substance_name": "宜家受控物质 (611-99-4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "612-64-6",
+      "substance_name": "N-亚硝基-N-乙基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "614-00-6",
+      "substance_name": "N-亚硝基-N-甲基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "615-05-4",
+      "substance_name": "2,4-二氨基苯甲醚及其盐",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "61951-51-7",
+      "substance_name": "分散蓝124",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "62-53-3",
+      "substance_name": "苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "62-75-9",
+      "substance_name": "N-甲基-N-亚硝基甲胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "620-14-4",
+      "substance_name": "1-乙基-3-甲基苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "620-92-8",
+      "substance_name": "双酚F",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "621-64-7",
+      "substance_name": "N-亚硝基二正丙胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "622-96-8",
+      "substance_name": "4-乙基甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "622-97-9",
+      "substance_name": "1-乙烯基-4-甲基苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "6250-23-3",
+      "substance_name": "分散金黄 E-3RL",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "632-99-5",
+      "substance_name": "碱性品红",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "6373-73-5",
+      "substance_name": "分散黄9",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "6386-73-8",
+      "substance_name": "2,6-二溴-4-[1-(3-溴-4-羟苯基)-1-甲基乙基]苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "6459-94-5",
+      "substance_name": "8-[[3,3'-二甲基-4'-[[4-[[(4-甲基苯基)磺酰基]氧代] 苯基] 偶氮][1,1'-联苯]-4-基]偶氮]-7-羟基-1,3-萘二磺酸二钠盐",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "67-56-1",
+      "substance_name": "甲醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "67-66-3",
+      "substance_name": "氯仿",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "6786-83-0",
+      "substance_name": "α,α-双[4-(二甲氨基)苯基]-4-苯基氨基-1-萘甲醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "68-12-2",
+      "substance_name": "N,N-二甲基甲酰胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "6807-17-6",
+      "substance_name": "2,2-双(4'-羟基苯基)-4-甲基戊烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "68359-37-5",
+      "substance_name": "氟氯氰菊酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "68515-48-0",
+      "substance_name": "邻苯二羧酸-二-C8-10 支链烷基酯(C9 富集)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "68515-49-1",
+      "substance_name": "邻苯二羧酸-二-C9-11-烷基酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "71-43-2",
+      "substance_name": "苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 5 ppm（苯残余）",
+      "scope": "IOS-MAT-0207 v7：表面涂层溶剂苯残余严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "71-55-6",
+      "substance_name": "1,1,1-三氯乙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "730-40-5",
+      "substance_name": "4-[(4-硝基苯基)偶氮]苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 40.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 40 ppm（涂层总铅）",
+      "scope": "IOS-MAT-0207 v7 / IOS-MAT-0054 v15：宜家表面涂层与儿童产品总铅严格限值（常规 90 ppm，儿童/表面涂层严控 40 ppm）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 10 ppm（总汞）",
+      "scope": "IOS-MAT-0207 v7 / IOS-MAT-0054 v15：表面涂层与儿童产品禁用汞及汞化合物",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 40.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 40 ppm（涂层总镉）",
+      "scope": "IOS-MAT-0207 v7 / IOS-MAT-0054 v15：表面涂层与儿童产品总镉限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_WOOD_0221",
+      "cas_no": "7446-09-5",
+      "substance_name": "二氧化硫",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0221 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "74462-02-5",
+      "substance_name": "4,4'-(2-乙基亚己基)双苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "75-09-2",
+      "substance_name": "二氯甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "75-12-7",
+      "substance_name": "甲酰胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "75980-60-8",
+      "substance_name": "二苯基(2,4,6-三甲基苯甲酰基)氧化膦",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "77-09-8",
+      "substance_name": "酚酞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "77-40-7",
+      "substance_name": "双酚B",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "77-58-7",
+      "substance_name": "二丁基二月桂酸锡",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "7782-40-3",
+      "substance_name": "金刚石",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "78-30-8",
+      "substance_name": "磷酸三(2-甲苯)酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "78-32-0",
+      "substance_name": "磷酸三(4-甲基苯基)酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "79-01-6",
+      "substance_name": "三氯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "79-06-1",
+      "substance_name": "2-丙烯酰胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "79-10-7",
+      "substance_name": "丙烯酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "79-94-7",
+      "substance_name": "四溴双酚 A",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "79-95-8",
+      "substance_name": "宜家受控物质 (79-95-8)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "79-96-9",
+      "substance_name": "宜家受控物质 (79-96-9)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "79-97-0",
+      "substance_name": "4,4'-(2,2-丙二基)双(2-甲基苯酚)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_FOOD_0126",
+      "cas_no": "80-05-7",
+      "substance_name": "双酚 A",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止故意添加 (0 ppm)",
+      "scope": "IOS-MAT-0126 v3 / IOS-MAT-0054 v15：食品接触有机涂层与儿童产品禁用双酚 A (BPA)",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "80-09-1",
+      "substance_name": "双酚 S",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "8004-87-3",
+      "substance_name": "甲基紫",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "8004-98-6",
+      "substance_name": "溶剂蓝 7",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "8005-78-5",
+      "substance_name": "碱性棕4",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "82-28-0",
+      "substance_name": "1-氨基-2-甲基蒽醌",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "822-06-0",
+      "substance_name": "1,6-二异氰酰己烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "83-32-9",
+      "substance_name": "1,2-二氢苊",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "838-88-0",
+      "substance_name": "4,4'-甲撑二(2-甲基苯胺)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（DIBP 邻苯）",
+      "scope": "IOS-MAT-0207 v7 / IOS-MAT-0054 v15：宜家涂层与儿童产品邻苯二甲酸酯受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（DBP 邻苯）",
+      "scope": "IOS-MAT-0207 v7 / IOS-MAT-0054 v15：宜家涂层与儿童产品邻苯二甲酸酯受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "84-75-3",
+      "substance_name": "邻苯二甲酸二己酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "842-07-9",
+      "substance_name": "油溶黄",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "843-55-0",
+      "substance_name": "4,4'-环亚己基双苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "85-01-8",
+      "substance_name": "菲",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "85-60-9",
+      "substance_name": "4,4'-亚丁基-双[2-(1,1-二甲基乙基)-5-甲基]苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "85-68-7",
+      "substance_name": "苯二甲酸苄丁酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（BBP 邻苯）",
+      "scope": "IOS-MAT-0207 v7 / IOS-MAT-0054 v15：宜家涂层与儿童产品邻苯二甲酸酯受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "85136-74-9",
+      "substance_name": "分散橙 149",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "85535-84-8",
+      "substance_name": "氯化-C10-13-烷烃",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "85535-85-9",
+      "substance_name": "C14-17-氯代烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "86-73-7",
+      "substance_name": "芴",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "87-62-7",
+      "substance_name": "2,6-二甲基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_WOOD_0221",
+      "cas_no": "87-86-5",
+      "substance_name": "五氯苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 5 ppm（五氯苯酚 PCP）",
+      "scope": "IOS-MAT-0221 v2：木器与天然材料禁用五氯苯酚（PCP）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "90-04-0",
+      "substance_name": "邻氨基苯甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_WOOD_0221",
+      "cas_no": "90-43-7",
+      "substance_name": "邻苯基酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0221 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "90-94-8",
+      "substance_name": "米蚩酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "9002-84-0",
+      "substance_name": "聚四氟乙烯树脂",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "91-20-3",
+      "substance_name": "萘",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 / IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "91-59-8",
+      "substance_name": "β-萘胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "91-94-1",
+      "substance_name": "3,3'-二氯联苯 4,4'-二胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_WOOD_0221",
+      "cas_no": "92-52-4",
+      "substance_name": "联苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0221 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "92-67-1",
+      "substance_name": "联苯-4-胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "92-87-5",
+      "substance_name": "对二氨基联苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "924-16-3",
+      "substance_name": "N-亚硝基二正丁胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "930-55-2",
+      "substance_name": "N-亚硝基吡咯烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "93589-69-6",
+      "substance_name": "宜家受控物质 (93589-69-6)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "93820-76-9",
+      "substance_name": "宜家受控物质 (93820-76-9)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "95-47-6",
+      "substance_name": "邻二甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_EE_0027",
+      "cas_no": "95-48-7",
+      "substance_name": "邻甲酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-PRG-0027 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "95-50-1",
+      "substance_name": "邻二氯苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "95-53-4",
+      "substance_name": "邻甲苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "95-63-6",
+      "substance_name": "1,2,4-三甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "95-68-1",
+      "substance_name": "2,4-二甲基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "95-69-2",
+      "substance_name": "4-氯邻甲苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "95-80-7",
+      "substance_name": "2,4-二氨基甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "954-16-5",
+      "substance_name": "苯基(2,4,6-三甲基苯基)甲酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "96-65-1",
+      "substance_name": "宜家受控物质 (96-65-1)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "96-69-5",
+      "substance_name": "4,4'-硫代双(5-甲基-2-叔丁基苯酚)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "97-29-0",
+      "substance_name": "宜家受控物质 (97-29-0)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "97-56-3",
+      "substance_name": "2-甲基-4-[(2-甲苯基)偶氮]苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 / IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "98-95-3",
+      "substance_name": "硝基苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_COATING_0207",
+      "cas_no": "99-55-8",
+      "substance_name": "大红色基 G",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0207 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    },
+    {
+      "group_code": "GRP_IKEA_CHILDREN_0054",
+      "cas_no": "997-95-5",
+      "substance_name": "N-亚硝基二异丁胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（宜家标准通用受限/禁用参考线，详见对应 IOS-MAT 条款）",
+      "scope": "列入宜家官方标准 IOS-MAT-0054 / IOS-MAT-0195 受限物质清单；须核对对应基材与涂层条款",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:consumer_toy"
+      ]
+    }
+  ]
+}

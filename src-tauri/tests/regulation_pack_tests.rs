@@ -1000,3 +1000,78 @@ fn imports_six_export_waterborne_packs_and_exposes_concrete_prop65_limits() {
     assert_eq!(by_code["ME_GCC_SASO_CHEMICALS"].items[2].outcome, CheckOutcome::Fail);
     assert_eq!(by_code["AF_PAINT_CHEMICALS"].items[2].outcome, CheckOutcome::Fail);
 }
+
+#[test]
+fn imports_five_p0_p1_packs_and_gb30981_2_2025_upgrade() {
+    use universal_compliance_shell_lib::domain::report_service::load_report_regulation_spec;
+    use universal_compliance_shell_lib::infra::db::repo::get_regulation_source_docs_by_code;
+
+    let mut conn = open_in_memory().expect("open sqlite");
+    init_schema(&conn).expect("init schema");
+
+    let packs = [
+        ("PPG_RMIR_RSL", include_str!("../../schemas/regulations/ppg_rmir_rsl.json")),
+        ("CHEMSEC_SIN_LIST", include_str!("../../schemas/regulations/chemsec_sin_list.json")),
+        ("IKEA_IOS_MAT", include_str!("../../schemas/regulations/ikea_ios_mat.json")),
+        ("MATTEL_HASBRO_BV", include_str!("../../schemas/regulations/mattel_hasbro_bv.json")),
+        ("EU_EN71_3", include_str!("../../schemas/regulations/eu_en71_3.json")),
+        ("CN_VOC_STANDARDS", include_str!("../../schemas/regulations/cn_voc_standards.json")),
+    ];
+
+    for (code, json_str) in packs {
+        let sum = import_regulation_pack_str(&mut conn, json_str)
+            .unwrap_or_else(|e| panic!("failed importing {code}: {e}"));
+        assert_eq!(sum.regulation_code, code);
+        assert!(sum.rules_written >= 60, "expected >= 60 rules for {code}");
+        let docs = get_regulation_source_docs_by_code(&conn, code).expect("docs");
+        assert_eq!(docs.len(), 1, "missing source doc for {code}");
+    }
+
+    let specs: Vec<_> = packs
+        .iter()
+        .map(|(code, _)| load_report_regulation_spec(&conn, code).expect("load spec"))
+        .collect();
+
+    let rows = vec![
+        CasInputRow {
+            row_id: "pb".into(),
+            cas_no: "7439-92-1".into(),
+            content_raw: Some("100".into()),
+            unit: "ppm".into(),
+            material_note: Some("水性工业漆铅杂质".into()),
+        },
+        CasInputRow {
+            row_id: "mit".into(),
+            cas_no: "2682-20-4".into(),
+            content_raw: Some("40".into()),
+            unit: "ppm".into(),
+            material_note: Some("罐内防腐剂".into()),
+        },
+        CasInputRow {
+            row_id: "cybutryne".into(),
+            cas_no: "28159-98-0".into(),
+            content_raw: Some("50".into()),
+            unit: "ppm".into(),
+            material_note: Some("船舶防污剂".into()),
+        },
+    ];
+
+    let rep = evaluate_compliance_report(&rows, &specs).expect("evaluate p0/p1 packs");
+    let by_code: std::collections::HashMap<_, _> = rep
+        .sections
+        .iter()
+        .map(|s| (s.regulation_code.as_str(), s))
+        .collect();
+
+    // Pb 100 ppm fails PPG (<=90), IKEA (<=40), Mattel/Hasbro (<=10), EN 71-3 (<=23)
+    assert_eq!(by_code["PPG_RMIR_RSL"].items[0].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["IKEA_IOS_MAT"].items[0].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["MATTEL_HASBRO_BV"].items[0].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["EU_EN71_3"].items[0].outcome, CheckOutcome::Fail);
+
+    // MIT 40 ppm > 15 ppm fails IKEA IOS-MAT-0126/0207
+    assert_eq!(by_code["IKEA_IOS_MAT"].items[1].outcome, CheckOutcome::Fail);
+
+    // Cybutryne 50 ppm fails GB 30981.2-2025 ban in CN_VOC_STANDARDS
+    assert_eq!(by_code["CN_VOC_STANDARDS"].items[2].outcome, CheckOutcome::Fail);
+}

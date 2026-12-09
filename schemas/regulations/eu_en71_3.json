@@ -1,0 +1,1031 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "EU_EN71_3",
+    "name_zh": "欧盟玩具安全标准 EN 71-3 十九大可迁移元素 (2019+A2:2024)",
+    "name_en": "EU Toy Safety Standard EN 71-3:2019+A2:2024 Migration of Certain Elements (19 Elements)",
+    "country_region": "欧盟/欧洲",
+    "industry": "消费品与玩具,涂料与水性材料,胶粘剂与油墨",
+    "version": "EN 71-3:2019+A2:2024（2025年6月全面取代旧版，现行有效）",
+    "profile": {
+      "authority": "欧洲标准化委员会（CEN）& 欧盟玩具安全指令 2009/48/EC",
+      "status": "强制生效（出口欧盟玩具、文具及儿童家具涂层必检）",
+      "effective_date": "2025-06-30（A2:2024 全面取代旧国标）",
+      "source_ref": "EN 71-3:2019+A2:2024；欧盟玩具安全指令 2009/48/EC 附录 II 第三部分",
+      "applicable_scenarios": "出口欧盟玩具涂层、儿童家具水性漆、油墨、塑料、皮革与纺织品可接触表面（重点按第 III 类刮落涂层限值核查）。",
+      "controlled_objects": "铝、锑、砷、钡、硼、镉、三价铬、六价铬、钴、铜、铅、锰、汞、镍、硒、锶、锡、有机锡、锌共 19 项可迁移元素及对应涂料常见盐类/催干剂/颜料。",
+      "core_requirements": "按材料形态分三类执行可迁移限值（mg/kg）：Cat. I 干燥易碎粉末、Cat. II 液体/粘性材料、Cat. III 刮落涂层/固体材料；其中涂层重点严控六价铬 ≤ 0.053、有机锡 ≤ 12、镉 ≤ 17、铅 ≤ 23、砷 ≤ 47 mg/kg。",
+      "exemption_rules": "A2:2024 最新修订取消了含蜡/油脂样品的脱蜡前处理步骤，禁止将不同材质混样复合测试（除无法物理分离的细微印刷外），并按欧盟技术规范 17973 细化水晶泥分类。",
+      "calculation_method": "模拟胃酸（0.07 mol/L HCl，37℃ 振荡）溶出可迁移元素含量（mg/kg）；配方预筛时以元素/化合物总含量作保守上限比对，超限时须送检实测迁移值。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "eu_en71_3_authoritative",
+        "title": "欧盟玩具安全标准 EN 71-3:2019+A2:2024 十九大可迁移元素权威源文件",
+        "doc_type": "TEST_STANDARD",
+        "language": "zh-CN / en",
+        "official_ref": "EN 71-3:2019+A2:2024; Directive 2009/48/EC",
+        "source_url": "https://single-market-economy.ec.europa.eu/sectors/toys/toy-safety_en",
+        "source_path": "schemas/sources/eu_en71_3.md",
+        "content_markdown": "# 欧盟玩具安全标准 EN 71-3 十九大可迁移元素 (2019+A2:2024)（EU_EN71_3）权威法规源文件\n\n本标准依据欧盟最新协调标准 **EN 71-3:2019+A2:2024**（2025年6月全面替代旧版）构建，覆盖全部 19 项可迁移元素（Cat. III 刮落涂层精确限值，并附 Cat. I/II 对照及涂料常见化合物 CAS 映射）。\n\n### A2:2024 核心修订要点\n1. 正式取消脱蜡（Dewaxing）前处理步骤，提升含蜡/油性涂层测试重现性。\n2. 明确限制不同材质混合的复合测试（Composite Testing），仅允许无法物理分离的细微图案豁免。\n3. 细化总铬推算 Cr(III)/Cr(VI) 与总锡推算有机锡的筛查判定逻辑。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`EU_EN71_3`\n- **中文名称**：欧盟玩具安全标准 EN 71-3 十九大可迁移元素 (2019+A2:2024)\n- **英文名称**：EU Toy Safety Standard EN 71-3:2019+A2:2024 Migration of Certain Elements (19 Elements)\n- **适用国家/地区**：欧盟/欧洲\n- **适用行业**：消费品与玩具,涂料与水性材料,胶粘剂与油墨\n- **当前版本**：EN 71-3:2019+A2:2024（2025年6月全面取代旧版，现行有效）\n- **发布/主管机构**：欧洲标准化委员会（CEN）& 欧盟玩具安全指令 2009/48/EC\n- **生效状态**：强制生效（出口欧盟玩具、文具及儿童家具涂层必检）（生效日期：2025-06-30（A2:2024 全面取代旧国标））\n- **官方出处**：EN 71-3:2019+A2:2024；欧盟玩具安全指令 2009/48/EC 附录 II 第三部分\n- **核算/测试方法**：模拟胃酸（0.07 mol/L HCl，37℃ 振荡）溶出可迁移元素含量（mg/kg）；配方预筛时以元素/化合物总含量作保守上限比对，超限时须送检实测迁移值。\n- **豁免总则**：A2:2024 最新修订取消了含蜡/油脂样品的脱蜡前处理步骤，禁止将不同材质混样复合测试（除无法物理分离的细微印刷外），并按欧盟技术规范 17973 细化水晶泥分类。\n\n## 分组汇总（共 3 组，65 条规则）\n\n### 极高风险可迁移重金属与有机锡（Cr(VI) / Cd / Pb / As / Hg / 有机锡） (`GRP_EN71_3_HIGH_RISK`)\n- **规则数量**：27 条\n- **代表物质 CAS**：18540-29-9(六价铬 (Chromium VI)), 1333-82-0(三氧化铬 (Chromium trioxide)), 7758-97-6(铬酸铅 (Lead chromate)), 7778-50-9(重铬酸钾 (Potassium dichroma), 10588-01-9(重铬酸钠 (Sodium dichromate)), 77-58-7(二月桂酸二丁基锡 (DBTDL)), 870-08-6(二辛基氧化锡 (DOTO)), 818-08-6(二丁基氧化锡 (DBTO))\n\n### 中等限值可迁移重金属（Co / Sb / Cr(III) / Se / Ni） (`GRP_EN71_3_MEDIUM_RISK`)\n- **规则数量**：16 条\n- **代表物质 CAS**：7440-48-4(钴 (Cobalt)), 136-52-7(异辛酸钴催干剂 (Cobalt 2-ethylh), 7646-79-9(氯化钴 (Cobalt chloride)), 10141-05-6(硝酸钴 (Cobalt nitrate)), 1345-16-0(钴蓝颜料 (Cobalt blue)), 7440-47-3(铬 / 三价铬 (Chromium III)), 1308-38-9(三氧化二铬绿颜料 (Chromium III o), 10101-53-8(硫酸铬 (Chromium III sulfat)\n\n### 常规可迁移元素（Cu / B / Mn / Ba / Al / Zn / Sr / Sn） (`GRP_EN71_3_GENERAL_ELEMENTS`)\n- **规则数量**：22 条\n- **代表物质 CAS**：7440-50-8(铜 (Copper)), 1317-38-0(氧化铜 (Copper oxide)), 147-14-8(酞菁蓝颜料 (Copper phthalocya), 7440-42-8(硼 (Boron)), 10043-35-3(硼酸 (Boric acid)), 1330-43-4(四硼酸二钠 (Disodium tetrabor), 7439-96-5(锰 (Manganese)), 1313-13-9(二氧化锰 (Manganese dioxide))\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_EN71_3_HIGH_RISK",
+      "name_zh": "极高风险可迁移重金属与有机锡（Cr(VI) / Cd / Pb / As / Hg / 有机锡）",
+      "name_en": "High-Risk Migratable Elements & Organic Tin",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_EN71_3_MEDIUM_RISK",
+      "name_zh": "中等限值可迁移重金属（Co / Sb / Cr(III) / Se / Ni）",
+      "name_en": "Medium-Limit Migratable Elements",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "name_zh": "常规可迁移元素（Cu / B / Mn / Ba / Al / Zn / Sr / Sn）",
+      "name_en": "General Migratable Elements",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬 (Chromium VI)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.053,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.053 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（六价铬 Cr(VI)）：Cat. III 涂层刮落 ≤ 0.053 mg/kg（Cat. I ≤ 0.02 / Cat. II ≤ 0.005）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "1333-82-0",
+      "substance_name": "三氧化铬 (Chromium trioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.053,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.053 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（六价铬 Cr(VI)）：Cat. III 涂层刮落 ≤ 0.053 mg/kg（Cat. I ≤ 0.02 / Cat. II ≤ 0.005）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅 (Lead chromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.053,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.053 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（六价铬 Cr(VI)）：Cat. III 涂层刮落 ≤ 0.053 mg/kg（Cat. I ≤ 0.02 / Cat. II ≤ 0.005）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "7778-50-9",
+      "substance_name": "重铬酸钾 (Potassium dichromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.053,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.053 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（六价铬 Cr(VI)）：Cat. III 涂层刮落 ≤ 0.053 mg/kg（Cat. I ≤ 0.02 / Cat. II ≤ 0.005）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "10588-01-9",
+      "substance_name": "重铬酸钠 (Sodium dichromate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.053,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.053 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（六价铬 Cr(VI)）：Cat. III 涂层刮落 ≤ 0.053 mg/kg（Cat. I ≤ 0.02 / Cat. II ≤ 0.005）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "77-58-7",
+      "substance_name": "二月桂酸二丁基锡 (DBTDL)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 12.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 12 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（有机锡 Organic Tin）：Cat. III 涂层刮落 ≤ 12 mg/kg（Cat. I ≤ 0.9 / Cat. II ≤ 0.2）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "870-08-6",
+      "substance_name": "二辛基氧化锡 (DOTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 12.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 12 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（有机锡 Organic Tin）：Cat. III 涂层刮落 ≤ 12 mg/kg（Cat. I ≤ 0.9 / Cat. II ≤ 0.2）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "818-08-6",
+      "substance_name": "二丁基氧化锡 (DBTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 12.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 12 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（有机锡 Organic Tin）：Cat. III 涂层刮落 ≤ 12 mg/kg（Cat. I ≤ 0.9 / Cat. II ≤ 0.2）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "3648-18-8",
+      "substance_name": "二月桂酸二辛基锡 (DOTL)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 12.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 12 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（有机锡 Organic Tin）：Cat. III 涂层刮落 ≤ 12 mg/kg（Cat. I ≤ 0.9 / Cat. II ≤ 0.2）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "56-35-9",
+      "substance_name": "双(三丁基锡)氧化物 (TBTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 12.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 12 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（有机锡 Organic Tin）：Cat. III 涂层刮落 ≤ 12 mg/kg（Cat. I ≤ 0.9 / Cat. II ≤ 0.2）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "1461-22-9",
+      "substance_name": "三丁基氯化锡 (TBTCl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 12.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 12 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（有机锡 Organic Tin）：Cat. III 涂层刮落 ≤ 12 mg/kg（Cat. I ≤ 0.9 / Cat. II ≤ 0.2）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "683-18-1",
+      "substance_name": "二丁基二氯化锡 (DBTC)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 12.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 12 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（有机锡 Organic Tin）：Cat. III 涂层刮落 ≤ 12 mg/kg（Cat. I ≤ 0.9 / Cat. II ≤ 0.2）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉 (Cadmium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 17.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 17 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（镉 Cd）：Cat. III 涂层刮落 ≤ 17 mg/kg（Cat. I ≤ 1.3 / Cat. II ≤ 0.3）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "1306-19-0",
+      "substance_name": "氧化镉 (Cadmium oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 17.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 17 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（镉 Cd）：Cat. III 涂层刮落 ≤ 17 mg/kg（Cat. I ≤ 1.3 / Cat. II ≤ 0.3）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "1306-23-6",
+      "substance_name": "硫化镉 (Cadmium sulfide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 17.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 17 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（镉 Cd）：Cat. III 涂层刮落 ≤ 17 mg/kg（Cat. I ≤ 1.3 / Cat. II ≤ 0.3）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "10108-64-2",
+      "substance_name": "氯化镉 (Cadmium chloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 17.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 17 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（镉 Cd）：Cat. III 涂层刮落 ≤ 17 mg/kg（Cat. I ≤ 1.3 / Cat. II ≤ 0.3）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅 (Lead)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 23.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 23 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铅 Pb）：Cat. III 涂层刮落 ≤ 23 mg/kg（Cat. I ≤ 2.0 / Cat. II ≤ 0.5）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "1317-36-8",
+      "substance_name": "氧化铅 (Lead monoxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 23.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 23 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铅 Pb）：Cat. III 涂层刮落 ≤ 23 mg/kg（Cat. I ≤ 2.0 / Cat. II ≤ 0.5）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "1314-41-6",
+      "substance_name": "四氧化三铅 (Lead tetroxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 23.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 23 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铅 Pb）：Cat. III 涂层刮落 ≤ 23 mg/kg（Cat. I ≤ 2.0 / Cat. II ≤ 0.5）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "301-04-2",
+      "substance_name": "乙酸铅 (Lead acetate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 23.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 23 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铅 Pb）：Cat. III 涂层刮落 ≤ 23 mg/kg（Cat. I ≤ 2.0 / Cat. II ≤ 0.5）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "10099-74-8",
+      "substance_name": "硝酸铅 (Lead nitrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 23.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 23 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铅 Pb）：Cat. III 涂层刮落 ≤ 23 mg/kg（Cat. I ≤ 2.0 / Cat. II ≤ 0.5）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "7440-38-2",
+      "substance_name": "砷 (Arsenic)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 47.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 47 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（砷 As）：Cat. III 涂层刮落 ≤ 47 mg/kg（Cat. I ≤ 3.8 / Cat. II ≤ 0.9）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "1327-53-3",
+      "substance_name": "三氧化二砷 (Arsenic trioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 47.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 47 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（砷 As）：Cat. III 涂层刮落 ≤ 47 mg/kg（Cat. I ≤ 3.8 / Cat. II ≤ 0.9）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "1303-28-2",
+      "substance_name": "五氧化二砷 (Arsenic pentoxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 47.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 47 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（砷 As）：Cat. III 涂层刮落 ≤ 47 mg/kg（Cat. I ≤ 3.8 / Cat. II ≤ 0.9）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞 (Mercury)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 94.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 94 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（汞 Hg）：Cat. III 涂层刮落 ≤ 94 mg/kg（Cat. I ≤ 7.5 / Cat. II ≤ 1.9）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "7487-94-7",
+      "substance_name": "氯化汞 (Mercuric chloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 94.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 94 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（汞 Hg）：Cat. III 涂层刮落 ≤ 94 mg/kg（Cat. I ≤ 7.5 / Cat. II ≤ 1.9）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_HIGH_RISK",
+      "cas_no": "21908-53-2",
+      "substance_name": "氧化汞 (Mercuric oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 94.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 94 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（汞 Hg）：Cat. III 涂层刮落 ≤ 94 mg/kg（Cat. I ≤ 7.5 / Cat. II ≤ 1.9）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "7440-48-4",
+      "substance_name": "钴 (Cobalt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 130.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 130 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（钴 Co）：Cat. III 涂层刮落 ≤ 130 mg/kg（Cat. I ≤ 10.5 / Cat. II ≤ 2.6）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "136-52-7",
+      "substance_name": "异辛酸钴催干剂 (Cobalt 2-ethylhexanoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 130.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 130 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（钴 Co）：Cat. III 涂层刮落 ≤ 130 mg/kg（Cat. I ≤ 10.5 / Cat. II ≤ 2.6）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "7646-79-9",
+      "substance_name": "氯化钴 (Cobalt chloride)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 130.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 130 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（钴 Co）：Cat. III 涂层刮落 ≤ 130 mg/kg（Cat. I ≤ 10.5 / Cat. II ≤ 2.6）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "10141-05-6",
+      "substance_name": "硝酸钴 (Cobalt nitrate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 130.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 130 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（钴 Co）：Cat. III 涂层刮落 ≤ 130 mg/kg（Cat. I ≤ 10.5 / Cat. II ≤ 2.6）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "1345-16-0",
+      "substance_name": "钴蓝颜料 (Cobalt blue)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 130.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 130 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（钴 Co）：Cat. III 涂层刮落 ≤ 130 mg/kg（Cat. I ≤ 10.5 / Cat. II ≤ 2.6）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "7440-47-3",
+      "substance_name": "铬 / 三价铬 (Chromium III)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 460.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 460 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（三价铬 Cr(III)）：Cat. III 涂层刮落 ≤ 460 mg/kg（Cat. I ≤ 37.5 / Cat. II ≤ 9.4）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "1308-38-9",
+      "substance_name": "三氧化二铬绿颜料 (Chromium III oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 460.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 460 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（三价铬 Cr(III)）：Cat. III 涂层刮落 ≤ 460 mg/kg（Cat. I ≤ 37.5 / Cat. II ≤ 9.4）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "10101-53-8",
+      "substance_name": "硫酸铬 (Chromium III sulfate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 460.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 460 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（三价铬 Cr(III)）：Cat. III 涂层刮落 ≤ 460 mg/kg（Cat. I ≤ 37.5 / Cat. II ≤ 9.4）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "7782-49-2",
+      "substance_name": "硒 (Selenium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 460.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 460 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（硒 Se）：Cat. III 涂层刮落 ≤ 460 mg/kg（Cat. I ≤ 37.5 / Cat. II ≤ 9.4）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "7446-08-4",
+      "substance_name": "二氧化硒 (Selenium dioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 460.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 460 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（硒 Se）：Cat. III 涂层刮落 ≤ 460 mg/kg（Cat. I ≤ 37.5 / Cat. II ≤ 9.4）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "7440-36-0",
+      "substance_name": "锑 (Antimony)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 560.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 560 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锑 Sb）：Cat. III 涂层刮落 ≤ 560 mg/kg（Cat. I ≤ 45 / Cat. II ≤ 11.3）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "1309-64-4",
+      "substance_name": "三氧化二锑 (Antimony trioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 560.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 560 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锑 Sb）：Cat. III 涂层刮落 ≤ 560 mg/kg（Cat. I ≤ 45 / Cat. II ≤ 11.3）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "1345-04-6",
+      "substance_name": "三硫化二锑 (Antimony trisulfide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 560.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 560 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锑 Sb）：Cat. III 涂层刮落 ≤ 560 mg/kg（Cat. I ≤ 45 / Cat. II ≤ 11.3）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "7440-02-0",
+      "substance_name": "镍 (Nickel)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 930.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 930 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（镍 Ni）：Cat. III 涂层刮落 ≤ 930 mg/kg（Cat. I ≤ 75 / Cat. II ≤ 18.8）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "1313-99-1",
+      "substance_name": "氧化镍 (Nickel monoxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 930.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 930 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（镍 Ni）：Cat. III 涂层刮落 ≤ 930 mg/kg（Cat. I ≤ 75 / Cat. II ≤ 18.8）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_MEDIUM_RISK",
+      "cas_no": "7786-81-4",
+      "substance_name": "硫酸镍 (Nickel sulfate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 930.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 930 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（镍 Ni）：Cat. III 涂层刮落 ≤ 930 mg/kg（Cat. I ≤ 75 / Cat. II ≤ 18.8）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "7440-50-8",
+      "substance_name": "铜 (Copper)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 7700.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 7700 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铜 Cu）：Cat. III 涂层刮落 ≤ 7700 mg/kg（Cat. I ≤ 622.5 / Cat. II ≤ 156）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "1317-38-0",
+      "substance_name": "氧化铜 (Copper oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 7700.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 7700 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铜 Cu）：Cat. III 涂层刮落 ≤ 7700 mg/kg（Cat. I ≤ 622.5 / Cat. II ≤ 156）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "147-14-8",
+      "substance_name": "酞菁蓝颜料 (Copper phthalocyanine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 7700.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 7700 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铜 Cu）：Cat. III 涂层刮落 ≤ 7700 mg/kg（Cat. I ≤ 622.5 / Cat. II ≤ 156）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "7440-42-8",
+      "substance_name": "硼 (Boron)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（硼 B）：Cat. III 涂层刮落 ≤ 15000 mg/kg（Cat. I ≤ 1200 / Cat. II ≤ 300）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "10043-35-3",
+      "substance_name": "硼酸 (Boric acid)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（硼 B）：Cat. III 涂层刮落 ≤ 15000 mg/kg（Cat. I ≤ 1200 / Cat. II ≤ 300）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "1330-43-4",
+      "substance_name": "四硼酸二钠 (Disodium tetraborate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（硼 B）：Cat. III 涂层刮落 ≤ 15000 mg/kg（Cat. I ≤ 1200 / Cat. II ≤ 300）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "7439-96-5",
+      "substance_name": "锰 (Manganese)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锰 Mn）：Cat. III 涂层刮落 ≤ 15000 mg/kg（Cat. I ≤ 1200 / Cat. II ≤ 300）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "1313-13-9",
+      "substance_name": "二氧化锰 (Manganese dioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锰 Mn）：Cat. III 涂层刮落 ≤ 15000 mg/kg（Cat. I ≤ 1200 / Cat. II ≤ 300）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "15956-58-8",
+      "substance_name": "异辛酸锰催干剂 (Manganese 2-ethylhexanoate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锰 Mn）：Cat. III 涂层刮落 ≤ 15000 mg/kg（Cat. I ≤ 1200 / Cat. II ≤ 300）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "7440-39-3",
+      "substance_name": "钡 (Barium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 18750.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 18750 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（钡 Ba）：Cat. III 涂层刮落 ≤ 18750 mg/kg（Cat. I ≤ 1500 / Cat. II ≤ 375）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "7727-43-7",
+      "substance_name": "硫酸钡填料 (Barium sulfate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 18750.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 18750 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（钡 Ba）：Cat. III 涂层刮落 ≤ 18750 mg/kg（Cat. I ≤ 1500 / Cat. II ≤ 375）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "513-77-9",
+      "substance_name": "碳酸钡 (Barium carbonate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 18750.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 18750 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（钡 Ba）：Cat. III 涂层刮落 ≤ 18750 mg/kg（Cat. I ≤ 1500 / Cat. II ≤ 375）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "7429-90-5",
+      "substance_name": "铝 (Aluminium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 28130.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 28130 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铝 Al）：Cat. III 涂层刮落 ≤ 28130 mg/kg（Cat. I ≤ 2250 / Cat. II ≤ 560；欧盟 (EU) 2019/1922 修订限值）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "1344-28-1",
+      "substance_name": "氧化铝 (Aluminium oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 28130.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 28130 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铝 Al）：Cat. III 涂层刮落 ≤ 28130 mg/kg（Cat. I ≤ 2250 / Cat. II ≤ 560；欧盟 (EU) 2019/1922 修订限值）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "21645-51-2",
+      "substance_name": "氢氧化铝 (Aluminium hydroxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 28130.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 28130 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（铝 Al）：Cat. III 涂层刮落 ≤ 28130 mg/kg（Cat. I ≤ 2250 / Cat. II ≤ 560；欧盟 (EU) 2019/1922 修订限值）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "7440-66-6",
+      "substance_name": "锌 (Zinc)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 46000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 46000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锌 Zn）：Cat. III 涂层刮落 ≤ 46000 mg/kg（Cat. I ≤ 3750 / Cat. II ≤ 938）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "1314-13-2",
+      "substance_name": "氧化锌 (Zinc oxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 46000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 46000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锌 Zn）：Cat. III 涂层刮落 ≤ 46000 mg/kg（Cat. I ≤ 3750 / Cat. II ≤ 938）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "7779-90-0",
+      "substance_name": "磷酸锌防锈颜料 (Zinc phosphate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 46000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 46000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锌 Zn）：Cat. III 涂层刮落 ≤ 46000 mg/kg（Cat. I ≤ 3750 / Cat. II ≤ 938）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "7440-24-6",
+      "substance_name": "锶 (Strontium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 56000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 56000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锶 Sr）：Cat. III 涂层刮落 ≤ 56000 mg/kg（Cat. I ≤ 4500 / Cat. II ≤ 1125）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "1633-05-2",
+      "substance_name": "碳酸锶 (Strontium carbonate)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 56000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 56000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（锶 Sr）：Cat. III 涂层刮落 ≤ 56000 mg/kg（Cat. I ≤ 4500 / Cat. II ≤ 1125）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "7440-31-5",
+      "substance_name": "锡 (Tin)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 180000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 180000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（无机锡 Sn）：Cat. III 涂层刮落 ≤ 180000 mg/kg（Cat. I ≤ 15000 / Cat. II ≤ 3750；有机锡另严控 ≤ 12 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_EN71_3_GENERAL_ELEMENTS",
+      "cas_no": "18282-10-5",
+      "substance_name": "二氧化锡 (Tin dioxide)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 180000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 180000 mg/kg（EN 71-3 Cat. III 刮落涂层迁移限值）",
+      "scope": "EN 71-3:2019+A2:2024（无机锡 Sn）：Cat. III 涂层刮落 ≤ 180000 mg/kg（Cat. I ≤ 15000 / Cat. II ≤ 3750；有机锡另严控 ≤ 12 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink"
+      ]
+    }
+  ]
+}
