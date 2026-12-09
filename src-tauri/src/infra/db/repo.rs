@@ -138,18 +138,22 @@ pub struct RegulationSummaryRecord {
     pub rule_count: usize,
 }
 
-/// Structured L1 per-rule control type & scenario applicability metadata.
+/// Structured L1 per-rule control type, non-mass limit text & scenario applicability metadata.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RuleMeta {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub control_type: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub limit_text: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub applicable_tags: Vec<String>,
 }
 
 impl RuleMeta {
     pub fn is_empty(&self) -> bool {
-        self.control_type.is_none() && self.applicable_tags.is_empty()
+        self.control_type.is_none()
+            && self.limit_text.is_none()
+            && self.applicable_tags.is_empty()
     }
 }
 
@@ -165,6 +169,8 @@ pub struct RegulationRuleDetailRecord {
     pub rule_mode: String,
     pub limit_value: Option<f64>,
     pub limit_unit: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub limit_text: Option<String>,
     pub scope: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub control_type: Option<String>,
@@ -207,6 +213,8 @@ pub struct RegulationRuleRecord {
     pub rule_mode: String,
     pub limit_value: Option<f64>,
     pub limit_unit: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub limit_text: Option<String>,
     pub scope: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub control_type: Option<String>,
@@ -752,9 +760,17 @@ fn parse_profile_json(raw: Option<String>) -> Option<RegulationProfile> {
         .filter(|p| !p.is_empty())
 }
 
-fn serialize_rule_meta(control_type: Option<&str>, applicable_tags: &[String]) -> Option<String> {
+fn serialize_rule_meta(
+    control_type: Option<&str>,
+    limit_text: Option<&str>,
+    applicable_tags: &[String],
+) -> Option<String> {
     let meta = RuleMeta {
         control_type: control_type.map(ToOwned::to_owned),
+        limit_text: limit_text
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(ToOwned::to_owned),
         applicable_tags: applicable_tags.to_vec(),
     };
     if meta.is_empty() {
@@ -873,7 +889,11 @@ pub fn list_substance_groups(conn: &Connection) -> DbResult<Vec<SubstanceGroupRe
 }
 
 pub fn upsert_regulation_rule(conn: &Connection, rule: &RegulationRuleRecord) -> DbResult<()> {
-    let meta_json = serialize_rule_meta(rule.control_type.as_deref(), &rule.applicable_tags);
+    let meta_json = serialize_rule_meta(
+        rule.control_type.as_deref(),
+        rule.limit_text.as_deref(),
+        &rule.applicable_tags,
+    );
     conn.execute(
         "INSERT INTO regulation_rules (
            id, regulation_id, group_id, cas_no, substance_name, rule_mode, limit_value, limit_unit, scope, rule_meta_json
@@ -941,6 +961,7 @@ pub fn list_rules_by_regulation(
             rule_mode: row.get(5)?,
             limit_value: row.get(6)?,
             limit_unit: row.get(7)?,
+            limit_text: meta.limit_text,
             scope: row.get(8)?,
             control_type: meta.control_type,
             applicable_tags: meta.applicable_tags,
@@ -1044,6 +1065,7 @@ pub fn query_regulation_detail(
             rule_mode: row.get(6)?,
             limit_value: row.get(7)?,
             limit_unit: row.get(8)?,
+            limit_text: meta.limit_text,
             scope: row.get(9)?,
             control_type: meta.control_type,
             applicable_tags: meta.applicable_tags,

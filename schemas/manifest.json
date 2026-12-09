@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T02:04:50Z",
+  "generated_at": "2026-12-09T02:34:21Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
     "sha256": "aadd3bcb302be18470401cab8bd2ff5e132bb5aef22536fce4c9ad1c5fbeb400",
@@ -8,12 +8,20 @@
   },
   "regulations": [
     {
+      "code": "AF_PAINT_CHEMICALS",
+      "name_zh": "非洲核心市场（东非 EAC / 南非 / 尼日利亚 / 埃及）涂料与化学品法规",
+      "version": "EAC EAS 847/848 / South Africa / Nigeria SON (2024)",
+      "rule_count": 15,
+      "path": "schemas/regulations/af_paint_chemicals.json",
+      "sha256": "51bb221eb5f6e0c4b3e4dfda2ca019b0d84d9ec3b5f1c03d3ad5caa2285ed686"
+    },
+    {
       "code": "AFPS_GS_PAK",
       "name_zh": "德国 GS 认证多环芳烃规范 (AfPS GS 2019:01 PAK)",
       "version": "AfPS GS 2019:01 PAK (2020年4月10日发布版，2020年7月1日强制生效，截至2026年12月仍为现行有效版本)",
       "rule_count": 128,
       "path": "schemas/regulations/afps_gs_pak.json",
-      "sha256": "28756add0fcbca61bbb60b97af1b3c6eb519655d8f681160201edaffd67411cf"
+      "sha256": "3f730204bec4539e94274864b94d6a07df251c8235b76bdb3e5179c1ed5d0842"
     },
     {
       "code": "BSBL",
@@ -21,7 +29,15 @@
       "version": "v8.0 (2026-08-27)",
       "rule_count": 1403,
       "path": "schemas/regulations/bsbl.json",
-      "sha256": "8a24ab1f0dd9dfdb07ce15bf193d5bb1b9b8709b59110321bb202392e81e0883"
+      "sha256": "fca6eb9ebea363da8a77b8dd9c860adb307d0fca734c0608a9d0a89e2bb5a11d"
+    },
+    {
+      "code": "CA_CEPA_PROHIBITION",
+      "name_zh": "加拿大 CEPA 禁用特定有毒物质法规",
+      "version": "SOR/2012-285 (含 2025 修订案：PFAS / DP / DBDPE)",
+      "rule_count": 14,
+      "path": "schemas/regulations/ca_cepa_prohibition.json",
+      "sha256": "6c03e9821cdbd8183ff77224f612be71a7bde51af7519165a8d41f10f1979f31"
     },
     {
       "code": "CN_ROHS",
@@ -29,15 +45,23 @@
       "version": "GB/T 26572-2011 第1号修改单 / GB 26572-2025",
       "rule_count": 111,
       "path": "schemas/regulations/cn_rohs.json",
-      "sha256": "d7b38c417b69fbbde63c4e0a234c76b6d1d95ba2ec6f61fc2777d76d20b4cf7b"
+      "sha256": "34b1b9a67519c5ad604528d48566d21442c0a924cdda86f1f117c797a056a576"
     },
     {
       "code": "CN_VOC_STANDARDS",
       "name_zh": "中国涂料、胶粘剂与油墨有害物质及VOC强制性国家标准汇编",
       "version": "GB 30981.1-2025 & GB 30981.2-2025（2026年6月1日实施，整合替代7项旧标）+ GB 33372-2020 + GB 38507-2020",
-      "rule_count": 75,
+      "rule_count": 80,
       "path": "schemas/regulations/cn_voc_standards.json",
-      "sha256": "0dcfbe429d4a26ccf2be04772d97f042c91dffc63a3926e31dae07026fca905b"
+      "sha256": "6b57e2888b4538fc74a2745a2f0aa355bda8aed8f1fc7bce1125d3163d4775d8"
+    },
+    {
+      "code": "EU_BPR_CLP_BIOCIDES",
+      "name_zh": "欧盟 BPR 水性罐内防腐剂与 CLP 致敏警示法规",
+      "version": "BPR PT6/PT7 + CLP ATP 21 (2025)",
+      "rule_count": 12,
+      "path": "schemas/regulations/eu_bpr_clp_biocides.json",
+      "sha256": "5ea001fbf8a92c1127317f68618cc61b1d39154c906a3481255593c8126cc048"
     },
     {
       "code": "EU_POPS",
@@ -45,7 +69,7 @@
       "version": "Regulation (EU) 2019/1021 附录I第一部分（截至 2026年12月 (EU) 2026/2035，共35项核心条目）",
       "rule_count": 141,
       "path": "schemas/regulations/eu_pops.json",
-      "sha256": "11301413c635929d9b5bd1cdeb224b5afcf1ab754ab18ab2c402ebe95e0b3380"
+      "sha256": "10b61f8b396e19e978150241a8d5987d00e79937195ac57548ee8c18b4a1ffc5"
     },
     {
       "code": "EU_REACH_ANNEX_XVII",
@@ -53,7 +77,7 @@
       "version": "EC 1907/2006 (截至 2026-11 (EU) 2026/2593 · Entry 01–83 现行79项)",
       "rule_count": 3755,
       "path": "schemas/regulations/eu_reach_annex_xvii.json",
-      "sha256": "09abfb742a21e681c7fba238133f3cf20279d61f3e9eb179c9ccbcc1c739cb05"
+      "sha256": "ddba13bd12c95e6259c700d8422e4e43754384840c5866001cfe5bc32f5c61c8"
     },
     {
       "code": "EU_REACH_SVHC",
@@ -61,7 +85,7 @@
       "version": "EC 1907/2006 (2026-02 第36批 · 253项)",
       "rule_count": 344,
       "path": "schemas/regulations/eu_reach_svhc.json",
-      "sha256": "77dc65f30ef1b6c0091df8eb34c9d2b4ce47831c487d10ea20c5e54ee4fc102d"
+      "sha256": "4564cd7fd787bc2b970b2fa7936d862892ca4bf430bf67f7dd104c85b3a6f070"
     },
     {
       "code": "EU_ROHS",
@@ -69,7 +93,15 @@
       "version": "2011/65/EU & (EU) 2015/863",
       "rule_count": 111,
       "path": "schemas/regulations/eu_rohs.json",
-      "sha256": "2be895a616a4f48fb54823e79d7ce254ac85b9005c563a920b60ae100c92ac4c"
+      "sha256": "34e1649e83535aa49463c68c57d692d9ac9fd27eb73876de87fc8f0f0e3a9f20"
+    },
+    {
+      "code": "EU_VOC_2004_42",
+      "name_zh": "欧盟装饰与修补涂料 VOC 指令 (2004/42/EC)",
+      "version": "Directive 2004/42/EC (Annex II Phase II 现行)",
+      "rule_count": 11,
+      "path": "schemas/regulations/eu_voc_2004_42.json",
+      "sha256": "39b6fd3171e2efcdddd31457bacb604dfe45ea60ac82c1ae591952d69c19aa74"
     },
     {
       "code": "HSF_001",
@@ -77,7 +109,15 @@
       "version": "HSF 001（30类管控项，172条记录清洗核验，169个唯一有效CAS）",
       "rule_count": 171,
       "path": "schemas/regulations/hsf_001.json",
-      "sha256": "e417995392b6afe279a6f195446348e8cb5d7c880853ef7ea08956e20c993781"
+      "sha256": "0aa4fea71a2b0e642a06a29431bfa335cb7c23b3c487453ef6f687af78ee7af8"
+    },
+    {
+      "code": "ME_GCC_SASO_CHEMICALS",
+      "name_zh": "中东 GCC / 沙特 SASO 涂料与化学品强制法规",
+      "version": "GSO 2530 / SASO 2629 / SASO RoHS (2021-2025)",
+      "rule_count": 16,
+      "path": "schemas/regulations/me_gcc_saso_chemicals.json",
+      "sha256": "6aa540235effb582eaa3ea7ffb0e3b0cf324d6063da6c2a19358e550bff7813b"
     },
     {
       "code": "US_CA_PROP65",
@@ -85,7 +125,7 @@
       "version": "OEHHA Proposition 65 List（核验至 2026年12月，高关注工业核心子集 152 项已核验CAS）",
       "rule_count": 152,
       "path": "schemas/regulations/us_ca_prop65.json",
-      "sha256": "a2a4415ecc754f12a52ab38307815ce702eef7c659c5423427cf9f8598bfbce1"
+      "sha256": "d7d94b68a4b1cfa0100fb372f0f68439fad49628d7a74e8cfd226b1776d29a85"
     },
     {
       "code": "US_TSCA_PBT",
@@ -93,7 +133,15 @@
       "version": "40 CFR Part 751 Subpart E (含 89 FR 91486 修订，核验至 eCFR 2026-12-01)",
       "rule_count": 7,
       "path": "schemas/regulations/us_tsca_pbt.json",
-      "sha256": "7ff76fcc224f1694d8d1ca96e286c8c8d08c9e5a18a09fb6c162b4a0d71f42b3"
+      "sha256": "9e856d29c3fdbc517997c458ec4065de5545ab48dc321f759adfb09c4def2ec1"
+    },
+    {
+      "code": "US_VOC_EPA_SCAQMD",
+      "name_zh": "美国 EPA 与加州 SCAQMD 水性涂料/胶粘剂 VOC 法规",
+      "version": "40 CFR 59 + SCAQMD Rule 1113/1168 (2024)",
+      "rule_count": 10,
+      "path": "schemas/regulations/us_voc_epa_scaqmd.json",
+      "sha256": "0e400ce9e8d7db3ca7360a1849423d2c84d61aa816357d9d3c62e80b3de0fe22"
     },
     {
       "code": "ZDHC_MRSL",
@@ -101,81 +149,117 @@
       "version": "ZDHC MRSL V3.1 (Dec 2026 官方发布版，Chapter 1 全部 1A–1S 章节)",
       "rule_count": 296,
       "path": "schemas/regulations/zdhc_mrsl.json",
-      "sha256": "3cb6db40ed8797feb5b0997b5768d746e3982a47da13a365ba040f26dcac423f"
+      "sha256": "641de42d59056b34bfa1f89c4571fd2f159783d874bde78f0284228529ca97f0"
     }
   ],
   "sources": [
     {
+      "code": "AF_PAINT_CHEMICALS",
+      "path": "schemas/sources/af_paint_chemicals.md",
+      "sha256": "fedd986c54e8e57ff1aa68566e38ede62ac61641226cf5d963e64f8678385a5d",
+      "bytes": 3829
+    },
+    {
       "code": "AFPS_GS_PAK",
       "path": "schemas/sources/afps_gs_pak.md",
-      "sha256": "a6f4d1335d8f54e87208275d1b34588da18c3076ef89710b53f3af1c72223d38",
-      "bytes": 15008
+      "sha256": "7c91d99324f0905e21698c659a8e7efc9159dc6a3bdf36ff173a109d49078d60",
+      "bytes": 15033
     },
     {
       "code": "BSBL",
       "path": "schemas/sources/bsbl.md",
-      "sha256": "17b5a4d9d1212a0a674466f0813326ec92b445705f32495e33b171278041ff96",
-      "bytes": 35129
+      "sha256": "005d2d46ffc3b87fb2b47937c41cd70fb9f2785b1bd6d5d6ccc8a0154fbd091c",
+      "bytes": 35150
+    },
+    {
+      "code": "CA_CEPA_PROHIBITION",
+      "path": "schemas/sources/ca_cepa_prohibition.md",
+      "sha256": "bfc526d2575beeb12066597c8f644604f2e73bbf9e36933ea182e672564e28ba",
+      "bytes": 3292
     },
     {
       "code": "CN_ROHS",
       "path": "schemas/sources/cn_rohs.md",
-      "sha256": "ad94f8c25c49ce7bcea8a13f515897b1f78678c759296729e80474f9fc7d3ad2",
-      "bytes": 8754
+      "sha256": "95923e73fb0a4d3ea0242cd25fef10d885b6969c7882d8d563c4cc2bc56ac479",
+      "bytes": 8758
     },
     {
       "code": "CN_VOC_STANDARDS",
       "path": "schemas/sources/cn_voc_standards.md",
-      "sha256": "9d088da0563253c017674c44f55ecb33d13cc3d515512e2325a2a7e3bcb328bd",
-      "bytes": 13960
+      "sha256": "7b8a66d1dc0cde601692551f34a0591dc79fd563a8c0b380bc2f066ea2c2e61b",
+      "bytes": 15240
+    },
+    {
+      "code": "EU_BPR_CLP_BIOCIDES",
+      "path": "schemas/sources/eu_bpr_clp_biocides.md",
+      "sha256": "8835905ab54784d533fe127c17354419c9187a1e36e7d33e4b8a3f333f897b64",
+      "bytes": 3921
     },
     {
       "code": "EU_POPS",
       "path": "schemas/sources/eu_pops.md",
-      "sha256": "991ebcabcb0d51fec3536b5df844172458408e10b93fb34034e7d729d1bbcdab",
-      "bytes": 26338
+      "sha256": "0e8d9b3700320747aee0fd3c322fdbe3f01fd6887ff16ce2088e827622780488",
+      "bytes": 26382
     },
     {
       "code": "EU_REACH_ANNEX_XVII",
       "path": "schemas/sources/eu_reach_annex_xvii.md",
-      "sha256": "c817ae705eab549ba5757a72b390e02728819d43d92ed28a8917dcd5cab729e4",
-      "bytes": 32209
+      "sha256": "c802e9edc55f4c40713bdfb5f05f76c5b18e2c478085a94a692bfc5947af31d2",
+      "bytes": 32253
     },
     {
       "code": "EU_REACH_SVHC",
       "path": "schemas/sources/eu_reach_svhc.md",
-      "sha256": "202a88ed0751987a4afe8283ab60689648c0a002ec542319d5f170b2e0a2395d",
-      "bytes": 10062
+      "sha256": "d25db7a740379107e957db24e8094574a37b9e87e78302ac7b696e98a5037cbe",
+      "bytes": 10082
     },
     {
       "code": "EU_ROHS",
       "path": "schemas/sources/eu_rohs.md",
-      "sha256": "8087736fa27b3038b01c5b3c7afbed4179dbe0ba01f20591ff097978faa91b63",
-      "bytes": 9533
+      "sha256": "cbf1070a532f9c2e7c14aaae984a1ae9c4a9e909eefe9453eb1ee955ecc21da0",
+      "bytes": 9544
+    },
+    {
+      "code": "EU_VOC_2004_42",
+      "path": "schemas/sources/eu_voc_2004_42.md",
+      "sha256": "82aa44447c295e972abf8addb3ed4d96779f14b599f842c5744ef63eb73046c2",
+      "bytes": 3488
     },
     {
       "code": "HSF_001",
       "path": "schemas/sources/hsf_001.md",
-      "sha256": "249f7eb4a0618f932baa0b5a1232ee6aefcbc581045e11bdbea32c6c1759fcfb",
-      "bytes": 22959
+      "sha256": "a106ed0640c8b4821f04c97270d7c6b00f499d9d1615d32bfd6f4529d9311f1e",
+      "bytes": 22960
+    },
+    {
+      "code": "ME_GCC_SASO_CHEMICALS",
+      "path": "schemas/sources/me_gcc_saso_chemicals.md",
+      "sha256": "705b3fcc0aeddc622e30e6fed1d3a8819a76a45e5fe82f77677e081a10bf43cc",
+      "bytes": 4073
     },
     {
       "code": "US_CA_PROP65",
       "path": "schemas/sources/us_ca_prop65.md",
-      "sha256": "5f64bc682ce90d66f45c9218fc8ee4ed8f16408d2b538a4847038d785e02164d",
-      "bytes": 42476
+      "sha256": "47fe10af3d09c36766e67bd1d5a1a5d44e1856105032775d602fae233365df35",
+      "bytes": 42525
     },
     {
       "code": "US_TSCA_PBT",
       "path": "schemas/sources/us_tsca_pbt.md",
-      "sha256": "ed79519be59d16e24bf525f9456ecfb96193021125ef40667ca53c008a83c114",
-      "bytes": 8011
+      "sha256": "c2744f9b48c8b84dfb72541856d09b3ff5fe26c3eb9d241f7fd9704f308bca83",
+      "bytes": 8029
+    },
+    {
+      "code": "US_VOC_EPA_SCAQMD",
+      "path": "schemas/sources/us_voc_epa_scaqmd.md",
+      "sha256": "02a8dc72215389bfc7bb7b7e9afb14ec9c265755840076a91e45777fd9ca8638",
+      "bytes": 3451
     },
     {
       "code": "ZDHC_MRSL",
       "path": "schemas/sources/zdhc_mrsl.md",
-      "sha256": "4095ef4ffd6f5e92638e14a281c680b8092c3cb3ecd4b0ad5d59784ed370f06e",
-      "bytes": 27614
+      "sha256": "0906c313dbebb8de37699b825fac31b913b933fe1a6adf9d43acb0155fd32ffe",
+      "bytes": 27601
     }
   ]
 }

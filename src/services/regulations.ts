@@ -53,6 +53,7 @@ export interface RegulationRuleDetail {
   rule_mode: string;
   limit_value: number | null;
   limit_unit: string;
+  limit_text?: string | null;
   scope: string | null;
   control_type?: string | null;
   applicable_tags?: string[];

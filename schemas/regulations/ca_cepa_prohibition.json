@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "CA_CEPA_PROHIBITION",
+    "name_zh": "加拿大 CEPA 禁用特定有毒物质法规",
+    "name_en": "Canada CEPA Prohibition of Certain Toxic Substances Regulations (SOR/2012-285)",
+    "country_region": "北美洲",
+    "industry": "全行业通用,涂料与水性材料,胶粘剂与油墨,高分子与塑胶,电子电器",
+    "version": "SOR/2012-285 (含 2025 修订案：PFAS / DP / DBDPE)",
+    "profile": {
+      "authority": "加拿大环境与气候变化部（ECCC）及加拿大卫生部",
+      "status": "强制生效",
+      "effective_date": "2013-03-14（持续修订纳入 DP/DBDPE 及取消部分 PFAS 豁免）",
+      "source_ref": "Canadian Environmental Protection Act, 1999 (CEPA) — SOR/2012-285",
+      "applicable_scenarios": "出口加拿大市场的化学物质、水性涂料/树脂/助剂、胶粘剂、塑胶件及制成品。",
+      "controlled_objects": "PFOS、PFOA、长链全氟羧酸（LC-PFCAs）、HBCDD、PBDEs、得克隆（DP）、十溴二苯乙烷（DBDPE）、短链氯化石蜡（SCCP）、多氯化萘（PCN）、三丁基锡（TBT）、石棉、六氯丁二烯（HCBD）。",
+      "core_requirements": "列入禁用附表的有毒物质全面禁止在加拿大制造、使用、销售、要约销售或进口（仅极少数有时限豁免用途例外），检出刻意添加即不符合。",
+      "exemption_rules": "非刻意痕量存在（incidental presence）须有供应链尽职调查证明；部分航空航天/军工/替换件享有有限过渡期。",
+      "calculation_method": "按化学制剂或成品组分全物质筛查判定，禁止刻意添加。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "ca_cepa_prohibition_authoritative",
+        "title": "加拿大 CEPA 禁用特定有毒物质法规（SOR/2012-285 及 2025 修订案）权威源文件",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN / en",
+        "official_ref": "Canada CEPA 1999 — Prohibition of Certain Toxic Substances Regulations (SOR/2012-285 & 2025 Amendments)",
+        "source_url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2012-285/",
+        "source_path": "schemas/sources/ca_cepa_prohibition.md",
+        "content_markdown": "# 加拿大 CEPA 禁用特定有毒物质法规（CA_CEPA_PROHIBITION）权威法规源文件\n\n## 法规元数据与官方出处\n\n- **法规编码**：`CA_CEPA_PROHIBITION`\n- **中文名称**：加拿大 CEPA 禁用特定有毒物质法规\n- **英文名称**：Canada CEPA Prohibition of Certain Toxic Substances Regulations (SOR/2012-285)\n- **适用国家/地区**：北美洲\n- **适用行业**：全行业通用,涂料与水性材料,胶粘剂与油墨,高分子与塑胶,电子电器\n- **当前版本**：SOR/2012-285 (含 2025 修订案：PFAS / DP / DBDPE)\n- **发布/主管机构**：加拿大环境与气候变化部（ECCC）及加拿大卫生部\n- **生效状态**：强制生效（生效日期：2013-03-14（持续修订纳入 DP/DBDPE 及取消部分 PFAS 豁免））\n- **官方出处**：Canadian Environmental Protection Act, 1999 (CEPA) — SOR/2012-285\n- **核算/测试方法**：按化学制剂或成品组分全物质筛查判定，禁止刻意添加。\n- **豁免总则**：非刻意痕量存在（incidental presence）须有供应链尽职调查证明；部分航空航天/军工/替换件享有有限过渡期。\n\n## 逐组条目与限制条件全量索引（共 2 组，14 条规则）\n\n### 受禁全氟/多氟烷基物质（PFOS / PFOA / LC-PFCAs） (`GRP_CACEPA_PFAS`)\n- **规则数量**：4 条 | **规则模式**：BLACKLIST | **管控类型**：BAN\n- **数值限值**：无单一数值上限（按禁用/特定条件执行）\n- **代表物质 CAS**：1763-23-1(全氟辛烷磺酸（PFOS）, 335-67-1(全氟辛酸（PFOA）, 375-95-1(全氟壬酸（PFNA，C9 LC-PFCA）, 335-76-2(全氟癸酸（PFDA，C10 LC-PFCA）\n- **条款细则与适用条件**：\n  - 加拿大 CEPA 禁用特定有毒物质法规：全面禁止制造、使用、销售及进口（含涂料/防水防油助剂）\n  - 加拿大 CEPA 禁用特定有毒物质法规：全面禁止制造、使用、销售及进口\n  - 加拿大 CEPA 禁用特定有毒物质法规：长链全氟羧酸（C9–C20）全面禁止\n\n### 受禁阻燃剂与持久性有机污染物（PBDE / HBCDD / DP / DBDPE / SCCP / PCN / TBT） (`GRP_CACEPA_FR_POPS`)\n- **规则数量**：10 条 | **规则模式**：BLACKLIST | **管控类型**：BAN\n- **数值限值**：无单一数值上限（按禁用/特定条件执行）\n- **代表物质 CAS**：1163-19-5(十溴二苯醚（DecaBDE）, 25637-99-4(六溴环十二烷（HBCDD）, 3194-55-6(1,2,5,6,9,10-六溴环十二烷（HBCDD）, 13560-89-9(得克隆（Dechlorane Plus, DP）, 84852-53-9(十溴二苯乙烷（DBDPE）, 85535-84-8(短链氯化石蜡（SCCP, C10-13）, 70776-03-3(多氯化萘（PCN）, 688-73-3(三丁基锡（TBT） 等\n- **条款细则与适用条件**：\n  - 加拿大 CEPA 禁用特定有毒物质法规：PBDEs 全面禁止制造、使用、销售及进口\n  - 加拿大 CEPA 禁用特定有毒物质法规：全面禁止（含发泡聚苯乙烯及涂层阻燃剂）\n  - 加拿大 CEPA 禁用特定有毒物质法规：全面禁止\n  - 加拿大 CEPA 修订案：禁止制造、使用、销售及进口（除少数限时豁免外）\n  - 加拿大 CEPA 禁用特定有毒物质法规：全面禁止（防污漆及高分子稳定剂）\n  - 加拿大《禁止石棉及含石棉制品法规》（SOR/2018-196）：全面禁止进口、销售与使用"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_CACEPA_PFAS",
+      "name_zh": "受禁全氟/多氟烷基物质（PFOS / PFOA / LC-PFCAs）",
+      "name_en": "Prohibited PFAS",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CACEPA_FR_POPS",
+      "name_zh": "受禁阻燃剂与持久性有机污染物（PBDE / HBCDD / DP / DBDPE / SCCP / PCN / TBT）",
+      "name_en": "Prohibited Flame Retardants & POPs",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_CACEPA_PFAS",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛烷磺酸（PFOS）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：全面禁止制造、使用、销售及进口（含涂料/防水防油助剂）",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_PFAS",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸（PFOA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：全面禁止制造、使用、销售及进口",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_PFAS",
+      "cas_no": "375-95-1",
+      "substance_name": "全氟壬酸（PFNA，C9 LC-PFCA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：长链全氟羧酸（C9–C20）全面禁止",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_PFAS",
+      "cas_no": "335-76-2",
+      "substance_name": "全氟癸酸（PFDA，C10 LC-PFCA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：长链全氟羧酸（C9–C20）全面禁止",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_FR_POPS",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴二苯醚（DecaBDE）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：PBDEs 全面禁止制造、使用、销售及进口",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_FR_POPS",
+      "cas_no": "25637-99-4",
+      "substance_name": "六溴环十二烷（HBCDD）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：全面禁止（含发泡聚苯乙烯及涂层阻燃剂）",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_FR_POPS",
+      "cas_no": "3194-55-6",
+      "substance_name": "1,2,5,6,9,10-六溴环十二烷（HBCDD）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：全面禁止",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_FR_POPS",
+      "cas_no": "13560-89-9",
+      "substance_name": "得克隆（Dechlorane Plus, DP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 修订案：禁止制造、使用、销售及进口（除少数限时豁免外）",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_FR_POPS",
+      "cas_no": "84852-53-9",
+      "substance_name": "十溴二苯乙烷（DBDPE）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 修订案：禁止制造、使用、销售及进口（除少数限时豁免外）",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_FR_POPS",
+      "cas_no": "85535-84-8",
+      "substance_name": "短链氯化石蜡（SCCP, C10-13）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：全面禁止",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_FR_POPS",
+      "cas_no": "70776-03-3",
+      "substance_name": "多氯化萘（PCN）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：全面禁止",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_FR_POPS",
+      "cas_no": "688-73-3",
+      "substance_name": "三丁基锡（TBT）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：全面禁止（防污漆及高分子稳定剂）",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_FR_POPS",
+      "cas_no": "87-68-3",
+      "substance_name": "六氯丁二烯（HCBD）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大 CEPA 禁用特定有毒物质法规：全面禁止",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_CACEPA_FR_POPS",
+      "cas_no": "1332-21-4",
+      "substance_name": "石棉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "加拿大《禁止石棉及含石棉制品法规》（SOR/2018-196）：全面禁止进口、销售与使用",
+      "control_type": "BAN",
+      "applicable_tags": []
+    }
+  ]
+}

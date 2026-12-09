@@ -98,6 +98,7 @@
           },
           "limit_value": { "type": ["number", "null"] },
           "limit_unit": { "type": ["string", "null"], "minLength": 1 },
+          "limit_text": { "type": ["string", "null"] },
           "scope": { "type": ["string", "null"] },
           "control_type": {
             "type": ["string", "null"],

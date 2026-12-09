@@ -89,6 +89,8 @@ pub struct PackRule {
     pub rule_mode: String,
     pub limit_value: Option<f64>,
     pub limit_unit: Option<String>,
+    #[serde(default)]
+    pub limit_text: Option<String>,
     pub scope: Option<String>,
     #[serde(default)]
     pub control_type: Option<String>,
@@ -230,6 +232,7 @@ pub fn import_regulation_pack_str(
             mode.to_owned(),
             rule.limit_value,
             unit,
+            normalize_opt(&rule.limit_text),
             scope,
             control_type,
             applicable_tags,
@@ -314,6 +317,7 @@ pub fn import_regulation_pack_str(
         rule_mode,
         limit_value,
         limit_unit,
+        limit_text,
         scope,
         control_type,
         applicable_tags,
@@ -344,6 +348,7 @@ pub fn import_regulation_pack_str(
             rule_mode,
             limit_value,
             limit_unit,
+            limit_text,
             scope,
             control_type,
             applicable_tags,

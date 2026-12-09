@@ -76,8 +76,11 @@ function formatLimit(
   limitUnit: string,
   ruleMode?: string,
   controlType?: string | null,
+  limitText?: string | null,
 ): string {
   if (limitValue === null || limitValue === undefined) {
+    const explicit = limitText?.trim();
+    if (explicit) return explicit;
     if (controlType && CONTROL_TYPE_LIMIT_LABELS[controlType]) {
       return CONTROL_TYPE_LIMIT_LABELS[controlType];
     }
@@ -118,7 +121,7 @@ export function groupRulesByCategory(rules: RegulationRuleDetail[]): RuleGroupSe
   for (const section of sections) {
     const distinctLimits = new Set(
       section.rules.map((r) =>
-        formatLimit(r.limit_value, r.limit_unit, r.rule_mode, r.control_type),
+        formatLimit(r.limit_value, r.limit_unit, r.rule_mode, r.control_type, r.limit_text),
       ),
     );
     if (distinctLimits.size === 1) {
@@ -163,7 +166,13 @@ function renderRulesTable(rules: RegulationRuleDetail[], showGroupColumn: boolea
               </span>
             </td>
             <td className="col-limit">
-              {formatLimit(rule.limit_value, rule.limit_unit, rule.rule_mode, rule.control_type)}
+              {formatLimit(
+                rule.limit_value,
+                rule.limit_unit,
+                rule.rule_mode,
+                rule.control_type,
+                rule.limit_text,
+              )}
             </td>
             <td className="col-scope">{rule.scope ?? "—"}</td>
           </tr>

@@ -73,3 +73,10 @@ Each regulation pack MUST support optional `regulation.source_documents` referen
 - **WHEN** a regulation pack with `source_documents` is imported or hot-synced
 - **THEN** the importer validates and persists the source documents into `regulations.source_docs_json` for report citation and MCP/API retrieval without displaying raw full-text in the desktop UI
 - **AND** all 12 bundled packs contain concrete per-category limits or explicit ban/obligation criteria with zero generic placeholder boilerplate.
+
+### Requirement: Canonical Regulation Taxonomy and Non-Mass Limit Text
+All bundled regulation packs MUST use the canonical 6-market `country_region` taxonomy and 7-category orthogonal `industry` taxonomy, and rules governed by non-mass limits (such as exposure safe harbors, release rates, or VOC g/L limits) MUST populate `limit_text` with concrete numeric thresholds.
+
+#### Scenario: Exposure and release rules carry explicit limit_text
+- **WHEN** a regulation pack defines rules regulated by daily exposure (`ug/day`), surface release (`ug/cm²/周`), emission (`mg/m³`), or volume concentration (`g/L`)
+- **THEN** `limit_text` records the exact statutory threshold and is persisted in `regulation_rules.rule_meta_json` without adding new SQLite tables.

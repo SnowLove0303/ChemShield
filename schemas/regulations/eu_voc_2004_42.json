@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "EU_VOC_2004_42",
+    "name_zh": "欧盟装饰与修补涂料 VOC 指令 (2004/42/EC)",
+    "name_en": "EU Paints Directive 2004/42/EC on VOC Emissions",
+    "country_region": "欧盟/欧洲",
+    "industry": "涂料与水性材料",
+    "version": "Directive 2004/42/EC (Annex II Phase II 现行)",
+    "profile": {
+      "authority": "欧盟委员会（European Commission）",
+      "status": "强制生效",
+      "effective_date": "2010-01-01（Phase II 全面生效）",
+      "source_ref": "Directive 2004/42/EC of the European Parliament and of the Council",
+      "applicable_scenarios": "出口欧盟的水性及溶剂型建筑装饰涂料、木器/金属饰面漆、封闭底漆、单/双组分高性能涂料及汽车修补漆。",
+      "controlled_objects": "施工状态下沸点 ≤ 250°C（101.3 kPa）的全部有机挥发物（VOC，单位 g/L）及典型水性成膜助剂/中和剂。",
+      "core_requirements": "水性建筑内墙哑光漆 ≤ 30 g/L、外墙 ≤ 40 g/L、木器/金属饰面漆 ≤ 130 g/L、单/双组分高性能水性漆 ≤ 140 g/L；产品标签须强制标注子类别、欧盟限值及本品最大施工态 VOC 值。",
+      "exemption_rules": "仅用于符合工业排放指令（IED 2010/75/EU）注册工厂内部喷涂的纯工业原厂漆可适用 IED 通道，但进入零售/建筑渠道须严格达标。",
+      "calculation_method": "按即用施工状态测定沸点 ≤ 250°C 有机物（国际标准 11890-1/-2），水性涂料按扣水后 g/L 计。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "eu_voc_2004_42_ec_authoritative",
+        "title": "欧盟装饰与修补涂料 VOC 指令 Directive 2004/42/EC 附录 II 权威限值源文件",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN / en",
+        "official_ref": "Directive 2004/42/EC of the European Parliament and of the Council (Annex II Phase II)",
+        "source_url": "https://eur-lex.europa.eu/eli/dir/2004/42/oj",
+        "source_path": "schemas/sources/eu_voc_2004_42.md",
+        "content_markdown": "# 欧盟装饰与修补涂料 VOC 指令 (2004/42/EC)（EU_VOC_2004_42）权威法规源文件\n\n## 法规元数据与官方出处\n\n- **法规编码**：`EU_VOC_2004_42`\n- **中文名称**：欧盟装饰与修补涂料 VOC 指令 (2004/42/EC)\n- **英文名称**：EU Paints Directive 2004/42/EC on VOC Emissions\n- **适用国家/地区**：欧盟/欧洲\n- **适用行业**：涂料与水性材料\n- **当前版本**：Directive 2004/42/EC (Annex II Phase II 现行)\n- **发布/主管机构**：欧盟委员会（European Commission）\n- **生效状态**：强制生效（生效日期：2010-01-01（Phase II 全面生效））\n- **官方出处**：Directive 2004/42/EC of the European Parliament and of the Council\n- **核算/测试方法**：按即用施工状态测定沸点 ≤ 250°C 有机物（国际标准 11890-1/-2），水性涂料按扣水后 g/L 计。\n- **豁免总则**：仅用于符合工业排放指令（IED 2010/75/EU）注册工厂内部喷涂的纯工业原厂漆可适用 IED 通道，但进入零售/建筑渠道须严格达标。\n\n## 逐组条目与限制条件全量索引（共 2 组，11 条规则）\n\n### 附录 II 水性涂料施工态 VOC 限值（g/L） (`GRP_EUVOC_WB_LIMITS`)\n- **规则数量**：5 条 | **规则模式**：BLACKLIST | **管控类型**：LIMIT\n- **数值限值**：130 g/L, 140 g/L, 30 g/L, 40 g/L, 420 g/L\n- **代表物质 CAS**：METRIC:EU_VOC_CAT_A_WB(内墙/顶棚哑光水性涂料 VOC, METRIC:EU_VOC_CAT_C_WB(外墙矿物基材水性涂料 VOC, METRIC:EU_VOC_CAT_D_WB(室内外木器/金属饰面水性涂料 VOC, METRIC:EU_VOC_CAT_I_WB(单/双组分高性能水性涂料 VOC, METRIC:EU_VOC_REFINISH_TOPCOAT(汽车修补面漆/底色漆 VOC\n- **条款细则与适用条件**：\n  - 2004/42/EC 附录 II A 类（a）Phase II：水性内墙哑光漆施工态 VOC ≤ 30 g/L\n  - 2004/42/EC 附录 II A 类（c）Phase II：水性外墙漆施工态 VOC ≤ 40 g/L\n  - 2004/42/EC 附录 II A 类（d/e）Phase II：水性木器及金属装饰面漆/清漆施工态 VOC ≤ 130 g/L\n  - 2004/42/EC 附录 II A 类（i/j）Phase II：单组分/双组分高性能水性防护漆施工态 VOC ≤ 140 g/L\n  - 2004/42/EC 附录 II B 类（d）汽车修补面漆施工态 VOC ≤ 420 g/L\n\n### 水性涂料计入 VOC 的典型助溶剂与中和剂（沸点 ≤ 250°C） (`GRP_EUVOC_COSOLVENTS`)\n- **规则数量**：6 条 | **规则模式**：CONDITIONAL | **管控类型**：TIERED_LIMIT\n- **数值限值**：无单一数值上限（按禁用/特定条件执行）\n- **代表物质 CAS**：111-76-2(乙二醇丁醚（BCS/BG）, 112-34-5(二乙二醇丁醚（BDG）, 34590-94-8(二丙二醇甲醚（DPM）, 121-44-8(三乙胺（TEA）, 108-01-0(N,N-二甲基乙醇胺（DMEA）, 124-68-5(2-氨基-2-甲基-1-丙醇（AMP-95）\n- **条款细则与适用条件**：\n  - 沸点 171°C（≤ 250°C），在欧盟 2004/42/EC 下 100% 计入施工态 VOC 总量；须合并核算总 VOC g/L\n  - 沸点 230°C（≤ 250°C），在欧盟 2004/42/EC 下计入 VOC 总量，且 REACH 附录 XVII 第55条限消费品喷漆 < 3%\n  - 沸点 190°C（≤ 250°C），在欧盟 2004/42/EC 下计入施工态 VOC 总量\n  - 沸点 89°C（≤ 250°C），水性聚氨酯常用中和剂，在欧盟 2004/42/EC 下全额计入 VOC 总量\n  - 沸点 135°C（≤ 250°C），水性树脂中和剂，在欧盟 2004/42/EC 下全额计入 VOC 总量\n  - 沸点 165°C（≤ 250°C），水性涂料多功能助剂，在欧盟 2004/42/EC 下全额计入 VOC 总量"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_EUVOC_WB_LIMITS",
+      "name_zh": "附录 II 水性涂料施工态 VOC 限值（g/L）",
+      "name_en": "Annex II Phase II Waterborne VOC Limits",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_EUVOC_COSOLVENTS",
+      "name_zh": "水性涂料计入 VOC 的典型助溶剂与中和剂（沸点 ≤ 250°C）",
+      "name_en": "Key VOC Co-solvents & Neutralizers (BP <= 250C)",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_EUVOC_WB_LIMITS",
+      "cas_no": "METRIC:EU_VOC_CAT_A_WB",
+      "substance_name": "内墙/顶棚哑光水性涂料 VOC",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 30.0,
+      "limit_unit": "g/L",
+      "scope": "2004/42/EC 附录 II A 类（a）Phase II：水性内墙哑光漆施工态 VOC ≤ 30 g/L",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "≤ 30 g/L（施工态）"
+    },
+    {
+      "group_code": "GRP_EUVOC_WB_LIMITS",
+      "cas_no": "METRIC:EU_VOC_CAT_C_WB",
+      "substance_name": "外墙矿物基材水性涂料 VOC",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 40.0,
+      "limit_unit": "g/L",
+      "scope": "2004/42/EC 附录 II A 类（c）Phase II：水性外墙漆施工态 VOC ≤ 40 g/L",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "≤ 40 g/L（施工态）"
+    },
+    {
+      "group_code": "GRP_EUVOC_WB_LIMITS",
+      "cas_no": "METRIC:EU_VOC_CAT_D_WB",
+      "substance_name": "室内外木器/金属饰面水性涂料 VOC",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 130.0,
+      "limit_unit": "g/L",
+      "scope": "2004/42/EC 附录 II A 类（d/e）Phase II：水性木器及金属装饰面漆/清漆施工态 VOC ≤ 130 g/L",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "≤ 130 g/L（施工态）"
+    },
+    {
+      "group_code": "GRP_EUVOC_WB_LIMITS",
+      "cas_no": "METRIC:EU_VOC_CAT_I_WB",
+      "substance_name": "单/双组分高性能水性涂料 VOC",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 140.0,
+      "limit_unit": "g/L",
+      "scope": "2004/42/EC 附录 II A 类（i/j）Phase II：单组分/双组分高性能水性防护漆施工态 VOC ≤ 140 g/L",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "≤ 140 g/L（施工态）"
+    },
+    {
+      "group_code": "GRP_EUVOC_WB_LIMITS",
+      "cas_no": "METRIC:EU_VOC_REFINISH_TOPCOAT",
+      "substance_name": "汽车修补面漆/底色漆 VOC",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 420.0,
+      "limit_unit": "g/L",
+      "scope": "2004/42/EC 附录 II B 类（d）汽车修补面漆施工态 VOC ≤ 420 g/L",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "≤ 420 g/L（施工态）"
+    },
+    {
+      "group_code": "GRP_EUVOC_COSOLVENTS",
+      "cas_no": "111-76-2",
+      "substance_name": "乙二醇丁醚（BCS/BG）",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "g/L",
+      "scope": "沸点 171°C（≤ 250°C），在欧盟 2004/42/EC 下 100% 计入施工态 VOC 总量；须合并核算总 VOC g/L",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "全额计入 VOC 总量（依品类 ≤ 30–140 g/L）"
+    },
+    {
+      "group_code": "GRP_EUVOC_COSOLVENTS",
+      "cas_no": "112-34-5",
+      "substance_name": "二乙二醇丁醚（BDG）",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "g/L",
+      "scope": "沸点 230°C（≤ 250°C），在欧盟 2004/42/EC 下计入 VOC 总量，且 REACH 附录 XVII 第55条限消费品喷漆 < 3%",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "计入 VOC 总量（消费品喷漆另限 < 3%）"
+    },
+    {
+      "group_code": "GRP_EUVOC_COSOLVENTS",
+      "cas_no": "34590-94-8",
+      "substance_name": "二丙二醇甲醚（DPM）",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "g/L",
+      "scope": "沸点 190°C（≤ 250°C），在欧盟 2004/42/EC 下计入施工态 VOC 总量",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "全额计入 VOC 总量（依品类 ≤ 30–140 g/L）"
+    },
+    {
+      "group_code": "GRP_EUVOC_COSOLVENTS",
+      "cas_no": "121-44-8",
+      "substance_name": "三乙胺（TEA）",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "g/L",
+      "scope": "沸点 89°C（≤ 250°C），水性聚氨酯常用中和剂，在欧盟 2004/42/EC 下全额计入 VOC 总量",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "全额计入 VOC 总量（依品类 ≤ 30–140 g/L）"
+    },
+    {
+      "group_code": "GRP_EUVOC_COSOLVENTS",
+      "cas_no": "108-01-0",
+      "substance_name": "N,N-二甲基乙醇胺（DMEA）",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "g/L",
+      "scope": "沸点 135°C（≤ 250°C），水性树脂中和剂，在欧盟 2004/42/EC 下全额计入 VOC 总量",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "全额计入 VOC 总量（依品类 ≤ 30–140 g/L）"
+    },
+    {
+      "group_code": "GRP_EUVOC_COSOLVENTS",
+      "cas_no": "124-68-5",
+      "substance_name": "2-氨基-2-甲基-1-丙醇（AMP-95）",
+      "rule_mode": "CONDITIONAL",
+      "limit_value": null,
+      "limit_unit": "g/L",
+      "scope": "沸点 165°C（≤ 250°C），水性涂料多功能助剂，在欧盟 2004/42/EC 下全额计入 VOC 总量",
+      "control_type": "TIERED_LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "全额计入 VOC 总量（依品类 ≤ 30–140 g/L）"
+    }
+  ]
+}

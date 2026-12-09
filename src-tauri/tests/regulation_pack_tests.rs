@@ -47,7 +47,7 @@ fn imports_eu_and_cn_rohs_benchmark_packs_idempotently() {
     assert_eq!(eu_reimport.rules_written, 111);
     assert_eq!(list_substance_groups(&conn).expect("groups").len(), 10);
 
-    let eu_regs = query_regulations(&conn, &["EU"], &["电子电器"]).expect("query EU electronics");
+    let eu_regs = query_regulations(&conn, &["欧盟/欧洲"], &["电子电器"]).expect("query EU electronics");
     assert_eq!(eu_regs.len(), 1);
     assert_eq!(eu_regs[0].code, "EU_ROHS");
     assert!(eu_regs[0]
@@ -56,7 +56,7 @@ fn imports_eu_and_cn_rohs_benchmark_packs_idempotently() {
         .and_then(|p| p.applicable_scenarios.as_deref())
         .is_some());
 
-    let cn_regs = query_regulations(&conn, &["CN"], &["电子电器"]).expect("query CN electronics");
+    let cn_regs = query_regulations(&conn, &["中国"], &["电子电器"]).expect("query CN electronics");
     assert_eq!(cn_regs.len(), 1);
     assert_eq!(cn_regs[0].code, "CN_ROHS");
     assert!(cn_regs[0]
@@ -207,12 +207,12 @@ fn imports_eu_reach_svhc_pack_idempotently_with_rohs_and_evaluates_batch36() {
     assert_eq!(svhc_reimport.rules_written, 344);
     assert_eq!(list_substance_groups(&conn).expect("groups").len(), 14);
 
-    let eu_general = query_regulations(&conn, &["EU"], &["通用"]).expect("query EU general");
+    let eu_general = query_regulations(&conn, &["欧盟/欧洲"], &["全行业通用"]).expect("query EU general");
     assert_eq!(eu_general.len(), 1);
     assert_eq!(eu_general[0].code, "EU_REACH_SVHC");
 
     let eu_rohs_only =
-        query_regulations(&conn, &["EU"], &["电子电器"]).expect("query EU electronics");
+        query_regulations(&conn, &["欧盟/欧洲"], &["电子电器"]).expect("query EU electronics");
     assert_eq!(eu_rohs_only.len(), 1);
     assert_eq!(eu_rohs_only[0].code, "EU_ROHS");
 
@@ -286,6 +286,7 @@ fn imports_eu_reach_svhc_pack_idempotently_with_rohs_and_evaluates_batch36() {
                 rule_mode: r.rule_mode,
                 limit_value: r.limit_value,
                 limit_unit: r.limit_unit,
+                limit_text: r.limit_text,
                 scope: r.scope,
                 control_type: r.control_type,
                 applicable_tags: r.applicable_tags,
@@ -365,7 +366,7 @@ fn imports_bsbl_pack_idempotently_with_all_regulations_and_evaluates_scenarios()
     assert_eq!(bsbl_reimport.rules_written, 1403);
     assert_eq!(list_substance_groups(&conn).expect("groups").len(), 49);
 
-    let bsbl_regs = query_regulations(&conn, &["GLOBAL"], &["纺织皮革"]).expect("query BSBL");
+    let bsbl_regs = query_regulations(&conn, &["全球/企业标准"], &["纺织与皮革"]).expect("query BSBL");
     assert_eq!(bsbl_regs.len(), 1);
     assert_eq!(bsbl_regs[0].code, "BSBL");
 
@@ -458,6 +459,7 @@ fn imports_bsbl_pack_idempotently_with_all_regulations_and_evaluates_scenarios()
                 rule_mode: r.rule_mode,
                 limit_value: r.limit_value,
                 limit_unit: r.limit_unit,
+                limit_text: r.limit_text,
                 scope: r.scope,
                 control_type: r.control_type,
                 applicable_tags: r.applicable_tags,
@@ -534,7 +536,7 @@ fn imports_eu_reach_annex_xvii_pack_and_evaluates_waterborne_and_conditional_sce
         .expect("re-import Annex XVII");
     assert_eq!(reimport.rules_written, 3755);
 
-    let regs = query_regulations(&conn, &["EU"], &["涂料油墨"]).expect("query EU coatings");
+    let regs = query_regulations(&conn, &["欧盟/欧洲"], &["涂料与水性材料"]).expect("query EU coatings");
     assert_eq!(regs.len(), 1);
     assert_eq!(regs[0].code, "EU_REACH_ANNEX_XVII");
     assert!(regs[0]
@@ -601,6 +603,7 @@ fn imports_eu_reach_annex_xvii_pack_and_evaluates_waterborne_and_conditional_sce
                     rule_mode: r.rule_mode,
                     limit_value: r.limit_value,
                     limit_unit: r.limit_unit,
+                limit_text: r.limit_text,
                     scope: r.scope,
                     control_type: r.control_type,
                     applicable_tags: r.applicable_tags,
@@ -748,7 +751,7 @@ fn imports_all_seven_expanded_packs_and_evaluates_cross_industry_scenarios() {
         "expected backfilled CAS 541-42-4 in catalog"
     );
 
-    let us_regs = query_regulations(&conn, &["US"], &[]).expect("query US");
+    let us_regs = query_regulations(&conn, &["北美洲"], &[]).expect("query US");
     assert_eq!(us_regs.len(), 2);
 
     let new_codes = [
@@ -786,6 +789,7 @@ fn imports_all_seven_expanded_packs_and_evaluates_cross_industry_scenarios() {
                     rule_mode: r.rule_mode,
                     limit_value: r.limit_value,
                     limit_unit: r.limit_unit,
+                limit_text: r.limit_text,
                     scope: r.scope,
                     control_type: r.control_type,
                     applicable_tags: r.applicable_tags,
@@ -890,6 +894,7 @@ fn stores_and_searches_authoritative_source_docs_and_hsf001_is_decisive() {
                 rule_mode: r.rule_mode,
                 limit_value: r.limit_value,
                 limit_unit: r.limit_unit,
+                limit_text: r.limit_text,
                 scope: r.scope,
                 control_type: r.control_type,
                 applicable_tags: r.applicable_tags,
@@ -905,4 +910,93 @@ fn stores_and_searches_authoritative_source_docs_and_hsf001_is_decisive() {
     }];
     let rep = evaluate_compliance_report(&rows, &[spec]).expect("eval hsf_001");
     assert_eq!(rep.sections[0].items[0].outcome, CheckOutcome::Fail);
+}
+
+#[test]
+fn imports_six_export_waterborne_packs_and_exposes_concrete_prop65_limits() {
+    use universal_compliance_shell_lib::domain::report_service::load_report_regulation_spec;
+    use universal_compliance_shell_lib::infra::db::repo::get_regulation_source_docs_by_code;
+
+    const EU_BPR_JSON: &str = include_str!("../../schemas/regulations/eu_bpr_clp_biocides.json");
+    const EU_VOC_JSON: &str = include_str!("../../schemas/regulations/eu_voc_2004_42.json");
+    const US_VOC_JSON: &str = include_str!("../../schemas/regulations/us_voc_epa_scaqmd.json");
+    const CA_CEPA_JSON: &str = include_str!("../../schemas/regulations/ca_cepa_prohibition.json");
+    const ME_GCC_JSON: &str = include_str!("../../schemas/regulations/me_gcc_saso_chemicals.json");
+    const AF_PAINT_JSON: &str = include_str!("../../schemas/regulations/af_paint_chemicals.json");
+
+    let mut conn = open_in_memory().expect("open sqlite");
+    init_schema(&conn).expect("init schema");
+
+    for (code, raw) in [
+        ("US_CA_PROP65", US_CA_PROP65_JSON),
+        ("EU_BPR_CLP_BIOCIDES", EU_BPR_JSON),
+        ("EU_VOC_2004_42", EU_VOC_JSON),
+        ("US_VOC_EPA_SCAQMD", US_VOC_JSON),
+        ("CA_CEPA_PROHIBITION", CA_CEPA_JSON),
+        ("ME_GCC_SASO_CHEMICALS", ME_GCC_JSON),
+        ("AF_PAINT_CHEMICALS", AF_PAINT_JSON),
+    ] {
+        let sum = import_regulation_pack_str(&mut conn, raw)
+            .unwrap_or_else(|e| panic!("failed importing {code}: {e}"));
+        assert_eq!(sum.regulation_code, code);
+        let docs = get_regulation_source_docs_by_code(&conn, code).expect("docs");
+        assert_eq!(docs.len(), 1, "missing authoritative source doc for {code}");
+    }
+
+    assert_eq!(query_regulations(&conn, &["中东"], &[]).expect("me").len(), 1);
+    assert_eq!(query_regulations(&conn, &["非洲"], &[]).expect("af").len(), 1);
+
+    let specs: Vec<_> = [
+        "US_CA_PROP65",
+        "EU_BPR_CLP_BIOCIDES",
+        "ME_GCC_SASO_CHEMICALS",
+        "AF_PAINT_CHEMICALS",
+    ]
+    .iter()
+    .map(|code| load_report_regulation_spec(&conn, code).expect("load spec"))
+    .collect();
+
+    let rows = vec![
+        CasInputRow {
+            row_id: "dehp".into(),
+            cas_no: "117-81-7".into(),
+            content_raw: Some("600".into()),
+            unit: "ppm".into(),
+            material_note: Some("增塑剂".into()),
+        },
+        CasInputRow {
+            row_id: "mit".into(),
+            cas_no: "2682-20-4".into(),
+            content_raw: Some("50".into()),
+            unit: "ppm".into(),
+            material_note: Some("水性罐内防腐剂".into()),
+        },
+        CasInputRow {
+            row_id: "pb".into(),
+            cas_no: "7439-92-1".into(),
+            content_raw: Some("120".into()),
+            unit: "ppm".into(),
+            material_note: Some("颜料铅杂质".into()),
+        },
+    ];
+
+    let rep = evaluate_compliance_report(&rows, &specs).expect("evaluate export packs");
+    let by_code: std::collections::HashMap<_, _> = rep
+        .sections
+        .iter()
+        .map(|s| (s.regulation_code.as_str(), s))
+        .collect();
+
+    // Prop 65 must expose concrete NSRL/MADL numbers directly in limit_display & explanation
+    let dehp_prop65 = &by_code["US_CA_PROP65"].items[0];
+    assert_eq!(dehp_prop65.outcome, CheckOutcome::ReviewRequired);
+    assert!(dehp_prop65.matched_rules[0].limit_display.contains("NSRL 310 ug/day"));
+    assert!(dehp_prop65.explanation.contains("NSRL 310 ug/day"));
+
+    // MIT 50 ppm > 15 ppm fails EU BPR/CLP
+    assert_eq!(by_code["EU_BPR_CLP_BIOCIDES"].items[1].outcome, CheckOutcome::Fail);
+
+    // Pb 120 ppm > 90 ppm fails Middle East GCC/SASO & Africa paint bans
+    assert_eq!(by_code["ME_GCC_SASO_CHEMICALS"].items[2].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["AF_PAINT_CHEMICALS"].items[2].outcome, CheckOutcome::Fail);
 }

@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "AF_PAINT_CHEMICALS",
+    "name_zh": "非洲核心市场（东非 EAC / 南非 / 尼日利亚 / 埃及）涂料与化学品法规",
+    "name_en": "Africa Core Markets (EAC EAS 847/848, South Africa SANS, Nigeria SON) Paint Lead 90 ppm & Chemical Restrictions",
+    "country_region": "非洲",
+    "industry": "涂料与水性材料,胶粘剂与油墨,消费品与玩具",
+    "version": "EAC EAS 847/848 / South Africa / Nigeria SON (2024)",
+    "profile": {
+      "authority": "东非共同体（EAC / 肯尼亚 KEBS）、南非标准局（SABS）、尼日利亚标准局（SON）、埃及标准局（EOS）",
+      "status": "强制生效（出口肯尼亚 PVoC、尼日利亚 SONCAP、坦桑尼亚 TBS、埃及 GOEIC 装船前清关必检）",
+      "effective_date": "2018–2024 各国陆续强制生效",
+      "source_ref": "EAS 847 / EAS 848 (East African Paint Standards, Total Lead ≤ 90 ppm); South Africa Hazardous Substances Act (Lead in Paint ≤ 90 ppm); Nigeria SON NIS 269 / NESREA Regulations; UNEP Lead Paint Law",
+      "applicable_scenarios": "出口肯尼亚、坦桑尼亚、乌干达、卢旺达、南非、尼日利亚、加纳、喀麦隆、埃及、摩洛哥等非洲核心市场的水性建筑乳胶漆、工业涂料、树脂与胶粘剂。",
+      "controlled_objects": "涂料干膜总铅（强制 ≤ 90 ppm）、禁用重金属（汞/镉/六价铬/砷）、石棉、多氯联苯（PCB）、游离甲醛、苯及水性乳胶漆 VOC。",
+      "core_requirements": "肯尼亚（KEBS）、南非、尼日利亚（SONCAP）、坦桑尼亚、喀麦隆等非洲核心市场已强制实施 90 ppm 涂料含铅上限（干膜计），装船前符合性检验（PVoC / SONCAP）须提供含铅 ≤ 90 ppm 检测报告；全面禁止石棉与 PCB。",
+      "exemption_rules": "部分工业特种防腐漆须在目的国装船前检验（PVoC/SONCAP）声明非消费/非建筑用途并核验当地豁免。",
+      "calculation_method": "按涂料固化后干膜总铅质量分数（mg/kg = ppm，参照国际标准 6503 消解测定）核算。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "af_paint_chemicals_authoritative",
+        "title": "非洲核心市场（东非 EAC EAS 847/848、南非 SANS、尼日利亚 SON）涂料含铅 90 ppm 与化学品法规权威源文件",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN / en",
+        "official_ref": "EAS 847 / EAS 848 (Kenya KEBS / EAC); South Africa Hazardous Substances Act (90 ppm Lead); Nigeria SON NIS 269 / SONCAP",
+        "source_url": "https://www.unep.org/explore-topics/chemicals-waste/what-we-do/emerging-issues/global-alliance-eliminate-lead-paint",
+        "source_path": "schemas/sources/af_paint_chemicals.md",
+        "content_markdown": "# 非洲核心市场（东非 EAC / 南非 / 尼日利亚 / 埃及）涂料与化学品法规（AF_PAINT_CHEMICALS）权威法规源文件\n\n## 法规元数据与官方出处\n\n- **法规编码**：`AF_PAINT_CHEMICALS`\n- **中文名称**：非洲核心市场（东非 EAC / 南非 / 尼日利亚 / 埃及）涂料与化学品法规\n- **英文名称**：Africa Core Markets (EAC EAS 847/848, South Africa SANS, Nigeria SON) Paint Lead 90 ppm & Chemical Restrictions\n- **适用国家/地区**：非洲\n- **适用行业**：涂料与水性材料,胶粘剂与油墨,消费品与玩具\n- **当前版本**：EAC EAS 847/848 / South Africa / Nigeria SON (2024)\n- **发布/主管机构**：东非共同体（EAC / 肯尼亚 KEBS）、南非标准局（SABS）、尼日利亚标准局（SON）、埃及标准局（EOS）\n- **生效状态**：强制生效（出口肯尼亚 PVoC、尼日利亚 SONCAP、坦桑尼亚 TBS、埃及 GOEIC 装船前清关必检）（生效日期：2018–2024 各国陆续强制生效）\n- **官方出处**：EAS 847 / EAS 848 (East African Paint Standards, Total Lead ≤ 90 ppm); South Africa Hazardous Substances Act (Lead in Paint ≤ 90 ppm); Nigeria SON NIS 269 / NESREA Regulations; UNEP Lead Paint Law\n- **核算/测试方法**：按涂料固化后干膜总铅质量分数（mg/kg = ppm，参照国际标准 6503 消解测定）核算。\n- **豁免总则**：部分工业特种防腐漆须在目的国装船前检验（PVoC/SONCAP）声明非消费/非建筑用途并核验当地豁免。\n\n## 逐组条目与限制条件全量索引（共 2 组，15 条规则）\n\n### 非洲多国强制涂料总铅 ≤ 90 ppm 禁令（EAC / 南非 / 尼日利亚） (`GRP_AF_LEAD_90PPM`)\n- **规则数量**：6 条 | **规则模式**：GROUP_SUM | **管控类型**：LIMIT\n- **数值限值**：90 ppm\n- **代表物质 CAS**：7439-92-1(铅, 1317-36-8(一氧化铅, 1314-41-6(四氧化三铅（红丹）, 7758-97-6(铬酸铅（铬黄）, 598-63-0(碳酸铅, 1344-37-2(颜料黄 34（铬酸铅/硫酸铅）\n- **条款细则与适用条件**：\n  - 东非 EAS 847/848（肯尼亚 KEBS PVoC）、南非危险物质法案、尼日利亚 SONCAP：涂料干膜总铅强制上限 ≤ 90 ppm\n  - 非洲多国涂料含铅法规：含铅原料折算干膜总铅 ≤ 90 ppm\n  - 非洲多国涂料含铅法规：含铅防锈颜料折算干膜总铅 ≤ 90 ppm\n  - 非洲多国涂料含铅法规：含铅颜料折算干膜总铅 ≤ 90 ppm\n  - 非洲多国涂料含铅法规：含铅化合物折算干膜总铅 ≤ 90 ppm\n  - 非洲多国涂料含铅法规：含铅无机颜料折算干膜总铅 ≤ 90 ppm\n\n### 非洲出口涂料与化学品受限重金属及禁用物质 (`GRP_AF_TOXIC_METALS_BANS`)\n- **规则数量**：9 条 | **规则模式**：BLACKLIST | **管控类型**：BAN, LIMIT\n- **数值限值**：10 ppm, 100 g/L, 100 ppm, 1000 ppm\n- **代表物质 CAS**：7439-97-6(汞, 7440-43-9(镉, 18540-29-9(六价铬, 7440-38-2(砷, 71-43-2(苯, 50-00-0(甲醛, 1332-21-4(石棉, 1336-36-3(多氯联苯（PCB） 等\n- **条款细则与适用条件**：\n  - 东非 EAS / 水俣公约缔约国涂料管控：严禁含汞杀菌剂与颜料，痕量上限 ≤ 10 ppm\n  - 非洲出口建筑/消费品涂料标准：禁止含镉颜料，上限 ≤ 100 ppm\n  - 非洲出口涂料标准：严禁铬酸盐颜料，六价铬上限 ≤ 100 ppm\n  - 非洲出口涂料标准：总砷参考上限 ≤ 100 ppm\n  - 非洲出口涂料及胶粘剂安全规范：严禁苯作为溶剂，杂质上限 ≤ 1000 ppm\n  - 东非/南非水性乳胶漆规范：游离甲醛参考限值 ≤ 100 ppm\n  - 南非、埃及及东非多国全面禁止石棉及含石棉建材涂料进口\n  - 斯德哥尔摩公约非洲缔约国全面禁止进口与使用\n  - 东非 EAS 847 / 南非水性乳胶漆标准参考：水性建筑乳胶漆施工态 VOC ≤ 100 g/L"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_AF_LEAD_90PPM",
+      "name_zh": "非洲多国强制涂料总铅 ≤ 90 ppm 禁令（EAC / 南非 / 尼日利亚）",
+      "name_en": "Africa Mandatory 90 ppm Total Lead in Paint Ban",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_AF_TOXIC_METALS_BANS",
+      "name_zh": "非洲出口涂料与化学品受限重金属及禁用物质",
+      "name_en": "Africa Restricted Heavy Metals & Banned Chemicals",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_AF_LEAD_90PPM",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "scope": "东非 EAS 847/848（肯尼亚 KEBS PVoC）、南非危险物质法案、尼日利亚 SONCAP：涂料干膜总铅强制上限 ≤ 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_LEAD_90PPM",
+      "cas_no": "1317-36-8",
+      "substance_name": "一氧化铅",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "scope": "非洲多国涂料含铅法规：含铅原料折算干膜总铅 ≤ 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_LEAD_90PPM",
+      "cas_no": "1314-41-6",
+      "substance_name": "四氧化三铅（红丹）",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "scope": "非洲多国涂料含铅法规：含铅防锈颜料折算干膜总铅 ≤ 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_LEAD_90PPM",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅（铬黄）",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "scope": "非洲多国涂料含铅法规：含铅颜料折算干膜总铅 ≤ 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_LEAD_90PPM",
+      "cas_no": "598-63-0",
+      "substance_name": "碳酸铅",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "scope": "非洲多国涂料含铅法规：含铅化合物折算干膜总铅 ≤ 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_LEAD_90PPM",
+      "cas_no": "1344-37-2",
+      "substance_name": "颜料黄 34（铬酸铅/硫酸铅）",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "scope": "非洲多国涂料含铅法规：含铅无机颜料折算干膜总铅 ≤ 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_TOXIC_METALS_BANS",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "scope": "东非 EAS / 水俣公约缔约国涂料管控：严禁含汞杀菌剂与颜料，痕量上限 ≤ 10 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_TOXIC_METALS_BANS",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "非洲出口建筑/消费品涂料标准：禁止含镉颜料，上限 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_TOXIC_METALS_BANS",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "非洲出口涂料标准：严禁铬酸盐颜料，六价铬上限 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_TOXIC_METALS_BANS",
+      "cas_no": "7440-38-2",
+      "substance_name": "砷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "非洲出口涂料标准：总砷参考上限 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_TOXIC_METALS_BANS",
+      "cas_no": "71-43-2",
+      "substance_name": "苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "scope": "非洲出口涂料及胶粘剂安全规范：严禁苯作为溶剂，杂质上限 ≤ 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_TOXIC_METALS_BANS",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "scope": "东非/南非水性乳胶漆规范：游离甲醛参考限值 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ]
+    },
+    {
+      "group_code": "GRP_AF_TOXIC_METALS_BANS",
+      "cas_no": "1332-21-4",
+      "substance_name": "石棉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "南非、埃及及东非多国全面禁止石棉及含石棉建材涂料进口",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_AF_TOXIC_METALS_BANS",
+      "cas_no": "1336-36-3",
+      "substance_name": "多氯联苯（PCB）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": null,
+      "limit_unit": "ppm",
+      "scope": "斯德哥尔摩公约非洲缔约国全面禁止进口与使用",
+      "control_type": "BAN",
+      "applicable_tags": []
+    },
+    {
+      "group_code": "GRP_AF_TOXIC_METALS_BANS",
+      "cas_no": "METRIC:AF_WB_EMULSION_VOC",
+      "substance_name": "非洲水性乳胶漆 VOC 含量",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "g/L",
+      "scope": "东非 EAS 847 / 南非水性乳胶漆标准参考：水性建筑乳胶漆施工态 VOC ≤ 100 g/L",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink"
+      ],
+      "limit_text": "≤ 100 g/L（水性乳胶漆）"
+    }
+  ]
+}

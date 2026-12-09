@@ -142,6 +142,7 @@ pub fn load_report_regulation_spec(
                     rule_mode: r.rule_mode,
                     limit_value: r.limit_value,
                     limit_unit: r.limit_unit,
+                    limit_text: r.limit_text,
                     scope: r.scope,
                     control_type: r.control_type,
                     applicable_tags: r.applicable_tags,

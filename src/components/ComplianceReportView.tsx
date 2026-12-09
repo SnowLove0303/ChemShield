@@ -88,11 +88,11 @@ const CONTROL_TYPE_LIMIT_DISPLAY: Record<string, string> = {
 };
 
 const CONTROL_TYPE_ACTION_PREFIX: Record<string, string> = {
-  EXPOSURE_LABEL: "暴露量警示清单（不按质量百分比判超标，须按暴露量评估是否贴警示标签）",
-  CUSTOMER_LIST: "企业受控清单命中（请对照客户规格书限值确认）",
-  SCENARIO_BAN: "特定用途受限（若产品落入下述用途即不符合，非该用途可免控）",
-  TRAINING_OR_PROCESS: "工艺/培训要求（达到阈值须落实对应安全/合规措施）",
-  TIERED_LIMIT: "多品类分级限值（请按具体产品类别对照对应档位限值）",
+  EXPOSURE_LABEL: "须按暴露量评估/贴警示标签",
+  CUSTOMER_LIST: "企业受控清单",
+  SCENARIO_BAN: "特定用途禁用（落入下述用途即不符合）",
+  TRAINING_OR_PROCESS: "须落实法定培训/工艺防护",
+  TIERED_LIMIT: "按产品品类对照分级限值",
 };
 
 function formatDisplayLimit(limitDisplay: string, controlType?: string | null): string {
@@ -112,7 +112,7 @@ function formatOutcomeHeadline(item: ComplianceCheckItem): string {
     item.primary_control_type &&
     CONTROL_TYPE_ACTION_PREFIX[item.primary_control_type]
   ) {
-    return CONTROL_TYPE_ACTION_PREFIX[item.primary_control_type];
+    return `${CONTROL_TYPE_ACTION_PREFIX[item.primary_control_type]}｜${item.explanation}`;
   }
   return item.explanation;
 }

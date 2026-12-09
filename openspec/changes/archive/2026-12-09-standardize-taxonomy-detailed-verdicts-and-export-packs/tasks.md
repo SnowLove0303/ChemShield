@@ -1,0 +1,8 @@
+# Tasks: Standardize Taxonomy, Detailed Verdicts & Export Market Packs
+
+- [x] 1. Add optional `limit_text` to `schemas/regulation-pack.schema.json`, `RuleMeta` in `src-tauri/src/infra/db/repo.rs`, `PackRule` in `src-tauri/src/domain/regulation_pack.rs`, and `ReportRuleSpec` in `src-tauri/src/core/report.rs` + `report_service.rs`.
+- [x] 2. Update L2 `format_rule_limit` and `build_conditional_explanation` in `src-tauri/src/core/report.rs` to surface concrete `limit_text` and detailed verdict reasoning (with unit tests and independent `/ortho-audit`).
+- [x] 3. Standardize `country_region` (6 canonical markets) and `industry` (7 orthogonal tags) and populate concrete `limit_text` across all 12 existing packs; expand `CN_VOC_STANDARDS` with GB 18582-2020 and GB 24409-2020.
+- [x] 4. Author 6 new export-market waterborne regulation packs (`EU_BPR_CLP_BIOCIDES`, `EU_VOC_2004_42`, `US_VOC_EPA_SCAQMD`, `CA_CEPA_PROHIBITION`, `ME_GCC_SASO_CHEMICALS`, `AF_PAINT_CHEMICALS`) with full authoritative source documents under `schemas/sources/*.md` and regenerate `schemas/manifest.json`.
+- [x] 5. Update `src/services/regulations.ts`, `src/components/RegulationDetailView.tsx`, and `src/components/ComplianceReportView.tsx` to display concrete `limit_text` and rich detailed verdicts without hiding exposure/release limits behind generic labels.
+- [x] 6. Update integration tests (`regulation_pack_tests.rs`, `api_service_tests.rs`), run full verification (`npm run build`, `check-ui-slop.mjs`, `check-anti-hardcoding.mjs`, `generate_manifest.py --check`, `check_pack_readability.py`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, `openspec validate --all --strict`), archive change, and push to `main`.

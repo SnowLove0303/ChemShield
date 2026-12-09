@@ -22,6 +22,8 @@ pub struct ReportRuleSpec {
     pub rule_mode: String,
     pub limit_value: Option<f64>,
     pub limit_unit: String,
+    #[serde(default)]
+    pub limit_text: Option<String>,
     pub scope: Option<String>,
     #[serde(default)]
     pub control_type: Option<String>,
@@ -642,20 +644,30 @@ fn build_conditional_explanation(
     bounds_opt: Option<&NormalizedConcentration>,
     limit_display: &str,
     has_numeric_limit: bool,
+    has_explicit_limit_text: bool,
     scope: Option<&str>,
 ) -> String {
     let scope_text = scope.map(str::trim).filter(|s| !s.is_empty());
     let measured = bounds_opt.map(format_bounds_ppm);
 
-    match (measured.as_deref(), has_numeric_limit, scope_text) {
-        (Some(m), true, Some(s)) => format!("实测 {m} 未超 {limit_display}；适用条件：{s}"),
-        (Some(m), true, None) => format!("实测 {m} 未超 {limit_display}，需核对适用条件"),
-        (Some(m), false, Some(s)) => format!("实测 {m}；适用条件：{s}"),
-        (Some(m), false, None) => format!("实测 {m}，需核对适用条件"),
-        (None, true, Some(s)) => format!("限值 {limit_display}（待补含量）；适用条件：{s}"),
-        (None, true, None) => format!("限值 {limit_display}，待补含量并核对适用条件"),
-        (None, false, Some(s)) => format!("适用条件：{s}"),
-        (None, false, None) => "需核对适用条件".to_owned(),
+    match (
+        measured.as_deref(),
+        has_numeric_limit,
+        has_explicit_limit_text,
+        scope_text,
+    ) {
+        (Some(m), true, _, Some(s)) => format!("实测 {m} 未超 {limit_display}；适用条件：{s}"),
+        (Some(m), true, _, None) => format!("实测 {m} 未超 {limit_display}，需核对适用条件"),
+        (Some(m), false, true, Some(s)) => format!("实测 {m}；法定限值：{limit_display}；{s}"),
+        (Some(m), false, true, None) => format!("实测 {m}；法定限值：{limit_display}"),
+        (Some(m), false, false, Some(s)) => format!("实测 {m}；适用条件：{s}"),
+        (Some(m), false, false, None) => format!("实测 {m}，需核对适用条件"),
+        (None, true, _, Some(s)) => format!("限值 {limit_display}（待补含量）；适用条件：{s}"),
+        (None, true, _, None) => format!("限值 {limit_display}，待补含量并核对适用条件"),
+        (None, false, true, Some(s)) => format!("法定限值：{limit_display}（待补含量）；{s}"),
+        (None, false, true, None) => format!("法定限值：{limit_display}（待补含量）"),
+        (None, false, false, Some(s)) => format!("适用条件：{s}"),
+        (None, false, false, None) => "需核对适用条件".to_owned(),
     }
 }
 
@@ -667,7 +679,18 @@ fn evaluate_single_rule(
     let limit_ppm_opt = rule
         .limit_value
         .and_then(|val| unit_scale_to_ppm(&rule.limit_unit).map(|f| (val, val * f)));
-    let limit_display = format_rule_limit(rule.limit_value, &rule.limit_unit, &rule.rule_mode);
+    let explicit_limit_text = rule
+        .limit_text
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
+    let has_explicit_limit_text = explicit_limit_text.is_some();
+    let limit_display = format_rule_limit(
+        rule.limit_value,
+        &rule.limit_unit,
+        &rule.rule_mode,
+        explicit_limit_text,
+    );
 
     let scenario_match = evaluate_scenario_match(&rule.applicable_tags, scenario_profile);
     if scenario_match == ScenarioMatchState::NotApplicable {
@@ -697,7 +720,13 @@ fn evaluate_single_rule(
             if is_conditional {
                 (
                     CheckOutcome::ReviewRequired,
-                    build_conditional_explanation(None, &limit_display, true, rule.scope.as_deref()),
+                    build_conditional_explanation(
+                        None,
+                        &limit_display,
+                        true,
+                        has_explicit_limit_text,
+                        rule.scope.as_deref(),
+                    ),
                 )
             } else {
                 (
@@ -715,7 +744,13 @@ fn evaluate_single_rule(
             } else if is_conditional {
                 (
                     CheckOutcome::ReviewRequired,
-                    build_conditional_explanation(None, &limit_display, false, rule.scope.as_deref()),
+                    build_conditional_explanation(
+                        None,
+                        &limit_display,
+                        false,
+                        has_explicit_limit_text,
+                        rule.scope.as_deref(),
+                    ),
                 )
             } else {
                 (
@@ -763,6 +798,7 @@ fn evaluate_single_rule(
                                     Some(bounds),
                                     &limit_display,
                                     true,
+                                    has_explicit_limit_text,
                                     rule.scope.as_deref(),
                                 ),
                             )
@@ -792,6 +828,7 @@ fn evaluate_single_rule(
                         Some(bounds),
                         &limit_display,
                         false,
+                        has_explicit_limit_text,
                         rule.scope.as_deref(),
                     ),
                 )
@@ -925,6 +962,7 @@ fn collect_aggregation_warnings(
             sample_rule.limit_value,
             &sample_rule.limit_unit,
             &sample_rule.rule_mode,
+            sample_rule.limit_text.as_deref(),
         );
         let label = if is_same_cas_fallback {
             format!("同 CAS 重复累加（{key}）")
@@ -1040,8 +1078,16 @@ fn compute_overall_verdict(
     }
 }
 
-fn format_rule_limit(limit_value: Option<f64>, limit_unit: &str, rule_mode: &str) -> String {
+fn format_rule_limit(
+    limit_value: Option<f64>,
+    limit_unit: &str,
+    rule_mode: &str,
+    limit_text: Option<&str>,
+) -> String {
     let Some(val) = limit_value else {
+        if let Some(text) = limit_text.map(str::trim).filter(|s| !s.is_empty()) {
+            return text.to_owned();
+        }
         return match rule_mode {
             "WHITELIST" => "准用".to_owned(),
             "CONDITIONAL" => "按适用条件".to_owned(),
@@ -1087,6 +1133,7 @@ mod tests {
                         rule_mode: "BLACKLIST".into(),
                         limit_value: Some(1000.0),
                         limit_unit: "ppm".into(),
+                    limit_text: None,
                         scope: Some("均质材料".into()),
                         control_type: None,
                         applicable_tags: Vec::new(),
@@ -1101,6 +1148,7 @@ mod tests {
                         rule_mode: "BLACKLIST".into(),
                         limit_value: Some(0.1),
                         limit_unit: "%".into(),
+                    limit_text: None,
                         scope: Some("增塑材料".into()),
                         control_type: None,
                         applicable_tags: Vec::new(),
@@ -1115,6 +1163,7 @@ mod tests {
                         rule_mode: "GROUP_SUM".into(),
                         limit_value: Some(1000.0),
                         limit_unit: "ppm".into(),
+                    limit_text: None,
                         scope: None,
                         control_type: None,
                         applicable_tags: Vec::new(),
@@ -1129,6 +1178,7 @@ mod tests {
                         rule_mode: "GROUP_SUM".into(),
                         limit_value: Some(1000.0),
                         limit_unit: "ppm".into(),
+                    limit_text: None,
                         scope: None,
                         control_type: None,
                         applicable_tags: Vec::new(),
@@ -1153,6 +1203,7 @@ mod tests {
                     rule_mode: "WHITELIST".into(),
                     limit_value: None,
                     limit_unit: "ppm".into(),
+                    limit_text: None,
                     scope: None,
                     control_type: None,
                     applicable_tags: Vec::new(),
@@ -1363,6 +1414,7 @@ mod tests {
                     rule_mode: "CONDITIONAL".into(),
                     limit_value: None,
                     limit_unit: "ppm".into(),
+                    limit_text: None,
                     scope: Some("释放量条件".into()),
                     control_type: Some("SCENARIO_BAN".into()),
                     applicable_tags: vec!["contact:skin_contact".into()],
@@ -1377,6 +1429,7 @@ mod tests {
                     rule_mode: "BLACKLIST".into(),
                     limit_value: Some(1.0),
                     limit_unit: "ppm".into(),
+                    limit_text: None,
                     scope: Some("子场景A".into()),
                     control_type: None,
                     applicable_tags: Vec::new(),
@@ -1391,6 +1444,7 @@ mod tests {
                     rule_mode: "BLACKLIST".into(),
                     limit_value: Some(75.0),
                     limit_unit: "ppm".into(),
+                    limit_text: None,
                     scope: Some("子场景B".into()),
                     control_type: None,
                     applicable_tags: Vec::new(),
@@ -1405,6 +1459,7 @@ mod tests {
                     rule_mode: "BLACKLIST".into(),
                     limit_value: Some(3000.0),
                     limit_unit: "ppm".into(),
+                    limit_text: None,
                     scope: Some("子场景C".into()),
                     control_type: None,
                     applicable_tags: Vec::new(),
@@ -1489,6 +1544,7 @@ mod tests {
                     rule_mode: "CONDITIONAL".into(),
                     limit_value: None,
                     limit_unit: "ppm".into(),
+                    limit_text: None,
                     scope: Some("穿刺件与长期接触皮肤制品".into()),
                     control_type: Some("SCENARIO_BAN".into()),
                     applicable_tags: vec!["contact:skin_contact".into()],
@@ -1503,6 +1559,7 @@ mod tests {
                     rule_mode: "CONDITIONAL".into(),
                     limit_value: None,
                     limit_unit: "ppm".into(),
+                    limit_text: Some("NSRL 310 ug/day; MADL 410 ug/day".into()),
                     scope: Some("安全港暴露量阈值 NSRL 310 ug/day".into()),
                     control_type: Some("EXPOSURE_LABEL".into()),
                     applicable_tags: Vec::new(),
@@ -1517,6 +1574,7 @@ mod tests {
                     rule_mode: "CONDITIONAL".into(),
                     limit_value: Some(1000.0),
                     limit_unit: "ppm".into(),
+                    limit_text: None,
                     scope: Some("工业聚氨酯，>=0.1%须培训".into()),
                     control_type: Some("TRAINING_OR_PROCESS".into()),
                     applicable_tags: vec!["audience:industrial".into(), "sector:coating_ink".into()],
@@ -1567,6 +1625,13 @@ mod tests {
             rep.sections[0].items[1].primary_control_type.as_deref(),
             Some("EXPOSURE_LABEL")
         );
+        assert_eq!(
+            rep.sections[0].items[1].matched_rules[0].limit_display,
+            "NSRL 310 ug/day; MADL 410 ug/day"
+        );
+        assert!(rep.sections[0].items[1]
+            .explanation
+            .contains("NSRL 310 ug/day; MADL 410 ug/day"));
         assert!(!rep.sections[0].items[1].explanation.contains("无单一质量限值"));
         assert_eq!(rep.sections[0].items[2].outcome, CheckOutcome::ReviewRequired);
         assert_eq!(
