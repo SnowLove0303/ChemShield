@@ -307,14 +307,56 @@ export function EnterpriseDocsView({ workspaceLabel }: EnterpriseDocsViewProps) 
   return (
     <div className="edoc-shell">
       <div className="edoc-toolbar">
-        <div className="edoc-toolbar-left">
-          <h2 className="edoc-title">企业法规库</h2>
-          <span className="edoc-subtitle">
-            存放无 CAS 号的冲突矿产、保证书、声明及客户规范（当前工作区共 {totalCount} 份
-            {workspaceLabel ? `，隔离存储于 ${workspaceLabel}` : ""}）
-          </span>
+        <div className="edoc-toolbar-filters">
+          <label className="reg-search-box edoc-search">
+            <Search size={14} className="reg-search-icon" strokeWidth={1.75} aria-hidden="true" />
+            <input
+              type="search"
+              className="reg-search-input"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+              placeholder="搜索标题、客户或正文"
+              aria-label="搜索企业法规文档"
+            />
+            {keyword && (
+              <button
+                type="button"
+                className="reg-search-clear"
+                aria-label="清空搜索"
+                onClick={() => setKeyword("")}
+              >
+                <X size={13} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            )}
+          </label>
+
+          <div className="edoc-cat-strip" role="group" aria-label="文档分类筛选">
+            <button
+              type="button"
+              className="edoc-cat-chip"
+              data-active={selectedCategory === "" ? "true" : "false"}
+              onClick={() => setSelectedCategory("")}
+            >
+              全部
+            </button>
+            {allCategoryOptions.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className="edoc-cat-chip"
+                data-active={selectedCategory === cat ? "true" : "false"}
+                onClick={() => setSelectedCategory((prev) => (prev === cat ? "" : cat))}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
+
         <div className="edoc-toolbar-actions">
+          <span className="edoc-count-label" title={workspaceLabel ? `工作区：${workspaceLabel}` : undefined}>
+            {totalCount} 份
+          </span>
           <input
             ref={fileInputRef}
             type="file"
@@ -330,7 +372,7 @@ export function EnterpriseDocsView({ workspaceLabel }: EnterpriseDocsViewProps) 
             onClick={() => fileInputRef.current?.click()}
           >
             <Upload size={14} strokeWidth={1.75} aria-hidden="true" />
-            <span>导入本地文件</span>
+            <span>导入文件</span>
           </button>
           <button
             type="button"
@@ -374,58 +416,12 @@ export function EnterpriseDocsView({ workspaceLabel }: EnterpriseDocsViewProps) 
 
       <div className="edoc-split">
         <aside className="edoc-sidebar" aria-label="企业法规文档列表">
-          <label className="reg-search-box edoc-search">
-            <Search size={14} className="reg-search-icon" strokeWidth={1.75} aria-hidden="true" />
-            <input
-              type="search"
-              className="reg-search-input"
-              value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
-              placeholder="搜索标题、客户、分类或正文"
-              aria-label="搜索企业法规文档"
-            />
-            {keyword && (
-              <button
-                type="button"
-                className="reg-search-clear"
-                aria-label="清空搜索"
-                onClick={() => setKeyword("")}
-              >
-                <X size={13} strokeWidth={1.75} aria-hidden="true" />
-              </button>
-            )}
-          </label>
-
-          <div className="edoc-cat-strip" role="group" aria-label="文档分类筛选">
-            <button
-              type="button"
-              className="edoc-cat-chip"
-              data-active={selectedCategory === "" ? "true" : "false"}
-              onClick={() => setSelectedCategory("")}
-            >
-              全部
-            </button>
-            {allCategoryOptions.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                className="edoc-cat-chip"
-                data-active={selectedCategory === cat ? "true" : "false"}
-                onClick={() => setSelectedCategory((prev) => (prev === cat ? "" : cat))}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
           <div className="edoc-list">
             {loadingList ? (
-              <div className="edoc-empty-list">正在读取企业法规库…</div>
+              <div className="edoc-empty-list">加载中…</div>
             ) : items.length === 0 ? (
               <div className="edoc-empty-list">
-                {totalCount === 0
-                  ? "当前工作区尚未存入企业法规文件，可点击右上角「导入本地文件」或「新建文档」"
-                  : "未找到匹配的文档"}
+                {totalCount === 0 ? "暂无文档" : "无匹配结果"}
               </div>
             ) : (
               items.map((item) => {
@@ -583,8 +579,28 @@ export function EnterpriseDocsView({ workspaceLabel }: EnterpriseDocsViewProps) 
             <div className="edoc-empty-main">正在读取文档内容…</div>
           ) : !activeDoc ? (
             <div className="edoc-empty-main">
-              <FileText size={28} strokeWidth={1.5} aria-hidden="true" />
-              <p>选择左侧文档浏览详情，或点击上方「导入本地文件」归档冲突矿产、保证书等无 CAS 合规文件</p>
+              <FileText size={24} strokeWidth={1.5} aria-hidden="true" />
+              <span>暂无选中文档</span>
+              <div className="edoc-empty-actions">
+                <button
+                  type="button"
+                  className="cas-secondary-btn"
+                  disabled={submitting}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <Upload size={13} strokeWidth={1.75} aria-hidden="true" />
+                  <span>导入文件</span>
+                </button>
+                <button
+                  type="button"
+                  className="cas-primary-btn"
+                  disabled={submitting}
+                  onClick={handleStartCreate}
+                >
+                  <Plus size={13} strokeWidth={1.75} aria-hidden="true" />
+                  <span>新建文档</span>
+                </button>
+              </div>
             </div>
           ) : (
             <div className="edoc-reader">
