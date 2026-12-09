@@ -1,2 +1,2 @@
-# Enforce LF line endings on L1 schema/catalog/manifest files so GitHub Raw/CDN and local builds share identical SHA-256 digests.
+# Enforce LF line endings for all synced L1 schema assets so local SHA-256 matches GitHub Raw byte-for-byte
 schemas/** text eol=lf

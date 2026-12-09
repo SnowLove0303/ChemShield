@@ -62,7 +62,7 @@ def load_iecsc_zh_map() -> dict[str, str]:
 def write_pack_and_source(pack_filename: str, source_filename: str, pack: dict, source_md: str):
     source_md = source_md.replace("·", " ")
     SRC_MD_DIR.mkdir(parents=True, exist_ok=True)
-    (SRC_MD_DIR / source_filename).write_text(source_md, encoding="utf-8")
+    (SRC_MD_DIR / source_filename).write_text(source_md, encoding="utf-8", newline="\n")
 
     # Embed source markdown into pack.regulation.source_documents[0]
     if pack["regulation"].get("source_documents"):
@@ -76,7 +76,7 @@ def write_pack_and_source(pack_filename: str, source_filename: str, pack: dict, 
         c = r["cas_no"]
         assert c.startswith("METRIC:") or is_valid_cas(c), f"Invalid CAS {c} in {pack_filename}"
 
-    (REG_DIR / pack_filename).write_text(raw_json + "\n", encoding="utf-8")
+    (REG_DIR / pack_filename).write_text(raw_json + "\n", encoding="utf-8", newline="\n")
     print(f"  [OK] {pack_filename}: {len(pack['groups'])} groups, {len(pack['rules'])} rules")
 
 
@@ -1047,7 +1047,7 @@ def upgrade_cn_voc_standards():
             "- **新增禁用与定量条款**：船舶防污漆严禁添加西布曲尼（28159-98-0）；明确甲醇（≤ 0.3%）、APEO、邻苯二甲酸酯、多环芳烃及可溶性重金属限量。\n"
         )
         new_md = (old_md + gb2025_section).replace("·", " ")
-        src_path.write_text(new_md, encoding="utf-8")
+        src_path.write_text(new_md, encoding="utf-8", newline="\n")
         if pack["regulation"].get("source_documents"):
             pack["regulation"]["source_documents"][0]["content_markdown"] = new_md
             pack["regulation"]["source_documents"][0]["official_ref"] = (
@@ -1055,7 +1055,7 @@ def upgrade_cn_voc_standards():
             )
 
     raw_json = json.dumps(pack, ensure_ascii=False, indent=2).replace("·", " ")
-    pack_path.write_text(raw_json + "\n", encoding="utf-8")
+    pack_path.write_text(raw_json + "\n", encoding="utf-8", newline="\n")
     print(f"  [OK] cn_voc_standards.json upgraded (+{added} GB 30981.2-2025 rules, total={len(pack['rules'])})")
 
 

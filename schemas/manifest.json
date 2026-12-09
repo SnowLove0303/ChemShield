@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T07:48:38Z",
+  "generated_at": "2026-12-09T07:55:47Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
     "sha256": "ea1ed4eb877c0606c2c74e49f54671e5bcefd2748634841f1262966d7b9ca671",
@@ -45,7 +45,7 @@
       "version": "ChemSec SIN List (含 2025年6月 +45 项 & 2026年4月 ATP23 +10 项最新增补)",
       "rule_count": 1371,
       "path": "schemas/regulations/chemsec_sin_list.json",
-      "sha256": "b15f4c22517a389ef7843b39a7d8432bdb45c715e725f09fbd2b738b6681dfe4"
+      "sha256": "425c0520cfd282abffb5b192f6c3466f53cd65525e0f8da9cf743ec83e7bc313"
     },
     {
       "code": "CN_ROHS",
@@ -61,7 +61,7 @@
       "version": "GB 30981.1-2025 & GB 30981.2-2025（2026年6月1日实施，整合替代7项旧标）+ GB 33372-2020 + GB 38507-2020",
       "rule_count": 86,
       "path": "schemas/regulations/cn_voc_standards.json",
-      "sha256": "4c91c0e9f42db53d00b806cc2fb2e37c7060d1e43395d944e177eeaab5facb5e"
+      "sha256": "d3e79f421c82f5bde23a5d11d13746cefc3e271e41eb7abc7b684fbf9017e319"
     },
     {
       "code": "EU_BPR_CLP_BIOCIDES",
@@ -77,7 +77,7 @@
       "version": "EN 71-3:2019+A2:2024（2025年6月全面取代旧版，现行有效）",
       "rule_count": 65,
       "path": "schemas/regulations/eu_en71_3.json",
-      "sha256": "ccb8fb48a08948fae283cd3e0491462766c50e7f02d6b8dd40a3f8c471607c8b"
+      "sha256": "a5a572153bfb79e009aaba5796e275b73487ca21fe2c65fd918142e45f7f6f80"
     },
     {
       "code": "EU_POPS",
@@ -133,7 +133,7 @@
       "version": "IOS-MAT-0207 AA-2291517-7 (2024-05) & 配套 8 份最新宜家规范",
       "rule_count": 278,
       "path": "schemas/regulations/ikea_ios_mat.json",
-      "sha256": "7a6033810e65320e2c4487e3d08f542e424258a4e8325038de052070d7feff0d"
+      "sha256": "92a140559a7f765888af5f8abf81ee2da6c7f70137a44be6d8eb92fa06ea4c59"
     },
     {
       "code": "MATTEL_HASBRO_BV",
@@ -141,7 +141,7 @@
       "version": "QSOP 3600 Rev.17 / QSOP 3610 Rev.7 / QSOP 3621 Rev.33 / SRS-018 Rev.I / SRS-046 Rev.AD (2026)",
       "rule_count": 82,
       "path": "schemas/regulations/mattel_hasbro_bv.json",
-      "sha256": "ac1c75c24e1600d21f299a77328809e01a6d993bd14541dc39586b4d45e45ae9"
+      "sha256": "629d4237a15565f70f482ae9130d71571755b5ba5126e7c7f1bf022c490c9300"
     },
     {
       "code": "ME_GCC_SASO_CHEMICALS",
@@ -157,7 +157,7 @@
       "version": "PPG RMIR Oct 2024 & RSL (1,500+ CAS 核验版)",
       "rule_count": 1505,
       "path": "schemas/regulations/ppg_rmir_rsl.json",
-      "sha256": "d9e70a0e956c8e4260348f447b6a7f7c36648812d739afba727976342ff8e48d"
+      "sha256": "5830fe91689c70c9f2ce31481ed722a599f3cf6173805c2eaeafc2ae02f8b794"
     },
     {
       "code": "US_CA_PROP65",
@@ -220,8 +220,8 @@
     {
       "code": "CHEMSEC_SIN_LIST",
       "path": "schemas/sources/chemsec_sin_list.md",
-      "sha256": "d82562077786ffb07dbc358fd71daf34ba29b2bfd86a4b8fe317427fb5c64b3e",
-      "bytes": 3447
+      "sha256": "74a4b1585a4663f54ef8a46ca4855dc8d9071e0a28c6428d7767615a9f551fc5",
+      "bytes": 3408
     },
     {
       "code": "CN_ROHS",
@@ -244,8 +244,8 @@
     {
       "code": "EU_EN71_3",
       "path": "schemas/sources/eu_en71_3.md",
-      "sha256": "2ad5b62b4a3398e6ed6cd3d22dc236d914e216ab0e3fbd1ec5a9985238fddff7",
-      "bytes": 3507
+      "sha256": "67d10404ab77e88aa769777528e0cf9c8aa39e921be09887c0bff0a06f83dbdd",
+      "bytes": 3471
     },
     {
       "code": "EU_POPS",
@@ -286,14 +286,14 @@
     {
       "code": "IKEA_IOS_MAT",
       "path": "schemas/sources/ikea_ios_mat.md",
-      "sha256": "d05c2e01ca0b051b94242600170d33f7199af0239ad1b1cc8ca095358050556f",
-      "bytes": 3496
+      "sha256": "5fa744ec7090d31e98cf89d2449332461e2a32eccbd7b8813e99ed1f7e0c3d26",
+      "bytes": 3457
     },
     {
       "code": "MATTEL_HASBRO_BV",
       "path": "schemas/sources/mattel_hasbro_bv.md",
-      "sha256": "b0a8fc3dc42225a59d7b3625fb4a272e20def30b8aa54b2e075c089cee3b9112",
-      "bytes": 4892
+      "sha256": "3ee1ed5f3db849562d5c19b252d1acf0781f325ca5dd8d2da7c70873de0546cf",
+      "bytes": 4845
     },
     {
       "code": "ME_GCC_SASO_CHEMICALS",
@@ -304,8 +304,8 @@
     {
       "code": "PPG_RMIR_RSL",
       "path": "schemas/sources/ppg_rmir_rsl.md",
-      "sha256": "e31a960846b96b3b0bc6a39d7fd6c0b1f8e87fdf20d25633be530503a1dd7c06",
-      "bytes": 3408
+      "sha256": "2970450ec852697a048905bf9d3111f198b9b12cbe4a315e1b70ba20113066a2",
+      "bytes": 3373
     },
     {
       "code": "US_CA_PROP65",

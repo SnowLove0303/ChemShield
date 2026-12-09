@@ -10,15 +10,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-def file_sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+def ensure_lf(path: Path, check_only: bool) -> bytes:
+    raw = path.read_bytes()
+    if b"\r\n" in raw:
+        if check_only:
+            raise ValueError(f"CRLF line endings detected in {path} (must be LF to match GitHub Raw SHA-256)")
+        raw = raw.replace(b"\r\n", b"\n")
+        path.write_bytes(raw)
+    return raw
 
 
-def build_manifest(root: Path, existing_generated_at: str | None = None) -> dict:
+def file_sha256(path: Path, check_only: bool = False) -> str:
+    raw = ensure_lf(path, check_only=check_only)
+    return hashlib.sha256(raw).hexdigest()
+
+
+def build_manifest(root: Path, existing_generated_at: str | None = None, check_only: bool = False) -> dict:
     reg_dir = root / "schemas" / "regulations"
     reg_files = sorted(reg_dir.glob("*.json"))
     regulations = []
@@ -33,7 +40,7 @@ def build_manifest(root: Path, existing_generated_at: str | None = None) -> dict
                 "version": reg["version"],
                 "rule_count": len(payload.get("rules", [])),
                 "path": reg_path.relative_to(root).as_posix(),
-                "sha256": file_sha256(reg_path),
+                "sha256": file_sha256(reg_path, check_only=check_only),
             }
         )
 
@@ -44,11 +51,12 @@ def build_manifest(root: Path, existing_generated_at: str | None = None) -> dict
     sources = []
     if sources_dir.is_dir():
         for src_path in sorted(sources_dir.glob("*.md")):
+            sha = file_sha256(src_path, check_only=check_only)
             sources.append(
                 {
                     "code": src_path.stem.upper(),
                     "path": src_path.relative_to(root).as_posix(),
-                    "sha256": file_sha256(src_path),
+                    "sha256": sha,
                     "bytes": src_path.stat().st_size,
                 }
             )
@@ -58,7 +66,7 @@ def build_manifest(root: Path, existing_generated_at: str | None = None) -> dict
         "generated_at": existing_generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "catalog": {
             "path": catalog_path.relative_to(root).as_posix(),
-            "sha256": file_sha256(catalog_path),
+            "sha256": file_sha256(catalog_path, check_only=check_only),
             "line_count": line_count,
         },
         "regulations": regulations,
@@ -79,7 +87,7 @@ def main() -> int:
             print("ERROR: schemas/manifest.json does not exist")
             return 1
         current = json.loads(manifest_path.read_text(encoding="utf-8"))
-        expected = build_manifest(root, existing_generated_at=current.get("generated_at"))
+        expected = build_manifest(root, existing_generated_at=current.get("generated_at"), check_only=True)
         if (
             current.get("catalog") != expected["catalog"]
             or current.get("regulations") != expected["regulations"]
