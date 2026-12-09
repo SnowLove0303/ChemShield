@@ -590,7 +590,7 @@ body,
 
 .reg-list-header {
   display: grid;
-  grid-template-columns: 40px minmax(240px, 2fr) 58px 88px 94px 64px;
+  grid-template-columns: 40px minmax(240px, 2fr) 116px minmax(140px, 1fr) 96px 72px;
   align-items: center;
   gap: var(--space-3);
   padding: 0 var(--space-4) var(--space-2);
@@ -616,7 +616,7 @@ body,
 .reg-strip {
   position: relative;
   display: grid;
-  grid-template-columns: 40px minmax(240px, 2fr) 58px 88px 94px 64px;
+  grid-template-columns: 40px minmax(240px, 2fr) 116px minmax(140px, 1fr) 96px 72px;
   align-items: center;
   gap: var(--space-3);
   width: 100%;
@@ -728,6 +728,7 @@ body,
   color: var(--color-fg-primary);
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .reg-strip[aria-selected="true"] .reg-country-label {
