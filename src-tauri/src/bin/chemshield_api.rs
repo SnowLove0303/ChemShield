@@ -12,6 +12,10 @@ use universal_compliance_shell_lib::core::cas::CasInputRow;
 use universal_compliance_shell_lib::domain::report_service::{
     execute_compliance_check_request, list_available_regulations, ComplianceCheckRequest,
 };
+use universal_compliance_shell_lib::infra::db::{
+    open_and_init,
+    repo::{get_regulation_source_docs_by_code, search_regulation_source_docs},
+};
 
 const MAX_HTTP_BODY_BYTES: usize = 4 * 1024 * 1024;
 const API_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -83,6 +87,8 @@ fn print_usage() {
         "ChemShield Compliance API (v{API_VERSION})\n\
          Usage:\n\
          \tchemshield_api regulations [--db <path>] [--country <csv>] [--industry <csv>] [--keyword <q>]\n\
+         \tchemshield_api source-docs --code <CODE> [--db <path>]\n\
+         \tchemshield_api search-docs --query <q> [--code <CODE>] [--limit <N>] [--db <path>]\n\
          \tchemshield_api check [--db <path>] [--catalog-db <path>] [--all | --regs <codes_or_ids>] [--input <file.json> | --rows-json <json> | --stdin]\n\
          \tchemshield_api serve [--host 127.0.0.1] [--port 18080] [--db <path>] [--catalog-db <path>]"
     );
@@ -171,6 +177,76 @@ fn cmd_regulations(args: &[String]) -> Result<(), String> {
         "ok": true,
         "count": regs.len(),
         "regulations": regs,
+    });
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&out).map_err(|e| e.to_string())?
+    );
+    Ok(())
+}
+
+fn cmd_source_docs(args: &[String]) -> Result<(), String> {
+    let mut db: Option<PathBuf> = None;
+    let mut code: Option<String> = None;
+
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--db" => db = Some(PathBuf::from(next_flag_value(args, &mut i, "--db")?)),
+            "--code" => code = Some(next_flag_value(args, &mut i, "--code")?.to_owned()),
+            other => return Err(format!("未知参数: {other}")),
+        }
+        i += 1;
+    }
+
+    let reg_code = code.ok_or_else(|| "请通过 --code <法规编码> 指定法规".to_owned())?;
+    let paths = discover_db_paths(db, None)?;
+    let conn = open_and_init(&paths.db_path).map_err(|e| e.to_string())?;
+    let docs = get_regulation_source_docs_by_code(&conn, &reg_code).map_err(|e| e.to_string())?;
+    let out = serde_json::json!({
+        "ok": true,
+        "code": reg_code,
+        "count": docs.len(),
+        "source_documents": docs,
+    });
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&out).map_err(|e| e.to_string())?
+    );
+    Ok(())
+}
+
+fn cmd_search_docs(args: &[String]) -> Result<(), String> {
+    let mut db: Option<PathBuf> = None;
+    let mut code: Option<String> = None;
+    let mut query: Option<String> = None;
+    let mut limit: usize = 10;
+
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--db" => db = Some(PathBuf::from(next_flag_value(args, &mut i, "--db")?)),
+            "--code" => code = Some(next_flag_value(args, &mut i, "--code")?.to_owned()),
+            "--query" | "-q" => query = Some(next_flag_value(args, &mut i, "--query")?.to_owned()),
+            "--limit" => {
+                let raw = next_flag_value(args, &mut i, "--limit")?;
+                limit = raw.parse::<usize>().map_err(|_| format!("无效 limit: {raw}"))?.clamp(1, 50);
+            }
+            other => return Err(format!("未知参数: {other}")),
+        }
+        i += 1;
+    }
+
+    let q = query.ok_or_else(|| "请通过 --query <关键词> 提供检索词".to_owned())?;
+    let paths = discover_db_paths(db, None)?;
+    let conn = open_and_init(&paths.db_path).map_err(|e| e.to_string())?;
+    let hits = search_regulation_source_docs(&conn, &q, code.as_deref(), limit)
+        .map_err(|e| e.to_string())?;
+    let out = serde_json::json!({
+        "ok": true,
+        "query": q,
+        "count": hits.len(),
+        "hits": hits,
     });
     println!(
         "{}",
@@ -450,6 +526,70 @@ fn handle_connection(mut stream: TcpStream, paths: &DbPaths) -> io::Result<()> {
                 Err(err) => respond_error(&mut stream, 500, "Internal Server Error", &err),
             }
         }
+        ("GET", "/api/source-docs") => {
+            let params = parse_query_params(query);
+            let code = params
+                .into_iter()
+                .find(|(k, _)| k == "code")
+                .map(|(_, v)| v)
+                .unwrap_or_default();
+            if code.trim().is_empty() {
+                return respond_error(&mut stream, 400, "Bad Request", "缺少 query 参数 code");
+            }
+            match open_and_init(&paths.db_path)
+                .and_then(|conn| get_regulation_source_docs_by_code(&conn, &code))
+            {
+                Ok(docs) => respond_json(
+                    &mut stream,
+                    200,
+                    "OK",
+                    &serde_json::json!({
+                        "ok": true,
+                        "code": code,
+                        "count": docs.len(),
+                        "source_documents": docs,
+                    }),
+                ),
+                Err(err) => respond_error(&mut stream, 500, "Internal Server Error", &err.to_string()),
+            }
+        }
+        ("GET", "/api/source-docs/search") => {
+            let params = parse_query_params(query);
+            let mut q = String::new();
+            let mut code: Option<String> = None;
+            let mut limit: usize = 10;
+            for (k, v) in params {
+                match k.as_str() {
+                    "q" | "query" => q = v,
+                    "code" if !v.trim().is_empty() => code = Some(v),
+                    "limit" => {
+                        if let Ok(parsed) = v.parse::<usize>() {
+                            limit = parsed.clamp(1, 50);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            if q.trim().is_empty() {
+                return respond_error(&mut stream, 400, "Bad Request", "缺少 query 参数 q");
+            }
+            match open_and_init(&paths.db_path)
+                .and_then(|conn| search_regulation_source_docs(&conn, &q, code.as_deref(), limit))
+            {
+                Ok(hits) => respond_json(
+                    &mut stream,
+                    200,
+                    "OK",
+                    &serde_json::json!({
+                        "ok": true,
+                        "query": q,
+                        "count": hits.len(),
+                        "hits": hits,
+                    }),
+                ),
+                Err(err) => respond_error(&mut stream, 500, "Internal Server Error", &err.to_string()),
+            }
+        }
         ("POST", "/api/check") => {
             let body_str = match std::str::from_utf8(&body_buf) {
                 Ok(s) => s,
@@ -496,9 +636,13 @@ fn main() {
 
     let res = match args[0].as_str() {
         "regulations" => cmd_regulations(&args[1..]),
+        "source-docs" => cmd_source_docs(&args[1..]),
+        "search-docs" => cmd_search_docs(&args[1..]),
         "check" => cmd_check(&args[1..]),
         "serve" => cmd_serve(&args[1..]),
-        other => Err(format!("未知子命令 '{other}'，请使用 regulations / check / serve")),
+        other => Err(format!(
+            "未知子命令 '{other}'，请使用 regulations / source-docs / search-docs / check / serve"
+        )),
     };
 
     if let Err(err) = res {

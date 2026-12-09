@@ -8,9 +8,9 @@ use thiserror::Error;
 use crate::core::cas::{validate_rule_subject, CasError};
 use crate::infra::db::{
     repo::{
-        get_substance_group_by_code, replace_rules_for_regulation, upsert_regulation_by_code,
-        upsert_substance_group_by_code, RegulationProfile, RegulationRecord, RegulationRuleRecord,
-        SubstanceGroupRecord,
+        get_substance_group_by_code, replace_rules_for_regulation, set_regulation_source_docs,
+        upsert_regulation_by_code, upsert_substance_group_by_code, RegulationProfile,
+        RegulationRecord, RegulationRuleRecord, RegulationSourceDoc, SubstanceGroupRecord,
     },
     DbError,
 };
@@ -25,6 +25,13 @@ const ALLOWED_CONTROL_TYPES: &[&str] = &[
     "TIERED_LIMIT",
     "CUSTOMER_LIST",
     "TRAINING_OR_PROCESS",
+];
+const ALLOWED_SOURCE_DOC_TYPES: &[&str] = &[
+    "OFFICIAL_TEXT",
+    "EXEMPTION_SCHEDULE",
+    "GUIDANCE",
+    "TEST_STANDARD",
+    "ENTERPRISE_SPEC",
 ];
 
 #[derive(Debug, Error)]
@@ -62,6 +69,8 @@ pub struct PackRegulation {
     pub version: String,
     #[serde(default)]
     pub profile: Option<RegulationProfile>,
+    #[serde(default)]
+    pub source_documents: Option<Vec<RegulationSourceDoc>>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -227,6 +236,39 @@ pub fn import_regulation_pack_str(
         ));
     }
 
+    let mut normalized_source_docs = Vec::new();
+    for (idx, doc) in pack
+        .regulation
+        .source_documents
+        .as_deref()
+        .unwrap_or(&[])
+        .iter()
+        .enumerate()
+    {
+        require_non_empty(&doc.doc_id, &format!("regulation.source_documents[{idx}].doc_id"))?;
+        require_non_empty(&doc.title, &format!("regulation.source_documents[{idx}].title"))?;
+        require_non_empty(
+            &doc.content_markdown,
+            &format!("regulation.source_documents[{idx}].content_markdown"),
+        )?;
+        let dtype = doc.doc_type.trim();
+        if !ALLOWED_SOURCE_DOC_TYPES.contains(&dtype) {
+            return Err(PackError::Validation(format!(
+                "regulation.source_documents[{idx}].doc_type must be one of {ALLOWED_SOURCE_DOC_TYPES:?}, got '{dtype}'"
+            )));
+        }
+        normalized_source_docs.push(RegulationSourceDoc {
+            doc_id: doc.doc_id.trim().to_owned(),
+            title: doc.title.trim().to_owned(),
+            doc_type: dtype.to_owned(),
+            language: normalize_opt(&doc.language),
+            official_ref: normalize_opt(&doc.official_ref),
+            source_url: normalize_opt(&doc.source_url),
+            source_path: normalize_opt(&doc.source_path),
+            content_markdown: doc.content_markdown.trim().to_owned(),
+        });
+    }
+
     let tx = conn.transaction()?;
 
     let reg_code = pack.regulation.code.trim().to_owned();
@@ -243,6 +285,9 @@ pub fn import_regulation_pack_str(
             profile: normalize_profile(pack.regulation.profile.as_ref()),
         },
     )?;
+    if !normalized_source_docs.is_empty() {
+        set_regulation_source_docs(&tx, &reg_id, &normalized_source_docs)?;
+    }
 
     let mut group_id_by_code = HashMap::new();
     for grp in &pack.groups {

@@ -38,9 +38,10 @@ use crate::infra::db::catalog::{
 };
 use crate::infra::db::open_and_init;
 use crate::infra::db::repo::{
-    list_regulation_facets, query_regulation_detail, query_regulation_summaries,
-    ProjectRecord, ProjectSummaryRecord, RegulationDetailResult, RegulationFacets,
-    RegulationSummaryRecord,
+    get_regulation_source_docs_by_code, list_regulation_facets, query_regulation_detail,
+    query_regulation_summaries, search_regulation_source_docs, ProjectRecord, ProjectSummaryRecord,
+    RegulationDetailResult, RegulationFacets, RegulationSourceDoc, RegulationSummaryRecord,
+    SourceDocSearchHit,
 };
 
 #[derive(Clone)]
@@ -941,6 +942,30 @@ fn delete_user_workspace(
     }
 }
 
+#[tauri::command]
+fn get_regulation_source_docs(
+    state: tauri::State<'_, AppDbState>,
+    regulation_code: String,
+) -> Result<Vec<RegulationSourceDoc>, String> {
+    let paths = active_paths(&state)?;
+    let conn = open_and_init(&paths.db_path).map_err(|err| err.to_string())?;
+    get_regulation_source_docs_by_code(&conn, &regulation_code).map_err(|err| err.to_string())
+}
+
+#[tauri::command]
+fn search_regulation_source_docs_cmd(
+    state: tauri::State<'_, AppDbState>,
+    query: String,
+    regulation_code: Option<String>,
+    limit: Option<usize>,
+) -> Result<Vec<SourceDocSearchHit>, String> {
+    let paths = active_paths(&state)?;
+    let conn = open_and_init(&paths.db_path).map_err(|err| err.to_string())?;
+    let capped = limit.unwrap_or(10).clamp(1, 50);
+    search_regulation_source_docs(&conn, &query, regulation_code.as_deref(), capped)
+        .map_err(|err| err.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -966,6 +991,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             list_regulations,
             get_regulation_detail,
+            get_regulation_source_docs,
+            search_regulation_source_docs_cmd,
             validate_cas_inputs,
             resolve_cas_names,
             save_cas_catalog_entry,

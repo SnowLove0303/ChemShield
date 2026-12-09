@@ -563,14 +563,25 @@ pub fn evaluate_compliance_report_with_options(
     })
 }
 
-/// Pure set-intersection applicability check between L1 `dimension:value` rule tags
+/// Structural result of set-intersection matching between L1 `dimension:value` tags and `ScenarioProfile`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ScenarioMatchState {
+    MatchedExplicitly,
+    MatchedPassively,
+    NotApplicable,
+}
+
+/// Pure set-intersection applicability evaluation between L1 `dimension:value` rule tags
 /// and caller-supplied `ScenarioProfile`. Zero domain literals.
-pub fn rule_matches_scenario(rule_tags: &[String], profile: Option<&ScenarioProfile>) -> bool {
+pub fn evaluate_scenario_match(
+    rule_tags: &[String],
+    profile: Option<&ScenarioProfile>,
+) -> ScenarioMatchState {
     let Some(profile) = profile else {
-        return true;
+        return ScenarioMatchState::MatchedPassively;
     };
     if profile.is_empty() || rule_tags.is_empty() {
-        return true;
+        return ScenarioMatchState::MatchedPassively;
     }
 
     let mut rule_by_dim: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
@@ -583,7 +594,11 @@ pub fn rule_matches_scenario(rule_tags: &[String], profile: Option<&ScenarioProf
             }
         }
     }
+    if rule_by_dim.is_empty() {
+        return ScenarioMatchState::MatchedPassively;
+    }
 
+    let mut all_explicit = true;
     for (dim, rule_vals) in rule_by_dim {
         let user_vals = profile
             .dimensions
@@ -596,7 +611,7 @@ pub fn rule_matches_scenario(rule_tags: &[String], profile: Option<&ScenarioProf
                     .iter()
                     .any(|rv| selected.iter().any(|uv| uv.eq_ignore_ascii_case(rv)));
                 if !intersects {
-                    return false;
+                    return ScenarioMatchState::NotApplicable;
                 }
             }
             _ => {
@@ -605,12 +620,22 @@ pub fn rule_matches_scenario(rule_tags: &[String], profile: Option<&ScenarioProf
                     .iter()
                     .any(|cd| cd.eq_ignore_ascii_case(dim))
                 {
-                    return false;
+                    return ScenarioMatchState::NotApplicable;
                 }
+                all_explicit = false;
             }
         }
     }
-    true
+    if all_explicit {
+        ScenarioMatchState::MatchedExplicitly
+    } else {
+        ScenarioMatchState::MatchedPassively
+    }
+}
+
+/// Pure boolean wrapper over `evaluate_scenario_match`.
+pub fn rule_matches_scenario(rule_tags: &[String], profile: Option<&ScenarioProfile>) -> bool {
+    evaluate_scenario_match(rule_tags, profile) != ScenarioMatchState::NotApplicable
 }
 
 fn build_conditional_explanation(
@@ -644,7 +669,8 @@ fn evaluate_single_rule(
         .and_then(|val| unit_scale_to_ppm(&rule.limit_unit).map(|f| (val, val * f)));
     let limit_display = format_rule_limit(rule.limit_value, &rule.limit_unit, &rule.rule_mode);
 
-    if !rule_matches_scenario(&rule.applicable_tags, scenario_profile) {
+    let scenario_match = evaluate_scenario_match(&rule.applicable_tags, scenario_profile);
+    if scenario_match == ScenarioMatchState::NotApplicable {
         let explanation = match rule.scope.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
             Some(s) => format!("当前产品场景不适用（该条款仅适用于：{s}）"),
             None => "当前产品场景不适用".to_owned(),
@@ -724,15 +750,23 @@ fn evaluate_single_rule(
                             ),
                         )
                     } else if is_conditional {
-                        (
-                            CheckOutcome::ReviewRequired,
-                            build_conditional_explanation(
-                                Some(bounds),
-                                &limit_display,
-                                true,
-                                rule.scope.as_deref(),
-                            ),
-                        )
+                        if scenario_match == ScenarioMatchState::MatchedExplicitly && limit_ppm == 0.0
+                        {
+                            (
+                                CheckOutcome::RestrictedWarn,
+                                "匹配所选场景（0 ppm），注意不得刻意添加".to_owned(),
+                            )
+                        } else {
+                            (
+                                CheckOutcome::ReviewRequired,
+                                build_conditional_explanation(
+                                    Some(bounds),
+                                    &limit_display,
+                                    true,
+                                    rule.scope.as_deref(),
+                                ),
+                            )
+                        }
                     } else {
                         (
                             CheckOutcome::RestrictedWarn,
@@ -1550,5 +1584,50 @@ mod tests {
             &["contact:skin_contact".into()],
             Some(&mixed_case_profile)
         ));
+
+        // Explicit scenario match on non-mass null-limit rule stays ReviewRequired (no FP 0ppm guess),
+        // while explicit L1 limit_value = Some(0.0) produces decisive Fail (>0) / RestrictedWarn (==0).
+        let mut consumer_skin_profile = ScenarioProfile::default();
+        consumer_skin_profile
+            .dimensions
+            .insert("audience".into(), vec!["consumer".into()]);
+        consumer_skin_profile
+            .dimensions
+            .insert("contact".into(), vec!["skin_contact".into()]);
+        let rep_matched = evaluate_compliance_report_with_options(
+            &rows,
+            std::slice::from_ref(&reg),
+            &HashMap::new(),
+            Some(&consumer_skin_profile),
+        )
+        .unwrap();
+        assert_eq!(rep_matched.sections[0].items[0].outcome, CheckOutcome::ReviewRequired);
+
+        let mut zero_ban_reg = reg.clone();
+        zero_ban_reg.rules[0].limit_value = Some(0.0);
+        let rep_fail = evaluate_compliance_report_with_options(
+            &rows,
+            std::slice::from_ref(&zero_ban_reg),
+            &HashMap::new(),
+            Some(&consumer_skin_profile),
+        )
+        .unwrap();
+        assert_eq!(rep_fail.sections[0].items[0].outcome, CheckOutcome::Fail);
+
+        let zero_rows = vec![CasInputRow {
+            row_id: "z1".into(),
+            cas_no: "7440-02-0".into(),
+            content_raw: Some("0".into()),
+            unit: "ppm".into(),
+            material_note: None,
+        }];
+        let rep_zero = evaluate_compliance_report_with_options(
+            &zero_rows,
+            std::slice::from_ref(&zero_ban_reg),
+            &HashMap::new(),
+            Some(&consumer_skin_profile),
+        )
+        .unwrap();
+        assert_eq!(rep_zero.sections[0].items[0].outcome, CheckOutcome::RestrictedWarn);
     }
 }

@@ -57,12 +57,19 @@ function formatRuleMode(mode: string): string {
 
 const CONTROL_TYPE_LIMIT_LABELS: Record<string, string> = {
   EXPOSURE_LABEL: "按暴露量贴标",
-  CUSTOMER_LIST: "按客户规格",
+  CUSTOMER_LIST: "企业管控清单",
   SCENARIO_BAN: "特定用途禁用",
   TRAINING_OR_PROCESS: "工艺/培训要求",
-  TIERED_LIMIT: "按品类分级",
+  TIERED_LIMIT: "多品类分级",
   BAN: "全面禁用",
 };
+
+function formatRuleControlOrMode(mode: string, controlType?: string | null): string {
+  if (controlType && CONTROL_TYPE_LIMIT_LABELS[controlType]) {
+    return CONTROL_TYPE_LIMIT_LABELS[controlType];
+  }
+  return formatRuleMode(mode);
+}
 
 function formatLimit(
   limitValue: number | null,
@@ -151,7 +158,9 @@ function renderRulesTable(rules: RegulationRuleDetail[], showGroupColumn: boolea
             <td className="col-cas">{rule.cas_no}</td>
             <td className="col-substance">{rule.substance_name ?? "—"}</td>
             <td className="col-mode">
-              <span className="reg-mode-label">{formatRuleMode(rule.rule_mode)}</span>
+              <span className="reg-mode-label">
+                {formatRuleControlOrMode(rule.rule_mode, rule.control_type)}
+              </span>
             </td>
             <td className="col-limit">
               {formatLimit(rule.limit_value, rule.limit_unit, rule.rule_mode, rule.control_type)}

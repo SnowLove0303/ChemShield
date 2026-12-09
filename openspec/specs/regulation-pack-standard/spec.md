@@ -65,3 +65,11 @@ The project MUST provide `schemas/regulations/eu_reach_annex_xvii.json` conformi
 #### Scenario: Annex XVII 全量幂等入库、多条目穿透与水性涂料典型 CAS 精准核查
 - **WHEN** 导入 `schemas/regulations/eu_reach_annex_xvii.json` 与同步后的中文词库并核查水性配方典型物质及多条款重叠情景（如 `117-81-7` + `84-74-2` 触发 `Entry 51` `GROUP_SUM`、`50-00-0` 甲醛同时命中 `Entry 28/72/77`、`822-06-0` 六亚甲基二异氰酸酯触发 `Entry 74` 培训条件、`7440-02-0` 镍或无机铵盐触发无质量限值 `CONDITIONAL`）
 - **THEN** 全部 79 项现行条款、分组与 3,755 条规则零 `duplicate rule key` 与零非法 CAS 报错幂等入库且与既有 4 部法规完全共存；`profile` 与 `scope` 精简通俗可读；`Entry 51` 多邻苯加超触发 `GroupAggregationWarning`；`Entry 77` 空气仓释放条件不误报 `0 ppm Fail`；`Entry 72` 不同限值物质不触发跨物质虚假加和报错。
+
+### Requirement: Regulation Pack Metadata and Authoritative Source Documents
+Each regulation pack MUST support optional `regulation.source_documents` referencing authoritative clause-by-clause source documents stored in `schemas/sources/*.md` and verified via SHA-256 in `schemas/manifest.json`.
+
+#### Scenario: Pack import loads authoritative source documents and forbids vague boilerplate
+- **WHEN** a regulation pack with `source_documents` is imported or hot-synced
+- **THEN** the importer validates and persists the source documents into `regulations.source_docs_json` for report citation and MCP/API retrieval without displaying raw full-text in the desktop UI
+- **AND** all 12 bundled packs contain concrete per-category limits or explicit ban/obligation criteria with zero generic placeholder boilerplate.

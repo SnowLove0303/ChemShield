@@ -40,6 +40,19 @@ def build_manifest(root: Path, existing_generated_at: str | None = None) -> dict
     catalog_path = root / "schemas" / "catalogs" / "iecsc_cas_catalog.tsv"
     line_count = sum(1 for line in catalog_path.read_text(encoding="utf-8").splitlines() if line.strip())
 
+    sources_dir = root / "schemas" / "sources"
+    sources = []
+    if sources_dir.is_dir():
+        for src_path in sorted(sources_dir.glob("*.md")):
+            sources.append(
+                {
+                    "code": src_path.stem.upper(),
+                    "path": src_path.relative_to(root).as_posix(),
+                    "sha256": file_sha256(src_path),
+                    "bytes": src_path.stat().st_size,
+                }
+            )
+
     return {
         "schema_version": "1.0",
         "generated_at": existing_generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -49,6 +62,7 @@ def build_manifest(root: Path, existing_generated_at: str | None = None) -> dict
             "line_count": line_count,
         },
         "regulations": regulations,
+        "sources": sources,
     }
 
 
@@ -66,16 +80,26 @@ def main() -> int:
             return 1
         current = json.loads(manifest_path.read_text(encoding="utf-8"))
         expected = build_manifest(root, existing_generated_at=current.get("generated_at"))
-        if current.get("catalog") != expected["catalog"] or current.get("regulations") != expected["regulations"]:
+        if (
+            current.get("catalog") != expected["catalog"]
+            or current.get("regulations") != expected["regulations"]
+            or current.get("sources", []) != expected["sources"]
+        ):
             print("ERROR: schemas/manifest.json is out of sync with schemas/ files. Re-run scripts/generate_manifest.py")
             return 1
-        print(f"OK: manifest.json verified ({len(expected['regulations'])} regulations, catalog {expected['catalog']['line_count']} lines)")
+        print(
+            f"OK: manifest.json verified ({len(expected['regulations'])} regulations, "
+            f"{len(expected['sources'])} source docs, catalog {expected['catalog']['line_count']} lines)"
+        )
         return 0
 
     manifest = build_manifest(root)
     with manifest_path.open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    print(f"Generated {manifest_path} ({len(manifest['regulations'])} regulations, catalog {manifest['catalog']['line_count']} lines)")
+    print(
+        f"Generated {manifest_path} ({len(manifest['regulations'])} regulations, "
+        f"{len(manifest['sources'])} source docs, catalog {manifest['catalog']['line_count']} lines)"
+    )
     return 0
 
 

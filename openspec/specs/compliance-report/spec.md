@@ -65,3 +65,14 @@ The system MUST expose an L3 shared evaluation service (`domain::report_service`
 #### Scenario: 通过命令行 JSON 与本地 HTTP API 对指定 CAS 与全量法规发起检测并获取完整报告
 - **WHEN** 调用方通过 `chemshield_api check --all` 或向 `chemshield_api serve` 发送 `GET /api/regulations` 与 `POST /api/check`（传入 `7440-43-9` `150 ppm` 与 `117-81-7` `600 ppm` 并指定全选全部法规）
 - **THEN** API 正确列出全部 5 部在库法规，准确返回含完整中英文名称、各法规逐条超标/受限警示/限用条件及明细说明的结构化 `ComplianceReport` JSON，结果与桌面 UI 引擎判定 100% 一致。
+
+### Requirement: Decisive Compliance Verdicts and Source Document Retrieval
+The compliance report engine MUST emit decisive `FAIL` outcomes when a caller's active `ScenarioProfile` explicitly matches a zero-tolerance scenario prohibition and concentration is above zero, and the service layer MUST expose read/search access to stored authoritative regulation source documents.
+
+#### Scenario: Explicit scenario match on scenario ban produces FAIL
+- **WHEN** a user supplies a `ScenarioProfile` that explicitly matches all tagged dimensions of a zero-tolerance scenario-ban rule and the substance concentration exceeds 0 ppm
+- **THEN** the evaluator emits `CheckOutcome::Fail` rather than `CheckOutcome::ReviewRequired`.
+
+#### Scenario: Agent MCP / API queries stored authoritative source documents
+- **WHEN** a caller invokes `get_regulation_source_docs` or `search_regulation_source_docs` via Rust domain API, CLI, or HTTP
+- **THEN** the service returns matching authoritative source document sections and official citations from SQLite without exposing raw full-text clutter in the desktop UI.

@@ -829,3 +829,80 @@ fn imports_all_seven_expanded_packs_and_evaluates_cross_industry_scenarios() {
     assert_eq!(sec_by_code["CN_VOC_STANDARDS"].items[2].outcome, CheckOutcome::Fail);
     assert_eq!(sec_by_code["US_CA_PROP65"].items[0].outcome, CheckOutcome::ReviewRequired);
 }
+
+#[test]
+fn stores_and_searches_authoritative_source_docs_and_hsf001_is_decisive() {
+    use universal_compliance_shell_lib::infra::db::repo::{
+        get_regulation_source_docs_by_code, search_regulation_source_docs,
+    };
+
+    let mut conn = open_in_memory().expect("open sqlite");
+    init_schema(&conn).expect("init schema");
+
+    import_regulation_pack_str(&mut conn, EU_ROHS_JSON).expect("import EU_ROHS");
+    import_regulation_pack_str(&mut conn, HSF_001_JSON).expect("import HSF_001");
+
+    let rohs_docs = get_regulation_source_docs_by_code(&conn, "EU_ROHS").expect("fetch rohs docs");
+    assert_eq!(rohs_docs.len(), 1);
+    assert!(rohs_docs[0].content_markdown.contains("2011/65/EU"));
+
+    let hits = search_regulation_source_docs(&conn, "6(c)", Some("EU_ROHS"), 5).expect("search docs");
+    assert!(!hits.is_empty());
+    assert_eq!(hits[0].regulation_code, "EU_ROHS");
+    assert!(hits[0].excerpt.contains("铜合金"));
+
+    let hsf_docs = get_regulation_source_docs_by_code(&conn, "HSF_001").expect("fetch hsf docs");
+    assert_eq!(hsf_docs.len(), 1);
+    assert!(hsf_docs[0].content_markdown.contains("IEC 61249-2-21"));
+
+    // HSF_001 must no longer carry vague boilerplate and must decisively FAIL Cd=150ppm (>100ppm)
+    let hsf_reg = query_regulations(&conn, &[], &[])
+        .expect("query regs")
+        .into_iter()
+        .find(|r| r.code == "HSF_001")
+        .expect("hsf reg");
+    let detail = query_regulation_detail(&conn, &hsf_reg.id, None, None, None)
+        .expect("detail")
+        .expect("present");
+    assert!(detail
+        .rules
+        .iter()
+        .all(|r| !r.scope.as_deref().unwrap_or("").contains("原规范仅提供有害物质清单与分类")));
+
+    let spec = ReportRegulationSpec {
+        id: hsf_reg.id,
+        code: hsf_reg.code,
+        name_zh: hsf_reg.name_zh,
+        name_en: hsf_reg.name_en,
+        country_region: hsf_reg.country_region,
+        industry: hsf_reg.industry,
+        version: hsf_reg.version,
+        rules: detail
+            .rules
+            .into_iter()
+            .map(|r| ReportRuleSpec {
+                rule_id: r.id,
+                group_code: r.group_code,
+                group_name_zh: r.group_name_zh,
+                group_kind: Some("GROUP".into()),
+                cas_no: r.cas_no,
+                substance_name: r.substance_name,
+                rule_mode: r.rule_mode,
+                limit_value: r.limit_value,
+                limit_unit: r.limit_unit,
+                scope: r.scope,
+                control_type: r.control_type,
+                applicable_tags: r.applicable_tags,
+            })
+            .collect(),
+    };
+    let rows = vec![CasInputRow {
+        row_id: "cd".into(),
+        cas_no: "7440-43-9".into(),
+        content_raw: Some("150".into()),
+        unit: "ppm".into(),
+        material_note: None,
+    }];
+    let rep = evaluate_compliance_report(&rows, &[spec]).expect("eval hsf_001");
+    assert_eq!(rep.sections[0].items[0].outcome, CheckOutcome::Fail);
+}

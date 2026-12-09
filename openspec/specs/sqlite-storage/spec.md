@@ -52,3 +52,11 @@ The storage layer MUST provide `query_regulation_summaries` returning persisted 
 #### Scenario: 聚合规则条目数与关键词转义过滤
 - **WHEN** 对包含多国、多行业、异构 `profile` 元数据与不同规则数量的 SQLite 实例调用 `query_regulation_summaries`、`list_regulation_facets` 与 `query_regulation_detail`
 - **THEN** 返回每部法规精确的 `rule_count`（含 `0` 条规则法规）、非空 `updated_at` 与准确反序列化的 `profile`（缺省包优雅返回 `None`），国家/行业维度列表无硬编码且按精确令牌去重输出，详情查询支持按组别、管控模式与安全转义关键词过滤并完整带出所属组别名称。
+
+### Requirement: Authoritative Source Document Storage in Regulations Table
+The local SQLite database MUST preserve the exact 5-table architecture (`projects`, `evaluation_results`, `regulations`, `substance_groups`, `regulation_rules`) and store authoritative regulation source documents in a nullable `regulations.source_docs_json TEXT` column migrated idempotently.
+
+#### Scenario: Authoritative source documents stored in regulations table
+- **WHEN** `init_db` runs on a fresh or legacy database
+- **THEN** `regulations` contains a nullable `source_docs_json TEXT` column without adding a sixth table
+- **AND** existing rows remain intact while newly imported or synced packs populate `source_docs_json` with their structured authoritative source documents.

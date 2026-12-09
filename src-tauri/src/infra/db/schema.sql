@@ -30,7 +30,8 @@ CREATE TABLE IF NOT EXISTS regulations (
     industry TEXT NOT NULL,
     version TEXT NOT NULL,
     updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
-    profile_json TEXT
+    profile_json TEXT,
+    source_docs_json TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_regulations_country_region

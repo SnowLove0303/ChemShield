@@ -34,6 +34,33 @@
             "exemption_rules": { "type": ["string", "null"] },
             "calculation_method": { "type": ["string", "null"] }
           }
+        },
+        "source_documents": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object",
+            "required": ["doc_id", "title", "doc_type", "content_markdown"],
+            "additionalProperties": false,
+            "properties": {
+              "doc_id": { "type": "string", "minLength": 1 },
+              "title": { "type": "string", "minLength": 1 },
+              "doc_type": {
+                "type": "string",
+                "enum": [
+                  "OFFICIAL_TEXT",
+                  "EXEMPTION_SCHEDULE",
+                  "GUIDANCE",
+                  "TEST_STANDARD",
+                  "ENTERPRISE_SPEC"
+                ]
+              },
+              "language": { "type": ["string", "null"] },
+              "official_ref": { "type": ["string", "null"] },
+              "source_url": { "type": ["string", "null"] },
+              "source_path": { "type": ["string", "null"] },
+              "content_markdown": { "type": "string", "minLength": 1 }
+            }
+          }
         }
       }
     },

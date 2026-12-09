@@ -32,10 +32,12 @@ fn migrate_regulations_columns(conn: &Connection) -> DbResult<()> {
     let columns = stmt.query_map([], |row| row.get::<_, String>(1))?;
     let mut has_updated_at = false;
     let mut has_profile_json = false;
+    let mut has_source_docs_json = false;
     for col in columns {
         match col?.as_str() {
             "updated_at" => has_updated_at = true,
             "profile_json" => has_profile_json = true,
+            "source_docs_json" => has_source_docs_json = true,
             _ => {}
         }
     }
@@ -58,6 +60,9 @@ fn migrate_regulations_columns(conn: &Connection) -> DbResult<()> {
 
     if !has_profile_json {
         conn.execute("ALTER TABLE regulations ADD COLUMN profile_json TEXT", [])?;
+    }
+    if !has_source_docs_json {
+        conn.execute("ALTER TABLE regulations ADD COLUMN source_docs_json TEXT", [])?;
     }
     Ok(())
 }

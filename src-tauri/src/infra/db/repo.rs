@@ -80,6 +80,36 @@ impl RegulationProfile {
     }
 }
 
+/// Authoritative full-text source document attached to a regulation (stored in SQLite,
+/// hidden from desktop UI, exposed for report citations and future Agent MCP reasoning).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RegulationSourceDoc {
+    pub doc_id: String,
+    pub title: String,
+    pub doc_type: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub official_ref: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_path: Option<String>,
+    pub content_markdown: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SourceDocSearchHit {
+    pub regulation_code: String,
+    pub regulation_name_zh: String,
+    pub doc_id: String,
+    pub title: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub official_ref: Option<String>,
+    pub section_heading: String,
+    pub excerpt: String,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RegulationRecord {
     pub id: String,
@@ -506,6 +536,141 @@ pub fn upsert_regulation_by_code(
         |row| row.get(0),
     )?;
     Ok(persisted_id)
+}
+
+pub fn set_regulation_source_docs(
+    conn: &Connection,
+    regulation_id: &str,
+    docs: &[RegulationSourceDoc],
+) -> DbResult<()> {
+    let serialized = if docs.is_empty() {
+        None
+    } else {
+        serde_json::to_string(docs).ok()
+    };
+    conn.execute(
+        "UPDATE regulations SET source_docs_json = ?2 WHERE id = ?1",
+        params![regulation_id, serialized],
+    )?;
+    Ok(())
+}
+
+pub fn get_regulation_source_docs_by_code(
+    conn: &Connection,
+    regulation_code: &str,
+) -> DbResult<Vec<RegulationSourceDoc>> {
+    let mut stmt = conn.prepare(
+        "SELECT source_docs_json FROM regulations WHERE UPPER(code) = UPPER(?1) LIMIT 1",
+    )?;
+    let mut rows = stmt.query_map(params![regulation_code.trim()], |row| {
+        row.get::<_, Option<String>>(0)
+    })?;
+    let Some(raw) = rows.next() else {
+        return Ok(Vec::new());
+    };
+    let Some(json_text) = raw? else {
+        return Ok(Vec::new());
+    };
+    Ok(serde_json::from_str::<Vec<RegulationSourceDoc>>(&json_text).unwrap_or_default())
+}
+
+pub fn search_regulation_source_docs(
+    conn: &Connection,
+    query: &str,
+    regulation_code: Option<&str>,
+    limit: usize,
+) -> DbResult<Vec<SourceDocSearchHit>> {
+    let tokens: Vec<String> = query
+        .split_whitespace()
+        .map(|t| t.trim().to_ascii_lowercase())
+        .filter(|t| !t.is_empty())
+        .collect();
+    if tokens.is_empty() || limit == 0 {
+        return Ok(Vec::new());
+    }
+
+    let (sql, param_vec): (&str, Vec<Value>) = match regulation_code
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+    {
+        Some(code) => (
+            "SELECT code, name_zh, source_docs_json FROM regulations
+             WHERE source_docs_json IS NOT NULL AND UPPER(code) = UPPER(?1)
+             ORDER BY code ASC",
+            vec![Value::Text(code.to_owned())],
+        ),
+        None => (
+            "SELECT code, name_zh, source_docs_json FROM regulations
+             WHERE source_docs_json IS NOT NULL
+             ORDER BY code ASC",
+            Vec::new(),
+        ),
+    };
+
+    let mut stmt = conn.prepare(sql)?;
+    let rows = collect_rows(&mut stmt, rusqlite::params_from_iter(param_vec), |row| {
+        Ok((
+            row.get::<_, String>(0)?,
+            row.get::<_, String>(1)?,
+            row.get::<_, String>(2)?,
+        ))
+    })?;
+
+    let mut scored: Vec<(usize, SourceDocSearchHit)> = Vec::new();
+    for (reg_code, reg_name_zh, docs_json) in rows {
+        let Ok(docs) = serde_json::from_str::<Vec<RegulationSourceDoc>>(&docs_json) else {
+            continue;
+        };
+        for doc in docs {
+            let mut current_heading = doc.title.clone();
+            let mut current_body: Vec<&str> = Vec::new();
+            let flush_section = |heading: &str,
+                                 body_lines: &[&str],
+                                 out: &mut Vec<(usize, SourceDocSearchHit)>| {
+                let body = body_lines.join("\n").trim().to_owned();
+                if body.is_empty() && heading.is_empty() {
+                    return;
+                }
+                let haystack = format!("{heading}\n{body}").to_ascii_lowercase();
+                let hits = tokens.iter().filter(|tok| haystack.contains(tok.as_str())).count();
+                if hits == 0 {
+                    return;
+                }
+                let excerpt = if body.chars().count() > 600 {
+                    let prefix: String = body.chars().take(600).collect();
+                    format!("{prefix}...")
+                } else {
+                    body
+                };
+                out.push((
+                    hits,
+                    SourceDocSearchHit {
+                        regulation_code: reg_code.clone(),
+                        regulation_name_zh: reg_name_zh.clone(),
+                        doc_id: doc.doc_id.clone(),
+                        title: doc.title.clone(),
+                        official_ref: doc.official_ref.clone(),
+                        section_heading: heading.to_owned(),
+                        excerpt,
+                    },
+                ));
+            };
+
+            for line in doc.content_markdown.lines() {
+                if line.starts_with("## ") || line.starts_with("### ") {
+                    flush_section(&current_heading, &current_body, &mut scored);
+                    current_heading = line.trim_start_matches('#').trim().to_owned();
+                    current_body.clear();
+                } else {
+                    current_body.push(line);
+                }
+            }
+            flush_section(&current_heading, &current_body, &mut scored);
+        }
+    }
+
+    scored.sort_by_key(|a| std::cmp::Reverse(a.0));
+    Ok(scored.into_iter().take(limit).map(|(_, hit)| hit).collect())
 }
 
 pub fn query_regulations(
