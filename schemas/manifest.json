@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T07:31:18Z",
+  "generated_at": "2026-12-09T07:48:38Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
-    "sha256": "aadd3bcb302be18470401cab8bd2ff5e132bb5aef22536fce4c9ad1c5fbeb400",
-    "line_count": 53292
+    "sha256": "ea1ed4eb877c0606c2c74e49f54671e5bcefd2748634841f1262966d7b9ca671",
+    "line_count": 53293
   },
   "regulations": [
     {

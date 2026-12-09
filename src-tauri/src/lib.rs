@@ -10,7 +10,7 @@ use serde::Serialize;
 use tauri::{Emitter, Manager};
 use tauri_plugin_updater::UpdaterExt;
 
-use crate::core::cas::{validate_cas_batch, CasBatchValidation, CasInputRow};
+use crate::core::cas::{normalize_cas, validate_cas_batch, CasBatchValidation, CasInputRow};
 use crate::core::report::{CasNameMetadata, ComplianceReport, ScenarioProfile};
 use crate::domain::enterprise_docs::{
     delete_enterprise_doc, get_enterprise_doc, import_enterprise_doc_file, list_enterprise_docs,
@@ -40,8 +40,9 @@ use crate::domain::sync::{
     SyncStatusSummary,
 };
 use crate::infra::db::catalog::{
-    open_and_init_catalog, resolve_cas_metadata_combined, seed_catalog_from_tsv_if_empty,
-    upsert_catalog_entry,
+    list_missing_cas_names, open_and_init_catalog, record_missing_cas_names,
+    resolve_cas_metadata_combined, seed_catalog_from_tsv_if_empty, upsert_catalog_entry,
+    MissingCasNameRecord,
 };
 use crate::infra::db::open_and_init;
 use crate::infra::db::repo::{
@@ -690,8 +691,41 @@ fn resolve_cas_names(
     let paths = active_paths(&state)?;
     let compliance_conn = open_and_init(&paths.db_path).map_err(|err| err.to_string())?;
     let catalog_conn = open_and_init_catalog(&paths.catalog_db_path).ok();
-    resolve_cas_metadata_combined(&compliance_conn, catalog_conn.as_ref(), &cas_numbers)
-        .map_err(|err| err.to_string())
+    let resolved =
+        resolve_cas_metadata_combined(&compliance_conn, catalog_conn.as_ref(), &cas_numbers)
+            .map_err(|err| err.to_string())?;
+
+    // Silently record valid CAS numbers missing a Chinese name into the system ledger.
+    if let Some(ref cat_conn) = catalog_conn {
+        let missing: Vec<(String, Option<String>)> = cas_numbers
+            .iter()
+            .filter_map(|raw| normalize_cas(raw).ok())
+            .filter(|canon| {
+                resolved
+                    .get(canon)
+                    .and_then(|m| m.name_zh.as_deref())
+                    .map(|s| s.trim().is_empty())
+                    .unwrap_or(true)
+            })
+            .map(|canon| (canon, None))
+            .collect();
+        if !missing.is_empty() {
+            let _ = record_missing_cas_names(cat_conn, &missing, "INPUT_LOOKUP");
+        }
+    }
+
+    Ok(resolved)
+}
+
+#[tauri::command]
+fn list_missing_cas_names_cmd(
+    state: tauri::State<'_, AppDbState>,
+    status: Option<String>,
+) -> Result<Vec<MissingCasNameRecord>, String> {
+    let paths = active_paths(&state)?;
+    let catalog_conn =
+        open_and_init_catalog(&paths.catalog_db_path).map_err(|err| err.to_string())?;
+    list_missing_cas_names(&catalog_conn, status.as_deref()).map_err(|err| err.to_string())
 }
 
 #[tauri::command]
@@ -725,13 +759,29 @@ fn generate_compliance_report(
     scenario_profile: Option<ScenarioProfile>,
 ) -> Result<ComplianceReport, String> {
     let paths = active_paths(&state)?;
-    execute_compliance_check_with_scenario(
+    let report = execute_compliance_check_with_scenario(
         &paths.db_path,
         Some(&paths.catalog_db_path),
         &rows,
         RegulationSelection::Refs(regulation_ids),
         scenario_profile.as_ref(),
-    )
+    )?;
+
+    // Silently record valid CAS numbers lacking a Chinese name with material_note hints only.
+    if let Ok(cat_conn) = open_and_init_catalog(&paths.catalog_db_path) {
+        let missing_hints: Vec<(String, Option<String>)> = rows
+            .iter()
+            .filter_map(|r| {
+                let canon = normalize_cas(&r.cas_no).ok()?;
+                Some((canon, r.material_note.clone()))
+            })
+            .collect();
+        if !missing_hints.is_empty() {
+            let _ = record_missing_cas_names(&cat_conn, &missing_hints, "COMPLIANCE_CHECK");
+        }
+    }
+
+    Ok(report)
 }
 
 #[tauri::command]
@@ -1111,6 +1161,7 @@ pub fn run() {
             open_enterprise_doc_attachment_cmd,
             validate_cas_inputs,
             resolve_cas_names,
+            list_missing_cas_names_cmd,
             save_cas_catalog_entry,
             generate_compliance_report,
             list_project_records,

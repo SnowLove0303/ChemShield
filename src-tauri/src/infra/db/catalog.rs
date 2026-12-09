@@ -4,6 +4,7 @@ use std::io::{BufRead, BufReader};
 use std::path::Path;
 
 use rusqlite::{params, types::Value, Connection};
+use serde::{Deserialize, Serialize};
 
 use super::{open_connection, DbResult};
 use crate::core::cas::normalize_cas;
@@ -18,7 +19,30 @@ CREATE TABLE IF NOT EXISTS cas_catalog (
     source TEXT NOT NULL,
     updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'))
 );
+
+CREATE TABLE IF NOT EXISTS cas_missing_names (
+    cas_no TEXT PRIMARY KEY NOT NULL,
+    hit_count INTEGER NOT NULL DEFAULT 1,
+    last_source TEXT NOT NULL DEFAULT 'INPUT_LOOKUP',
+    sample_hint TEXT,
+    status TEXT NOT NULL DEFAULT 'PENDING',
+    first_seen_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+    last_seen_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+    resolved_at TEXT
+);
 ";
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MissingCasNameRecord {
+    pub cas_no: String,
+    pub hit_count: i64,
+    pub last_source: String,
+    pub sample_hint: Option<String>,
+    pub status: String,
+    pub first_seen_at: String,
+    pub last_seen_at: String,
+    pub resolved_at: Option<String>,
+}
 
 /// Initializes the companion CAS chemical name catalog database.
 pub fn open_and_init_catalog(path: &Path) -> DbResult<Connection> {
@@ -85,6 +109,13 @@ fn sync_catalog_from_tsv_reader<R: BufRead>(conn: &mut Connection, reader: R) ->
                name_en = COALESCE(cas_catalog.name_en, excluded.name_en)",
         )?;
 
+        let mut resolve_stmt = tx.prepare(
+            "UPDATE cas_missing_names
+             SET status = 'RESOLVED',
+                 resolved_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')
+             WHERE cas_no = ?1 AND status = 'PENDING'",
+        )?;
+
         for line_res in reader.lines() {
             let line = line_res?;
             let trimmed = line.trim_end_matches(&['\r', '\n'][..]);
@@ -111,6 +142,9 @@ fn sync_catalog_from_tsv_reader<R: BufRead>(conn: &mut Connection, reader: R) ->
                 _ => "IECSC",
             };
             changed += stmt.execute(params![canonical_cas, name_zh, name_en, aliases_zh, source])?;
+            if name_zh.is_some() {
+                let _ = resolve_stmt.execute(params![canonical_cas]);
+            }
         }
     }
 
@@ -161,6 +195,16 @@ pub fn upsert_catalog_entry(
         params![canonical_cas, clean_zh, clean_en, clean_aliases, clean_source],
     )
     .map_err(|err| err.to_string())?;
+
+    if clean_zh.is_some() {
+        let _ = conn.execute(
+            "UPDATE cas_missing_names
+             SET status = 'RESOLVED',
+                 resolved_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')
+             WHERE cas_no = ?1 AND status = 'PENDING'",
+            params![canonical_cas],
+        );
+    }
 
     let mut out = lookup_catalog_batch(conn, std::slice::from_ref(&canonical_cas))
         .map_err(|err| err.to_string())?;
@@ -320,6 +364,127 @@ pub fn resolve_cas_metadata_combined(
     Ok(combined)
 }
 
+/// Silently records valid CAS numbers missing a Chinese name into the system ledger (`cas_missing_names`).
+/// Invalid CAS strings and CAS entries that already have a Chinese name in `cas_catalog` are ignored.
+pub fn record_missing_cas_names(
+    conn: &Connection,
+    items: &[(String, Option<String>)],
+    source: &str,
+) -> DbResult<usize> {
+    let mut normalized: Vec<(String, Option<String>)> = Vec::new();
+    let mut seen: HashSet<String> = HashSet::new();
+    for (raw_cas, hint) in items {
+        let Ok(canon) = normalize_cas(raw_cas) else {
+            continue;
+        };
+        if seen.insert(canon.clone()) {
+            let clean_hint = hint
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(|s| s.chars().take(120).collect::<String>());
+            normalized.push((canon, clean_hint));
+        }
+    }
+    if normalized.is_empty() {
+        return Ok(0);
+    }
+
+    let cas_keys: Vec<String> = normalized.iter().map(|(c, _)| c.clone()).collect();
+    let existing = lookup_catalog_batch(conn, &cas_keys)?;
+    let clean_source = source.trim();
+    let src_tag = if clean_source.is_empty() {
+        "INPUT_LOOKUP"
+    } else {
+        clean_source
+    };
+
+    let mut recorded = 0usize;
+    let mut stmt = conn.prepare(
+        "INSERT INTO cas_missing_names (cas_no, hit_count, last_source, sample_hint, status)
+         VALUES (?1, 1, ?2, ?3, 'PENDING')
+         ON CONFLICT(cas_no) DO UPDATE SET
+           hit_count = cas_missing_names.hit_count + 1,
+           last_source = excluded.last_source,
+           sample_hint = COALESCE(excluded.sample_hint, cas_missing_names.sample_hint),
+           status = 'PENDING',
+           last_seen_at = strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime'),
+           resolved_at = NULL",
+    )?;
+
+    for (cas, hint) in normalized {
+        let has_zh = existing
+            .get(&cas)
+            .and_then(|m| m.name_zh.as_deref())
+            .map(|s| !s.trim().is_empty())
+            .unwrap_or(false);
+        if has_zh {
+            continue;
+        }
+        recorded += stmt.execute(params![cas, src_tag, hint])?;
+    }
+
+    Ok(recorded)
+}
+
+/// Lists missing CAS name records from the system ledger ordered by frequency and recency.
+pub fn list_missing_cas_names(
+    conn: &Connection,
+    status_filter: Option<&str>,
+) -> DbResult<Vec<MissingCasNameRecord>> {
+    let filter = status_filter
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .map(str::to_ascii_uppercase);
+
+    let mut out = Vec::new();
+    if let Some(st) = filter {
+        let mut stmt = conn.prepare(
+            "SELECT cas_no, hit_count, last_source, sample_hint, status, first_seen_at, last_seen_at, resolved_at
+             FROM cas_missing_names
+             WHERE status = ?1
+             ORDER BY hit_count DESC, last_seen_at DESC",
+        )?;
+        let rows = stmt.query_map(params![st], |row| {
+            Ok(MissingCasNameRecord {
+                cas_no: row.get(0)?,
+                hit_count: row.get(1)?,
+                last_source: row.get(2)?,
+                sample_hint: row.get(3)?,
+                status: row.get(4)?,
+                first_seen_at: row.get(5)?,
+                last_seen_at: row.get(6)?,
+                resolved_at: row.get(7)?,
+            })
+        })?;
+        for r in rows {
+            out.push(r?);
+        }
+    } else {
+        let mut stmt = conn.prepare(
+            "SELECT cas_no, hit_count, last_source, sample_hint, status, first_seen_at, last_seen_at, resolved_at
+             FROM cas_missing_names
+             ORDER BY hit_count DESC, last_seen_at DESC",
+        )?;
+        let rows = stmt.query_map([], |row| {
+            Ok(MissingCasNameRecord {
+                cas_no: row.get(0)?,
+                hit_count: row.get(1)?,
+                last_source: row.get(2)?,
+                sample_hint: row.get(3)?,
+                status: row.get(4)?,
+                first_seen_at: row.get(5)?,
+                last_seen_at: row.get(6)?,
+                resolved_at: row.get(7)?,
+            })
+        })?;
+        for r in rows {
+            out.push(r?);
+        }
+    }
+    Ok(out)
+}
+
 fn dedupe_cas(cas_list: &[String]) -> Vec<String> {
     let mut seen = HashSet::new();
     let mut out = Vec::new();
@@ -445,5 +610,52 @@ mod tests {
         assert_eq!(batch.get("7439-92-1").map(|m| m.source.as_str()), Some("MANUAL"));
         assert_eq!(batch.get("95-54-5").and_then(|m| m.name_zh.as_deref()), Some("邻苯二胺"));
         assert_eq!(batch.get("95-54-5").and_then(|m| m.aliases_zh.as_deref()), Some("OPD"));
+    }
+
+    #[test]
+    fn records_missing_cas_names_dedupes_rejects_invalid_and_auto_resolves() {
+        let mut catalog = open_in_memory().unwrap();
+        init_catalog_schema(&catalog).unwrap();
+        upsert_catalog_entry(&catalog, "7732-18-5", Some("水"), Some("Water"), None, "MANUAL")
+            .unwrap();
+
+        // 9009-54-5 is missing; 7732-18-5 already has Chinese name; "invalid-cas" is malformed.
+        let n1 = record_missing_cas_names(
+            &catalog,
+            &[
+                ("9009-54-5".into(), Some("聚氨酯分散体".into())),
+                ("7732-18-5".into(), Some("去离子水".into())),
+                ("invalid-cas".into(), None),
+            ],
+            "INPUT_LOOKUP",
+        )
+        .unwrap();
+        assert_eq!(n1, 1);
+
+        // Second hit increments hit_count and updates source without duplicating rows.
+        let n2 = record_missing_cas_names(
+            &catalog,
+            &[("9009-54-5".into(), None)],
+            "COMPLIANCE_CHECK",
+        )
+        .unwrap();
+        assert_eq!(n2, 1);
+
+        let pending = list_missing_cas_names(&catalog, Some("PENDING")).unwrap();
+        assert_eq!(pending.len(), 1);
+        assert_eq!(pending[0].cas_no, "9009-54-5");
+        assert_eq!(pending[0].hit_count, 2);
+        assert_eq!(pending[0].sample_hint.as_deref(), Some("聚氨酯分散体"));
+        assert_eq!(pending[0].last_source, "COMPLIANCE_CHECK");
+
+        // Syncing or manually adding a Chinese name auto-resolves the missing entry.
+        sync_catalog_from_tsv_str(&mut catalog, "9009-54-5\t聚氨酯\tPolyurethane\tPUD\tIECSC\n")
+            .unwrap();
+        assert!(list_missing_cas_names(&catalog, Some("PENDING"))
+            .unwrap()
+            .is_empty());
+        let resolved = list_missing_cas_names(&catalog, Some("RESOLVED")).unwrap();
+        assert_eq!(resolved.len(), 1);
+        assert!(resolved[0].resolved_at.is_some());
     }
 }
