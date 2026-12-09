@@ -498,12 +498,6 @@ export function ProjectRecordsView({
               </button>
             )
           )}
-
-          {storageStatus?.active_data_dir && (
-            <span className="prj-ws-path cas-mono" title={storageStatus.active_data_dir}>
-              本地隔离目录：{storageStatus.active_data_dir}
-            </span>
-          )}
         </div>
 
         <div className="prj-ws-controls">
@@ -1146,10 +1140,10 @@ export function ProjectRecordsView({
                     <thead>
                       <tr>
                         <th className="prj-col-cmp">对比</th>
-                        <th>检测时间</th>
-                        <th>配方 / 型号</th>
-                        <th>总体结论</th>
-                        <th>风险统计</th>
+                        <th className="prj-col-time">检测时间</th>
+                        <th className="prj-col-model">配方 / 型号</th>
+                        <th className="prj-col-verdict">总体结论</th>
+                        <th className="prj-col-counts">风险统计</th>
                         <th>比对法规</th>
                         <th className="prj-col-ops">操作</th>
                       </tr>
@@ -1168,9 +1162,9 @@ export function ProjectRecordsView({
                                 aria-label={`选择 ${item.model_code} ${item.evaluated_at} 用于对比`}
                               />
                             </td>
-                            <td className="cas-mono">{item.evaluated_at}</td>
-                            <td className="prj-bold">{item.model_code}</td>
-                            <td>
+                            <td className="cas-mono prj-col-time">{item.evaluated_at}</td>
+                            <td className="prj-bold prj-col-model">{item.model_code}</td>
+                            <td className="prj-col-verdict">
                               <span
                                 className="prj-verdict-pill"
                                 data-verdict={item.overall_verdict ?? "QUALITATIVE_ONLY"}
@@ -1178,22 +1172,35 @@ export function ProjectRecordsView({
                                 {item.verdict_label}
                               </span>
                             </td>
-                            <td className="prj-history-counts">
-                              <span>{item.cas_count} CAS</span>
-                              {item.fail_count > 0 && (
-                                <span className="prj-text-fail">超标 {item.fail_count}</span>
-                              )}
-                              {item.warn_count > 0 && (
-                                <span className="prj-text-warn">警示 {item.warn_count}</span>
-                              )}
-                              {item.review_count > 0 && (
-                                <span className="prj-text-warn">核实 {item.review_count}</span>
-                              )}
+                            <td className="prj-col-counts">
+                              <div className="prj-history-counts">
+                                <span>{item.cas_count} CAS</span>
+                                {item.fail_count > 0 && (
+                                  <span className="prj-text-fail">超标 {item.fail_count}</span>
+                                )}
+                                {item.warn_count > 0 && (
+                                  <span className="prj-text-warn">警示 {item.warn_count}</span>
+                                )}
+                                {item.review_count > 0 && (
+                                  <span className="prj-text-warn">核实 {item.review_count}</span>
+                                )}
+                              </div>
                             </td>
-                            <td className="prj-subnote">
-                              {item.regulation_names.length > 0
-                                ? item.regulation_names.join("、")
-                                : `${item.regulation_count} 部法规`}
+                            <td
+                              className="prj-subnote prj-col-regs"
+                              title={
+                                item.regulation_names.length > 0
+                                  ? item.regulation_names.join("、")
+                                  : undefined
+                              }
+                            >
+                              <div className="prj-history-regs">
+                                {item.regulation_names.length > 2
+                                  ? `共 ${item.regulation_count} 部法规（${item.regulation_names.slice(0, 2).join("、")} 等）`
+                                  : item.regulation_names.length > 0
+                                    ? item.regulation_names.join("、")
+                                    : `${item.regulation_count} 部法规`}
+                              </div>
                             </td>
                             <td className="prj-col-ops">
                               <div className="prj-row-ops">
