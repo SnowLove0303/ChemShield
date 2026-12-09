@@ -185,4 +185,36 @@ const { parseCasBatchText } = await import(modUrl);
   }
 }
 
+// 7. Word/PDF SDS merged-cell multiline column-block paste (with trade-secret first row)
+{
+  const input =
+    "羟基丙烯酸酯聚合物\n水\n丙二醇丁醚\nN,N二甲基乙醇胺\t商业机密\n7732-18-5\n5131-66-8\n108-01-0\n\n\t＞40\n＞40\n5-10\n0.5-2";
+  const res = parseCasBatchText(input, "%");
+  assert.equal(res.rows.length, 3);
+  assert.equal(res.skippedLines.length, 1);
+  assert.equal(res.rows[0].cas_no, "7732-18-5");
+  assert.equal(res.rows[0].content_raw, ">40");
+  assert.equal(res.rows[0].unit, "%");
+  assert.equal(res.rows[0].material_note, "水");
+  assert.equal(res.rows[1].cas_no, "5131-66-8");
+  assert.equal(res.rows[1].content_raw, "5-10");
+  assert.equal(res.rows[1].material_note, "丙二醇丁醚");
+  assert.equal(res.rows[2].cas_no, "108-01-0");
+  assert.equal(res.rows[2].content_raw, "0.5-2");
+  assert.equal(res.rows[2].material_note, "N,N二甲基乙醇胺");
+}
+
+// 8. Excel quoted multiline cells
+{
+  const input = '"水\n三乙胺"\t"7732-18-5\n121-44-8"\t"60-70\n0.5-2"';
+  const res = parseCasBatchText(input, "%");
+  assert.equal(res.rows.length, 2);
+  assert.equal(res.rows[0].cas_no, "7732-18-5");
+  assert.equal(res.rows[0].content_raw, "60-70");
+  assert.equal(res.rows[0].material_note, "水");
+  assert.equal(res.rows[1].cas_no, "121-44-8");
+  assert.equal(res.rows[1].content_raw, "0.5-2");
+  assert.equal(res.rows[1].material_note, "三乙胺");
+}
+
 console.log("PASS: All casBatchParser assertions passed cleanly.");

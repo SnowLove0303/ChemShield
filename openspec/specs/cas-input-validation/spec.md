@@ -42,3 +42,10 @@ The `CAS输入与核查报告` secondary tab MUST keep the main stage focused st
 #### Scenario: 大输入框批量识别带表头单位继承的表格与自然混排文本
 - **WHEN** 用户在「批量识别」大输入框中粘贴含表头单位声明的配方表（如 `化学品名称\tCAS编号\t含量%（w/w）` 与后续 `30-40`、`60-70`、`0.5-2` 数据行）或混排自然文本（含黏连单位、全角符号、多 CAS 同行与非 CAS 说明行），并选择追加或覆盖导入表格
 - **THEN** 识别器自动继承表头单位 `%`、准确映射 `CAS 号`、`含量`、`单位` 与 `原料 / 备注`，跳过非 CAS 说明行并在预览中透明展示，写入表格后立即触发中文名查询与合规校验。
+
+### Requirement: Multiline-Cell Column-Block Paste Alignment
+The CAS batch paste parser SHALL detect tab-separated multiline column blocks (both unquoted Word/PDF SDS merged-cell pastes and RFC-4180 quoted Excel multiline cells), transpose them by row index into aligned records before standard parsing, and gracefully skip trade-secret/non-CAS rows while preserving normal row-by-row parsing.
+
+#### Scenario: Pasting a 3-column multiline SDS Section 3 block with a trade-secret row
+- **WHEN** a user pastes tab-separated multiline blocks where column 1 lists chemical names, column 2 lists `商业机密` followed by CAS numbers, and column 3 lists concentrations
+- **THEN** the parser transposes and aligns each valid CAS row with its corresponding concentration and concise material name while skipping the `商业机密` row cleanly.

@@ -514,11 +514,92 @@ function parseFreeTextLine(
   return rows;
 }
 
+function stripOuterQuotes(cell: string): string {
+  const trimmed = cell.trim();
+  if (trimmed.length >= 2 && trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    return trimmed.slice(1, -1).replace(/""/g, '"');
+  }
+  return trimmed;
+}
+
+/**
+ * Detects Word/PDF/Excel multiline-cell pastes where each Tab-separated column block
+ * holds multiple newline-separated entries (e.g. SDS Section 3 merged-cell tables),
+ * and transposes them by row index into standard Tab-delimited rows.
+ */
+function tryTransposeColumnBlocks(rawText: string): string | null {
+  const normalized = rawText.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  if (!normalized.includes("\t") || !normalized.includes("\n")) {
+    return null;
+  }
+
+  // Optional single-line header row above the multiline column blocks
+  let headerLine: string | null = null;
+  let bodyText = normalized;
+  const firstNl = normalized.indexOf("\n");
+  if (firstNl > 0) {
+    const firstLine = normalized.slice(0, firstNl);
+    if (firstLine.includes("\t")) {
+      const headerCells = firstLine.split("\t").map((c) => c.trim());
+      if (looksLikeHeaderRow(headerCells) && findCasMatches(firstLine).length === 0) {
+        headerLine = firstLine;
+        bodyText = normalized.slice(firstNl + 1);
+      }
+    }
+  }
+
+  const rawBlocks = bodyText.split("\t");
+  if (rawBlocks.length < 2 || rawBlocks.length > 6) {
+    return null;
+  }
+
+  const colLines: string[][] = rawBlocks.map((block) =>
+    stripOuterQuotes(block)
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0 && !isMarkdownDividerLine(l)),
+  );
+
+  // Structural guard: must have a dedicated CAS column block (>= 2 CAS lines)
+  // AND a distinct concentration column block (>= 2 parseable concentration lines).
+  let casBlockIdx = -1;
+  let concBlockIdx = -1;
+  for (let col = 0; col < colLines.length; col += 1) {
+    const lines = colLines[col];
+    if (lines.length < 2) continue;
+    const casLineCount = lines.filter((l) => findCasMatches(l).length === 1).length;
+    const concLineCount = lines.filter((l) => {
+      const p = parseCellConcentration(l);
+      return Boolean(p && (p.content !== null || p.isQualitativeMarker));
+    }).length;
+    if (casLineCount >= 2 && casBlockIdx === -1) {
+      casBlockIdx = col;
+    } else if (concLineCount >= 2 && concBlockIdx === -1) {
+      concBlockIdx = col;
+    }
+  }
+
+  if (casBlockIdx === -1 || concBlockIdx === -1) {
+    return null;
+  }
+
+  const maxRows = Math.max(...colLines.map((c) => c.length));
+  const outRows: string[] = [];
+  if (headerLine) {
+    outRows.push(headerLine);
+  }
+  for (let r = 0; r < maxRows; r += 1) {
+    outRows.push(colLines.map((c) => c[r] ?? "").join("\t"));
+  }
+  return outRows.join("\n");
+}
+
 export function parseCasBatchText(
   rawText: string,
   defaultUnit: ConcentrationUnit = "%",
 ): CasBatchParseResult {
-  const rawLines = rawText.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+  const effectiveText = tryTransposeColumnBlocks(rawText) ?? rawText;
+  const rawLines = effectiveText.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
   const nonEmptyLines: Array<{ num: number; text: string }> = [];
   for (let i = 0; i < rawLines.length; i += 1) {
     const trimmed = rawLines[i].trim();
