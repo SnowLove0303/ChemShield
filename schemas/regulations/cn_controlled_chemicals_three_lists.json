@@ -1,0 +1,1925 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "CN_CONTROLLED_CHEMICALS_THREE_LISTS",
+    "name_zh": "中国危险与重点管制化学品三清单（易制毒/易制爆/严格限制有毒）",
+    "name_en": "China Controlled Chemical Three Lists (Precursors, Explosive Precursors, Strictly Restricted Toxics)",
+    "country_region": "中国",
+    "industry": "全行业通用,涂料与水性材料,胶粘剂与油墨",
+    "version": "易制毒目录（2024-2025修订）/ 易制爆名录（2017）/ 严格限制有毒名录（2023-2025）",
+    "profile": {
+      "authority": "公安部、生态环境部、商务部、海关总署",
+      "status": "现行有效",
+      "effective_date": "2023-01-01 / 2024-09-01",
+      "source_ref": "《易制毒化学品的分类和品种目录》、公安部《易制爆危险化学品名录（2017年版）》、《中国严格限制的有毒化学品名录》",
+      "calculation_method": "按配方或原料 CAS 号精确命中识别；第一类易制毒与严格限制有毒化学品触发高危禁止/许可阻断，第二/三类易制毒及易制爆触发强制申报与台账管控警示。",
+      "exemption_rules": "部分低浓度混合物（如过氧化氢低于 8%）在公安治安管控中存在豁免情形，但填报阿克苏诺贝尔 TRAQ 与立邦 HSE 登记表时均须如实披露。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "cn_controlled_chemicals_three_lists_authoritative",
+        "title": "中国危险与重点管制化学品三清单权威说明",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN / en",
+        "official_ref": "易制毒目录 / 易制爆名录 / 中国严格限制的有毒化学品名录",
+        "source_url": "https://www.mee.gov.cn/",
+        "source_path": "schemas/sources/cn_controlled_chemicals_three_lists.md",
+        "content_markdown": "# 中国危险与重点管制化学品三清单（易制毒/易制爆/严格限制有毒）（CN_CONTROLLED_CHEMICALS_THREE_LISTS）权威法规源文件\n\n本法规包整合中国境内采购、生产、仓储及大厂准入（阿克苏诺贝尔 TRAQ、立邦 HSE V4.1、PPG 等）必查的三大法定管制清单：《易制毒化学品的分类和品种目录》（一/二/三类）、《易制爆危险化学品名录》与《中国严格限制的有毒化学品名录》。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`CN_CONTROLLED_CHEMICALS_THREE_LISTS`\n- **中文名称**：中国危险与重点管制化学品三清单（易制毒/易制爆/严格限制有毒）\n- **英文名称**：China Controlled Chemical Three Lists (Precursors, Explosive Precursors, Strictly Restricted Toxics)\n- **适用国家/地区**：中国\n- **适用行业**：全行业通用,涂料与水性材料,胶粘剂与油墨\n- **当前版本**：易制毒目录（2024-2025修订）/ 易制爆名录（2017）/ 严格限制有毒名录（2023-2025）\n- **发布/主管机构**：公安部、生态环境部、商务部、海关总署\n- **生效状态**：现行有效（生效日期：2023-01-01 / 2024-09-01）\n- **官方出处**：《易制毒化学品的分类和品种目录》、公安部《易制爆危险化学品名录（2017年版）》、《中国严格限制的有毒化学品名录》\n- **核算/测试方法**：按配方或原料 CAS 号精确命中识别；第一类易制毒与严格限制有毒化学品触发高危禁止/许可阻断，第二/三类易制毒及易制爆触发强制申报与台账管控警示。\n- **豁免总则**：部分低浓度混合物（如过氧化氢低于 8%）在公安治安管控中存在豁免情形，但填报阿克苏诺贝尔 TRAQ 与立邦 HSE 登记表时均须如实披露。\n\n## 分组汇总（共 5 组，124 条规则）\n\n### 第一类易制毒化学品（公安部高危管制前体） (`GRP_CN_PRECURSOR_C1`)\n- **规则数量**：18 条\n- **代表物质 CAS**：103-79-7(1-苯基-2-丙酮)、4676-39-5(3,4-亚甲基二氧苯基-2-丙酮)、120-57-0(胡椒醛（洋茉莉醛）)、94-59-7(黄樟素)、120-58-1(异黄樟素)、118-92-3(邻氨基苯甲酸)、299-42-3(麻黄素（麻黄碱）)、90-82-4(伪麻黄素（伪麻黄碱）)\n\n### 第二类易制毒化学品（管制化学配剂） (`GRP_CN_PRECURSOR_C2`)\n- **规则数量**：9 条\n- **代表物质 CAS**：103-82-2(苯乙酸)、108-24-7(醋酸酐（乙酸酐）)、67-66-3(三氯甲烷（氯仿）)、60-29-7(乙醚)、110-89-4(哌啶)、7726-95-6(溴素)、93-55-0(1-苯基-1-丙酮（苯丙酮）)、1451-82-7(2-溴-4-甲基苯丙酮)\n\n### 第三类易制毒化学品（常用管制溶剂与酸碱） (`GRP_CN_PRECURSOR_C3`)\n- **规则数量**：7 条\n- **代表物质 CAS**：108-88-3(甲苯)、67-64-1(丙酮)、78-93-3(甲基乙基酮（丁酮）)、7722-64-7(高锰酸钾)、7664-93-9(硫酸)、7647-01-0(盐酸)、96-48-0(γ-丁内酯（GBL）)\n\n### 易制爆危险化学品名录（公安部 2017 年版） (`GRP_CN_EXPLOSIVE_PRECURSORS`)\n- **规则数量**：60 条\n- **代表物质 CAS**：7697-37-2(硝酸)、6484-52-2(硝酸铵)、7757-79-1(硝酸钾)、7631-99-4(硝酸钠)、10022-31-8(硝酸钡)、10042-76-9(硝酸锶)、7761-88-8(硝酸银)、10099-74-8(硝酸铅)\n\n### 中国严格限制的有毒化学品名录（2023/2025 年版） (`GRP_CN_STRICTLY_RESTRICTED_TOXICS`)\n- **规则数量**：30 条\n- **代表物质 CAS**：1763-23-1(全氟辛基磺酸（PFOS）)、2795-39-3(全氟辛基磺酸钾)、307-35-7(全氟辛基磺酰氟（PFOSF）)、335-67-1(全氟辛酸（PFOA）)、3825-26-1(全氟辛酸铵（APFO）)、355-46-4(全氟己基磺酸（PFHxS）)、7439-97-6(汞)、7487-94-7(氯化汞)\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_CN_PRECURSOR_C1",
+      "name_zh": "第一类易制毒化学品（公安部高危管制前体）",
+      "name_en": "Class I Drug Precursors",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_PRECURSOR_C2",
+      "name_zh": "第二类易制毒化学品（管制化学配剂）",
+      "name_en": "Class II Drug Precursors",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_PRECURSOR_C3",
+      "name_zh": "第三类易制毒化学品（常用管制溶剂与酸碱）",
+      "name_en": "Class III Drug Precursors",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "name_zh": "易制爆危险化学品名录（公安部 2017 年版）",
+      "name_en": "Explosive Precursor Hazardous Chemicals",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "name_zh": "中国严格限制的有毒化学品名录（2023/2025 年版）",
+      "name_en": "Strictly Restricted Toxic Chemicals",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "103-79-7",
+      "substance_name": "1-苯基-2-丙酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "4676-39-5",
+      "substance_name": "3,4-亚甲基二氧苯基-2-丙酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "120-57-0",
+      "substance_name": "胡椒醛（洋茉莉醛）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "94-59-7",
+      "substance_name": "黄樟素",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "120-58-1",
+      "substance_name": "异黄樟素",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "118-92-3",
+      "substance_name": "邻氨基苯甲酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "299-42-3",
+      "substance_name": "麻黄素（麻黄碱）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "90-82-4",
+      "substance_name": "伪麻黄素（伪麻黄碱）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "14838-15-4",
+      "substance_name": "去甲麻黄素（苯丙醇胺）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "60-79-7",
+      "substance_name": "麦角新碱",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "113-15-5",
+      "substance_name": "麦角胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "82-58-6",
+      "substance_name": "麦角酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "21409-26-7",
+      "substance_name": "4-苯胺基-N-苯乙基哌啶（ANPP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "39742-60-4",
+      "substance_name": "N-苯乙基-4-哌啶酮（NPP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "288573-56-8",
+      "substance_name": "4-苯胺基-1-叔丁氧羰基哌啶（4-AP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "5449-12-7",
+      "substance_name": "α-苯乙酰乙酸甲酯（MAPA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "13605-48-6",
+      "substance_name": "3,4-亚甲基二氧苯基-2-丙酮缩水甘油酸甲酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C1",
+      "cas_no": "20320-59-6",
+      "substance_name": "α-苯乙酰乙腈（APAAN）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类易制毒化学品（严禁擅自采购使用，须公安许可）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第一类，生产、经营、购买、运输与进出口须取得公安机关及主管部门严格许可。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C2",
+      "cas_no": "103-82-2",
+      "substance_name": "苯乙酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类易制毒化学品（须备案证明与双人双锁台账管理）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第二类，含该组分之混合物须核实公安备案与流向申报要求。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C2",
+      "cas_no": "108-24-7",
+      "substance_name": "醋酸酐（乙酸酐）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类易制毒化学品（须备案证明与双人双锁台账管理）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第二类，含该组分之混合物须核实公安备案与流向申报要求。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C2",
+      "cas_no": "67-66-3",
+      "substance_name": "三氯甲烷（氯仿）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类易制毒化学品（须备案证明与双人双锁台账管理）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第二类，含该组分之混合物须核实公安备案与流向申报要求。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C2",
+      "cas_no": "60-29-7",
+      "substance_name": "乙醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类易制毒化学品（须备案证明与双人双锁台账管理）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第二类，含该组分之混合物须核实公安备案与流向申报要求。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C2",
+      "cas_no": "110-89-4",
+      "substance_name": "哌啶",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类易制毒化学品（须备案证明与双人双锁台账管理）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第二类，含该组分之混合物须核实公安备案与流向申报要求。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C2",
+      "cas_no": "7726-95-6",
+      "substance_name": "溴素",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类易制毒化学品（须备案证明与双人双锁台账管理）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第二类，含该组分之混合物须核实公安备案与流向申报要求。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C2",
+      "cas_no": "93-55-0",
+      "substance_name": "1-苯基-1-丙酮（苯丙酮）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类易制毒化学品（须备案证明与双人双锁台账管理）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第二类，含该组分之混合物须核实公安备案与流向申报要求。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C2",
+      "cas_no": "1451-82-7",
+      "substance_name": "2-溴-4-甲基苯丙酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类易制毒化学品（须备案证明与双人双锁台账管理）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第二类，含该组分之混合物须核实公安备案与流向申报要求。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C2",
+      "cas_no": "5337-93-9",
+      "substance_name": "4-甲基苯丙酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类易制毒化学品（须备案证明与双人双锁台账管理）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第二类，含该组分之混合物须核实公安备案与流向申报要求。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C3",
+      "cas_no": "108-88-3",
+      "substance_name": "甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第三类易制毒化学品（须购买备案与使用台账登记）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第三类，常规溶剂或酸碱混合物在境内采购及大厂 HSE 登记时须如实申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C3",
+      "cas_no": "67-64-1",
+      "substance_name": "丙酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第三类易制毒化学品（须购买备案与使用台账登记）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第三类，常规溶剂或酸碱混合物在境内采购及大厂 HSE 登记时须如实申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C3",
+      "cas_no": "78-93-3",
+      "substance_name": "甲基乙基酮（丁酮）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第三类易制毒化学品（须购买备案与使用台账登记）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第三类，常规溶剂或酸碱混合物在境内采购及大厂 HSE 登记时须如实申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C3",
+      "cas_no": "7722-64-7",
+      "substance_name": "高锰酸钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第三类易制毒化学品（须购买备案与使用台账登记）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第三类，常规溶剂或酸碱混合物在境内采购及大厂 HSE 登记时须如实申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C3",
+      "cas_no": "7664-93-9",
+      "substance_name": "硫酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第三类易制毒化学品（须购买备案与使用台账登记）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第三类，常规溶剂或酸碱混合物在境内采购及大厂 HSE 登记时须如实申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C3",
+      "cas_no": "7647-01-0",
+      "substance_name": "盐酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第三类易制毒化学品（须购买备案与使用台账登记）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第三类，常规溶剂或酸碱混合物在境内采购及大厂 HSE 登记时须如实申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_PRECURSOR_C3",
+      "cas_no": "96-48-0",
+      "substance_name": "γ-丁内酯（GBL）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "第三类易制毒化学品（须购买备案与使用台账登记）",
+      "scope": "列入《易制毒化学品的分类和品种目录》第三类，常规溶剂或酸碱混合物在境内采购及大厂 HSE 登记时须如实申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7697-37-2",
+      "substance_name": "硝酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "6484-52-2",
+      "substance_name": "硝酸铵",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7757-79-1",
+      "substance_name": "硝酸钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7631-99-4",
+      "substance_name": "硝酸钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "10022-31-8",
+      "substance_name": "硝酸钡",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "10042-76-9",
+      "substance_name": "硝酸锶",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7761-88-8",
+      "substance_name": "硝酸银",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "10099-74-8",
+      "substance_name": "硝酸铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "10124-37-5",
+      "substance_name": "硝酸钙",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "10377-60-3",
+      "substance_name": "硝酸镁",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "10025-91-9",
+      "substance_name": "三氯化锑",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "3811-04-9",
+      "substance_name": "氯酸钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7775-09-9",
+      "substance_name": "氯酸钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7601-90-3",
+      "substance_name": "高氯酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7778-74-7",
+      "substance_name": "高氯酸钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7601-89-0",
+      "substance_name": "高氯酸钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7790-98-9",
+      "substance_name": "高氯酸铵",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7791-03-9",
+      "substance_name": "高氯酸锂",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7778-50-9",
+      "substance_name": "重铬酸钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "10588-01-9",
+      "substance_name": "重铬酸钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7789-09-5",
+      "substance_name": "重铬酸铵",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7722-84-1",
+      "substance_name": "过氧化氢（双氧水，含量 >= 8%）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "1313-60-6",
+      "substance_name": "过氧化钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "17014-71-0",
+      "substance_name": "过氧化钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "1304-29-6",
+      "substance_name": "过氧化钡",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "1305-79-9",
+      "substance_name": "过氧化钙",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "1335-26-8",
+      "substance_name": "过氧化镁",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "1314-22-3",
+      "substance_name": "过氧化锌",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "94-36-0",
+      "substance_name": "过氧化二苯甲酰（BPO）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "1338-23-4",
+      "substance_name": "过氧化甲乙酮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "79-21-0",
+      "substance_name": "过氧乙酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7722-64-7",
+      "substance_name": "高锰酸钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "10101-50-5",
+      "substance_name": "高锰酸钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7723-14-0",
+      "substance_name": "红磷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7704-34-9",
+      "substance_name": "硫磺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7429-90-5",
+      "substance_name": "铝粉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7439-95-4",
+      "substance_name": "镁粉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7440-66-6",
+      "substance_name": "锌粉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7440-23-5",
+      "substance_name": "金属钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7440-09-7",
+      "substance_name": "金属钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7439-93-2",
+      "substance_name": "金属锂",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "16940-66-2",
+      "substance_name": "硼氢化钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "13762-51-1",
+      "substance_name": "硼氢化钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "16853-85-3",
+      "substance_name": "氢化铝锂",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "100-97-0",
+      "substance_name": "六亚甲基四胺（乌洛托品）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "75-52-5",
+      "substance_name": "硝基甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "79-24-3",
+      "substance_name": "硝基乙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "74-89-5",
+      "substance_name": "一甲胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "107-15-3",
+      "substance_name": "乙二胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "115-77-5",
+      "substance_name": "季戊四醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "88-89-1",
+      "substance_name": "2,4,6-三硝基苯酚（苦味酸）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "121-14-2",
+      "substance_name": "2,4-二硝基甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "606-20-2",
+      "substance_name": "2,6-二硝基甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "99-65-0",
+      "substance_name": "间二硝基苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "100-25-4",
+      "substance_name": "对二硝基苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7775-27-1",
+      "substance_name": "过硫酸钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7727-21-1",
+      "substance_name": "过硫酸钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7727-54-0",
+      "substance_name": "过硫酸铵",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "10544-72-6",
+      "substance_name": "四氧化二氮",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_EXPLOSIVE_PRECURSORS",
+      "cas_no": "7783-06-4",
+      "substance_name": "硫化氢",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "易制爆危险化学品（须实名登记、治安备案及流向监控）",
+      "scope": "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛基磺酸（PFOS）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "2795-39-3",
+      "substance_name": "全氟辛基磺酸钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "307-35-7",
+      "substance_name": "全氟辛基磺酰氟（PFOSF）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸（PFOA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "3825-26-1",
+      "substance_name": "全氟辛酸铵（APFO）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "355-46-4",
+      "substance_name": "全氟己基磺酸（PFHxS）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "7487-94-7",
+      "substance_name": "氯化汞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "21908-53-2",
+      "substance_name": "氧化汞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "1600-27-7",
+      "substance_name": "乙酸汞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "75-74-1",
+      "substance_name": "四甲基铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "78-00-2",
+      "substance_name": "四乙基铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "85535-84-8",
+      "substance_name": "短链氯化石蜡（C10-C13，SCCP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "25637-99-4",
+      "substance_name": "六溴环十二烷（HBCDD）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "3194-55-6",
+      "substance_name": "1,2,5,6,9,10-六溴环十二烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴二苯醚（DecaBDE）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "32534-81-9",
+      "substance_name": "五溴二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "32536-52-0",
+      "substance_name": "八溴二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "1336-36-3",
+      "substance_name": "多氯联苯（PCBs）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "56-35-9",
+      "substance_name": "氧化双(三丁基锡)（TBTO）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "1461-22-9",
+      "substance_name": "氯化三丁基锡",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "12001-28-4",
+      "substance_name": "青石棉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "12172-73-5",
+      "substance_name": "铁石棉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "12001-29-5",
+      "substance_name": "温石棉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "118-74-1",
+      "substance_name": "六氯苯（HCB）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "87-86-5",
+      "substance_name": "五氯苯酚（PCP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "87-68-3",
+      "substance_name": "六氯丁二烯（HCBD）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "13560-89-9",
+      "substance_name": "得克隆（Dechlorane Plus）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "25973-55-1",
+      "substance_name": "UV-328",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_CN_STRICTLY_RESTRICTED_TOXICS",
+      "cas_no": "72-43-5",
+      "substance_name": "甲氧滴滴涕",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "中国严格限制的有毒化学品（进出口须办环境管理放行通知单）",
+      "scope": "列入生态环境部、商务部与海关总署联合发布的《中国严格限制的有毒化学品名录》，进出口须申领环境管理放行通知单。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:general",
+        "market:cn"
+      ]
+    }
+  ]
+}

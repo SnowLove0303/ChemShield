@@ -1,0 +1,1101 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "CN_HJ_ECOLABEL_COATINGS",
+    "name_zh": "中国环境标志（十环认证）涂料与胶粘剂标准（HJ 2537 / HJ 2541 / HJ/T 414）",
+    "name_en": "China Environmental Labeling Technical Requirements for Coatings and Adhesives",
+    "country_region": "中国",
+    "industry": "涂料与水性材料,胶粘剂与油墨",
+    "version": "HJ 2537-2014 / HJ 2541-2016 / HJ/T 414-2007 现行版",
+    "profile": {
+      "authority": "中国生态环境部（原环境保护部）",
+      "status": "现行有效",
+      "effective_date": "2014-07-01 / 2016-05-01",
+      "source_ref": "HJ 2537-2014《环境标志产品技术要求 水性涂料》、HJ 2541-2016《环境标志产品技术要求 胶粘剂》、HJ/T 414-2007《室内装饰装修用溶剂型木器涂料》",
+      "calculation_method": "按产品施工状态或液态配方质量分数（mg/kg，ppm）核算，乙二醇醚类、苯系物、卤代烃、邻苯二甲酸酯按组加和判定。",
+      "exemption_rules": "外墙涂料与水性木器涂料苯系物总和放宽至 300 mg/kg、游离甲醛放宽至 100 mg/kg；本库默认以最严内墙涂料限值触发风险预警。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "cn_hj_ecolabel_coatings_authoritative",
+        "title": "中国环境标志（十环认证）涂料与胶粘剂标准权威说明",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN / en",
+        "official_ref": "HJ 2537-2014 / HJ 2541-2016 / HJ/T 414-2007",
+        "source_url": "https://www.mee.gov.cn/",
+        "source_path": "schemas/sources/cn_hj_ecolabel_coatings.md",
+        "content_markdown": "# 中国环境标志（十环认证）涂料与胶粘剂标准（HJ 2537 / HJ 2541 / HJ/T 414）（CN_HJ_ECOLABEL_COATINGS）权威法规源文件\n\n本法规包整合中国环境标志（十环认证）在涂料、水性材料与胶粘剂领域的三大核心标准：`HJ 2537-2014`（水性涂料）、`HJ 2541-2016`（胶粘剂）与 `HJ/T 414-2007`（室内装饰装修用溶剂型木器涂料），满足北新嘉宝莉、立邦、三棵树等国内头部涂料企业的原材料十环合规准入核查需求。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`CN_HJ_ECOLABEL_COATINGS`\n- **中文名称**：中国环境标志（十环认证）涂料与胶粘剂标准（HJ 2537 / HJ 2541 / HJ/T 414）\n- **英文名称**：China Environmental Labeling Technical Requirements for Coatings and Adhesives\n- **适用国家/地区**：中国\n- **适用行业**：涂料与水性材料,胶粘剂与油墨\n- **当前版本**：HJ 2537-2014 / HJ 2541-2016 / HJ/T 414-2007 现行版\n- **发布/主管机构**：中国生态环境部（原环境保护部）\n- **生效状态**：现行有效（生效日期：2014-07-01 / 2016-05-01）\n- **官方出处**：HJ 2537-2014《环境标志产品技术要求 水性涂料》、HJ 2541-2016《环境标志产品技术要求 胶粘剂》、HJ/T 414-2007《室内装饰装修用溶剂型木器涂料》\n- **核算/测试方法**：按产品施工状态或液态配方质量分数（mg/kg，ppm）核算，乙二醇醚类、苯系物、卤代烃、邻苯二甲酸酯按组加和判定。\n- **豁免总则**：外墙涂料与水性木器涂料苯系物总和放宽至 300 mg/kg、游离甲醛放宽至 100 mg/kg；本库默认以最严内墙涂料限值触发风险预警。\n\n## 分组汇总（共 7 组，64 条规则）\n\n### 十环认证限制乙二醇醚及其酯类（HJ 2537-2014 / HJ 2541-2016） (`GRP_HJ_GLYCOL_ETHERS`)\n- **规则数量**：15 条\n- **代表物质 CAS**：109-86-4(乙二醇甲醚)、110-49-6(乙二醇甲醚醋酸酯)、110-80-5(乙二醇乙醚)、111-15-9(乙二醇乙醚醋酸酯)、110-71-4(乙二醇二甲醚)、629-14-1(乙二醇二乙醚)、111-96-6(二乙二醇二甲醚)、112-36-7(二乙二醇二乙醚)\n\n### 十环认证苯系物总量与禁用苯（HJ 2537-2014 / HJ/T 414-2007） (`GRP_HJ_BENZENE_SERIES`)\n- **规则数量**：7 条\n- **代表物质 CAS**：71-43-2(苯)、108-88-3(甲苯)、100-41-4(乙苯)、1330-20-7(二甲苯（混合异构体）)、95-47-6(邻二甲苯)、108-38-3(间二甲苯)、106-42-3(对二甲苯)\n\n### 十环认证禁用卤代烃类溶剂（HJ 2537-2014 / HJ 2541-2016） (`GRP_HJ_HALOGENATED_HC`)\n- **规则数量**：12 条\n- **代表物质 CAS**：75-09-2(二氯甲烷)、67-66-3(三氯甲烷（氯仿）)、56-23-5(四氯化碳)、75-34-3(1,1-二氯乙烷)、107-06-2(1,2-二氯乙烷)、71-55-6(1,1,1-三氯乙烷)、79-00-5(1,1,2-三氯乙烷)、78-87-5(1,2-二氯丙烷)\n\n### 十环认证禁用烷基酚聚氧乙烯醚（APEO） (`GRP_HJ_APEO`)\n- **规则数量**：10 条\n- **代表物质 CAS**：25154-52-3(壬基酚（混合异构体）)、104-40-5(4-壬基酚)、84852-15-3(4-支链壬基酚)、9016-45-9(壬基酚聚氧乙烯醚（NPEO）)、26027-38-3(对壬基酚聚氧乙烯醚)、68412-54-4(支链壬基酚聚氧乙烯醚)、140-66-9(4-叔辛基酚)、1806-26-4(4-辛基酚)\n\n### 十环认证游离甲醛与游离二异氰酸酯限量 (`GRP_HJ_FORMALDEHYDE_ISOCYANATE`)\n- **规则数量**：6 条\n- **代表物质 CAS**：50-00-0(甲醛（游离甲醛）)、584-84-9(2,4-甲苯二异氰酸酯（2,4-TDI）)、91-08-7(2,6-甲苯二异氰酸酯（2,6-TDI）)、26471-62-5(甲苯二异氰酸酯（TDI 混合异构体）)、822-06-0(六亚甲基二异氰酸酯（HDI 单体）)、101-68-8(4,4'-二苯基甲烷二异氰酸酯（MDI）)\n\n### 十环认证受限邻苯二甲酸酯类增塑剂 (`GRP_HJ_PHTHALATES`)\n- **规则数量**：7 条\n- **代表物质 CAS**：117-81-7(邻苯二甲酸二(2-乙基己基)酯（DEHP）)、84-74-2(邻苯二甲酸二丁酯（DBP）)、85-68-7(邻苯二甲酸丁苄酯（BBP）)、84-69-5(邻苯二甲酸二异丁酯（DIBP）)、117-84-0(邻苯二甲酸二正辛酯（DNOP）)、28553-12-0(邻苯二甲酸二异壬酯（DINP）)、26761-40-0(邻苯二甲酸二异癸酯（DIDP）)\n\n### 十环认证可溶性重金属限量（铅/镉/铬/汞） (`GRP_HJ_SOLUBLE_METALS`)\n- **规则数量**：7 条\n- **代表物质 CAS**：7439-92-1(铅（以可溶性铅计）)、7440-43-9(镉（以可溶性镉计）)、7440-47-3(铬（以可溶性铬计）)、18540-29-9(六价铬)、7439-97-6(汞（以可溶性汞计）)、7758-97-6(铬酸铅)、1309-60-0(二氧化铅)\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_HJ_GLYCOL_ETHERS",
+      "name_zh": "十环认证限制乙二醇醚及其酯类（HJ 2537-2014 / HJ 2541-2016）",
+      "name_en": "Glycol Ethers and Esters",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HJ_BENZENE_SERIES",
+      "name_zh": "十环认证苯系物总量与禁用苯（HJ 2537-2014 / HJ/T 414-2007）",
+      "name_en": "Benzene Series Compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HJ_HALOGENATED_HC",
+      "name_zh": "十环认证禁用卤代烃类溶剂（HJ 2537-2014 / HJ 2541-2016）",
+      "name_en": "Halogenated Hydrocarbons",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HJ_APEO",
+      "name_zh": "十环认证禁用烷基酚聚氧乙烯醚（APEO）",
+      "name_en": "Alkylphenol Ethoxylates (APEO)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HJ_FORMALDEHYDE_ISOCYANATE",
+      "name_zh": "十环认证游离甲醛与游离二异氰酸酯限量",
+      "name_en": "Free Formaldehyde and Diisocyanates",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HJ_PHTHALATES",
+      "name_zh": "十环认证受限邻苯二甲酸酯类增塑剂",
+      "name_en": "Restricted Phthalates",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_HJ_SOLUBLE_METALS",
+      "name_zh": "十环认证可溶性重金属限量（铅/镉/铬/汞）",
+      "name_en": "Soluble Heavy Metals",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "109-86-4",
+      "substance_name": "乙二醇甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "110-49-6",
+      "substance_name": "乙二醇甲醚醋酸酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "110-80-5",
+      "substance_name": "乙二醇乙醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "111-15-9",
+      "substance_name": "乙二醇乙醚醋酸酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "110-71-4",
+      "substance_name": "乙二醇二甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "629-14-1",
+      "substance_name": "乙二醇二乙醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "111-96-6",
+      "substance_name": "二乙二醇二甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "112-36-7",
+      "substance_name": "二乙二醇二乙醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "112-49-2",
+      "substance_name": "三乙二醇二甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "111-76-2",
+      "substance_name": "乙二醇丁醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "112-07-2",
+      "substance_name": "乙二醇丁醚醋酸酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "111-77-3",
+      "substance_name": "二乙二醇甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "112-34-5",
+      "substance_name": "二乙二醇丁醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "1589-47-5",
+      "substance_name": "2-甲氧基丙醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_GLYCOL_ETHERS",
+      "cas_no": "70657-70-4",
+      "substance_name": "2-甲氧基丙醇醋酸酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 300.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 300 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料与 HJ 2541-2016 胶粘剂要求，乙二醇醚及其酯类总和不得超过 300 mg/kg，且不得人为添加。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_BENZENE_SERIES",
+      "cas_no": "71-43-2",
+      "substance_name": "苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "不得人为添加（检出限以下）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，严禁将苯作为溶剂或原料人为添加。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_BENZENE_SERIES",
+      "cas_no": "108-88-3",
+      "substance_name": "甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "苯系物总和 <= 100 mg/kg（内墙）/ <= 300 mg/kg（外墙木器）",
+      "scope": "依据 HJ 2537-2014，水性内墙涂料苯、甲苯、二甲苯及乙苯总和限值 100 mg/kg，外墙及水性木器涂料 300 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_BENZENE_SERIES",
+      "cas_no": "100-41-4",
+      "substance_name": "乙苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "苯系物总和 <= 100 mg/kg（内墙）/ <= 300 mg/kg（外墙木器）",
+      "scope": "依据 HJ 2537-2014，乙苯计入苯系物总量管控，内墙限值 100 mg/kg，外墙及木器涂料 300 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_BENZENE_SERIES",
+      "cas_no": "1330-20-7",
+      "substance_name": "二甲苯（混合异构体）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "苯系物总和 <= 100 mg/kg（内墙）/ <= 300 mg/kg（外墙木器）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，二甲苯计入苯系物总量限值管控。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_BENZENE_SERIES",
+      "cas_no": "95-47-6",
+      "substance_name": "邻二甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "苯系物总和 <= 100 mg/kg（内墙）/ <= 300 mg/kg（外墙木器）",
+      "scope": "依据 HJ 2537-2014，邻二甲苯计入苯系物总量限值管控。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_BENZENE_SERIES",
+      "cas_no": "108-38-3",
+      "substance_name": "间二甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "苯系物总和 <= 100 mg/kg（内墙）/ <= 300 mg/kg（外墙木器）",
+      "scope": "依据 HJ 2537-2014，间二甲苯计入苯系物总量限值管控。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_BENZENE_SERIES",
+      "cas_no": "106-42-3",
+      "substance_name": "对二甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "苯系物总和 <= 100 mg/kg（内墙）/ <= 300 mg/kg（外墙木器）",
+      "scope": "依据 HJ 2537-2014，对二甲苯计入苯系物总量限值管控。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "75-09-2",
+      "substance_name": "二氯甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "67-66-3",
+      "substance_name": "三氯甲烷（氯仿）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "56-23-5",
+      "substance_name": "四氯化碳",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "75-34-3",
+      "substance_name": "1,1-二氯乙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "107-06-2",
+      "substance_name": "1,2-二氯乙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "71-55-6",
+      "substance_name": "1,1,1-三氯乙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "79-00-5",
+      "substance_name": "1,1,2-三氯乙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "78-87-5",
+      "substance_name": "1,2-二氯丙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "79-01-6",
+      "substance_name": "三氯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "127-18-4",
+      "substance_name": "四氯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "95-50-1",
+      "substance_name": "邻二氯苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_HALOGENATED_HC",
+      "cas_no": "106-46-7",
+      "substance_name": "对二氯苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "卤代烃总和 <= 500 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 水性涂料及 HJ 2541-2016 胶粘剂要求，卤代烃溶剂不得人为添加，检出总量不超过 500 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_APEO",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚（混合异构体）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 1000 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，烷基酚聚氧乙烯醚（APEO）及对应烷基酚不得人为添加，总量限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_APEO",
+      "cas_no": "104-40-5",
+      "substance_name": "4-壬基酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 1000 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，烷基酚聚氧乙烯醚（APEO）及对应烷基酚不得人为添加，总量限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_APEO",
+      "cas_no": "84852-15-3",
+      "substance_name": "4-支链壬基酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 1000 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，烷基酚聚氧乙烯醚（APEO）及对应烷基酚不得人为添加，总量限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_APEO",
+      "cas_no": "9016-45-9",
+      "substance_name": "壬基酚聚氧乙烯醚（NPEO）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 1000 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，烷基酚聚氧乙烯醚（APEO）及对应烷基酚不得人为添加，总量限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_APEO",
+      "cas_no": "26027-38-3",
+      "substance_name": "对壬基酚聚氧乙烯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 1000 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，烷基酚聚氧乙烯醚（APEO）及对应烷基酚不得人为添加，总量限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_APEO",
+      "cas_no": "68412-54-4",
+      "substance_name": "支链壬基酚聚氧乙烯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 1000 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，烷基酚聚氧乙烯醚（APEO）及对应烷基酚不得人为添加，总量限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_APEO",
+      "cas_no": "140-66-9",
+      "substance_name": "4-叔辛基酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 1000 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，烷基酚聚氧乙烯醚（APEO）及对应烷基酚不得人为添加，总量限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_APEO",
+      "cas_no": "1806-26-4",
+      "substance_name": "4-辛基酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 1000 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，烷基酚聚氧乙烯醚（APEO）及对应烷基酚不得人为添加，总量限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_APEO",
+      "cas_no": "9002-93-1",
+      "substance_name": "辛基酚聚氧乙烯醚（OPEO）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 1000 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，烷基酚聚氧乙烯醚（APEO）及对应烷基酚不得人为添加，总量限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_APEO",
+      "cas_no": "9036-19-5",
+      "substance_name": "对叔辛基酚聚氧乙烯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 1000 mg/kg（不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，烷基酚聚氧乙烯醚（APEO）及对应烷基酚不得人为添加，总量限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_FORMALDEHYDE_ISOCYANATE",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛（游离甲醛）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "limit_text": "<= 50 mg/kg（水性内墙）/ <= 100 mg/kg（外墙木器及水基胶）",
+      "scope": "依据 HJ 2537-2014，水性内墙涂料游离甲醛限值 50 mg/kg，外墙涂料、水性木器涂料及 HJ 2541-2016 水基胶粘剂限值 100 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_FORMALDEHYDE_ISOCYANATE",
+      "cas_no": "584-84-9",
+      "substance_name": "2,4-甲苯二异氰酸酯（2,4-TDI）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "游离 TDI <= 1000 mg/kg（0.1%）",
+      "scope": "依据 HJ/T 414-2007 与 HJ 2541-2016 聚氨酯类涂料及胶粘剂要求，游离 TDI 含量不得超过 0.1%（1000 mg/kg）。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_FORMALDEHYDE_ISOCYANATE",
+      "cas_no": "91-08-7",
+      "substance_name": "2,6-甲苯二异氰酸酯（2,6-TDI）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "游离 TDI <= 1000 mg/kg（0.1%）",
+      "scope": "依据 HJ/T 414-2007 与 HJ 2541-2016，游离 TDI 异构体总和不得超过 0.1%（1000 mg/kg）。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_FORMALDEHYDE_ISOCYANATE",
+      "cas_no": "26471-62-5",
+      "substance_name": "甲苯二异氰酸酯（TDI 混合异构体）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "游离 TDI <= 1000 mg/kg（0.1%）",
+      "scope": "依据 HJ/T 414-2007 与 HJ 2541-2016，游离 TDI 总量不得超过 0.1%（1000 mg/kg）。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_FORMALDEHYDE_ISOCYANATE",
+      "cas_no": "822-06-0",
+      "substance_name": "六亚甲基二异氰酸酯（HDI 单体）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 2000.0,
+      "limit_unit": "ppm",
+      "limit_text": "游离 HDI <= 2000 mg/kg（0.2%）",
+      "scope": "参照国内涂料大厂十环配套固化剂标准，水性聚氨酯固化剂中游离 HDI 单体应严控在 0.2%（2000 mg/kg）以内。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_FORMALDEHYDE_ISOCYANATE",
+      "cas_no": "101-68-8",
+      "substance_name": "4,4'-二苯基甲烷二异氰酸酯（MDI）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "游离二异氰酸酯 <= 1000 mg/kg（0.1%）",
+      "scope": "依据 HJ 2541-2016 聚氨酯胶粘剂环保要求，严格控制游离二异氰酸酯单体残留。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_PHTHALATES",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯（DEHP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 1000 mg/kg（0.1%，不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，受限邻苯二甲酸酯类增塑剂不得人为添加，总和限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_PHTHALATES",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯（DBP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 1000 mg/kg（0.1%，不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，受限邻苯二甲酸酯类增塑剂不得人为添加，总和限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_PHTHALATES",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯（BBP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 1000 mg/kg（0.1%，不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，受限邻苯二甲酸酯类增塑剂不得人为添加，总和限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_PHTHALATES",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯（DIBP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 1000 mg/kg（0.1%，不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，受限邻苯二甲酸酯类增塑剂不得人为添加，总和限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_PHTHALATES",
+      "cas_no": "117-84-0",
+      "substance_name": "邻苯二甲酸二正辛酯（DNOP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 1000 mg/kg（0.1%，不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，受限邻苯二甲酸酯类增塑剂不得人为添加，总和限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_PHTHALATES",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯（DINP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 1000 mg/kg（0.1%，不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，受限邻苯二甲酸酯类增塑剂不得人为添加，总和限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_PHTHALATES",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯（DIDP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "总和 <= 1000 mg/kg（0.1%，不得人为添加）",
+      "scope": "依据 HJ 2537-2014 与 HJ 2541-2016，受限邻苯二甲酸酯类增塑剂不得人为添加，总和限值 1000 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_SOLUBLE_METALS",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅（以可溶性铅计）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "limit_text": "可溶性铅 <= 90 mg/kg",
+      "scope": "依据 HJ 2537-2014 与 HJ/T 414-2007，涂料产品可溶性重金属限量要求为铅 <= 90 mg/kg、镉 <= 75 mg/kg、铬 <= 60 mg/kg、汞 <= 60 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_SOLUBLE_METALS",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉（以可溶性镉计）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "limit_text": "可溶性镉 <= 75 mg/kg",
+      "scope": "依据 HJ 2537-2014 与 HJ/T 414-2007，涂料产品可溶性重金属限量要求为铅 <= 90 mg/kg、镉 <= 75 mg/kg、铬 <= 60 mg/kg、汞 <= 60 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_SOLUBLE_METALS",
+      "cas_no": "7440-47-3",
+      "substance_name": "铬（以可溶性铬计）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "可溶性铬 <= 60 mg/kg",
+      "scope": "依据 HJ 2537-2014 与 HJ/T 414-2007，涂料产品可溶性重金属限量要求为铅 <= 90 mg/kg、镉 <= 75 mg/kg、铬 <= 60 mg/kg、汞 <= 60 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_SOLUBLE_METALS",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "可溶性铬 <= 60 mg/kg（且不得人为添加六价铬化合物）",
+      "scope": "依据 HJ 2537-2014 与 HJ/T 414-2007，涂料产品可溶性重金属限量要求为铅 <= 90 mg/kg、镉 <= 75 mg/kg、铬 <= 60 mg/kg、汞 <= 60 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_SOLUBLE_METALS",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞（以可溶性汞计）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "可溶性汞 <= 60 mg/kg（不得人为添加汞化合物）",
+      "scope": "依据 HJ 2537-2014 与 HJ/T 414-2007，涂料产品可溶性重金属限量要求为铅 <= 90 mg/kg、镉 <= 75 mg/kg、铬 <= 60 mg/kg、汞 <= 60 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_SOLUBLE_METALS",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "limit_text": "含铅及六价铬颜料禁止人为添加（可溶性铅 <= 90 mg/kg）",
+      "scope": "依据 HJ 2537-2014 与 HJ/T 414-2007，涂料产品可溶性重金属限量要求为铅 <= 90 mg/kg、镉 <= 75 mg/kg、铬 <= 60 mg/kg、汞 <= 60 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    },
+    {
+      "group_code": "GRP_HJ_SOLUBLE_METALS",
+      "cas_no": "1309-60-0",
+      "substance_name": "二氧化铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "limit_text": "含铅化合物受可溶性铅 <= 90 mg/kg 限制",
+      "scope": "依据 HJ 2537-2014 与 HJ/T 414-2007，涂料产品可溶性重金属限量要求为铅 <= 90 mg/kg、镉 <= 75 mg/kg、铬 <= 60 mg/kg、汞 <= 60 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "market:cn"
+      ]
+    }
+  ]
+}

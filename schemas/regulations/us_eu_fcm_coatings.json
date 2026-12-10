@@ -1,0 +1,1163 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "US_EU_FCM_COATINGS",
+    "name_zh": "欧美食品接触涂层与胶粘剂法规（FDA 21 CFR / EU 10/2011 / EU 2024/3190）",
+    "name_en": "US FDA 21 CFR 175/176 & EU (EU) No 10/2011 & (EU) 2024/3190 Food Contact Coatings",
+    "country_region": "欧盟/欧洲,北美洲",
+    "industry": "涂料与水性材料,胶粘剂与油墨,高分子与塑胶",
+    "version": "EU 2024/3190 (2025生效) & EU 10/2011 (2023/1442) & FDA 21 CFR 175.300/175.105",
+    "profile": {
+      "authority": "欧盟委员会（EC）、美国食品药品监督管理局（FDA）、瑞士联邦食品安全局（FSVO）",
+      "status": "现行有效",
+      "effective_date": "2025-01-20（EU 2024/3190 生效）",
+      "source_ref": "Regulation (EU) 2024/3190、Regulation (EU) No 10/2011、US FDA 21 CFR 175.300 / 175.105 / 176.170、Swiss Ordinance SR 817.023.21",
+      "calculation_method": "配方中禁止有意添加的双酚/PFAS/PAA 触发直接禁令判定；受特定迁移限量（SML）管控的单体与助剂按配方残留风险提示并对照 SML 实测复核。",
+      "exemption_rules": "欧盟 (EU) 2024/3190 仅对容积大于 1000 升的大型食品储罐内壁涂层及特定滤膜保留极窄豁免，普通食品包装与罐头涂层须在过渡期内彻底无双酚 A。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "us_eu_fcm_coatings_authoritative",
+        "title": "欧美食品接触涂层与胶粘剂法规权威说明",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN / en",
+        "official_ref": "Regulation (EU) 2024/3190 & (EU) No 10/2011 & US FDA 21 CFR 175.300",
+        "source_url": "https://eur-lex.europa.eu/",
+        "source_path": "schemas/sources/us_eu_fcm_coatings.md",
+        "content_markdown": "# 欧美食品接触涂层与胶粘剂法规（FDA 21 CFR / EU 10/2011 / EU 2024/3190）（US_EU_FCM_COATINGS）权威法规源文件\n\n本法规包对应阿克苏诺贝尔 TRAQ 2024 v11.0 第五部分（Food Contact Europe & North America）核心要求，整合欧盟 `(EU) 2024/3190` 食品接触材料双酚禁令（2025-01-20 生效）、`(EU) No 10/2011` 关键单体/PAA/重金属迁移限量、瑞士 `SR 817.023.21` 包装油墨与 UV 涂层光引发剂要求，以及美国 `FDA 21 CFR 175.300 / 175.105 / 176.170` 涂层与胶粘剂规范。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`US_EU_FCM_COATINGS`\n- **中文名称**：欧美食品接触涂层与胶粘剂法规（FDA 21 CFR / EU 10/2011 / EU 2024/3190）\n- **英文名称**：US FDA 21 CFR 175/176 & EU (EU) No 10/2011 & (EU) 2024/3190 Food Contact Coatings\n- **适用国家/地区**：欧盟/欧洲,北美洲\n- **适用行业**：涂料与水性材料,胶粘剂与油墨,高分子与塑胶\n- **当前版本**：EU 2024/3190 (2025生效) & EU 10/2011 (2023/1442) & FDA 21 CFR 175.300/175.105\n- **发布/主管机构**：欧盟委员会（EC）、美国食品药品监督管理局（FDA）、瑞士联邦食品安全局（FSVO）\n- **生效状态**：现行有效（生效日期：2025-01-20（EU 2024/3190 生效））\n- **官方出处**：Regulation (EU) 2024/3190、Regulation (EU) No 10/2011、US FDA 21 CFR 175.300 / 175.105 / 176.170、Swiss Ordinance SR 817.023.21\n- **核算/测试方法**：配方中禁止有意添加的双酚/PFAS/PAA 触发直接禁令判定；受特定迁移限量（SML）管控的单体与助剂按配方残留风险提示并对照 SML 实测复核。\n- **豁免总则**：欧盟 (EU) 2024/3190 仅对容积大于 1000 升的大型食品储罐内壁涂层及特定滤膜保留极窄豁免，普通食品包装与罐头涂层须在过渡期内彻底无双酚 A。\n\n## 分组汇总（共 5 组，61 条规则）\n\n### 欧盟 (EU) 2024/3190 食品接触材料双酚及环氧衍生物禁令 (`GRP_EU_2024_3190_BISPHENOLS`)\n- **规则数量**：7 条\n- **代表物质 CAS**：80-05-7(双酚 A（BPA）)、80-09-1(双酚 S（BPS）)、620-92-8(双酚 F（BPF）)、1478-61-1(双酚 AF（BPAF）)、77-40-7(双酚 B（BPB）)、1675-54-3(双酚 A 二缩水甘油醚（BADGE）)、2095-03-6(双酚 F 二缩水甘油醚（BFDGE）)\n\n### 欧盟 (EU) No 10/2011 与 FDA 21 CFR 175.300 涂层关键单体残留/迁移限制 (`GRP_EU_10_2011_MONOMERS_SML`)\n- **规则数量**：20 条\n- **代表物质 CAS**：79-06-1(丙烯酰胺)、107-13-1(丙烯腈)、75-01-4(氯乙烯单体（VCM）)、75-35-4(偏二氯乙烯)、106-99-0(1,3-丁二烯)、50-00-0(甲醛)、75-07-0(乙醛)、108-78-1(三聚氰胺)\n\n### 食品接触材料初级芳香胺（PAA）零检出限制 (`GRP_EU_US_FCM_PAA_AMINES`)\n- **规则数量**：12 条\n- **代表物质 CAS**：62-53-3(苯胺)、95-53-4(邻甲苯胺)、95-80-7(2,4-二氨基甲苯)、101-77-9(4,4'-二氨基二苯甲烷（MDA）)、101-80-4(4,4'-二氨基二苯醚)、92-87-5(联苯胺)、91-94-1(3,3'-二氯联苯胺)、90-04-0(邻氨基苯甲醚)\n\n### 食品接触涂层与油墨受限增塑剂、光引发剂与 PFAS (`GRP_EU_US_FCM_ADDITIVES`)\n- **规则数量**：12 条\n- **代表物质 CAS**：117-81-7(邻苯二甲酸二(2-乙基己基)酯（DEHP）)、84-74-2(邻苯二甲酸二丁酯（DBP）)、85-68-7(邻苯二甲酸丁苄酯（BBP）)、28553-12-0(邻苯二甲酸二异壬酯（DINP）)、26761-40-0(邻苯二甲酸二异癸酯（DIDP）)、119-61-9(二苯甲酮（光引发剂）)、134-84-9(4-甲基二苯甲酮（光引发剂）)、5495-84-1(2-异丙基硫杂蒽酮（ITX 光引发剂）)\n\n### 食品接触材料重金属特定迁移与禁限要求 (`GRP_EU_US_FCM_METALS`)\n- **规则数量**：10 条\n- **代表物质 CAS**：7439-92-1(铅)、7440-43-9(镉)、7439-97-6(汞)、7440-38-2(砷)、18540-29-9(六价铬)、7440-36-0(锑)、7440-39-3(钡)、7440-48-4(钴)\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_EU_2024_3190_BISPHENOLS",
+      "name_zh": "欧盟 (EU) 2024/3190 食品接触材料双酚及环氧衍生物禁令",
+      "name_en": "EU 2024/3190 Bisphenols Ban",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_EU_10_2011_MONOMERS_SML",
+      "name_zh": "欧盟 (EU) No 10/2011 与 FDA 21 CFR 175.300 涂层关键单体残留/迁移限制",
+      "name_en": "FCM Coating Monomers SML",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_EU_US_FCM_PAA_AMINES",
+      "name_zh": "食品接触材料初级芳香胺（PAA）零检出限制",
+      "name_en": "Primary Aromatic Amines (PAA)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_EU_US_FCM_ADDITIVES",
+      "name_zh": "食品接触涂层与油墨受限增塑剂、光引发剂与 PFAS",
+      "name_en": "FCM Restricted Additives and Photoinitiators",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_EU_US_FCM_METALS",
+      "name_zh": "食品接触材料重金属特定迁移与禁限要求",
+      "name_en": "FCM Heavy Metals SML",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_EU_2024_3190_BISPHENOLS",
+      "cas_no": "80-05-7",
+      "substance_name": "双酚 A（BPA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止有意添加（(EU) 2024/3190 全面禁令）",
+      "scope": "依据欧盟法规 (EU) 2024/3190（2025-01-20 生效，废止 2018/213），禁止在食品接触清漆、涂层、塑料、油墨与胶粘剂中有意使用双酚 A。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_2024_3190_BISPHENOLS",
+      "cas_no": "80-09-1",
+      "substance_name": "双酚 S（BPS）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止有意添加（(EU) 2024/3190 危害双酚类）",
+      "scope": "双酚 S 具有统一分类生殖毒性与内分泌干扰危害，受欧盟 (EU) 2024/3190 食品接触禁令限制。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_2024_3190_BISPHENOLS",
+      "cas_no": "620-92-8",
+      "substance_name": "双酚 F（BPF）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "受限双酚替代物（须核查 (EU) 2024/3190 与瑞士清单）",
+      "scope": "欧盟食品接触涂层严格管控双酚 F 及相关环氧衍生物，避免有害替代。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_2024_3190_BISPHENOLS",
+      "cas_no": "1478-61-1",
+      "substance_name": "双酚 AF（BPAF）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止有意添加（(EU) 2024/3190 危害双酚类）",
+      "scope": "双酚 AF 属欧盟统一分类危害双酚类，禁止用于食品接触涂层与胶粘剂。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_2024_3190_BISPHENOLS",
+      "cas_no": "77-40-7",
+      "substance_name": "双酚 B（BPB）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止有意添加（(EU) 2024/3190 危害双酚类）",
+      "scope": "双酚 B 属高关注内分泌干扰双酚类，禁止用于食品接触涂层与包装材料。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_2024_3190_BISPHENOLS",
+      "cas_no": "1675-54-3",
+      "substance_name": "双酚 A 二缩水甘油醚（BADGE）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止用于食品接触涂层（(EU) 2024/3190 与 (EC) 1895/2005）",
+      "scope": "依据 (EU) 2024/3190 食品接触双酚衍生物禁令（大容量 >1000L 储罐除外），BADGE 不得用于一般食品接触涂层。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_2024_3190_BISPHENOLS",
+      "cas_no": "2095-03-6",
+      "substance_name": "双酚 F 二缩水甘油醚（BFDGE）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止使用（(EC) 1895/2005）",
+      "scope": "依据欧盟 (EC) 1895/2005 法规，食品接触涂层与胶粘剂禁止使用 BFDGE。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "79-06-1",
+      "substance_name": "丙烯酰胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 0.01 mg/kg（不得检出）",
+      "scope": "欧盟 (EU) No 10/2011 附件 I 规定丙烯酰胺特定迁移限量为不得检出（0.01 mg/kg）。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "107-13-1",
+      "substance_name": "丙烯腈",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 0.01 mg/kg（不得检出）",
+      "scope": "欧盟 (EU) No 10/2011 与 FDA 21 CFR 175.300 均要求丙烯腈单体迁移不得检出（DL=0.01 mg/kg）。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "75-01-4",
+      "substance_name": "氯乙烯单体（VCM）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "残留 <= 1 mg/kg 且 SML 不得检出（0.01 mg/kg）",
+      "scope": "欧盟 (EU) No 10/2011 规定材料中残留 <= 1 mg/kg 且迁移不得检出。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "75-35-4",
+      "substance_name": "偏二氯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "SML 不得检出（0.01 mg/kg）",
+      "scope": "欧盟 (EU) No 10/2011 与 FDA 21 CFR 175.300 严格限制偏二氯乙烯单体残留。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "106-99-0",
+      "substance_name": "1,3-丁二烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "残留 <= 1 mg/kg 且 SML 不得检出",
+      "scope": "欧盟 (EU) No 10/2011 规定 1,3-丁二烯残留不得超过 1 mg/kg 且迁移不得检出。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15.0,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 15 mg/kg",
+      "scope": "欧盟 (EU) No 10/2011 附件 I 规定甲醛特定迁移限量 SML = 15 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "75-07-0",
+      "substance_name": "乙醛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 6.0,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 6 mg/kg",
+      "scope": "欧盟 (EU) No 10/2011 规定乙醛特定迁移限量 SML = 6 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "108-78-1",
+      "substance_name": "三聚氰胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 2.5,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 2.5 mg/kg（婴幼儿用品 1.0 mg/kg）",
+      "scope": "欧盟 (EU) No 10/2011 规定三聚氰胺 SML = 2.5 mg/kg，婴幼儿食品接触产品 1.0 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "108-95-2",
+      "substance_name": "苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 3.0,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 3 mg/kg",
+      "scope": "欧盟 (EU) No 10/2011 规定苯酚 SML = 3 mg/kg，FDA 21 CFR 175.300 亦严格限制酚醛涂层游离酚。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "100-42-5",
+      "substance_name": "苯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 40.0,
+      "limit_unit": "ppm",
+      "limit_text": "低残留受控单体（FDA 21 CFR 175.300 / EU 10/2011 修订关注）",
+      "scope": "食品接触丙烯酸苯乙烯树脂需严控游离苯乙烯单体残留及迁移。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "140-88-5",
+      "substance_name": "丙烯酸乙酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 6.0,
+      "limit_unit": "ppm",
+      "limit_text": "SML(T) <= 6 mg/kg（以丙烯酸计）",
+      "scope": "欧盟 (EU) No 10/2011 附件 I 组限值 SML(T) = 6 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "141-32-2",
+      "substance_name": "丙烯酸丁酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 6.0,
+      "limit_unit": "ppm",
+      "limit_text": "SML(T) <= 6 mg/kg（以丙烯酸计）",
+      "scope": "欧盟 (EU) No 10/2011 附件 I 组限值 SML(T) = 6 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "80-62-6",
+      "substance_name": "甲基丙烯酸甲酯（MMA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 6.0,
+      "limit_unit": "ppm",
+      "limit_text": "SML(T) <= 6 mg/kg（以甲基丙烯酸计）",
+      "scope": "欧盟 (EU) No 10/2011 附件 I 组限值 SML(T) = 6 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "584-84-9",
+      "substance_name": "2,4-甲苯二异氰酸酯（TDI）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "终产品残留 <= 1 mg/kg（以 NCO 计）",
+      "scope": "欧盟 (EU) No 10/2011 附件 I 规定聚氨酯食品接触涂层/胶粘剂终产品中游离异氰酸酯残留 <= 1 mg/kg（以 NCO 计）。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "91-08-7",
+      "substance_name": "2,6-甲苯二异氰酸酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "终产品残留 <= 1 mg/kg（以 NCO 计）",
+      "scope": "欧盟 (EU) No 10/2011 聚氨酯涂层与胶粘剂游离异氰酸酯残留 <= 1 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "101-68-8",
+      "substance_name": "4,4'-二苯基甲烷二异氰酸酯（MDI）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "终产品残留 <= 1 mg/kg（以 NCO 计）",
+      "scope": "欧盟 (EU) No 10/2011 规定终产品中游离 MDI 残留 <= 1 mg/kg（以 NCO 计）。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "822-06-0",
+      "substance_name": "六亚甲基二异氰酸酯（HDI）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "终产品残留 <= 1 mg/kg（以 NCO 计）",
+      "scope": "欧盟 (EU) No 10/2011 规定终产品中游离 HDI 残留 <= 1 mg/kg（以 NCO 计）。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "4098-71-9",
+      "substance_name": "异佛尔酮二异氰酸酯（IPDI）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "终产品残留 <= 1 mg/kg（以 NCO 计）",
+      "scope": "欧盟 (EU) No 10/2011 规定终产品中游离 IPDI 残留 <= 1 mg/kg（以 NCO 计）。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "106-89-8",
+      "substance_name": "环氧氯丙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "残留 <= 1 mg/kg 且 SML 不得检出",
+      "scope": "欧盟 (EU) No 10/2011 规定环氧树脂原料环氧氯丙烷残留不得超过 1 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_10_2011_MONOMERS_SML",
+      "cas_no": "75-21-8",
+      "substance_name": "环氧乙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "残留 <= 1 mg/kg 且 SML 不得检出",
+      "scope": "欧盟 (EU) No 10/2011 规定环氧乙烷残留不得超过 1 mg/kg。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "62-53-3",
+      "substance_name": "苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "95-53-4",
+      "substance_name": "邻甲苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "95-80-7",
+      "substance_name": "2,4-二氨基甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "101-77-9",
+      "substance_name": "4,4'-二氨基二苯甲烷（MDA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "101-80-4",
+      "substance_name": "4,4'-二氨基二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "92-87-5",
+      "substance_name": "联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "91-94-1",
+      "substance_name": "3,3'-二氯联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "90-04-0",
+      "substance_name": "邻氨基苯甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "106-47-8",
+      "substance_name": "对氯苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "95-69-2",
+      "substance_name": "4-氯邻甲苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "120-71-8",
+      "substance_name": "2-甲氧基-5-甲基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_PAA_AMINES",
+      "cas_no": "101-14-4",
+      "substance_name": "4,4'-亚甲基双(2-氯苯胺)（MOCA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（CMR 级 PAA <= 0.002 mg/kg，其余 <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订），聚氨酯胶粘剂与涂层迁移出的 CMR 1A/1B 级初级芳香胺不得检出（0.002 mg/kg）。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯（DEHP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.6,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 0.6 mg/kg（(EU) 2023/1442 修订）",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯（DBP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.12,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 0.12 mg/kg（(EU) 2023/1442 修订）",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯（BBP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 6.0,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 6 mg/kg（(EU) 2023/1442 修订）",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯（DINP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.8,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 1.8 mg/kg（与 DIDP 合计限制）",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯（DIDP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.8,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 1.8 mg/kg（禁止接触脂肪类食品）",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "119-61-9",
+      "substance_name": "二苯甲酮（光引发剂）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.6,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 0.6 mg/kg（EU 10/2011 & 瑞士 SR 817.023.21）",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "134-84-9",
+      "substance_name": "4-甲基二苯甲酮（光引发剂）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.6,
+      "limit_unit": "ppm",
+      "limit_text": "与二苯甲酮组限值 SML(T) <= 0.6 mg/kg",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "5495-84-1",
+      "substance_name": "2-异丙基硫杂蒽酮（ITX 光引发剂）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.05,
+      "limit_unit": "ppm",
+      "limit_text": "瑞士油墨法规 SML <= 0.05 mg/kg",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "75980-60-8",
+      "substance_name": "二苯基(2,4,6-三甲基苯甲酰基)氧化膦（TPO）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "欧盟 CMR 1B 级，禁止用于食品接触油墨与 UV 涂层（瑞士 SR 817.023.21）",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸（PFOA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止用于食品接触纸板与防油涂层（FDA 2024 撤销防油 PFAS 授权）",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛基磺酸（PFOS）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止用于食品接触涂层与包装材料",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_ADDITIVES",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚（NP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止用于食品接触塑料与涂层（未列入 EU 10/2011 授权清单）",
+      "scope": "依据欧盟 (EU) No 10/2011（含 (EU) 2023/1442 修订）、瑞士 SR 817.023.21 及美国 FDA 21 CFR 175/176 食品接触涂层要求执行。",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_METALS",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（SML <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订）与美国 FDA 食品接触重金属管控要求。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_METALS",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.002,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（SML <= 0.002 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订）与美国 FDA 食品接触重金属管控要求。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_METALS",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（SML <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订）与美国 FDA 食品接触重金属管控要求。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_METALS",
+      "cas_no": "7440-38-2",
+      "substance_name": "砷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（SML <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订）与美国 FDA 食品接触重金属管控要求。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_METALS",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（SML <= 0.01 mg/kg）",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订）与美国 FDA 食品接触重金属管控要求。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_METALS",
+      "cas_no": "7440-36-0",
+      "substance_name": "锑",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.04,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 0.04 mg/kg",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订）与美国 FDA 食品接触重金属管控要求。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_METALS",
+      "cas_no": "7440-39-3",
+      "substance_name": "钡",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 1.0 mg/kg",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订）与美国 FDA 食品接触重金属管控要求。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_METALS",
+      "cas_no": "7440-48-4",
+      "substance_name": "钴",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.05,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 0.05 mg/kg",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订）与美国 FDA 食品接触重金属管控要求。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_METALS",
+      "cas_no": "7440-02-0",
+      "substance_name": "镍",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.02,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 0.02 mg/kg",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订）与美国 FDA 食品接触重金属管控要求。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    },
+    {
+      "group_code": "GRP_EU_US_FCM_METALS",
+      "cas_no": "7440-50-8",
+      "substance_name": "铜",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "limit_text": "SML <= 5.0 mg/kg",
+      "scope": "依据欧盟 (EU) No 10/2011 附件 II（(EU) 2020/1245 修订）与美国 FDA 食品接触重金属管控要求。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coatings",
+        "sector:adhesives",
+        "contact:food",
+        "market:eu",
+        "market:na"
+      ]
+    }
+  ]
+}

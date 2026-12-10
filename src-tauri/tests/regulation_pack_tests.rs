@@ -198,14 +198,14 @@ fn imports_eu_reach_svhc_pack_idempotently_with_rohs_and_evaluates_batch36() {
     let svhc_summary =
         import_regulation_pack_str(&mut conn, EU_REACH_SVHC_JSON).expect("import EU REACH SVHC");
     assert_eq!(svhc_summary.regulation_code, "EU_REACH_SVHC");
-    assert_eq!(svhc_summary.groups_upserted, 4);
-    assert_eq!(svhc_summary.rules_written, 344);
+    assert_eq!(svhc_summary.groups_upserted, 5);
+    assert_eq!(svhc_summary.rules_written, 345);
 
     // Re-importing EU REACH SVHC must be idempotent and coexist with EU RoHS.
     let svhc_reimport =
         import_regulation_pack_str(&mut conn, EU_REACH_SVHC_JSON).expect("re-import SVHC");
-    assert_eq!(svhc_reimport.rules_written, 344);
-    assert_eq!(list_substance_groups(&conn).expect("groups").len(), 14);
+    assert_eq!(svhc_reimport.rules_written, 345);
+    assert_eq!(list_substance_groups(&conn).expect("groups").len(), 15);
 
     let eu_general = query_regulations(&conn, &["欧盟/欧洲"], &["全行业通用"]).expect("query EU general");
     assert_eq!(eu_general.len(), 1);
@@ -219,8 +219,8 @@ fn imports_eu_reach_svhc_pack_idempotently_with_rohs_and_evaluates_batch36() {
     let detail = query_regulation_detail(&conn, &eu_general[0].id, None, None, None)
         .expect("query svhc detail")
         .expect("svhc detail present");
-    assert_eq!(detail.groups.len(), 4);
-    assert_eq!(detail.rules.len(), 344);
+    assert_eq!(detail.groups.len(), 5);
+    assert_eq!(detail.rules.len(), 345);
     assert!(detail
         .rules
         .iter()
@@ -364,7 +364,7 @@ fn imports_bsbl_pack_idempotently_with_all_regulations_and_evaluates_scenarios()
     // Re-importing BSBL must remain idempotent and keep all 49 shared groups across 4 regulations.
     let bsbl_reimport = import_regulation_pack_str(&mut conn, BSBL_JSON).expect("re-import BSBL");
     assert_eq!(bsbl_reimport.rules_written, 1403);
-    assert_eq!(list_substance_groups(&conn).expect("groups").len(), 49);
+    assert_eq!(list_substance_groups(&conn).expect("groups").len(), 50);
 
     let bsbl_regs = query_regulations(&conn, &["全球/企业标准"], &["纺织与皮革"]).expect("query BSBL");
     assert_eq!(bsbl_regs.len(), 1);
@@ -1175,4 +1175,118 @@ fn imports_eight_global_expansion_packs_and_evaluates_2025_2026_limits() {
 
     // MDA 5 ppm fails GB 4806.10-2025 PAA ND (0.01 mg/kg)
     assert_eq!(by_code["CN_GB4806_10_FCM"].items[4].outcome, CheckOutcome::Fail);
+}
+
+#[test]
+fn imports_four_wechat_packs_and_two_upgrades_and_evaluates_limits() {
+    use universal_compliance_shell_lib::domain::report_service::load_report_regulation_spec;
+    use universal_compliance_shell_lib::infra::db::repo::get_regulation_source_docs_by_code;
+
+    const CN_HJ_JSON: &str = include_str!("../../schemas/regulations/cn_hj_ecolabel_coatings.json");
+    const CN_THREE_JSON: &str =
+        include_str!("../../schemas/regulations/cn_controlled_chemicals_three_lists.json");
+    const US_EU_FCM_JSON: &str = include_str!("../../schemas/regulations/us_eu_fcm_coatings.json");
+    const TW_TCCSCA_JSON: &str = include_str!("../../schemas/regulations/tw_tccsca_controlled.json");
+    const IKEA_JSON: &str = include_str!("../../schemas/regulations/ikea_ios_mat.json");
+
+    let mut conn = open_in_memory().expect("open sqlite");
+    init_schema(&conn).expect("init schema");
+
+    let packs = [
+        ("CN_HJ_ECOLABEL_COATINGS", CN_HJ_JSON, 60usize),
+        ("CN_CONTROLLED_CHEMICALS_THREE_LISTS", CN_THREE_JSON, 100usize),
+        ("US_EU_FCM_COATINGS", US_EU_FCM_JSON, 50usize),
+        ("TW_TCCSCA_CONTROLLED", TW_TCCSCA_JSON, 50usize),
+        ("IKEA_IOS_MAT", IKEA_JSON, 280usize),
+        ("EU_REACH_SVHC", EU_REACH_SVHC_JSON, 345usize),
+    ];
+
+    for (code, raw, min_rules) in packs {
+        let sum = import_regulation_pack_str(&mut conn, raw)
+            .unwrap_or_else(|e| panic!("failed importing {code}: {e}"));
+        assert_eq!(sum.regulation_code, code);
+        assert!(
+            sum.rules_written >= min_rules,
+            "{code} rules_written={} < {min_rules}",
+            sum.rules_written
+        );
+        let reimport = import_regulation_pack_str(&mut conn, raw).expect("idempotent reimport");
+        assert_eq!(reimport.rules_written, sum.rules_written);
+        let docs = get_regulation_source_docs_by_code(&conn, code).expect("docs");
+        assert_eq!(docs.len(), 1, "missing authoritative source doc for {code}");
+    }
+
+    let specs: Vec<_> = packs
+        .iter()
+        .map(|(code, _, _)| load_report_regulation_spec(&conn, code).expect("load spec"))
+        .collect();
+
+    let rows = vec![
+        // 1. Formaldehyde 120 ppm -> fails HJ 2537-2014 (50 ppm)
+        CasInputRow {
+            row_id: "ch2o".into(),
+            cas_no: "50-00-0".into(),
+            content_raw: Some("120".into()),
+            unit: "ppm".into(),
+            material_note: Some("游离甲醛".into()),
+        },
+        // 2. 2-Butoxyethanol (111-76-2) 500 ppm -> fails HJ 2537 (300 ppm) & IKEA 2026-08 amendment ban
+        CasInputRow {
+            row_id: "bcs".into(),
+            cas_no: "111-76-2".into(),
+            content_raw: Some("500".into()),
+            unit: "ppm".into(),
+            material_note: Some("乙二醇丁醚".into()),
+        },
+        // 3. BPA (80-05-7) 100 ppm -> fails EU 2024/3190 FCM ban
+        CasInputRow {
+            row_id: "bpa".into(),
+            cas_no: "80-05-7".into(),
+            content_raw: Some("100".into()),
+            unit: "ppm".into(),
+            material_note: Some("双酚 A".into()),
+        },
+        // 4. DEHP (117-81-7) 2000 ppm -> fails TW TCCSCA (1000 ppm) & EU FCM (0.6 ppm)
+        CasInputRow {
+            row_id: "dehp".into(),
+            cas_no: "117-81-7".into(),
+            content_raw: Some("2000".into()),
+            unit: "ppm".into(),
+            material_note: Some("邻苯二甲酸酯 DEHP".into()),
+        },
+        // 5. Resorcinol (108-46-3) 1500 ppm -> fails EU REACH SVHC 254th potential SVHC (<1000 ppm)
+        CasInputRow {
+            row_id: "res".into(),
+            cas_no: "108-46-3".into(),
+            content_raw: Some("1500".into()),
+            unit: "ppm".into(),
+            material_note: Some("间苯二酚".into()),
+        },
+        // 6. Piperonal (120-57-0) 500 ppm -> fails CN Class 1 Precursor ban
+        CasInputRow {
+            row_id: "pip".into(),
+            cas_no: "120-57-0".into(),
+            content_raw: Some("500".into()),
+            unit: "ppm".into(),
+            material_note: Some("第一类易制毒前体".into()),
+        },
+    ];
+
+    let rep = evaluate_compliance_report(&rows, &specs).expect("evaluate 4 new + 2 upgraded packs");
+    let by_code: std::collections::HashMap<_, _> = rep
+        .sections
+        .iter()
+        .map(|s| (s.regulation_code.as_str(), s))
+        .collect();
+
+    assert_eq!(by_code["CN_HJ_ECOLABEL_COATINGS"].items[0].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["CN_HJ_ECOLABEL_COATINGS"].items[1].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["IKEA_IOS_MAT"].items[1].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["US_EU_FCM_COATINGS"].items[2].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["TW_TCCSCA_CONTROLLED"].items[3].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["EU_REACH_SVHC"].items[4].outcome, CheckOutcome::Fail);
+    assert_eq!(
+        by_code["CN_CONTROLLED_CHEMICALS_THREE_LISTS"].items[5].outcome,
+        CheckOutcome::Fail
+    );
 }

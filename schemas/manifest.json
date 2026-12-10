@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T03:08:01Z",
+  "generated_at": "2026-12-10T03:25:20Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
     "sha256": "06b129eade20a77ac9c0b5389d9cd23ee2fda63089b5880a945204a6807c4962",
@@ -48,12 +48,28 @@
       "sha256": "425c0520cfd282abffb5b192f6c3466f53cd65525e0f8da9cf743ec83e7bc313"
     },
     {
+      "code": "CN_CONTROLLED_CHEMICALS_THREE_LISTS",
+      "name_zh": "中国危险与重点管制化学品三清单（易制毒/易制爆/严格限制有毒）",
+      "version": "易制毒目录（2024-2025修订）/ 易制爆名录（2017）/ 严格限制有毒名录（2023-2025）",
+      "rule_count": 124,
+      "path": "schemas/regulations/cn_controlled_chemicals_three_lists.json",
+      "sha256": "0083d82c4ed1762ae91514dc4a4c7a8a12bb2d85379ca8b622c86f18c2503314"
+    },
+    {
       "code": "CN_GB4806_10_FCM",
       "name_zh": "中国食品安全国家标准 食品接触用涂料及涂层 (GB 4806.10-2025 & GB 9685)",
       "version": "GB 4806.10-2025（2025年9月2日发布，2026年9月2日正式实施）+ GB 9685",
       "rule_count": 57,
       "path": "schemas/regulations/cn_gb4806_10_fcm.json",
       "sha256": "759ba9f69674b92a7cc1b7386d8ce796b363889978a2327c8ab06e2edf6647bf"
+    },
+    {
+      "code": "CN_HJ_ECOLABEL_COATINGS",
+      "name_zh": "中国环境标志（十环认证）涂料与胶粘剂标准（HJ 2537 / HJ 2541 / HJ/T 414）",
+      "version": "HJ 2537-2014 / HJ 2541-2016 / HJ/T 414-2007 现行版",
+      "rule_count": 64,
+      "path": "schemas/regulations/cn_hj_ecolabel_coatings.json",
+      "sha256": "d49d3c996d175007a4b1a1cdef29bd24af32cea6f07a95e6700858ec39408778"
     },
     {
       "code": "CN_NEW_POLLUTANTS",
@@ -122,10 +138,10 @@
     {
       "code": "EU_REACH_SVHC",
       "name_zh": "欧盟 REACH 法规高度关注物质 (SVHC) 授权候选清单",
-      "version": "EC 1907/2006 (2026-02 第36批 · 253项)",
-      "rule_count": 344,
+      "version": "EC 1907/2006（2026-02 第36批 253项 + SGS第254项潜在SVHC）",
+      "rule_count": 345,
       "path": "schemas/regulations/eu_reach_svhc.json",
-      "sha256": "4564cd7fd787bc2b970b2fa7936d862892ca4bf430bf67f7dd104c85b3a6f070"
+      "sha256": "2cdcbee1fc842df7b431bfccf2151bfeea4bce000e516a05553f0d5803394d19"
     },
     {
       "code": "EU_ROHS",
@@ -162,10 +178,10 @@
     {
       "code": "IKEA_IOS_MAT",
       "name_zh": "宜家 IKEA 涂料、表面处理及儿童/食品接触化学品标准集",
-      "version": "IOS-MAT-0207 AA-2291517-7 (2024-05) & 配套 8 份最新宜家规范",
-      "rule_count": 278,
+      "version": "IOS-MAT-0207 AA-2291517-7 (含 2026-08 修订案) & 配套宜家规范",
+      "rule_count": 280,
       "path": "schemas/regulations/ikea_ios_mat.json",
-      "sha256": "92a140559a7f765888af5f8abf81ee2da6c7f70137a44be6d8eb92fa06ea4c59"
+      "sha256": "7c0f52fa24754495127c6f3849f19b0839ee6e0c0d1060af19b596def586db8e"
     },
     {
       "code": "JP_CSCL_KR_KREACH",
@@ -216,6 +232,14 @@
       "sha256": "e16c9191385e38322c177049fb90896809ff172a660e2f68da3518172cdc54c6"
     },
     {
+      "code": "TW_TCCSCA_CONTROLLED",
+      "name_zh": "中国台湾地区毒性及关注化学物质列管清单（TCCSCA）",
+      "version": "TCCSCA 2025-2026 列管毒化物与 169 项 PFAS 关注化学物质新制",
+      "rule_count": 57,
+      "path": "schemas/regulations/tw_tccsca_controlled.json",
+      "sha256": "611cf7f6850993ef11b9560cb4ec3e84a3814fbca160291bf2bfe5f7fc28de49"
+    },
+    {
       "code": "US_CA_PROP65",
       "name_zh": "美国加州第65号提案（安全饮用水与有毒物质执行法案）",
       "version": "OEHHA Proposition 65 List（核验至 2026年12月，高关注工业核心子集 152 项已核验CAS）",
@@ -230,6 +254,14 @@
       "rule_count": 40,
       "path": "schemas/regulations/us_cpsia_astm_f963.json",
       "sha256": "3148eabd0987ced2c9fab0459a71d3148d44cc5f084413b3b809a74618b2fe9b"
+    },
+    {
+      "code": "US_EU_FCM_COATINGS",
+      "name_zh": "欧美食品接触涂层与胶粘剂法规（FDA 21 CFR / EU 10/2011 / EU 2024/3190）",
+      "version": "EU 2024/3190 (2025生效) & EU 10/2011 (2023/1442) & FDA 21 CFR 175.300/175.105",
+      "rule_count": 61,
+      "path": "schemas/regulations/us_eu_fcm_coatings.json",
+      "sha256": "a6edfed606a18cbf5d4f3e822267cdded45fc259f2e7b37825cae052d20729ba"
     },
     {
       "code": "US_TSCA_PBT",
@@ -288,10 +320,22 @@
       "bytes": 3408
     },
     {
+      "code": "CN_CONTROLLED_CHEMICALS_THREE_LISTS",
+      "path": "schemas/sources/cn_controlled_chemicals_three_lists.md",
+      "sha256": "0bf17e946cbf7878389663640793a800254bb8b9b208000d0bfd3cb9a85879a6",
+      "bytes": 3736
+    },
+    {
       "code": "CN_GB4806_10_FCM",
       "path": "schemas/sources/cn_gb4806_10_fcm.md",
       "sha256": "d3049e283ed8468e29162d91d80575316b9a71fbb8052435b583f2a83705253a",
       "bytes": 3637
+    },
+    {
+      "code": "CN_HJ_ECOLABEL_COATINGS",
+      "path": "schemas/sources/cn_hj_ecolabel_coatings.md",
+      "sha256": "35b0139f381d50d41058e152b64b408691335549dd3cf792b8be44326307a9a1",
+      "bytes": 4613
     },
     {
       "code": "CN_NEW_POLLUTANTS",
@@ -344,8 +388,8 @@
     {
       "code": "EU_REACH_SVHC",
       "path": "schemas/sources/eu_reach_svhc.md",
-      "sha256": "d25db7a740379107e957db24e8094574a37b9e87e78302ac7b696e98a5037cbe",
-      "bytes": 10082
+      "sha256": "a57701935a9d02e92ee1a74e0f240322b66cdb7a517da3e4f841788f707cadd4",
+      "bytes": 10360
     },
     {
       "code": "EU_ROHS",
@@ -374,8 +418,8 @@
     {
       "code": "IKEA_IOS_MAT",
       "path": "schemas/sources/ikea_ios_mat.md",
-      "sha256": "5fa744ec7090d31e98cf89d2449332461e2a32eccbd7b8813e99ed1f7e0c3d26",
-      "bytes": 3457
+      "sha256": "a512cc5ea0a3d3768206c769ea3a00894233b7dec0b0f49510011f34eb4c79ec",
+      "bytes": 3706
     },
     {
       "code": "JP_CSCL_KR_KREACH",
@@ -414,6 +458,12 @@
       "bytes": 4115
     },
     {
+      "code": "TW_TCCSCA_CONTROLLED",
+      "path": "schemas/sources/tw_tccsca_controlled.md",
+      "sha256": "80bc53fc3b2c521d974f4eea761d94ff14eab31072d0eca378981a865357a789",
+      "bytes": 3814
+    },
+    {
       "code": "US_CA_PROP65",
       "path": "schemas/sources/us_ca_prop65.md",
       "sha256": "47fe10af3d09c36766e67bd1d5a1a5d44e1856105032775d602fae233365df35",
@@ -424,6 +474,12 @@
       "path": "schemas/sources/us_cpsia_astm_f963.md",
       "sha256": "be5d1588ad35cb04491c85c7ae612f15464943a4dded41b30448533ad2f0b486",
       "bytes": 2990
+    },
+    {
+      "code": "US_EU_FCM_COATINGS",
+      "path": "schemas/sources/us_eu_fcm_coatings.md",
+      "sha256": "bd4e0c91382c5d4367e8c6d2ff6b49a23c91e636e091bef239520cc891be5466",
+      "bytes": 3923
     },
     {
       "code": "US_TSCA_PBT",

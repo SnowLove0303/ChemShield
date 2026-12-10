@@ -1,0 +1,920 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "TW_TCCSCA_CONTROLLED",
+    "name_zh": "中国台湾地区毒性及关注化学物质列管清单（TCCSCA）",
+    "name_en": "Taiwan Toxic and Concerned Chemical Substances Control Act (TCCSCA) List",
+    "country_region": "中国台湾",
+    "industry": "全行业通用,涂料与水性材料,电子电器,高分子与塑胶",
+    "version": "TCCSCA 2025-2026 列管毒化物与 169 项 PFAS 关注化学物质新制",
+    "profile": {
+      "authority": "台湾环境部化学物质管理署（CHA / MOENV）",
+      "status": "现行有效",
+      "effective_date": "2025-05-01 / 2027-01-01（PFAS 关注物质全面申报）",
+      "source_ref": "《毒性及关注化学物质管理法》（TCCSCA）列管毒性化学物质（第1-4类）及公告关注化学物质清单",
+      "calculation_method": "按各列管物质法定管制浓度（通常为 0.1% 或 1%）进行判定，超过管制浓度即触发核可、标示、SDS 及定期申报义务。",
+      "exemption_rules": "2026 年底定案之 169 项 PFAS 关注化学物质自 2027 年 1 月 1 日起全面实施每季定期申报（含 2 年缓冲调适期）。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "tw_tccsca_controlled_authoritative",
+        "title": "中国台湾地区毒性及关注化学物质列管清单（TCCSCA）权威说明",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN / en",
+        "official_ref": "TCCSCA Toxic and Concerned Chemical Substances List (2025-2026)",
+        "source_url": "https://toxic.moenv.gov.tw/",
+        "source_path": "schemas/sources/tw_tccsca_controlled.md",
+        "content_markdown": "# 中国台湾地区毒性及关注化学物质列管清单（TCCSCA）（TW_TCCSCA_CONTROLLED）权威法规源文件\n\n本法规包对应阿克苏诺贝尔 TRAQ 2024 v11.0 Table 16（TCSCA / TCCSCA）核查要求，覆盖中国台湾地区《毒性及关注化学物质管理法》核心第 1–4 类列管毒性化学物质（邻苯二甲酸酯、双酚 A、壬基酚、有机氯溶剂、重金属、有机锡）以及 2025–2026 年最新增修之 PFAS 毒化物与 169 项 PFAS 关注化学物质代表项。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`TW_TCCSCA_CONTROLLED`\n- **中文名称**：中国台湾地区毒性及关注化学物质列管清单（TCCSCA）\n- **英文名称**：Taiwan Toxic and Concerned Chemical Substances Control Act (TCCSCA) List\n- **适用国家/地区**：中国台湾\n- **适用行业**：全行业通用,涂料与水性材料,电子电器,高分子与塑胶\n- **当前版本**：TCCSCA 2025-2026 列管毒化物与 169 项 PFAS 关注化学物质新制\n- **发布/主管机构**：台湾环境部化学物质管理署（CHA / MOENV）\n- **生效状态**：现行有效（生效日期：2025-05-01 / 2027-01-01（PFAS 关注物质全面申报））\n- **官方出处**：《毒性及关注化学物质管理法》（TCCSCA）列管毒性化学物质（第1-4类）及公告关注化学物质清单\n- **核算/测试方法**：按各列管物质法定管制浓度（通常为 0.1% 或 1%）进行判定，超过管制浓度即触发核可、标示、SDS 及定期申报义务。\n- **豁免总则**：2026 年底定案之 169 项 PFAS 关注化学物质自 2027 年 1 月 1 日起全面实施每季定期申报（含 2 年缓冲调适期）。\n\n## 分组汇总（共 5 组，57 条规则）\n\n### 台湾 TCCSCA 列管 PFAS 毒化物与关注化学物质（2025-2027 新制） (`GRP_TW_PFAS_TOXIC_CONCERN`)\n- **规则数量**：15 条\n- **代表物质 CAS**：335-67-1(全氟辛酸（PFOA）)、3825-26-1(全氟辛酸铵（APFO）)、1763-23-1(全氟辛基磺酸（PFOS）)、2795-39-3(全氟辛基磺酸钾)、307-35-7(全氟辛基磺酰氟（PFOSF）)、355-46-4(全氟己基磺酸（PFHxS）)、375-95-1(全氟壬酸（PFNA，C9）)、335-76-2(全氟癸酸（PFDA，C10）)\n\n### 台湾 TCCSCA 列管邻苯二甲酸酯类与内分泌干扰物 (`GRP_TW_PHTHALATES_ED`)\n- **规则数量**：12 条\n- **代表物质 CAS**：117-81-7(邻苯二甲酸二(2-乙基己基)酯（DEHP）)、84-74-2(邻苯二甲酸二丁酯（DBP）)、85-68-7(邻苯二甲酸丁苄酯（BBP）)、117-84-0(邻苯二甲酸二正辛酯（DNOP）)、28553-12-0(邻苯二甲酸二异壬酯（DINP）)、26761-40-0(邻苯二甲酸二异癸酯（DIDP）)、84-69-5(邻苯二甲酸二异丁酯（DIBP）)、131-11-3(邻苯二甲酸二甲酯（DMP）)\n\n### 台湾 TCCSCA 列管有机溶剂、氯代烃与高危单体 (`GRP_TW_SOLVENTS_MONOMERS`)\n- **规则数量**：16 条\n- **代表物质 CAS**：71-43-2(苯)、50-00-0(甲醛)、75-09-2(二氯甲烷)、67-66-3(三氯甲烷（氯仿）)、56-23-5(四氯化碳)、107-06-2(1,2-二氯乙烷)、79-01-6(三氯乙烯)、127-18-4(四氯乙烯)\n\n### 台湾 TCCSCA 列管重金属、有机锡与石棉 (`GRP_TW_METALS_ORGANOTIN`)\n- **规则数量**：8 条\n- **代表物质 CAS**：7439-97-6(汞)、7440-43-9(镉及其化合物)、1309-60-0(二氧化铅（含铅化合物代表）)、7758-97-6(铬酸铅)、7778-50-9(重铬酸钾（六价铬）)、1327-53-3(三氧化二砷)、56-35-9(氧化双(三丁基锡)（TBTO）)、12001-29-5(温石棉)\n\n### 台湾 TCCSCA 公告关注化学物质代表项 (`GRP_TW_CONCERN_CHEMICALS`)\n- **规则数量**：6 条\n- **代表物质 CAS**：10024-97-2(氧化亚氮（笑气）)、110-63-4(1,4-丁二醇（BDO）)、6484-52-2(硝酸铵)、7664-39-3(氢氟酸（氟化氢）)、62-53-3(苯胺)、75-52-5(硝基甲烷)\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "name_zh": "台湾 TCCSCA 列管 PFAS 毒化物与关注化学物质（2025-2027 新制）",
+      "name_en": "Taiwan TCCSCA PFAS Controls",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_TW_PHTHALATES_ED",
+      "name_zh": "台湾 TCCSCA 列管邻苯二甲酸酯类与内分泌干扰物",
+      "name_en": "Taiwan TCCSCA Phthalates and Endocrine Disruptors",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_TW_SOLVENTS_MONOMERS",
+      "name_zh": "台湾 TCCSCA 列管有机溶剂、氯代烃与高危单体",
+      "name_en": "Taiwan TCCSCA Solvents and Monomers",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_TW_METALS_ORGANOTIN",
+      "name_zh": "台湾 TCCSCA 列管重金属、有机锡与石棉",
+      "name_en": "Taiwan TCCSCA Metals and Organotins",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_TW_CONCERN_CHEMICALS",
+      "name_zh": "台湾 TCCSCA 公告关注化学物质代表项",
+      "name_en": "Taiwan TCCSCA Concerned Chemical Substances",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸（PFOA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（管制浓度 >= 0.1%，逐步禁限）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "3825-26-1",
+      "substance_name": "全氟辛酸铵（APFO）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（PFOA 盐类，管制浓度 >= 0.1%）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛基磺酸（PFOS）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（禁用/限特定用途）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "2795-39-3",
+      "substance_name": "全氟辛基磺酸钾",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（PFOS 盐类）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "307-35-7",
+      "substance_name": "全氟辛基磺酰氟（PFOSF）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（PFOS 前体）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "355-46-4",
+      "substance_name": "全氟己基磺酸（PFHxS）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（2024-2025 升级毒化物）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "375-95-1",
+      "substance_name": "全氟壬酸（PFNA，C9）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "长链全氟羧酸毒化物/关注化学物质（>= 0.1% 须核可与申报）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "335-76-2",
+      "substance_name": "全氟癸酸（PFDA，C10）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "长链全氟羧酸毒化物/关注化学物质（>= 0.1% 须核可与申报）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "2058-94-8",
+      "substance_name": "全氟十一烷酸（PFUnDA，C11）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "长链全氟羧酸毒化物/关注化学物质（>= 0.1% 须核可与申报）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "307-55-1",
+      "substance_name": "全氟十二烷酸（PFDoDA，C12）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "长链全氟羧酸毒化物/关注化学物质（>= 0.1% 须核可与申报）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "72629-94-8",
+      "substance_name": "全氟十三烷酸（PFTrDA，C13）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "长链全氟羧酸毒化物/关注化学物质（>= 0.1% 须核可与申报）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "376-06-7",
+      "substance_name": "全氟十四烷酸（PFTeDA，C14）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "长链全氟羧酸毒化物/关注化学物质（>= 0.1% 须核可与申报）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "375-73-5",
+      "substance_name": "全氟丁基磺酸（PFBS）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "PFAS 关注化学物质（>= 0.1% 须标示及每季申报）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "307-24-4",
+      "substance_name": "全氟己酸（PFHxA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "PFAS 关注化学物质（>= 0.1% 须标示及每季申报）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PFAS_TOXIC_CONCERN",
+      "cas_no": "13252-13-6",
+      "substance_name": "六氟环氧丙烷二聚酸（HFPO-DA / GenX）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "PFAS 关注化学物质（>= 0.1% 须标示及每季申报）",
+      "scope": "依据台湾环境部化管署 TCCSCA 2024-2026 年 PFAS 分流管制新制，PFOA/PFOS/PFHxS 及长链 PFCA 列管毒化物，169 项 PFAS 关注化学物质达 0.1% 须核可与申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯（DEHP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一、二类毒性化学物质（管制浓度 >= 0.1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯（DBP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一、二类毒性化学物质（管制浓度 >= 0.1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯（BBP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一、二类毒性化学物质（管制浓度 >= 0.1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "117-84-0",
+      "substance_name": "邻苯二甲酸二正辛酯（DNOP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（管制浓度 >= 0.1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯（DINP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（管制浓度 >= 0.1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯（DIDP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第四类毒性化学物质（管制浓度 >= 0.1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯（DIBP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一、二类毒性化学物质（管制浓度 >= 0.1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "131-11-3",
+      "substance_name": "邻苯二甲酸二甲酯（DMP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第四类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "84-66-2",
+      "substance_name": "邻苯二甲酸二乙酯（DEP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第四类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚（NP）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（禁用家用清洁剂，管制浓度 >= 0.1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "9016-45-9",
+      "substance_name": "壬基酚聚氧乙烯醚（NPEO）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（管制浓度 >= 0.1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_PHTHALATES_ED",
+      "cas_no": "80-05-7",
+      "substance_name": "双酚 A（BPA）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第四类毒性化学物质（内分泌干扰关注，管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 公告列管毒性化学物质清单，达管制浓度须取得核可文件并按规定申報运作记录。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "71-43-2",
+      "substance_name": "苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二、三类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二、三类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "75-09-2",
+      "substance_name": "二氯甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "67-66-3",
+      "substance_name": "三氯甲烷（氯仿）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二、三类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "56-23-5",
+      "substance_name": "四氯化碳",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一、二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "107-06-2",
+      "substance_name": "1,2-二氯乙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "79-01-6",
+      "substance_name": "三氯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "127-18-4",
+      "substance_name": "四氯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "75-01-4",
+      "substance_name": "氯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "107-13-1",
+      "substance_name": "丙烯腈",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二、三类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "79-06-1",
+      "substance_name": "丙烯酰胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "68-12-2",
+      "substance_name": "N,N-二甲基甲酰胺（DMF）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第四类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "75-21-8",
+      "substance_name": "环氧乙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二、三类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "106-89-8",
+      "substance_name": "环氧氯丙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二、三类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "584-84-9",
+      "substance_name": "2,4-甲苯二异氰酸酯（TDI）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第三类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_SOLVENTS_MONOMERS",
+      "cas_no": "101-68-8",
+      "substance_name": "4,4'-二苯基甲烷二异氰酸酯（MDI）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第四类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质及其运作管理事项，达管制浓度须依法办理核可、标示与运作申报。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_METALS_ORGANOTIN",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质清单，重金属化合物、有机锡与石棉受第一至三类毒化物严格管制。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_METALS_ORGANOTIN",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉及其化合物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质清单，重金属化合物、有机锡与石棉受第一至三类毒化物严格管制。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_METALS_ORGANOTIN",
+      "cas_no": "1309-60-0",
+      "substance_name": "二氧化铅（含铅化合物代表）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质清单，重金属化合物、有机锡与石棉受第一至三类毒化物严格管制。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_METALS_ORGANOTIN",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一、二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质清单，重金属化合物、有机锡与石棉受第一至三类毒化物严格管制。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_METALS_ORGANOTIN",
+      "cas_no": "7778-50-9",
+      "substance_name": "重铬酸钾（六价铬）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第二类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质清单，重金属化合物、有机锡与石棉受第一至三类毒化物严格管制。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_METALS_ORGANOTIN",
+      "cas_no": "1327-53-3",
+      "substance_name": "三氧化二砷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一、二、三类毒性化学物质（管制浓度 >= 1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质清单，重金属化合物、有机锡与石棉受第一至三类毒化物严格管制。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_METALS_ORGANOTIN",
+      "cas_no": "56-35-9",
+      "substance_name": "氧化双(三丁基锡)（TBTO）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（禁用防污漆，管制浓度 >= 0.1%）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质清单，重金属化合物、有机锡与石棉受第一至三类毒化物严格管制。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_METALS_ORGANOTIN",
+      "cas_no": "12001-29-5",
+      "substance_name": "温石棉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "第一类毒性化学物质（全面禁用）",
+      "scope": "依据台湾 TCCSCA 列管毒性化学物质清单，重金属化合物、有机锡与石棉受第一至三类毒化物严格管制。",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_CONCERN_CHEMICALS",
+      "cas_no": "10024-97-2",
+      "substance_name": "氧化亚氮（笑气）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "公告关注化学物质（须核可、标示与逐笔记录，禁止网购）",
+      "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_CONCERN_CHEMICALS",
+      "cas_no": "110-63-4",
+      "substance_name": "1,4-丁二醇（BDO）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "公告关注化学物质（管制浓度 >= 1%，须核可与申报）",
+      "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_CONCERN_CHEMICALS",
+      "cas_no": "6484-52-2",
+      "substance_name": "硝酸铵",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "具危害性关注化学物质（须核可与防灾应变）",
+      "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_CONCERN_CHEMICALS",
+      "cas_no": "7664-39-3",
+      "substance_name": "氢氟酸（氟化氢）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "具危害性关注化学物质（须核可、标示与防灾）",
+      "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_CONCERN_CHEMICALS",
+      "cas_no": "62-53-3",
+      "substance_name": "苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10000.0,
+      "limit_unit": "ppm",
+      "limit_text": "公告关注化学物质（须核可与记录申报）",
+      "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    },
+    {
+      "group_code": "GRP_TW_CONCERN_CHEMICALS",
+      "cas_no": "75-52-5",
+      "substance_name": "硝基甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "具危害性关注化学物质（须核可与记录）",
+      "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
+      "control_type": "TRAINING_OR_PROCESS",
+      "applicable_tags": [
+        "sector:general",
+        "market:tw"
+      ]
+    }
+  ]
+}
