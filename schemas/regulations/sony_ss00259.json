@@ -1,0 +1,1514 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "SONY_SS00259",
+    "name_zh": "索尼 SS-00259 部件与材料环境管理物质技术标准（第24版）",
+    "name_en": "Sony SS-00259 24th Edition (Management Regulations for Environment-Related Substances)",
+    "country_region": "全球/企业标准",
+    "industry": "电子电器,涂料与水性材料,高分子与塑胶",
+    "version": "第24版（2026年5月1日发布，2026年6月1日强制生效）",
+    "profile": {
+      "authority": "索尼集团（Sony Group Corporation）",
+      "status": "现行强制绿色伙伴（Green Partner）准入标准",
+      "effective_date": "2026-06-01",
+      "source_ref": "Sony Technical Standard SS-00259 24th Edition (May 2026)",
+      "applicable_scenarios": "供应索尼及消费电子供应链的电子外壳涂料、水性油墨、胶粘剂、塑料、纺织/皮革配件及包装材料。",
+      "controlled_objects": "重金属（涂料总铅 < 100 ppm）、10 项邻苯、卤素阻燃剂与无卤要求、中短链氯化石蜡、PFAS（纺织/皮革总有机氟 ≤ 100 ppm）、UV-328、得克隆、有机锡及 PAHs。",
+      "core_requirements": "严禁故意添加 Level 1 禁用物质；第24版进一步收严 PFAS、MCCP、UV-328、得克隆及双酚类阈值，超标材料直接拒收。",
+      "exemption_rules": "仅适用 SS-00259 第24版正式附录列明的电子元器件特定豁免项。",
+      "calculation_method": "按均质材料质量分数（ppm w/w）与总有机氟（TOF）方法核算。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "sony_ss00259_authoritative",
+        "title": "索尼 SS-00259 第24版（2026年6月生效）环境管理物质技术标准权威源文件",
+        "doc_type": "ENTERPRISE_SPEC",
+        "language": "zh-CN / en",
+        "official_ref": "Sony SS-00259 24th Edition (Enforced June 1, 2026)",
+        "source_url": "https://www.sony.com/en/SonyInfo/procurementinfo/ss00259/",
+        "source_path": "schemas/sources/sony_ss00259.md",
+        "content_markdown": "# 索尼 SS-00259 部件与材料环境管理物质技术标准（第24版）（SONY_SS00259）权威法规源文件\n\n本标准严格对齐索尼集团于 **2026年5月1日发布、2026年6月1日强制实施的 SS-00259 第24版**，重点纳入消费电子涂层/油墨严控的涂料总铅 < 100 ppm、无卤阻燃（Br ≤ 900 ppm）、MCCP/SCCP、UV-328、得克隆、以及纺织与皮革部件 PFAS 总有机氟 ≤ 100 ppm 核心红线。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`SONY_SS00259`\n- **中文名称**：索尼 SS-00259 部件与材料环境管理物质技术标准（第24版）\n- **英文名称**：Sony SS-00259 24th Edition (Management Regulations for Environment-Related Substances)\n- **适用国家/地区**：全球/企业标准\n- **适用行业**：电子电器,涂料与水性材料,高分子与塑胶\n- **当前版本**：第24版（2026年5月1日发布，2026年6月1日强制生效）\n- **发布/主管机构**：索尼集团（Sony Group Corporation）\n- **生效状态**：现行强制绿色伙伴（Green Partner）准入标准（生效日期：2026-06-01）\n- **官方出处**：Sony Technical Standard SS-00259 24th Edition (May 2026)\n- **核算/测试方法**：按均质材料质量分数（ppm w/w）与总有机氟（TOF）方法核算。\n- **豁免总则**：仅适用 SS-00259 第24版正式附录列明的电子元器件特定豁免项。\n\n## 分组汇总（共 6 组，90 条规则）\n\n### Level 1 重金属管控（铅、镉、汞、六价铬、镍） (`GRP_SONY_METALS`)\n- **规则数量**：7 条\n- **代表物质 CAS**：7440-43-9(镉及其化合物), 7439-92-1(铅及其化合物), 7439-97-6(汞及其化合物), 18540-29-9(六价铬及其化合物), 7758-97-6(铬酸铅), 1306-23-6(硫化镉), 7440-02-0(镍（长期接触皮肤部件）)\n\n### Level 1 邻苯二甲酸酯限制（10 项 ≤ 1000 ppm） (`GRP_SONY_PHTHALATES`)\n- **规则数量**：10 条\n- **代表物质 CAS**：117-81-7(邻苯二甲酸二(2-乙基己基)酯 (DEHP)), 84-74-2(邻苯二甲酸二丁酯 (DBP)), 85-68-7(邻苯二甲酸丁苄酯 (BBP)), 84-69-5(邻苯二甲酸二异丁酯 (DIBP)), 28553-12-0(邻苯二甲酸二异壬酯 (DINP)), 68515-48-0(支链邻苯二甲酸二异壬酯 (DINP)), 26761-40-0(邻苯二甲酸二异癸酯 (DIDP)), 68515-49-1(支链邻苯二甲酸二异癸酯 (DIDP))\n\n### Level 1/2 卤素阻燃剂、SCCP/MCCP 与无卤控制（900/1500 ppm） (`GRP_SONY_HALOGEN_FR`)\n- **规则数量**：16 条\n- **代表物质 CAS**：1163-19-5(十溴二苯醚 (DecaBDE)), 32534-81-9(五溴二苯醚), 32536-52-0(八溴二苯醚), 59536-65-1(多溴联苯 (PBBs)), 25637-99-4(六溴环十二烷 (HBCDD)), 85535-84-8(短链氯化石蜡 (SCCPs)), 85535-85-9(中链氯化石蜡 (MCCPs)), 13560-89-9(得克隆 (Dechlorane Plus))\n\n### Level 1/2 PFAS 全氟物质与总有机氟（≤ 100 ppm） (`GRP_SONY_PFAS`)\n- **规则数量**：25 条\n- **代表物质 CAS**：METRIC:SONY_TOTAL_ORGANIC_FLUORINE(总有机氟 (Total Organic Fl), 335-67-1(全氟辛酸 (PFOA)), 3825-26-1(全氟辛酸铵 (APFO)), 1763-23-1(全氟辛烷磺酸 (PFOS)), 2795-39-3(全氟辛烷磺酸钾 (PFOS-K)), 29081-56-9(全氟辛烷磺酸铵 (PFOS-NH4)), 307-35-7(全氟辛基磺酰氟 (PFOSF)), 754-91-6(全氟辛烷磺酰胺 (PFOSA))\n\n### Level 1/2 有机锡、双酚类、APEO 与环硅氧烷 (`GRP_SONY_TIN_BP_SILOXANE`)\n- **规则数量**：16 条\n- **代表物质 CAS**：56-35-9(双(三丁基锡)氧化物 (TBTO)), 1461-22-9(三丁基氯化锡 (TBTCl)), 77-58-7(二月桂酸二丁基锡 (DBTDL)), 818-08-6(二丁基氧化锡 (DBTO)), 683-18-1(二丁基二氯化锡 (DBTC)), 870-08-6(二辛基氧化锡 (DOTO)), 3648-18-8(二月桂酸二辛基锡 (DOTL)), 639-58-7(三苯基氯化锡 (TPhTCl))\n\n### Level 1 多环芳烃、甲醛、富马酸二甲酯与特定溶剂 (`GRP_SONY_PAHS_SOLVENTS`)\n- **规则数量**：16 条\n- **代表物质 CAS**：50-32-8(苯并[a]芘 (BaP)), 192-97-2(苯并[e]芘 (BeP)), 56-55-3(苯并[a]蒽 (BaA)), 218-01-9(䓛 (CHR)), 205-99-2(苯并[b]荧蒽 (BbFA)), 205-82-3(苯并[j]荧蒽 (BjFA)), 207-08-9(苯并[k]荧蒽 (BkFA)), 53-70-3(二苯并[a,h]蒽 (DBAhA))\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_SONY_METALS",
+      "name_zh": "Level 1 重金属管控（铅、镉、汞、六价铬、镍）",
+      "name_en": "Heavy Metals (Level 1)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_SONY_PHTHALATES",
+      "name_zh": "Level 1 邻苯二甲酸酯限制（10 项 ≤ 1000 ppm）",
+      "name_en": "Phthalates (Level 1)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_SONY_HALOGEN_FR",
+      "name_zh": "Level 1/2 卤素阻燃剂、SCCP/MCCP 与无卤控制（900/1500 ppm）",
+      "name_en": "Halogens, MCCPs & Flame Retardants",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_SONY_PFAS",
+      "name_zh": "Level 1/2 PFAS 全氟物质与总有机氟（≤ 100 ppm）",
+      "name_en": "PFAS & Total Organic Fluorine (24th Ed.)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_SONY_TIN_BP_SILOXANE",
+      "name_zh": "Level 1/2 有机锡、双酚类、APEO 与环硅氧烷",
+      "name_en": "Organotins, Bisphenols, APEO & Siloxanes",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_SONY_PAHS_SOLVENTS",
+      "name_zh": "Level 1 多环芳烃、甲醛、富马酸二甲酯与特定溶剂",
+      "name_en": "PAHs, Formaldehyde & Restricted Solvents",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_SONY_METALS",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉及其化合物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 100 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：塑料/涂料/油墨中镉 < 100 ppm（包装材料四大重金属总和 < 100 ppm）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_METALS",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅及其化合物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 100 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：涂料/油墨/表面处理总铅 < 100 ppm（一般电子均质材料 < 1000 ppm）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_METALS",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞及其化合物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：禁止故意添加（均质材料 < 1000 ppm）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_METALS",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬及其化合物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：禁止故意添加（均质材料 < 1000 ppm）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_METALS",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 100 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 Level 1：含铅/六价铬颜料严禁用于涂料与油墨",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_METALS",
+      "cas_no": "1306-23-6",
+      "substance_name": "硫化镉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 100 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 Level 1：含镉颜料严禁使用",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_METALS",
+      "cas_no": "7440-02-0",
+      "substance_name": "镍（长期接触皮肤部件）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 500 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 Level 1：耳机/穿戴设备接触皮肤表面镍释放 ≤ 0.5 ug/cm2/week",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PHTHALATES",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm (0.1% w/w)",
+      "scope": "Sony SS-00259 第24版 Level 1：所有部件、涂层、油墨与包装塑料中受控邻苯 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PHTHALATES",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯 (DBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm (0.1% w/w)",
+      "scope": "Sony SS-00259 第24版 Level 1：所有部件、涂层、油墨与包装塑料中受控邻苯 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PHTHALATES",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯 (BBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm (0.1% w/w)",
+      "scope": "Sony SS-00259 第24版 Level 1：所有部件、涂层、油墨与包装塑料中受控邻苯 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PHTHALATES",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯 (DIBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm (0.1% w/w)",
+      "scope": "Sony SS-00259 第24版 Level 1：所有部件、涂层、油墨与包装塑料中受控邻苯 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PHTHALATES",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm (0.1% w/w)",
+      "scope": "Sony SS-00259 第24版 Level 1：所有部件、涂层、油墨与包装塑料中受控邻苯 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PHTHALATES",
+      "cas_no": "68515-48-0",
+      "substance_name": "支链邻苯二甲酸二异壬酯 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm (0.1% w/w)",
+      "scope": "Sony SS-00259 第24版 Level 1：所有部件、涂层、油墨与包装塑料中受控邻苯 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PHTHALATES",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯 (DIDP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm (0.1% w/w)",
+      "scope": "Sony SS-00259 第24版 Level 1：所有部件、涂层、油墨与包装塑料中受控邻苯 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PHTHALATES",
+      "cas_no": "68515-49-1",
+      "substance_name": "支链邻苯二甲酸二异癸酯 (DIDP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm (0.1% w/w)",
+      "scope": "Sony SS-00259 第24版 Level 1：所有部件、涂层、油墨与包装塑料中受控邻苯 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PHTHALATES",
+      "cas_no": "117-84-0",
+      "substance_name": "邻苯二甲酸二正辛酯 (DnOP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm (0.1% w/w)",
+      "scope": "Sony SS-00259 第24版 Level 1：所有部件、涂层、油墨与包装塑料中受控邻苯 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PHTHALATES",
+      "cas_no": "131-18-0",
+      "substance_name": "邻苯二甲酸二正戊酯 (DnPP / DPENP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm (0.1% w/w)",
+      "scope": "Sony SS-00259 第24版 Level 1：所有部件、涂层、油墨与包装塑料中受控邻苯 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴二苯醚 (DecaBDE)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 10 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：严禁使用多溴二苯醚",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "32534-81-9",
+      "substance_name": "五溴二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 10 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：严禁使用",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "32536-52-0",
+      "substance_name": "八溴二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 10 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：严禁使用",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "59536-65-1",
+      "substance_name": "多溴联苯 (PBBs)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：严禁使用",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "25637-99-4",
+      "substance_name": "六溴环十二烷 (HBCDD)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 100 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：POPs 阻燃剂禁用",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "85535-84-8",
+      "substance_name": "短链氯化石蜡 (SCCPs)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止故意添加 (0 ppm)",
+      "scope": "Sony SS-00259 第24版 Level 1：禁止故意添加",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "85535-85-9",
+      "substance_name": "中链氯化石蜡 (MCCPs)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版加强管控：塑料/涂料/胶粘剂中 MCCP 严控（< 1000 ppm）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "13560-89-9",
+      "substance_name": "得克隆 (Dechlorane Plus)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：同步斯德哥尔摩公约全面禁用",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "84852-53-9",
+      "substance_name": "十溴二苯乙烷 (DBDPE)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 900.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 900 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 无卤规范：溴系阻燃剂按无卤标准 Br ≤ 900 ppm（Cl+Br ≤ 1500 ppm）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "79-94-7",
+      "substance_name": "四溴双酚 A (TBBPA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 900.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 900 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 无卤规范：印制电路板/外壳无卤要求 Br ≤ 900 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "115-96-8",
+      "substance_name": "磷酸三(2-氯乙基)酯 (TCEP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 Level 1：氯代磷酸酯阻燃剂受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "1336-36-3",
+      "substance_name": "多氯联苯 (PCBs)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止故意添加 (0 ppm)",
+      "scope": "Sony SS-00259 Level 1：禁止含有",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "25973-55-1",
+      "substance_name": "紫外线吸收剂 UV-328",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版 Level 1：禁止用于塑料外壳与表面涂层",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "3846-71-7",
+      "substance_name": "酚类紫外吸收剂 UV-320",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 Level 1：禁止故意添加",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "3864-99-1",
+      "substance_name": "紫外线吸收剂 UV-327",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 Level 1：禁止用于电子塑料与涂层",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_HALOGEN_FR",
+      "cas_no": "36437-37-3",
+      "substance_name": "紫外线吸收剂 UV-350",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 Level 1：禁止用于电子塑料与涂层",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "METRIC:SONY_TOTAL_ORGANIC_FLUORINE",
+      "substance_name": "总有机氟 (Total Organic Fluorine / PFAS 筛查)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm (0.01% w/w，纺织/皮革/涂层 PFAS 总有机氟上限)",
+      "scope": "Sony SS-00259 第24版（2026-06-01 实施）：纺织品与天然/合成皮革制品禁止故意添加 PFAS 且总有机氟 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸 (PFOA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "3825-26-1",
+      "substance_name": "全氟辛酸铵 (APFO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛烷磺酸 (PFOS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "2795-39-3",
+      "substance_name": "全氟辛烷磺酸钾 (PFOS-K)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "29081-56-9",
+      "substance_name": "全氟辛烷磺酸铵 (PFOS-NH4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "307-35-7",
+      "substance_name": "全氟辛基磺酰氟 (PFOSF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "754-91-6",
+      "substance_name": "全氟辛烷磺酰胺 (PFOSA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "376-14-7",
+      "substance_name": "2-(N-乙基全氟辛烷磺酰胺基)甲基丙烯酸乙酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "355-46-4",
+      "substance_name": "全氟己烷磺酸 (PFHxS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "3871-99-6",
+      "substance_name": "全氟己烷磺酸钾 (PFHxS-K)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "423-50-7",
+      "substance_name": "全氟己烷磺酰氟 (PFHxSF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "307-24-4",
+      "substance_name": "全氟己酸 (PFHxA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "375-95-1",
+      "substance_name": "全氟壬酸 (PFNA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "335-76-2",
+      "substance_name": "全氟癸酸 (PFDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "2058-94-8",
+      "substance_name": "全氟十一烷酸 (PFUnDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "307-55-1",
+      "substance_name": "全氟十二烷酸 (PFDoDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "72629-94-8",
+      "substance_name": "全氟十三烷酸 (PFTrDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "376-06-7",
+      "substance_name": "全氟十四烷酸 (PFTeDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "13252-13-6",
+      "substance_name": "全氟-2-丙氧基丙酸 (HFPO-DA / GenX)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "375-73-5",
+      "substance_name": "全氟丁烷磺酸 (PFBS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "678-39-7",
+      "substance_name": "8:2 氟调聚醇 (8:2 FTOH)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "647-42-7",
+      "substance_name": "6:2 氟调聚醇 (6:2 FTOH)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "27619-97-2",
+      "substance_name": "6:2 氟调聚磺酸 (6:2 FTS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PFAS",
+      "cas_no": "1478-61-1",
+      "substance_name": "双酚 AF (BPAF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，禁止故意添加)",
+      "scope": "Sony SS-00259 第24版 Level 1：全面禁用 PFOA、PFOS、PFHxS、C9-C14 PFCA 及 PFHxA 相关全氟物质",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "56-35-9",
+      "substance_name": "双(三丁基锡)氧化物 (TBTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（以锡计；三取代有机锡禁止故意添加）",
+      "scope": "Sony SS-00259 第24版 Level 1：三丁基锡/三苯基锡全面禁止，二丁基锡/二辛基锡 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "1461-22-9",
+      "substance_name": "三丁基氯化锡 (TBTCl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（以锡计；三取代有机锡禁止故意添加）",
+      "scope": "Sony SS-00259 第24版 Level 1：三丁基锡/三苯基锡全面禁止，二丁基锡/二辛基锡 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "77-58-7",
+      "substance_name": "二月桂酸二丁基锡 (DBTDL)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（以锡计；三取代有机锡禁止故意添加）",
+      "scope": "Sony SS-00259 第24版 Level 1：三丁基锡/三苯基锡全面禁止，二丁基锡/二辛基锡 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "818-08-6",
+      "substance_name": "二丁基氧化锡 (DBTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（以锡计；三取代有机锡禁止故意添加）",
+      "scope": "Sony SS-00259 第24版 Level 1：三丁基锡/三苯基锡全面禁止，二丁基锡/二辛基锡 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "683-18-1",
+      "substance_name": "二丁基二氯化锡 (DBTC)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（以锡计；三取代有机锡禁止故意添加）",
+      "scope": "Sony SS-00259 第24版 Level 1：三丁基锡/三苯基锡全面禁止，二丁基锡/二辛基锡 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "870-08-6",
+      "substance_name": "二辛基氧化锡 (DOTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（以锡计；三取代有机锡禁止故意添加）",
+      "scope": "Sony SS-00259 第24版 Level 1：三丁基锡/三苯基锡全面禁止，二丁基锡/二辛基锡 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "3648-18-8",
+      "substance_name": "二月桂酸二辛基锡 (DOTL)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（以锡计；三取代有机锡禁止故意添加）",
+      "scope": "Sony SS-00259 第24版 Level 1：三丁基锡/三苯基锡全面禁止，二丁基锡/二辛基锡 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "639-58-7",
+      "substance_name": "三苯基氯化锡 (TPhTCl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（以锡计；三取代有机锡禁止故意添加）",
+      "scope": "Sony SS-00259 第24版 Level 1：三丁基锡/三苯基锡全面禁止，二丁基锡/二辛基锡 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "80-05-7",
+      "substance_name": "双酚 A (BPA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 200.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 200 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版管控：塑料、涂层、热敏纸与助剂中双酚、APEO 与环硅氧烷受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "80-09-1",
+      "substance_name": "双酚 S (BPS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版管控：塑料、涂层、热敏纸与助剂中双酚、APEO 与环硅氧烷受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚 (NP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版管控：塑料、涂层、热敏纸与助剂中双酚、APEO 与环硅氧烷受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "84852-15-3",
+      "substance_name": "支链 4-壬基酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版管控：塑料、涂层、热敏纸与助剂中双酚、APEO 与环硅氧烷受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "9016-45-9",
+      "substance_name": "壬基酚聚氧乙烯醚 (NPEO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版管控：塑料、涂层、热敏纸与助剂中双酚、APEO 与环硅氧烷受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "556-67-2",
+      "substance_name": "八甲基环四硅氧烷 (D4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版管控：塑料、涂层、热敏纸与助剂中双酚、APEO 与环硅氧烷受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "541-02-6",
+      "substance_name": "十甲基环五硅氧烷 (D5)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版管控：塑料、涂层、热敏纸与助剂中双酚、APEO 与环硅氧烷受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_TIN_BP_SILOXANE",
+      "cas_no": "540-97-6",
+      "substance_name": "十二甲基环六硅氧烷 (D6)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "< 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版管控：塑料、涂层、热敏纸与助剂中双酚、APEO 与环硅氧烷受限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (BaP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 ppm（长期接触皮肤橡胶/塑料/涂层；玩具 ≤ 0.5 ppm）",
+      "scope": "Sony SS-00259 第24版 Level 1：接触人体部件多环芳烃严控 ≤ 1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并[e]芘 (BeP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 ppm（长期接触皮肤橡胶/塑料/涂层；玩具 ≤ 0.5 ppm）",
+      "scope": "Sony SS-00259 第24版 Level 1：接触人体部件多环芳烃严控 ≤ 1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (BaA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 ppm（长期接触皮肤橡胶/塑料/涂层；玩具 ≤ 0.5 ppm）",
+      "scope": "Sony SS-00259 第24版 Level 1：接触人体部件多环芳烃严控 ≤ 1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛 (CHR)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 ppm（长期接触皮肤橡胶/塑料/涂层；玩具 ≤ 0.5 ppm）",
+      "scope": "Sony SS-00259 第24版 Level 1：接触人体部件多环芳烃严控 ≤ 1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并[b]荧蒽 (BbFA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 ppm（长期接触皮肤橡胶/塑料/涂层；玩具 ≤ 0.5 ppm）",
+      "scope": "Sony SS-00259 第24版 Level 1：接触人体部件多环芳烃严控 ≤ 1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (BjFA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 ppm（长期接触皮肤橡胶/塑料/涂层；玩具 ≤ 0.5 ppm）",
+      "scope": "Sony SS-00259 第24版 Level 1：接触人体部件多环芳烃严控 ≤ 1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (BkFA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 ppm（长期接触皮肤橡胶/塑料/涂层；玩具 ≤ 0.5 ppm）",
+      "scope": "Sony SS-00259 第24版 Level 1：接触人体部件多环芳烃严控 ≤ 1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (DBAhA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 ppm（长期接触皮肤橡胶/塑料/涂层；玩具 ≤ 0.5 ppm）",
+      "scope": "Sony SS-00259 第24版 Level 1：接触人体部件多环芳烃严控 ≤ 1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[g,h,i]苝",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 ppm（长期接触皮肤橡胶/塑料/涂层；玩具 ≤ 0.5 ppm）",
+      "scope": "Sony SS-00259 第24版 Level 1：接触人体部件多环芳烃严控 ≤ 1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 ppm（长期接触皮肤橡胶/塑料/涂层；玩具 ≤ 0.5 ppm）",
+      "scope": "Sony SS-00259 第24版 Level 1：接触人体部件多环芳烃严控 ≤ 1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 75 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 第24版：音箱木质板材、纺织品及表面涂层游离甲醛严控",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "624-49-7",
+      "substance_name": "富马酸二甲酯 (DMFu)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.1,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.1 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 Level 1：干燥剂/防霉剂严禁超 0.1 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "71-43-2",
+      "substance_name": "苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 Level 1：制造工艺与涂层溶剂禁用苯",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "872-50-4",
+      "substance_name": "N-甲基吡咯烷酮 (NMP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 制程与材料重点管控溶剂",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "68-12-2",
+      "substance_name": "N,N-二甲基甲酰胺 (DMF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 制程与材料重点管控溶剂",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_SONY_PAHS_SOLVENTS",
+      "cas_no": "108-88-3",
+      "substance_name": "甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（Sony SS-00259 第24版）",
+      "scope": "Sony SS-00259 胶粘剂与喷涂溶剂限值 < 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:electronics",
+        "sector:coating_ink",
+        "sector:polymer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,923 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "CN_GB4806_10_FCM",
+    "name_zh": "中国食品安全国家标准 食品接触用涂料及涂层 (GB 4806.10-2025 & GB 9685)",
+    "name_en": "China Food Safety Standard GB 4806.10-2025 (Food-Contact Coatings) & GB 9685",
+    "country_region": "中国",
+    "industry": "涂料与水性材料,胶粘剂与油墨",
+    "version": "GB 4806.10-2025（2025年9月2日发布，2026年9月2日正式实施）+ GB 9685",
+    "profile": {
+      "authority": "国家卫生健康委员会 & 国家市场监督管理总局",
+      "status": "强制性国家标准（2026年9月2日正式替代 GB 4806.10-2016）",
+      "effective_date": "2026-09-02",
+      "source_ref": "GB 4806.10-2025《食品安全国家标准 食品接触用涂料及涂层》；GB 9685-2016 及历次增补公告",
+      "applicable_scenarios": "中国境内生产销售的金属罐内涂、炊具不粘涂层、食品包装纸与纸板水性阻隔涂层及印刷上光油。",
+      "controlled_objects": "总迁移量、高锰酸钾消耗量、重金属（以 Pb 计 ≤ 1.0 mg/kg）、2025 新标新增芳香族伯胺 PAA（≤ 0.01 mg/kg 不得检出）、BPA/BADGE、异氰酸酯残留及 GB 9685 单体/防腐剂。",
+      "core_requirements": "GB 4806.10-2025 首次将纸和纸板表面食品接触涂层纳入监管，并强制新增芳香族伯胺迁移总量不得检出（检出限 0.01 mg/kg）。",
+      "exemption_rules": "间接接触食品的涂层按直接接触层对应标准执行；总迁移量仅适用于直接接触食品的涂层。",
+      "calculation_method": "标准限值多为食品模拟液特定迁移量（SML，mg/kg）或干膜残留量（QM，mg/kg）；配方预筛时超标须通过迁移试验验证。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "cn_gb4806_10_fcm_authoritative",
+        "title": "中国食品接触用涂料及涂层强制国标 GB 4806.10-2025（2026-09-02 实施）与 GB 9685 权威源文件",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN",
+        "official_ref": "GB 4806.10-2025; GB 9685-2016",
+        "source_url": "https://sppt.cfsa.net.cn:8086/db",
+        "source_path": "schemas/sources/cn_gb4806_10_fcm.md",
+        "content_markdown": "# 中国食品安全国家标准 食品接触用涂料及涂层 (GB 4806.10-2025 & GB 9685)（CN_GB4806_10_FCM）权威法规源文件\n\n本标准依据国家卫健委与市场监管总局于 **2025年9月2日发布、2026年9月2日正式实施的 GB 4806.10-2025** 编制，正式替代旧版 GB 4806.10-2016，核心升级包括：**将纸与纸板表面食品接触涂层纳入强制监管**、**新增芳香族伯胺（PAA）迁移总量不得检出（≤ 0.01 mg/kg）**，并整合 GB 9685 常见涂料单体与防腐剂 SML/QM 限值。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`CN_GB4806_10_FCM`\n- **中文名称**：中国食品安全国家标准 食品接触用涂料及涂层 (GB 4806.10-2025 & GB 9685)\n- **英文名称**：China Food Safety Standard GB 4806.10-2025 (Food-Contact Coatings) & GB 9685\n- **适用国家/地区**：中国\n- **适用行业**：涂料与水性材料,胶粘剂与油墨\n- **当前版本**：GB 4806.10-2025（2025年9月2日发布，2026年9月2日正式实施）+ GB 9685\n- **发布/主管机构**：国家卫生健康委员会 & 国家市场监督管理总局\n- **生效状态**：强制性国家标准（2026年9月2日正式替代 GB 4806.10-2016）（生效日期：2026-09-02）\n- **官方出处**：GB 4806.10-2025《食品安全国家标准 食品接触用涂料及涂层》；GB 9685-2016 及历次增补公告\n- **核算/测试方法**：标准限值多为食品模拟液特定迁移量（SML，mg/kg）或干膜残留量（QM，mg/kg）；配方预筛时超标须通过迁移试验验证。\n- **豁免总则**：间接接触食品的涂层按直接接触层对应标准执行；总迁移量仅适用于直接接触食品的涂层。\n\n## 分组汇总（共 5 组，57 条规则）\n\n### GB 4806.10-2025 通用理化与重金属指标（2026-09-02 实施） (`GRP_GB4806_GENERAL`)\n- **规则数量**：4 条\n- **代表物质 CAS**：METRIC:GB4806_10_OVERALL_MIGRATION(食品接触涂层总迁移量), 7439-92-1(重金属（以铅 Pb 计）), 7440-43-9(镉（食品接触涂层重金属迁移）), 18540-29-9(六价铬（食品接触涂层）)\n\n### GB 4806.10-2025 新增芳香族伯胺（PAA）迁移总量不得检出（≤ 0.01 mg/kg） (`GRP_GB4806_PAA_ND`)\n- **规则数量**：23 条\n- **代表物质 CAS**：92-67-1(4-氨基联苯), 92-87-5(联苯胺), 95-69-2(4-氯邻甲苯胺), 91-59-8(2-萘胺), 97-56-3(邻氨基偶氮甲苯), 99-55-8(5-硝基邻甲苯胺), 106-47-8(对氯苯胺), 615-05-4(2,4-二氨基苯甲醚)\n\n### 环氧涂层双酚类与 BADGE 特定迁移限值（SML） (`GRP_GB4806_EPOXY_BP`)\n- **规则数量**：5 条\n- **代表物质 CAS**：80-05-7(双酚 A (BPA)), 80-09-1(双酚 S (BPS)), 1675-54-3(双酚 A 二缩水甘油醚 (BADGE)), 25068-38-6(双酚 A 环氧树脂低聚物), 106-89-8(环氧氯丙烷)\n\n### 聚氨酯涂层异氰酸酯单体残留限值（≤ 1 mg/kg） (`GRP_GB4806_ISOCYANATE`)\n- **规则数量**：7 条\n- **代表物质 CAS**：584-84-9(2,4-甲苯二异氰酸酯 (2,4-TDI)), 91-08-7(2,6-甲苯二异氰酸酯 (2,6-TDI)), 26471-62-5(甲苯二异氰酸酯混合物 (TDI)), 101-68-8(4,4'-二苯基甲烷二异氰酸酯 (MDI)), 822-06-0(1,6-己二异氰酸酯 (HDI)), 4098-71-9(异佛尔酮二异氰酸酯 (IPDI)), 5124-30-1(二环己基甲烷-4,4'-二异氰酸酯 (HMD)\n\n### 丙烯酸/苯乙烯/甲醛/邻苯/防腐剂特定迁移限值（GB 9685） (`GRP_GB4806_MONOMER_ADDITIVE`)\n- **规则数量**：18 条\n- **代表物质 CAS**：50-00-0(甲醛), 108-78-1(三聚氰胺), 108-95-2(苯酚), 79-10-7(丙烯酸), 80-62-6(甲基丙烯酸甲酯 (MMA)), 141-32-2(丙烯酸丁酯 (BA)), 107-13-1(丙烯腈), 75-01-4(氯乙烯)\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_GB4806_GENERAL",
+      "name_zh": "GB 4806.10-2025 通用理化与重金属指标（2026-09-02 实施）",
+      "name_en": "General Physicochemical & Heavy Metal Limits",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_GB4806_PAA_ND",
+      "name_zh": "GB 4806.10-2025 新增芳香族伯胺（PAA）迁移总量不得检出（≤ 0.01 mg/kg）",
+      "name_en": "Primary Aromatic Amines (ND <= 0.01 mg/kg)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_GB4806_EPOXY_BP",
+      "name_zh": "环氧涂层双酚类与 BADGE 特定迁移限值（SML）",
+      "name_en": "Epoxy Bisphenols & BADGE SMLs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_GB4806_ISOCYANATE",
+      "name_zh": "聚氨酯涂层异氰酸酯单体残留限值（≤ 1 mg/kg）",
+      "name_en": "Isocyanate Monomer Residual Limits",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "name_zh": "丙烯酸/苯乙烯/甲醛/邻苯/防腐剂特定迁移限值（GB 9685）",
+      "name_en": "Monomers, Plasticizers & Biocides SMLs",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_GB4806_GENERAL",
+      "cas_no": "METRIC:GB4806_10_OVERALL_MIGRATION",
+      "substance_name": "食品接触涂层总迁移量",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "mg/dm2",
+      "limit_text": "≤ 10 mg/dm2（婴幼儿专用产品 ≤ 60 mg/kg）",
+      "scope": "GB 4806.10-2025 表1（2026-09-02 实施，新增覆盖纸与纸板食品接触涂层）：直接接触食品涂层总迁移量上限",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_GENERAL",
+      "cas_no": "7439-92-1",
+      "substance_name": "重金属（以铅 Pb 计）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.0 mg/kg（4% 乙酸浸泡液迁移限值）",
+      "scope": "GB 4806.10-2025 表1：食品接触用涂料及涂层重金属（以 Pb 计）≤ 1.0 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_GENERAL",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉（食品接触涂层重金属迁移）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.0 mg/kg（按重金属总量及严禁添加重金属着色剂控制）",
+      "scope": "GB 4806.10-2025 & GB 9685：食品接触涂层严禁使用含镉颜料",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_GENERAL",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬（食品接触涂层）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出 (≤ 0.01 mg/kg)",
+      "scope": "GB 4806.10-2025：食品接触涂层严禁使用六价铬防锈颜料",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "92-67-1",
+      "substance_name": "4-氨基联苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "92-87-5",
+      "substance_name": "联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "95-69-2",
+      "substance_name": "4-氯邻甲苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "91-59-8",
+      "substance_name": "2-萘胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "97-56-3",
+      "substance_name": "邻氨基偶氮甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "99-55-8",
+      "substance_name": "5-硝基邻甲苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "106-47-8",
+      "substance_name": "对氯苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "615-05-4",
+      "substance_name": "2,4-二氨基苯甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "101-77-9",
+      "substance_name": "4,4'-二氨基二苯甲烷 (MDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "91-94-1",
+      "substance_name": "3,3'-二氯联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "119-90-4",
+      "substance_name": "3,3'-二甲氧基联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "119-93-7",
+      "substance_name": "3,3'-二甲基联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "838-88-0",
+      "substance_name": "4,4'-二氨基-3,3'-二甲基二苯甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "120-71-8",
+      "substance_name": "2-甲氧基-5-甲基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "101-14-4",
+      "substance_name": "4,4'-亚甲基双(2-氯苯胺) (MOCA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "101-80-4",
+      "substance_name": "4,4'-二氨基二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "139-65-1",
+      "substance_name": "4,4'-二氨基二苯硫醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "95-53-4",
+      "substance_name": "邻甲苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "95-80-7",
+      "substance_name": "2,4-二氨基甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "137-17-7",
+      "substance_name": "2,4,5-三甲基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "90-04-0",
+      "substance_name": "邻氨基苯甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "60-09-3",
+      "substance_name": "4-氨基偶氮苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_PAA_ND",
+      "cas_no": "62-53-3",
+      "substance_name": "苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "不得检出（检出限 0.01 mg/kg，GB 4806.10-2025 新增强制指标）",
+      "scope": "GB 4806.10-2025 表1 新增指标：含芳香族异氰酸酯或偶氮着色剂的食品接触涂层，芳香族伯胺迁移总量不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_EPOXY_BP",
+      "cas_no": "80-05-7",
+      "substance_name": "双酚 A (BPA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.6,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.6 mg/kg（SML/QM）",
+      "scope": "GB 4806.10-2025 & GB 9685：SML ≤ 0.6 mg/kg（婴幼儿食品接触涂层严禁使用 BPA）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_EPOXY_BP",
+      "cas_no": "80-09-1",
+      "substance_name": "双酚 S (BPS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.05,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.05 mg/kg（SML/QM）",
+      "scope": "GB 9685：SML ≤ 0.05 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_EPOXY_BP",
+      "cas_no": "1675-54-3",
+      "substance_name": "双酚 A 二缩水甘油醚 (BADGE)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 9.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 9 mg/kg（SML/QM）",
+      "scope": "GB 4806.10-2025：BADGE 及其水解产物加和 SML(T) ≤ 9 mg/kg；氯代衍生物加和 ≤ 1 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_EPOXY_BP",
+      "cas_no": "25068-38-6",
+      "substance_name": "双酚 A 环氧树脂低聚物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 9.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 9 mg/kg（SML/QM）",
+      "scope": "GB 4806.10-2025：须满足 BADGE 系列特定迁移总量 ≤ 9 mg/kg 及氯代衍生物 ≤ 1 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_EPOXY_BP",
+      "cas_no": "106-89-8",
+      "substance_name": "环氧氯丙烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 mg/kg（SML/QM）",
+      "scope": "GB 9685：涂层中残留量 QM ≤ 1 mg/kg，迁移不得检出",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_ISOCYANATE",
+      "cas_no": "584-84-9",
+      "substance_name": "2,4-甲苯二异氰酸酯 (2,4-TDI)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.0 mg/kg（干膜涂层中异氰酸酯根残留量 QM 上限）",
+      "scope": "GB 4806.10-2025 & GB 9685：聚氨酯食品接触涂层最终产品中游离异氰酸酯单体残留 ≤ 1 mg/kg（以 NCO 计）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_ISOCYANATE",
+      "cas_no": "91-08-7",
+      "substance_name": "2,6-甲苯二异氰酸酯 (2,6-TDI)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.0 mg/kg（干膜涂层中异氰酸酯根残留量 QM 上限）",
+      "scope": "GB 4806.10-2025 & GB 9685：聚氨酯食品接触涂层最终产品中游离异氰酸酯单体残留 ≤ 1 mg/kg（以 NCO 计）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_ISOCYANATE",
+      "cas_no": "26471-62-5",
+      "substance_name": "甲苯二异氰酸酯混合物 (TDI)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.0 mg/kg（干膜涂层中异氰酸酯根残留量 QM 上限）",
+      "scope": "GB 4806.10-2025 & GB 9685：聚氨酯食品接触涂层最终产品中游离异氰酸酯单体残留 ≤ 1 mg/kg（以 NCO 计）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_ISOCYANATE",
+      "cas_no": "101-68-8",
+      "substance_name": "4,4'-二苯基甲烷二异氰酸酯 (MDI)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.0 mg/kg（干膜涂层中异氰酸酯根残留量 QM 上限）",
+      "scope": "GB 4806.10-2025 & GB 9685：聚氨酯食品接触涂层最终产品中游离异氰酸酯单体残留 ≤ 1 mg/kg（以 NCO 计）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_ISOCYANATE",
+      "cas_no": "822-06-0",
+      "substance_name": "1,6-己二异氰酸酯 (HDI)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.0 mg/kg（干膜涂层中异氰酸酯根残留量 QM 上限）",
+      "scope": "GB 4806.10-2025 & GB 9685：聚氨酯食品接触涂层最终产品中游离异氰酸酯单体残留 ≤ 1 mg/kg（以 NCO 计）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_ISOCYANATE",
+      "cas_no": "4098-71-9",
+      "substance_name": "异佛尔酮二异氰酸酯 (IPDI)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.0 mg/kg（干膜涂层中异氰酸酯根残留量 QM 上限）",
+      "scope": "GB 4806.10-2025 & GB 9685：聚氨酯食品接触涂层最终产品中游离异氰酸酯单体残留 ≤ 1 mg/kg（以 NCO 计）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_ISOCYANATE",
+      "cas_no": "5124-30-1",
+      "substance_name": "二环己基甲烷-4,4'-二异氰酸酯 (HMDI)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.0 mg/kg（干膜涂层中异氰酸酯根残留量 QM 上限）",
+      "scope": "GB 4806.10-2025 & GB 9685：聚氨酯食品接触涂层最终产品中游离异氰酸酯单体残留 ≤ 1 mg/kg（以 NCO 计）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 15.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 15 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 4806.10-2025 & GB 9685：甲醛及六亚甲基四胺特定迁移总量 SML(T) ≤ 15 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "108-78-1",
+      "substance_name": "三聚氰胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 2.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 2.5 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：氨基烤漆涂层三聚氰胺 SML ≤ 2.5 mg/kg（婴幼儿 ≤ 1.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "108-95-2",
+      "substance_name": "苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 3.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 3 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：酚醛涂料苯酚特定迁移限值 SML ≤ 3 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "79-10-7",
+      "substance_name": "丙烯酸",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 6.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 6 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：丙烯酸类单体 SML(T) ≤ 6 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "80-62-6",
+      "substance_name": "甲基丙烯酸甲酯 (MMA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 6.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 6 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：甲基丙烯酸类单体 SML(T) ≤ 6 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "141-32-2",
+      "substance_name": "丙烯酸丁酯 (BA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 6.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 6 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：丙烯酸酯类单体 SML(T) ≤ 6 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "107-13-1",
+      "substance_name": "丙烯腈",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.01 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：丙烯腈迁移不得检出（DL = 0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "75-01-4",
+      "substance_name": "氯乙烯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.01,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.01 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：氯乙烯单体残留 ≤ 1 mg/kg 且迁移不得检出（0.01 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.5 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：仅限非脂肪食品接触重复使用材料，SML ≤ 1.5 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯 (DBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.3,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.3 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：SML ≤ 0.3 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯 (BBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 30.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 30 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：SML ≤ 30 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 9.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 9 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：DINP+DIDP SML(T) ≤ 9 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "2682-20-4",
+      "substance_name": "2-甲基-4-异噻唑啉-3-酮 (MIT)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：水性食品接触涂层/纸涂料罐内防腐剂 MIT 特定迁移限值 ≤ 0.5 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "2634-33-5",
+      "substance_name": "1,2-苯并异噻唑啉-3-酮 (BIT)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：水性食品接触涂层罐内防腐剂 BIT 特定迁移限值 ≤ 0.5 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "111-46-6",
+      "substance_name": "二甘醇 (DEG)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 30.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 30 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：乙二醇与二甘醇 SML(T) ≤ 30 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "107-21-1",
+      "substance_name": "乙二醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 30.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 30 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "GB 9685：乙二醇与二甘醇 SML(T) ≤ 30 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "100-41-4",
+      "substance_name": "乙苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.6,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.6 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "食品接触涂层苯系物溶剂残余严控",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_GB4806_MONOMER_ADDITIVE",
+      "cas_no": "108-88-3",
+      "substance_name": "甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.2,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1.2 mg/kg（GB 4806.10-2025 / GB 9685）",
+      "scope": "食品接触涂层甲苯特定迁移参考限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    }
+  ]
+}

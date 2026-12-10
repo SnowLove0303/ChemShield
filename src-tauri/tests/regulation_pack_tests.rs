@@ -1075,3 +1075,104 @@ fn imports_five_p0_p1_packs_and_gb30981_2_2025_upgrade() {
     // Cybutryne 50 ppm fails GB 30981.2-2025 ban in CN_VOC_STANDARDS
     assert_eq!(by_code["CN_VOC_STANDARDS"].items[2].outcome, CheckOutcome::Fail);
 }
+
+#[test]
+fn imports_eight_global_expansion_packs_and_evaluates_2025_2026_limits() {
+    use universal_compliance_shell_lib::domain::report_service::load_report_regulation_spec;
+    use universal_compliance_shell_lib::infra::db::repo::get_regulation_source_docs_by_code;
+
+    let mut conn = open_in_memory().expect("open sqlite");
+    init_schema(&conn).expect("init schema");
+
+    let packs = [
+        ("GADSL", include_str!("../../schemas/regulations/gadsl.json")),
+        ("SONY_SS00259", include_str!("../../schemas/regulations/sony_ss00259.json")),
+        ("EU_PPWR_PACKAGING", include_str!("../../schemas/regulations/eu_ppwr_packaging.json")),
+        ("CN_GB4806_10_FCM", include_str!("../../schemas/regulations/cn_gb4806_10_fcm.json")),
+        ("US_CPSIA_ASTM_F963", include_str!("../../schemas/regulations/us_cpsia_astm_f963.json")),
+        ("OEKO_TEX_STANDARD_100", include_str!("../../schemas/regulations/oeko_tex_standard_100.json")),
+        ("CN_NEW_POLLUTANTS", include_str!("../../schemas/regulations/cn_new_pollutants.json")),
+        ("JP_CSCL_KR_KREACH", include_str!("../../schemas/regulations/jp_cscl_kr_kreach.json")),
+    ];
+
+    for (code, json_str) in packs {
+        let sum = import_regulation_pack_str(&mut conn, json_str)
+            .unwrap_or_else(|e| panic!("failed importing {code}: {e}"));
+        assert_eq!(sum.regulation_code, code);
+        assert!(sum.rules_written >= 35, "expected >= 35 rules for {code}");
+        let docs = get_regulation_source_docs_by_code(&conn, code).expect("docs");
+        assert_eq!(docs.len(), 1, "missing authoritative source doc for {code}");
+    }
+
+    let specs: Vec<_> = packs
+        .iter()
+        .map(|(code, _)| load_report_regulation_spec(&conn, code).expect("load spec"))
+        .collect();
+
+    let rows = vec![
+        CasInputRow {
+            row_id: "uv328".into(),
+            cas_no: "25973-55-1".into(),
+            content_raw: Some("50".into()),
+            unit: "ppm".into(),
+            material_note: Some("紫外吸收剂 UV-328".into()),
+        },
+        CasInputRow {
+            row_id: "bpa".into(),
+            cas_no: "80-05-7".into(),
+            content_raw: Some("25".into()),
+            unit: "ppm".into(),
+            material_note: Some("双酚 A".into()),
+        },
+        CasInputRow {
+            row_id: "pfoa".into(),
+            cas_no: "335-67-1".into(),
+            content_raw: Some("1".into()),
+            unit: "ppm".into(),
+            material_note: Some("全氟辛酸 PFOA".into()),
+        },
+        CasInputRow {
+            row_id: "pb".into(),
+            cas_no: "7439-92-1".into(),
+            content_raw: Some("120".into()),
+            unit: "ppm".into(),
+            material_note: Some("涂层铅杂质".into()),
+        },
+        CasInputRow {
+            row_id: "mda".into(),
+            cas_no: "101-77-9".into(),
+            content_raw: Some("5".into()),
+            unit: "ppm".into(),
+            material_note: Some("芳香族伯胺 MDA".into()),
+        },
+    ];
+
+    let rep = evaluate_compliance_report(&rows, &specs).expect("evaluate 8 global packs");
+    let by_code: std::collections::HashMap<_, _> = rep
+        .sections
+        .iter()
+        .map(|s| (s.regulation_code.as_str(), s))
+        .collect();
+
+    // UV-328 50 ppm fails GADSL (<=1), Sony SS-00259 (<=1), and Japan CSCL Class I (ban)
+    assert_eq!(by_code["GADSL"].items[0].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["SONY_SS00259"].items[0].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["JP_CSCL_KR_KREACH"].items[0].outcome, CheckOutcome::Fail);
+
+    // BPA 25 ppm fails OEKO-TEX 2025 tightened 10 ppm limit & EU PPWR ban
+    assert_eq!(by_code["OEKO_TEX_STANDARD_100"].items[1].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["EU_PPWR_PACKAGING"].items[1].outcome, CheckOutcome::Fail);
+
+    // PFOA 1 ppm fails EU PPWR 25 ppb (0.025 ppm), CN New Pollutants ban, and Japan CSCL ban
+    assert_eq!(by_code["EU_PPWR_PACKAGING"].items[2].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["CN_NEW_POLLUTANTS"].items[2].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["JP_CSCL_KR_KREACH"].items[2].outcome, CheckOutcome::Fail);
+
+    // Pb 120 ppm fails US CPSIA/ASTM F963 (90 ppm), Sony (100 ppm), EU PPWR (100 ppm sum)
+    assert_eq!(by_code["US_CPSIA_ASTM_F963"].items[3].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["SONY_SS00259"].items[3].outcome, CheckOutcome::Fail);
+    assert_eq!(by_code["EU_PPWR_PACKAGING"].items[3].outcome, CheckOutcome::Fail);
+
+    // MDA 5 ppm fails GB 4806.10-2025 PAA ND (0.01 mg/kg)
+    assert_eq!(by_code["CN_GB4806_10_FCM"].items[4].outcome, CheckOutcome::Fail);
+}

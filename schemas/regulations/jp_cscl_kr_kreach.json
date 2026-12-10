@@ -1,0 +1,929 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "JP_CSCL_KR_KREACH",
+    "name_zh": "日本化审法 (CSCL 第一类) 与韩国 K-REACH / CCA 限制禁用法规",
+    "name_en": "Japan CSCL Class I Specified Chemical Substances (2025/2026) & Korea K-REACH/CCA",
+    "country_region": "日韩/亚太",
+    "industry": "涂料与水性材料,胶粘剂与油墨,电子电器,高分子与塑胶",
+    "version": "日本 CSCL（含 2025-02 UV-328/得克隆 & 2026-06 PFHxS）+ 韩国 K-REACH/CCA（2025–2026 新分类）",
+    "profile": {
+      "authority": "日本经济产业省/环境省/厚劳省 & 韩国环境部（ME）",
+      "status": "强制生效（出口日本与韩国涂料、树脂、电子件及化学品必检）",
+      "effective_date": "2026-06-17（日本 117 项 PFHxS 全面禁令）；2026-07-01（韩国新版 MSDS 截止）",
+      "source_ref": "日本化审法第一类内阁令（2024年12月与2026年4月）；韩国 K-REACH 与化学品管理法（2025年8月修订）",
+      "applicable_scenarios": "出口日本与韩国的水性涂料、清漆、密封胶、阻燃树脂、电子元器件及工业化学品配方筛查。",
+      "controlled_objects": "日本 CSCL 第一类（UV-328、得克隆、甲氧氯、117 项 PFHxS 相关物质、PFOA/PFOS 及传统 POPs）与韩国 K-REACH 及化学品管理法限制禁用物质（铅、镉、汞、六价铬、TBT、NMP/DMF、APEO、邻苯）。",
+      "core_requirements": "日本 CSCL 第一类严禁制造、使用及指定含该物质制品进口；韩国自 2025年8月拆分急/慢性及生态有害分类并于 2026年7月1日强制新版韩文 MSDS 合规。",
+      "exemption_rules": "仅限日本内阁令或韩国环境部特别批准的极少数科研/特定豁免用途。",
+      "calculation_method": "日本 CSCL 第一类按不得故意添加/禁止进口判定；韩国 K-REACH 限制物质按质量百分比阈值判定。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "jp_cscl_kr_kreach_authoritative",
+        "title": "日本化审法 CSCL 第一类（2025–2026）与韩国 K-REACH / CCA 权威源文件",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN / en",
+        "official_ref": "Japan CSCL Class I (2025-02 / 2026-06); Korea K-REACH & CCA (2025-08 / 2026-07)",
+        "source_url": "https://www.meti.go.jp/policy/chemical_management/english/cscl/",
+        "source_path": "schemas/sources/jp_cscl_kr_kreach.md",
+        "content_markdown": "# 日本化审法 (CSCL 第一类) 与韩国 K-REACH / CCA 限制禁用法规（JP_CSCL_KR_KREACH）权威法规源文件\n\n本标准整合东亚两大核心出口市场最新强制化学品法规：\n1. **日本《化审法》（CSCL）第一类特定化学物质**：完整纳入 **2025年2月18日生效（6月18日禁止成品进口）的 UV-328、得克隆与甲氧氯**，以及 **2026年6月17日全面生效的 117 项 PFHxS 相关物质**、PFOA/PFOS 及传统 POPs。\n2. **韩国 K-REACH 与《化学品管理法》（CCA）**：同步 2025年8月有害物质三分法改革与 **2026年7月1日韩文 MSDS 强制更新节点**。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`JP_CSCL_KR_KREACH`\n- **中文名称**：日本化审法 (CSCL 第一类) 与韩国 K-REACH / CCA 限制禁用法规\n- **英文名称**：Japan CSCL Class I Specified Chemical Substances (2025/2026) & Korea K-REACH/CCA\n- **适用国家/地区**：日韩/亚太\n- **适用行业**：涂料与水性材料,胶粘剂与油墨,电子电器,高分子与塑胶\n- **当前版本**：日本 CSCL（含 2025-02 UV-328/得克隆 & 2026-06 PFHxS）+ 韩国 K-REACH/CCA（2025–2026 新分类）\n- **发布/主管机构**：日本经济产业省/环境省/厚劳省 & 韩国环境部（ME）\n- **生效状态**：强制生效（出口日本与韩国涂料、树脂、电子件及化学品必检）（生效日期：2026-06-17（日本 117 项 PFHxS 全面禁令）；2026-07-01（韩国新版 MSDS 截止））\n- **官方出处**：日本化审法第一类内阁令（2024年12月与2026年4月）；韩国 K-REACH 与化学品管理法（2025年8月修订）\n- **核算/测试方法**：日本 CSCL 第一类按不得故意添加/禁止进口判定；韩国 K-REACH 限制物质按质量百分比阈值判定。\n- **豁免总则**：仅限日本内阁令或韩国环境部特别批准的极少数科研/特定豁免用途。\n\n## 分组汇总（共 4 组，51 条规则）\n\n### 日本 CSCL 第一类（2025-02 新增 UV-328 与得克隆，2025-06 禁止含该物质产品进口） (`GRP_JP_CSCL_2025_NEW`)\n- **规则数量**：5 条\n- **代表物质 CAS**：25973-55-1(紫外线吸收剂 UV-328), 13560-89-9(得克隆 (Dechlorane Plus)), 135821-03-3(顺式得克隆), 135821-74-8(反式得克隆), 72-43-5(甲氧氯 (Methoxychlor))\n\n### 日本 CSCL 第一类（2026-06 全面生效 PFHxS 相关物质 + PFOA/PFOS） (`GRP_JP_CSCL_2026_PFAS`)\n- **规则数量**：18 条\n- **代表物质 CAS**：335-67-1(全氟辛酸 (PFOA)), 3825-26-1(全氟辛酸铵 (APFO)), 1763-23-1(全氟辛烷磺酸 (PFOS)), 2795-39-3(全氟辛烷磺酸钾 (PFOS-K)), 29081-56-9(全氟辛烷磺酸铵 (PFOS-NH4)), 307-35-7(全氟辛基磺酰氟 (PFOSF)), 754-91-6(全氟辛烷磺酰胺 (PFOSA)), 376-14-7(2-(N-乙基全氟辛烷磺酰胺基)甲基丙烯酸乙)\n\n### 日本 CSCL 传统第一类特定化学物质（禁止制造、进口与使用） (`GRP_JP_CSCL_CLASSIC`)\n- **规则数量**：13 条\n- **代表物质 CAS**：1336-36-3(多氯联苯 (PCBs)), 118-74-1(六氯苯 (HCB)), 87-68-3(六氯丁二烯 (HCBD)), 87-86-5(五氯苯酚 (PCP)), 25637-99-4(六溴环十二烷 (HBCDD)), 85535-84-8(短链氯化石蜡 (SCCPs)), 1163-19-5(十溴二苯醚 (DecaBDE)), 32534-81-9(五溴二苯醚)\n\n### 韩国 K-REACH 与化学品管理法限制禁用物质（2025–2026 修订及 2026-07 MSDS 新规） (`GRP_KR_KREACH_CCA`)\n- **规则数量**：15 条\n- **代表物质 CAS**：7439-92-1(铅及其化合物（韩国涂料限值）), 7440-43-9(镉及其化合物), 18540-29-9(六价铬化合物), 7439-97-6(汞及其化合物), 1461-22-9(三丁基锡化合物 (TBT)), 50-00-0(甲醛), 75-09-2(二氯甲烷), 872-50-4(N-甲基吡咯烷酮 (NMP))\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_JP_CSCL_2025_NEW",
+      "name_zh": "日本 CSCL 第一类（2025-02 新增 UV-328 与得克隆，2025-06 禁止含该物质产品进口）",
+      "name_en": "Japan CSCL Class I (Feb/Jun 2025 Additions)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_JP_CSCL_2026_PFAS",
+      "name_zh": "日本 CSCL 第一类（2026-06 全面生效 PFHxS 相关物质 + PFOA/PFOS）",
+      "name_en": "Japan CSCL Class I PFAS (incl. Jun 2026 PFHxS)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_JP_CSCL_CLASSIC",
+      "name_zh": "日本 CSCL 传统第一类特定化学物质（禁止制造、进口与使用）",
+      "name_en": "Japan CSCL Classic Class I Substances",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_KR_KREACH_CCA",
+      "name_zh": "韩国 K-REACH 与化学品管理法限制禁用物质（2025–2026 修订及 2026-07 MSDS 新规）",
+      "name_en": "South Korea K-REACH & CCA Restricted/Prohibited",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_JP_CSCL_2025_NEW",
+      "cas_no": "25973-55-1",
+      "substance_name": "紫外线吸收剂 UV-328",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造与进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类特定化学物质（2025-02-18 生效，2025-06-18 起禁止含 UV-328 涂料、清漆、密封胶与塑料制品进口）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2025_NEW",
+      "cas_no": "13560-89-9",
+      "substance_name": "得克隆 (Dechlorane Plus)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造与进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类特定化学物质（2025-02-18 生效，2025-06-18 起禁止含得克隆电子件、阻燃树脂、胶粘剂与胶带进口）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2025_NEW",
+      "cas_no": "135821-03-3",
+      "substance_name": "顺式得克隆",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造与进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类特定化学物质（2025-02-18 生效）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2025_NEW",
+      "cas_no": "135821-74-8",
+      "substance_name": "反式得克隆",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造与进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类特定化学物质（2025-02-18 生效）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2025_NEW",
+      "cas_no": "72-43-5",
+      "substance_name": "甲氧氯 (Methoxychlor)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造与进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类特定化学物质（2025-02-18 生效）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸 (PFOA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "3825-26-1",
+      "substance_name": "全氟辛酸铵 (APFO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛烷磺酸 (PFOS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "2795-39-3",
+      "substance_name": "全氟辛烷磺酸钾 (PFOS-K)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "29081-56-9",
+      "substance_name": "全氟辛烷磺酸铵 (PFOS-NH4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "307-35-7",
+      "substance_name": "全氟辛基磺酰氟 (PFOSF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "754-91-6",
+      "substance_name": "全氟辛烷磺酰胺 (PFOSA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "376-14-7",
+      "substance_name": "2-(N-乙基全氟辛烷磺酰胺基)甲基丙烯酸乙酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "355-46-4",
+      "substance_name": "全氟己烷磺酸 (PFHxS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "3871-99-6",
+      "substance_name": "全氟己烷磺酸钾 (PFHxS-K)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "423-50-7",
+      "substance_name": "全氟己烷磺酰氟 (PFHxSF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "307-24-4",
+      "substance_name": "全氟己酸 (PFHxA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "375-95-1",
+      "substance_name": "全氟壬酸 (PFNA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "335-76-2",
+      "substance_name": "全氟癸酸 (PFDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "2058-94-8",
+      "substance_name": "全氟十一烷酸 (PFUnDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "307-55-1",
+      "substance_name": "全氟十二烷酸 (PFDoDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "72629-94-8",
+      "substance_name": "全氟十三烷酸 (PFTrDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_2026_PFAS",
+      "cas_no": "376-06-7",
+      "substance_name": "全氟十四烷酸 (PFTeDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类禁止制造、使用与成品进口 (0 ppm)",
+      "scope": "日本 CSCL 第一类（含 2026-06-17 正式生效的 117 项 PFHxS 相关物质及 PFOA/PFOS 全面禁令）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "1336-36-3",
+      "substance_name": "多氯联苯 (PCBs)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "118-74-1",
+      "substance_name": "六氯苯 (HCB)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "87-68-3",
+      "substance_name": "六氯丁二烯 (HCBD)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "87-86-5",
+      "substance_name": "五氯苯酚 (PCP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "25637-99-4",
+      "substance_name": "六溴环十二烷 (HBCDD)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "85535-84-8",
+      "substance_name": "短链氯化石蜡 (SCCPs)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴二苯醚 (DecaBDE)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "32534-81-9",
+      "substance_name": "五溴二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "32536-52-0",
+      "substance_name": "八溴二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "56-35-9",
+      "substance_name": "双(三丁基锡)氧化物 (TBTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "3846-71-7",
+      "substance_name": "酚类紫外吸收剂 UV-320",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "608-93-5",
+      "substance_name": "五氯苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_JP_CSCL_CLASSIC",
+      "cas_no": "115-32-2",
+      "substance_name": "三氯杀螨醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "日本 CSCL 第一类全面禁止 (0 ppm)",
+      "scope": "日本《化审法》（CSCL）第一类特定化学物质：严禁制造、进口、使用及指定含该物质制品进口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅及其化合物（韩国涂料限值）",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 90 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：建筑/儿童用涂料铅含量 ≤ 90 ppm（0.009%）；一般涂料亦严控",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉及其化合物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：塑料/涂料/金属涂层严控（≤ 100 ppm）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬化合物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：防腐与表面处理严控六价铬",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞及其化合物",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "韩国 K-REACH 禁用 (0 ppm)",
+      "scope": "韩国 K-REACH 限制/禁用物质：禁止用于涂料、电池与消费品",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "1461-22-9",
+      "substance_name": "三丁基锡化合物 (TBT)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "韩国 K-REACH 禁用 (0 ppm)",
+      "scope": "韩国 K-REACH 限制物质：禁止用于防污漆与木器防腐剂",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：家具/人造板涂料与胶粘剂严控（≥ 0.1% 触发限用与 2026-07 新版韩文 MSDS 第15节强制披露）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "75-09-2",
+      "substance_name": "二氯甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：严禁用于家用脱漆剂（≥ 0.1%）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "872-50-4",
+      "substance_name": "N-甲基吡咯烷酮 (NMP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 3000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 3000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国化学品管理法慢性人体有害物质（2025-08 新分类）：涂料/树脂溶剂须满足 2026-07 MSDS 危害披露与管控",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "68-12-2",
+      "substance_name": "N,N-二甲基甲酰胺 (DMF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 3000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 3000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国化学品管理法慢性人体有害物质：聚氨酯涂料与合成革重点管控",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚 (NP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：清洗剂与工业/水性涂料助剂限制 ≥ 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "9016-45-9",
+      "substance_name": "壬基酚聚氧乙烯醚 (NPEO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：纺织与涂料助剂限制 ≥ 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：儿童用品与消费品涂层 ≤ 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯 (DBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：≤ 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯 (BBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：≤ 1000 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_KR_KREACH_CCA",
+      "cas_no": "71-43-2",
+      "substance_name": "苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（韩国 K-REACH / CCA）",
+      "scope": "韩国 K-REACH 限制物质：溶剂与涂料中苯含量限制 ≥ 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:electronics",
+        "sector:polymer"
+      ]
+    }
+  ]
+}

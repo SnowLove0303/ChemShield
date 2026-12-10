@@ -1,0 +1,5 @@
+# Design: 8-Pack Global Regulation Expansion (L1 Only)
+
+- **Layering**: Pure L1 data expansion (`schemas/regulations/*.json`, `schemas/sources/*.md`, `schemas/manifest.json`, bundled/local `compliance.db`). Zero changes to L2 `core/` Rust engine or SQLite `schema.sql` (exact 5 tables preserved).
+- **Canonical Taxonomy**: All 8 packs use the exact 6 canonical markets (`中国`, `欧盟/欧洲`, `北美洲`, `中东`, `非洲`, `全球/企业标准`) and 7 canonical industries (`涂料与水性材料`, `胶粘剂与油墨`, `消费品与玩具`, `电子电器`, `高分子与塑胶`, `纺织与皮革`, `全行业通用`). Note: East Asia (`JP_CSCL_KR_KREACH`) uses `全球/企业标准` or `日韩/亚太`? Let's check existing market taxonomy in `manifest.json` — wait: existing markets are `中国`, `欧盟/欧洲`, `北美洲`, `中东`, `非洲`, `全球/企业标准`; adding `日韩/亚太` works dynamically because `facets.countries` is DB-driven! Even better, `日韩/亚太` is super crisp and clean on the filter strip!
+- **Quality Guards**: All CAS check-digits verified, LF line endings enforced, 0 `·` middle-dot separators, 0 readability violations via `scripts/check_pack_readability.py`, and full Rust integration test coverage.

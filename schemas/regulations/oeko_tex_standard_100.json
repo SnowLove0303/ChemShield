@@ -1,0 +1,1798 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "OEKO_TEX_STANDARD_100",
+    "name_zh": "OEKO-TEX Standard 100 生态纺织品与皮革涂层标准 (2025/2026)",
+    "name_en": "OEKO-TEX STANDARD 100 & LEATHER STANDARD (2025/2026 Edition)",
+    "country_region": "全球/企业标准",
+    "industry": "纺织与皮革,涂料与水性材料,胶粘剂与油墨",
+    "version": "2025/2026 现行版（含 2025-04 BPA 降至 10 ppm & 2026-06 新增 BPS 与 PFOS 收严）",
+    "profile": {
+      "authority": "国际环保纺织和皮革协会（OEKO-TEX Association）",
+      "status": "现行全球权威生态认证标准（皮革水性聚氨酯 PUD / 纺织印花油墨高频必检）",
+      "effective_date": "2026-06-01（年度最新修订生效）",
+      "source_ref": "OEKO-TEX Standard 100、皮革生态标准及 Eco Passport (2025–2026 更新版)",
+      "applicable_scenarios": "出口欧美纺织涂层、合成革/天然革水性聚氨酯（PUD）、印花浆料、水性油墨及婴幼儿/贴肤纺织品助剂。",
+      "controlled_objects": "PFAS（总氟 ≤ 100 ppm，PFOS ≤ 0.025 ppm）、双酚 A（≤ 10 ppm）与双酚 S、游离甲醛、可萃取重金属、有机锡、邻苯、APEO、NMP/DMF/DMAC 溶剂残余、PAHs、致癌芳胺及 2025–2026 新增 SVHC。",
+      "core_requirements": "按接触程度分 Class I（婴幼儿）至 Class IV（装饰材料），表内默认采用最严 Class I/贴肤基准；婴幼儿与黏膜接触类严禁使用生物活性抗菌剂。",
+      "exemption_rules": "总氟超 100 mg/kg 若经证实完全来源于非 PFAS 氟化染料可申请证书备注豁免。",
+      "calculation_method": "重金属按模拟人工汗液可萃取量测定，有机污染物按溶剂萃取定量（mg/kg）。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "oeko_tex_100_authoritative",
+        "title": "OEKO-TEX Standard 100（2025–2026 最新版：总氟 100 ppm / BPA 10 ppm / BPS）权威源文件",
+        "doc_type": "TEST_STANDARD",
+        "language": "zh-CN / en",
+        "official_ref": "OEKO-TEX STANDARD 100 & LEATHER STANDARD (2025-04 & 2026-06 Updates)",
+        "source_url": "https://www.oeko-tex.com/en/our-standards/oeko-tex-standard-100",
+        "source_path": "schemas/sources/oeko_tex_standard_100.md",
+        "content_markdown": "# OEKO-TEX Standard 100 生态纺织品与皮革涂层标准 (2025/2026)（OEKO_TEX_STANDARD_100）权威法规源文件\n\n本标准完整对齐 **OEKO-TEX Standard 100 / Leather Standard（2025–2026 最新版）**，重点更新：2025年4月将 **双酚 A（BPA）限值由 100 mg/kg 大幅收严至 10 mg/kg**、2026年6月新增 **双酚 S（BPS）** 与 **PFOS 收严**、全面执行 **总氟 ≤ 100 mg/kg**、纳入 **DBDPE 与 L4 硅氧烷**，并覆盖水性聚氨酯与印花油墨重点关注的 DMF/DMAC/NMP 残余（≤ 500 ppm）、有机锡、APEO 与致癌芳胺。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`OEKO_TEX_STANDARD_100`\n- **中文名称**：OEKO-TEX Standard 100 生态纺织品与皮革涂层标准 (2025/2026)\n- **英文名称**：OEKO-TEX STANDARD 100 & LEATHER STANDARD (2025/2026 Edition)\n- **适用国家/地区**：全球/企业标准\n- **适用行业**：纺织与皮革,涂料与水性材料,胶粘剂与油墨\n- **当前版本**：2025/2026 现行版（含 2025-04 BPA 降至 10 ppm & 2026-06 新增 BPS 与 PFOS 收严）\n- **发布/主管机构**：国际环保纺织和皮革协会（OEKO-TEX Association）\n- **生效状态**：现行全球权威生态认证标准（皮革水性聚氨酯 PUD / 纺织印花油墨高频必检）（生效日期：2026-06-01（年度最新修订生效））\n- **官方出处**：OEKO-TEX Standard 100、皮革生态标准及 Eco Passport (2025–2026 更新版)\n- **核算/测试方法**：重金属按模拟人工汗液可萃取量测定，有机污染物按溶剂萃取定量（mg/kg）。\n- **豁免总则**：总氟超 100 mg/kg 若经证实完全来源于非 PFAS 氟化染料可申请证书备注豁免。\n\n## 分组汇总（共 8 组，107 条规则）\n\n### PFAS 禁用与总氟上限（Total Fluorine ≤ 100 ppm；PFOS ≤ 0.025 ppm） (`GRP_OEKO_PFAS_TF`)\n- **规则数量**：25 条\n- **代表物质 CAS**：METRIC:OEKOTEX_TOTAL_FLUORINE(总氟含量 (Total Fluorine /), 335-67-1(全氟辛酸 (PFOA)), 3825-26-1(全氟辛酸铵 (APFO)), 1763-23-1(全氟辛烷磺酸 (PFOS)), 2795-39-3(全氟辛烷磺酸钾 (PFOS-K)), 29081-56-9(全氟辛烷磺酸铵 (PFOS-NH4)), 307-35-7(全氟辛基磺酰氟 (PFOSF)), 754-91-6(全氟辛烷磺酰胺 (PFOSA))\n\n### 双酚类严控（2025 BPA ≤ 10 ppm；2026 新增 BPS） (`GRP_OEKO_BISPHENOLS`)\n- **规则数量**：3 条\n- **代表物质 CAS**：80-05-7(双酚 A (BPA)), 80-09-1(双酚 S (BPS)), 620-92-8(双酚 F (BPF))\n\n### 游离与可释放甲醛（Class I 婴幼儿 ≤ 16 ppm / Class II 贴肤 ≤ 75 ppm） (`GRP_OEKO_FORMALDEHYDE`)\n- **规则数量**：1 条\n- **代表物质 CAS**：50-00-0(甲醛 (Formaldehyde))\n\n### 可萃取重金属（Cr(VI) / Cd / Pb / As / Co / Ni / Hg / Sb） (`GRP_OEKO_METALS`)\n- **规则数量**：10 条\n- **代表物质 CAS**：18540-29-9(六价铬 Cr(VI)), 7440-43-9(镉 (Cadmium)), 7439-92-1(铅 (Lead)), 7440-38-2(砷 (Arsenic)), 7439-97-6(汞 (Mercury)), 7440-48-4(钴 (Cobalt)), 7440-02-0(镍 (Nickel)), 7440-36-0(锑 (Antimony))\n\n### 有机锡化合物（TBT/TPhT ≤ 0.5 ppm；DBT/DOT ≤ 1.0 ppm） (`GRP_OEKO_ORGANOTIN`)\n- **规则数量**：8 条\n- **代表物质 CAS**：56-35-9(双(三丁基锡)氧化物 (TBTO)), 1461-22-9(三丁基氯化锡 (TBTCl)), 77-58-7(二月桂酸二丁基锡 (DBTDL)), 818-08-6(二丁基氧化锡 (DBTO)), 683-18-1(二丁基二氯化锡 (DBTC)), 870-08-6(二辛基氧化锡 (DOTO)), 3648-18-8(二月桂酸二辛基锡 (DOTL)), 639-58-7(三苯基氯化锡 (TPhTCl))\n\n### 邻苯二甲酸酯（≤ 500–1000 ppm）与 APEO（≤ 10–100 ppm） (`GRP_OEKO_PHTHALATE_APEO`)\n- **规则数量**：17 条\n- **代表物质 CAS**：117-81-7(邻苯二甲酸二(2-乙基己基)酯 (DEHP)), 84-74-2(邻苯二甲酸二丁酯 (DBP)), 85-68-7(邻苯二甲酸丁苄酯 (BBP)), 84-69-5(邻苯二甲酸二异丁酯 (DIBP)), 28553-12-0(邻苯二甲酸二异壬酯 (DINP)), 68515-48-0(支链邻苯二甲酸二异壬酯 (DINP)), 26761-40-0(邻苯二甲酸二异癸酯 (DIDP)), 68515-49-1(支链邻苯二甲酸二异癸酯 (DIDP))\n\n### 多环芳烃 PAHs、氯苯酚、苯酚与 2025–2026 新增 SVHC (`GRP_OEKO_PAHS_PHENOLS`)\n- **规则数量**：21 条\n- **代表物质 CAS**：50-32-8(苯并[a]芘 (BaP)), 192-97-2(苯并[e]芘 (BeP)), 56-55-3(苯并[a]蒽 (BaA)), 218-01-9(䓛 (CHR)), 205-99-2(苯并[b]荧蒽 (BbFA)), 205-82-3(苯并[j]荧蒽 (BjFA)), 207-08-9(苯并[k]荧蒽 (BkFA)), 53-70-3(二苯并[a,h]蒽 (DBAhA))\n\n### 致癌芳香胺（禁用偶氮染料分解胺 ≤ 20 ppm） (`GRP_OEKO_AZO_AMINES`)\n- **规则数量**：22 条\n- **代表物质 CAS**：92-67-1(4-氨基联苯), 92-87-5(联苯胺), 95-69-2(4-氯邻甲苯胺), 91-59-8(2-萘胺), 97-56-3(邻氨基偶氮甲苯), 99-55-8(5-硝基邻甲苯胺), 106-47-8(对氯苯胺), 615-05-4(2,4-二氨基苯甲醚)\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_OEKO_PFAS_TF",
+      "name_zh": "PFAS 禁用与总氟上限（Total Fluorine ≤ 100 ppm；PFOS ≤ 0.025 ppm）",
+      "name_en": "PFAS & Total Fluorine (2025-2026)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_OEKO_BISPHENOLS",
+      "name_zh": "双酚类严控（2025 BPA ≤ 10 ppm；2026 新增 BPS）",
+      "name_en": "Bisphenols (BPA <= 10 ppm, BPS)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_OEKO_FORMALDEHYDE",
+      "name_zh": "游离与可释放甲醛（Class I 婴幼儿 ≤ 16 ppm / Class II 贴肤 ≤ 75 ppm）",
+      "name_en": "Formaldehyde Limits",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_OEKO_METALS",
+      "name_zh": "可萃取重金属（Cr(VI) / Cd / Pb / As / Co / Ni / Hg / Sb）",
+      "name_en": "Extractable Heavy Metals",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_OEKO_ORGANOTIN",
+      "name_zh": "有机锡化合物（TBT/TPhT ≤ 0.5 ppm；DBT/DOT ≤ 1.0 ppm）",
+      "name_en": "Organotin Compounds",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_OEKO_PHTHALATE_APEO",
+      "name_zh": "邻苯二甲酸酯（≤ 500–1000 ppm）与 APEO（≤ 10–100 ppm）",
+      "name_en": "Phthalates & APEO",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_OEKO_PAHS_PHENOLS",
+      "name_zh": "多环芳烃 PAHs、氯苯酚、苯酚与 2025–2026 新增 SVHC",
+      "name_en": "PAHs, Chlorophenols & 2025-2026 SVHCs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_OEKO_AZO_AMINES",
+      "name_zh": "致癌芳香胺（禁用偶氮染料分解胺 ≤ 20 ppm）",
+      "name_en": "Carcinogenic Arylamines (<= 20 ppm)",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "METRIC:OEKOTEX_TOTAL_FLUORINE",
+      "substance_name": "总氟含量 (Total Fluorine / PFAS 筛查)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 mg/kg（Standard 100 / Leather / Eco Passport 通用上限）",
+      "scope": "OEKO-TEX 2025–2026 现行标准：全面禁止故意添加 PFAS，总氟筛查限值 ≤ 100 mg/kg（非 PFAS 氟化物须提交证明）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸 (PFOA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "3825-26-1",
+      "substance_name": "全氟辛酸铵 (APFO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛烷磺酸 (PFOS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "2795-39-3",
+      "substance_name": "全氟辛烷磺酸钾 (PFOS-K)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "29081-56-9",
+      "substance_name": "全氟辛烷磺酸铵 (PFOS-NH4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "307-35-7",
+      "substance_name": "全氟辛基磺酰氟 (PFOSF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "754-91-6",
+      "substance_name": "全氟辛烷磺酰胺 (PFOSA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "376-14-7",
+      "substance_name": "2-(N-乙基全氟辛烷磺酰胺基)甲基丙烯酸乙酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "355-46-4",
+      "substance_name": "全氟己烷磺酸 (PFHxS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "3871-99-6",
+      "substance_name": "全氟己烷磺酸钾 (PFHxS-K)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "423-50-7",
+      "substance_name": "全氟己烷磺酰氟 (PFHxSF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "307-24-4",
+      "substance_name": "全氟己酸 (PFHxA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "375-95-1",
+      "substance_name": "全氟壬酸 (PFNA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "335-76-2",
+      "substance_name": "全氟癸酸 (PFDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "2058-94-8",
+      "substance_name": "全氟十一烷酸 (PFUnDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "307-55-1",
+      "substance_name": "全氟十二烷酸 (PFDoDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "72629-94-8",
+      "substance_name": "全氟十三烷酸 (PFTrDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "376-06-7",
+      "substance_name": "全氟十四烷酸 (PFTeDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "13252-13-6",
+      "substance_name": "全氟-2-丙氧基丙酸 (HFPO-DA / GenX)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "375-73-5",
+      "substance_name": "全氟丁烷磺酸 (PFBS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "678-39-7",
+      "substance_name": "8:2 氟调聚醇 (8:2 FTOH)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "647-42-7",
+      "substance_name": "6:2 氟调聚醇 (6:2 FTOH)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "27619-97-2",
+      "substance_name": "6:2 氟调聚磺酸 (6:2 FTS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PFAS_TF",
+      "cas_no": "1478-61-1",
+      "substance_name": "双酚 AF (BPAF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.25,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.25 mg/kg（OEKO-TEX 2025–2026 收严限值）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：PFOS/PFOA/PFHxS 严控至 0.025 mg/kg（25 ug/kg），其他 PFAS 及前体 ≤ 0.25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_BISPHENOLS",
+      "cas_no": "80-05-7",
+      "substance_name": "双酚 A (BPA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 10 mg/kg（2025年4月由 100 mg/kg 大幅收严至 10 mg/kg）",
+      "scope": "OEKO-TEX Standard 100 (2025–2026)：内分泌干扰物双酚 A 限值收严至 10 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_BISPHENOLS",
+      "cas_no": "80-09-1",
+      "substance_name": "双酚 S (BPS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 mg/kg（2026年6月正式纳入 Leather 与 Standard 100 管控）",
+      "scope": "OEKO-TEX 2026年6月最新修订：堵住 BPA 替代品漏洞，正式管控双酚 S",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_BISPHENOLS",
+      "cas_no": "620-92-8",
+      "substance_name": "双酚 F (BPF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 mg/kg（观察与管控阈值）",
+      "scope": "OEKO-TEX 双酚替代物重点监控项",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_FORMALDEHYDE",
+      "cas_no": "50-00-0",
+      "substance_name": "甲醛 (Formaldehyde)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 16.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 16 mg/kg（Class I 婴幼儿；Class II 直接贴肤 ≤ 75 mg/kg；Class III/IV ≤ 300 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：游离与水解甲醛按四类产品分级严控",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_METALS",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬 Cr(VI)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（可萃取 Class I）",
+      "scope": "OEKO-TEX Standard 100：可萃取六价铬 ≤ 0.5 mg/kg（检出限级）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_METALS",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉 (Cadmium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.1,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.1 mg/kg（可萃取 Class I）",
+      "scope": "OEKO-TEX Standard 100：可萃取镉 ≤ 0.1 mg/kg（总镉 ≤ 40 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_METALS",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅 (Lead)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.2 mg/kg（可萃取 Class I）",
+      "scope": "OEKO-TEX Standard 100：Class I 可萃取铅 ≤ 0.2 mg/kg（Class II-IV ≤ 1.0 mg/kg；总铅 ≤ 90 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_METALS",
+      "cas_no": "7440-38-2",
+      "substance_name": "砷 (Arsenic)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.2,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.2 mg/kg（可萃取 Class I）",
+      "scope": "OEKO-TEX Standard 100：Class I 可萃取砷 ≤ 0.2 mg/kg（其他 ≤ 1.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_METALS",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞 (Mercury)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.02,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.02 mg/kg（可萃取 Class I）",
+      "scope": "OEKO-TEX Standard 100：可萃取汞 ≤ 0.02 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_METALS",
+      "cas_no": "7440-48-4",
+      "substance_name": "钴 (Cobalt)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 mg/kg（可萃取 Class I）",
+      "scope": "OEKO-TEX Standard 100：Class I 可萃取钴 ≤ 1.0 mg/kg（其他 ≤ 4.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_METALS",
+      "cas_no": "7440-02-0",
+      "substance_name": "镍 (Nickel)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 mg/kg（可萃取 Class I）",
+      "scope": "OEKO-TEX Standard 100：Class I 可萃取镍 ≤ 1.0 mg/kg（其他 ≤ 4.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_METALS",
+      "cas_no": "7440-36-0",
+      "substance_name": "锑 (Antimony)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 30.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 30 mg/kg（可萃取 Class I）",
+      "scope": "OEKO-TEX Standard 100：可萃取锑 ≤ 30 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_METALS",
+      "cas_no": "7440-47-3",
+      "substance_name": "总铬 (Chromium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 mg/kg（可萃取 Class I）",
+      "scope": "OEKO-TEX Standard 100：Class I 可萃取铬 ≤ 1.0 mg/kg（其他 ≤ 2.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_METALS",
+      "cas_no": "7440-50-8",
+      "substance_name": "铜 (Copper)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 25.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 25 mg/kg（可萃取 Class I）",
+      "scope": "OEKO-TEX Standard 100：Class I 可萃取铜 ≤ 25 mg/kg（其他 ≤ 50 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_ORGANOTIN",
+      "cas_no": "56-35-9",
+      "substance_name": "双(三丁基锡)氧化物 (TBTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（OEKO-TEX Class I）",
+      "scope": "OEKO-TEX Standard 100：水性聚氨酯与皮革涂层有机锡严控（TBT/TPhT ≤ 0.5 mg/kg，DBT/DOT ≤ 1.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_ORGANOTIN",
+      "cas_no": "1461-22-9",
+      "substance_name": "三丁基氯化锡 (TBTCl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（OEKO-TEX Class I）",
+      "scope": "OEKO-TEX Standard 100：水性聚氨酯与皮革涂层有机锡严控（TBT/TPhT ≤ 0.5 mg/kg，DBT/DOT ≤ 1.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_ORGANOTIN",
+      "cas_no": "77-58-7",
+      "substance_name": "二月桂酸二丁基锡 (DBTDL)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 mg/kg（OEKO-TEX Class I）",
+      "scope": "OEKO-TEX Standard 100：水性聚氨酯与皮革涂层有机锡严控（TBT/TPhT ≤ 0.5 mg/kg，DBT/DOT ≤ 1.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_ORGANOTIN",
+      "cas_no": "818-08-6",
+      "substance_name": "二丁基氧化锡 (DBTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 mg/kg（OEKO-TEX Class I）",
+      "scope": "OEKO-TEX Standard 100：水性聚氨酯与皮革涂层有机锡严控（TBT/TPhT ≤ 0.5 mg/kg，DBT/DOT ≤ 1.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_ORGANOTIN",
+      "cas_no": "683-18-1",
+      "substance_name": "二丁基二氯化锡 (DBTC)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 mg/kg（OEKO-TEX Class I）",
+      "scope": "OEKO-TEX Standard 100：水性聚氨酯与皮革涂层有机锡严控（TBT/TPhT ≤ 0.5 mg/kg，DBT/DOT ≤ 1.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_ORGANOTIN",
+      "cas_no": "870-08-6",
+      "substance_name": "二辛基氧化锡 (DOTO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 mg/kg（OEKO-TEX Class I）",
+      "scope": "OEKO-TEX Standard 100：水性聚氨酯与皮革涂层有机锡严控（TBT/TPhT ≤ 0.5 mg/kg，DBT/DOT ≤ 1.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_ORGANOTIN",
+      "cas_no": "3648-18-8",
+      "substance_name": "二月桂酸二辛基锡 (DOTL)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1 mg/kg（OEKO-TEX Class I）",
+      "scope": "OEKO-TEX Standard 100：水性聚氨酯与皮革涂层有机锡严控（TBT/TPhT ≤ 0.5 mg/kg，DBT/DOT ≤ 1.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_ORGANOTIN",
+      "cas_no": "639-58-7",
+      "substance_name": "三苯基氯化锡 (TPhTCl)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（OEKO-TEX Class I）",
+      "scope": "OEKO-TEX Standard 100：水性聚氨酯与皮革涂层有机锡严控（TBT/TPhT ≤ 0.5 mg/kg，DBT/DOT ≤ 1.0 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯 (DBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯 (BBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯 (DIBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "68515-48-0",
+      "substance_name": "支链邻苯二甲酸二异壬酯 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯 (DIDP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "68515-49-1",
+      "substance_name": "支链邻苯二甲酸二异癸酯 (DIDP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "117-84-0",
+      "substance_name": "邻苯二甲酸二正辛酯 (DnOP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "131-18-0",
+      "substance_name": "邻苯二甲酸二正戊酯 (DnPP / DPENP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "84-61-7",
+      "substance_name": "邻苯二甲酸二环己酯 (DCHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "84-75-3",
+      "substance_name": "邻苯二甲酸二正己酯 (DnHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（Class I；Class II-IV ≤ 1000 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：涂层、印花与塑料配件邻苯二甲酸酯总量严格限值",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚 (NP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 10 mg/kg（OEKO-TEX 烷基酚/APEO 限值）",
+      "scope": "OEKO-TEX Standard 100：NP+OP 总和 ≤ 10 mg/kg；NP+OP+NPEO+OPEO 总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "84852-15-3",
+      "substance_name": "支链 4-壬基酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 10 mg/kg（OEKO-TEX 烷基酚/APEO 限值）",
+      "scope": "OEKO-TEX Standard 100：NP+OP 总和 ≤ 10 mg/kg；NP+OP+NPEO+OPEO 总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "140-66-9",
+      "substance_name": "对特辛基酚 (OP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 10.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 10 mg/kg（OEKO-TEX 烷基酚/APEO 限值）",
+      "scope": "OEKO-TEX Standard 100：NP+OP 总和 ≤ 10 mg/kg；NP+OP+NPEO+OPEO 总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "9016-45-9",
+      "substance_name": "壬基酚聚氧乙烯醚 (NPEO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 mg/kg（OEKO-TEX 烷基酚/APEO 限值）",
+      "scope": "OEKO-TEX Standard 100：NP+OP 总和 ≤ 10 mg/kg；NP+OP+NPEO+OPEO 总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PHTHALATE_APEO",
+      "cas_no": "9002-93-1",
+      "substance_name": "辛基酚聚氧乙烯醚 (OPEO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 mg/kg（OEKO-TEX 烷基酚/APEO 限值）",
+      "scope": "OEKO-TEX Standard 100：NP+OP 总和 ≤ 10 mg/kg；NP+OP+NPEO+OPEO 总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "50-32-8",
+      "substance_name": "苯并[a]芘 (BaP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（Class I 单项；Class II-IV ≤ 1.0 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：24 项多环芳烃重点致癌项单项 ≤ 0.5 mg/kg（Class I）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "192-97-2",
+      "substance_name": "苯并[e]芘 (BeP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（Class I 单项；Class II-IV ≤ 1.0 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：24 项多环芳烃重点致癌项单项 ≤ 0.5 mg/kg（Class I）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "56-55-3",
+      "substance_name": "苯并[a]蒽 (BaA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（Class I 单项；Class II-IV ≤ 1.0 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：24 项多环芳烃重点致癌项单项 ≤ 0.5 mg/kg（Class I）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "218-01-9",
+      "substance_name": "䓛 (CHR)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（Class I 单项；Class II-IV ≤ 1.0 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：24 项多环芳烃重点致癌项单项 ≤ 0.5 mg/kg（Class I）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "205-99-2",
+      "substance_name": "苯并[b]荧蒽 (BbFA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（Class I 单项；Class II-IV ≤ 1.0 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：24 项多环芳烃重点致癌项单项 ≤ 0.5 mg/kg（Class I）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "205-82-3",
+      "substance_name": "苯并[j]荧蒽 (BjFA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（Class I 单项；Class II-IV ≤ 1.0 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：24 项多环芳烃重点致癌项单项 ≤ 0.5 mg/kg（Class I）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "207-08-9",
+      "substance_name": "苯并[k]荧蒽 (BkFA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（Class I 单项；Class II-IV ≤ 1.0 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：24 项多环芳烃重点致癌项单项 ≤ 0.5 mg/kg（Class I）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "53-70-3",
+      "substance_name": "二苯并[a,h]蒽 (DBAhA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（Class I 单项；Class II-IV ≤ 1.0 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：24 项多环芳烃重点致癌项单项 ≤ 0.5 mg/kg（Class I）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "191-24-2",
+      "substance_name": "苯并[g,h,i]苝",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（Class I 单项；Class II-IV ≤ 1.0 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：24 项多环芳烃重点致癌项单项 ≤ 0.5 mg/kg（Class I）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "193-39-5",
+      "substance_name": "茚并[1,2,3-cd]芘",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.5,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.5 mg/kg（Class I 单项；Class II-IV ≤ 1.0 mg/kg）",
+      "scope": "OEKO-TEX Standard 100：24 项多环芳烃重点致癌项单项 ≤ 0.5 mg/kg（Class I）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "87-86-5",
+      "substance_name": "五氯苯酚 (PCP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.05,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.05 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX Standard 100：Class I 氯苯酚 ≤ 0.05 mg/kg（其他 ≤ 0.5 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "108-95-2",
+      "substance_name": "苯酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX Standard 100：Class I 苯酚 ≤ 20 mg/kg（其他 ≤ 50 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "84852-53-9",
+      "substance_name": "十溴二苯乙烷 (DBDPE)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX 2025–2026 新增 SVHC 管控项 ≤ 1000 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "141-62-8",
+      "substance_name": "十甲基四硅氧烷 (L4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX 2025–2026 新增硅氧烷 SVHC 管控项 ≤ 1000 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "556-67-2",
+      "substance_name": "八甲基环四硅氧烷 (D4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX 环硅氧烷管控 ≤ 1000 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "541-02-6",
+      "substance_name": "十甲基环五硅氧烷 (D5)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX 环硅氧烷管控 ≤ 1000 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "540-97-6",
+      "substance_name": "十二甲基环六硅氧烷 (D6)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX 环硅氧烷管控 ≤ 1000 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "872-50-4",
+      "substance_name": "N-甲基吡咯烷酮 (NMP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX Standard 100：聚氨酯涂层溶剂残余 NMP ≤ 500 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "68-12-2",
+      "substance_name": "N,N-二甲基甲酰胺 (DMF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX Standard 100：聚氨酯皮革涂层 DMF 残余 ≤ 500 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "127-19-5",
+      "substance_name": "N,N-二甲基乙酰胺 (DMAC)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX Standard 100：溶剂残余 DMAC ≤ 500 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_PAHS_PHENOLS",
+      "cas_no": "624-49-7",
+      "substance_name": "富马酸二甲酯 (DMFu)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.1,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.1 mg/kg（OEKO-TEX 2025–2026）",
+      "scope": "OEKO-TEX Standard 100：防霉剂 ≤ 0.1 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "92-67-1",
+      "substance_name": "4-氨基联苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "92-87-5",
+      "substance_name": "联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "95-69-2",
+      "substance_name": "4-氯邻甲苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "91-59-8",
+      "substance_name": "2-萘胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "97-56-3",
+      "substance_name": "邻氨基偶氮甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "99-55-8",
+      "substance_name": "5-硝基邻甲苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "106-47-8",
+      "substance_name": "对氯苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "615-05-4",
+      "substance_name": "2,4-二氨基苯甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "101-77-9",
+      "substance_name": "4,4'-二氨基二苯甲烷 (MDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "91-94-1",
+      "substance_name": "3,3'-二氯联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "119-90-4",
+      "substance_name": "3,3'-二甲氧基联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "119-93-7",
+      "substance_name": "3,3'-二甲基联苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "838-88-0",
+      "substance_name": "4,4'-二氨基-3,3'-二甲基二苯甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "120-71-8",
+      "substance_name": "2-甲氧基-5-甲基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "101-14-4",
+      "substance_name": "4,4'-亚甲基双(2-氯苯胺) (MOCA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "101-80-4",
+      "substance_name": "4,4'-二氨基二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "139-65-1",
+      "substance_name": "4,4'-二氨基二苯硫醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "95-53-4",
+      "substance_name": "邻甲苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "95-80-7",
+      "substance_name": "2,4-二氨基甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "137-17-7",
+      "substance_name": "2,4,5-三甲基苯胺",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "90-04-0",
+      "substance_name": "邻氨基苯甲醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    },
+    {
+      "group_code": "GRP_OEKO_AZO_AMINES",
+      "cas_no": "60-09-3",
+      "substance_name": "4-氨基偶氮苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 20.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 20 mg/kg（禁用偶氮染料裂解芳香胺上限）",
+      "scope": "OEKO-TEX Standard 100：严格禁止裂解产生致癌芳香胺的偶氮染料与颜料（≤ 20 mg/kg）",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:textile_leather",
+        "sector:coating_ink",
+        "contact:skin_contact"
+      ]
+    }
+  ]
+}

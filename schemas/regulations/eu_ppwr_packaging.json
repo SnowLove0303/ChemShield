@@ -1,0 +1,827 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "EU_PPWR_PACKAGING",
+    "name_zh": "欧盟新包装法规 (EU) 2025/40 (PPWR) 与美国 TPCH 包装法规",
+    "name_en": "EU Packaging and Packaging Waste Regulation (EU) 2025/40 (PPWR) & US TPCH",
+    "country_region": "欧盟/欧洲",
+    "industry": "胶粘剂与油墨,涂料与水性材料,高分子与塑胶",
+    "version": "Regulation (EU) 2025/40（2026年8月12日全面实施）+ US TPCH 2021 修订版",
+    "profile": {
+      "authority": "欧洲议会与欧盟理事会 & 美国包装有毒物质清除联盟（TPCH）",
+      "status": "强制生效（出口欧美包装油墨、水性光油、包装胶粘剂必检）",
+      "effective_date": "2026-08-12（EU PPWR 全面实施）",
+      "source_ref": "欧盟包装与包装废弃物法规 (EU) 2025/40 第5(4)-(5)条；美国 TPCH 包装模型法 (2021)",
+      "applicable_scenarios": "出口欧盟与美国的食品及非食品包装印刷油墨、水性上光油、阻隔涂层、复合胶粘剂及塑料/纸质包装基材。",
+      "controlled_objects": "四大重金属（铅+镉+汞+六价铬 ≤ 100 ppm）、食品接触包装 PFAS（单项 25 ppb / 总和 250 ppb / 总氟 50 ppm）、TPCH 邻苯（≤ 100 ppm）及 BPA。",
+      "core_requirements": "所有包装四大重金属总和 ≤ 100 ppm；食品接触包装自 2026年8月12日起强制执行 PFAS 三档上限；美国 TPCH 额外限制所有邻苯 ≤ 100 ppm。",
+      "exemption_rules": "若总氟超 50 ppm 但可提供技术证据证明完全源于非 PFAS 氟化物，可在 EU PPWR 符合性声明中豁免。",
+      "calculation_method": "重金属按四种元素质量分数加和判定；非聚合 PFAS 按靶向定量（ppb）判定，聚合 PFAS 按总氟（ppm）筛查。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "eu_ppwr_packaging_authoritative",
+        "title": "欧盟新包装法规 PPWR (EU) 2025/40（2026年8月12日实施）与美国 TPCH 权威源文件",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN / en",
+        "official_ref": "Regulation (EU) 2025/40 Art. 5; US TPCH 2021",
+        "source_url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj",
+        "source_path": "schemas/sources/eu_ppwr_packaging.md",
+        "content_markdown": "# 欧盟新包装法规 (EU) 2025/40 (PPWR) 与美国 TPCH 包装法规（EU_PPWR_PACKAGING）权威法规源文件\n\n本标准整合 **欧盟新包装法规 PPWR（Regulation (EU) 2025/40，2026年8月12日全面强制实施）** 第 5 条与 **美国 TPCH 包装模型法**，核心覆盖所有包装四大重金属加和 ≤ 100 ppm、食品接触包装 PFAS 强制三档限值（单项 25 ppb、总和 250 ppb、总氟 50 ppm）及美国 TPCH 邻苯 ≤ 100 ppm。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`EU_PPWR_PACKAGING`\n- **中文名称**：欧盟新包装法规 (EU) 2025/40 (PPWR) 与美国 TPCH 包装法规\n- **英文名称**：EU Packaging and Packaging Waste Regulation (EU) 2025/40 (PPWR) & US TPCH\n- **适用国家/地区**：欧盟/欧洲\n- **适用行业**：胶粘剂与油墨,涂料与水性材料,高分子与塑胶\n- **当前版本**：Regulation (EU) 2025/40（2026年8月12日全面实施）+ US TPCH 2021 修订版\n- **发布/主管机构**：欧洲议会与欧盟理事会 & 美国包装有毒物质清除联盟（TPCH）\n- **生效状态**：强制生效（出口欧美包装油墨、水性光油、包装胶粘剂必检）（生效日期：2026-08-12（EU PPWR 全面实施））\n- **官方出处**：欧盟包装与包装废弃物法规 (EU) 2025/40 第5(4)-(5)条；美国 TPCH 包装模型法 (2021)\n- **核算/测试方法**：重金属按四种元素质量分数加和判定；非聚合 PFAS 按靶向定量（ppb）判定，聚合 PFAS 按总氟（ppm）筛查。\n- **豁免总则**：若总氟超 50 ppm 但可提供技术证据证明完全源于非 PFAS 氟化物，可在 EU PPWR 符合性声明中豁免。\n\n## 分组汇总（共 4 组，49 条规则）\n\n### 包装四大重金属加和（Pb + Cd + Hg + Cr(VI) ≤ 100 ppm） (`GRP_PPWR_HEAVY_METALS_SUM`)\n- **规则数量**：7 条\n- **代表物质 CAS**：7439-92-1(铅 (Lead)), 7440-43-9(镉 (Cadmium)), 7439-97-6(汞 (Mercury)), 18540-29-9(六价铬 (Chromium VI)), 7758-97-6(铬酸铅), 1306-23-6(硫化镉), 1333-82-0(三氧化铬)\n\n### 食品接触包装 PFAS 强制限值（单项 25 ppb / 总和 250 ppb / 总氟 50 ppm） (`GRP_PPWR_PFAS_FCM`)\n- **规则数量**：25 条\n- **代表物质 CAS**：METRIC:PPWR_TOTAL_FLUORINE(食品接触包装总氟 / 聚合态 PFAS (T), 335-67-1(全氟辛酸 (PFOA)), 3825-26-1(全氟辛酸铵 (APFO)), 1763-23-1(全氟辛烷磺酸 (PFOS)), 2795-39-3(全氟辛烷磺酸钾 (PFOS-K)), 29081-56-9(全氟辛烷磺酸铵 (PFOS-NH4)), 307-35-7(全氟辛基磺酰氟 (PFOSF)), 754-91-6(全氟辛烷磺酰胺 (PFOSA))\n\n### 美国 TPCH 包装邻苯二甲酸酯限制（≤ 100 ppm） (`GRP_TPCH_PHTHALATES`)\n- **规则数量**：12 条\n- **代表物质 CAS**：117-81-7(邻苯二甲酸二(2-乙基己基)酯 (DEHP)), 84-74-2(邻苯二甲酸二丁酯 (DBP)), 85-68-7(邻苯二甲酸丁苄酯 (BBP)), 84-69-5(邻苯二甲酸二异丁酯 (DIBP)), 28553-12-0(邻苯二甲酸二异壬酯 (DINP)), 68515-48-0(支链邻苯二甲酸二异壬酯 (DINP)), 26761-40-0(邻苯二甲酸二异癸酯 (DIDP)), 68515-49-1(支链邻苯二甲酸二异癸酯 (DIDP))\n\n### 包装油墨与光油高风险物质（双酚 A / 光引发剂 / 苯） (`GRP_PPWR_INK_COATING_RISK`)\n- **规则数量**：5 条\n- **代表物质 CAS**：80-05-7(双酚 A (BPA)), 119-61-9(二苯甲酮 (Benzophenone)), 71-43-2(苯), 108-88-3(甲苯), 85535-84-8(短链氯化石蜡 (SCCPs))\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_PPWR_HEAVY_METALS_SUM",
+      "name_zh": "包装四大重金属加和（Pb + Cd + Hg + Cr(VI) ≤ 100 ppm）",
+      "name_en": "Packaging Heavy Metals Sum (<= 100 ppm)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_PPWR_PFAS_FCM",
+      "name_zh": "食品接触包装 PFAS 强制限值（单项 25 ppb / 总和 250 ppb / 总氟 50 ppm）",
+      "name_en": "Food-Contact Packaging PFAS (Art. 5(5))",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_TPCH_PHTHALATES",
+      "name_zh": "美国 TPCH 包装邻苯二甲酸酯限制（≤ 100 ppm）",
+      "name_en": "US TPCH Packaging Phthalates (<= 100 ppm)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_PPWR_INK_COATING_RISK",
+      "name_zh": "包装油墨与光油高风险物质（双酚 A / 光引发剂 / 苯）",
+      "name_en": "Packaging Ink & Coating High-Risk Substances",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_PPWR_HEAVY_METALS_SUM",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅 (Lead)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（Pb+Cd+Hg+Cr(VI) 四项总和上限）",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(4)条 & 美国 TPCH：所有包装及包装油墨/涂层/胶粘剂四大重金属总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_HEAVY_METALS_SUM",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉 (Cadmium)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（Pb+Cd+Hg+Cr(VI) 四项总和上限）",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(4)条 & 美国 TPCH：所有包装及包装油墨/涂层/胶粘剂四大重金属总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_HEAVY_METALS_SUM",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞 (Mercury)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（Pb+Cd+Hg+Cr(VI) 四项总和上限）",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(4)条 & 美国 TPCH：所有包装及包装油墨/涂层/胶粘剂四大重金属总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_HEAVY_METALS_SUM",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬 (Chromium VI)",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（Pb+Cd+Hg+Cr(VI) 四项总和上限）",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(4)条 & 美国 TPCH：所有包装及包装油墨/涂层/胶粘剂四大重金属总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_HEAVY_METALS_SUM",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（Pb+Cd+Hg+Cr(VI) 四项总和上限）",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(4)条 & 美国 TPCH：所有包装及包装油墨/涂层/胶粘剂四大重金属总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_HEAVY_METALS_SUM",
+      "cas_no": "1306-23-6",
+      "substance_name": "硫化镉",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（Pb+Cd+Hg+Cr(VI) 四项总和上限）",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(4)条 & 美国 TPCH：所有包装及包装油墨/涂层/胶粘剂四大重金属总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_HEAVY_METALS_SUM",
+      "cas_no": "1333-82-0",
+      "substance_name": "三氧化铬",
+      "rule_mode": "GROUP_SUM",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（Pb+Cd+Hg+Cr(VI) 四项总和上限）",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(4)条 & 美国 TPCH：所有包装及包装油墨/涂层/胶粘剂四大重金属总和 ≤ 100 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "METRIC:PPWR_TOTAL_FLUORINE",
+      "substance_name": "食品接触包装总氟 / 聚合态 PFAS (Total Fluorine)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 50.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 50 ppm（总氟含聚合态 PFAS 上限；超标须提供非 PFAS 证明）",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）：食品接触包装总氟（含聚合态 PFAS）≤ 50 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸 (PFOA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "3825-26-1",
+      "substance_name": "全氟辛酸铵 (APFO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛烷磺酸 (PFOS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "2795-39-3",
+      "substance_name": "全氟辛烷磺酸钾 (PFOS-K)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "29081-56-9",
+      "substance_name": "全氟辛烷磺酸铵 (PFOS-NH4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "307-35-7",
+      "substance_name": "全氟辛基磺酰氟 (PFOSF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "754-91-6",
+      "substance_name": "全氟辛烷磺酰胺 (PFOSA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "376-14-7",
+      "substance_name": "2-(N-乙基全氟辛烷磺酰胺基)甲基丙烯酸乙酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "355-46-4",
+      "substance_name": "全氟己烷磺酸 (PFHxS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "3871-99-6",
+      "substance_name": "全氟己烷磺酸钾 (PFHxS-K)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "423-50-7",
+      "substance_name": "全氟己烷磺酰氟 (PFHxSF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "307-24-4",
+      "substance_name": "全氟己酸 (PFHxA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "375-95-1",
+      "substance_name": "全氟壬酸 (PFNA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "335-76-2",
+      "substance_name": "全氟癸酸 (PFDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "2058-94-8",
+      "substance_name": "全氟十一烷酸 (PFUnDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "307-55-1",
+      "substance_name": "全氟十二烷酸 (PFDoDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "72629-94-8",
+      "substance_name": "全氟十三烷酸 (PFTrDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "376-06-7",
+      "substance_name": "全氟十四烷酸 (PFTeDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "13252-13-6",
+      "substance_name": "全氟-2-丙氧基丙酸 (HFPO-DA / GenX)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "375-73-5",
+      "substance_name": "全氟丁烷磺酸 (PFBS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "678-39-7",
+      "substance_name": "8:2 氟调聚醇 (8:2 FTOH)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "647-42-7",
+      "substance_name": "6:2 氟调聚醇 (6:2 FTOH)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "27619-97-2",
+      "substance_name": "6:2 氟调聚磺酸 (6:2 FTS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_PFAS_FCM",
+      "cas_no": "1478-61-1",
+      "substance_name": "双酚 AF (BPAF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.025,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.025 ppm (25 ppb，单项非聚合 PFAS；总和 ≤ 250 ppb)",
+      "scope": "欧盟 PPWR (EU) 2025/40 第5(5)条（2026-08-12 强制）& 美国 TPCH：食品接触包装严禁故意添加 PFAS，单项非聚合 PFAS ≤ 25 ppb、总和 ≤ 250 ppb",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯 (DBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯 (BBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯 (DIBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "68515-48-0",
+      "substance_name": "支链邻苯二甲酸二异壬酯 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯 (DIDP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "68515-49-1",
+      "substance_name": "支链邻苯二甲酸二异癸酯 (DIDP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "117-84-0",
+      "substance_name": "邻苯二甲酸二正辛酯 (DnOP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "131-18-0",
+      "substance_name": "邻苯二甲酸二正戊酯 (DnPP / DPENP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "84-61-7",
+      "substance_name": "邻苯二甲酸二环己酯 (DCHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_TPCH_PHTHALATES",
+      "cas_no": "84-75-3",
+      "substance_name": "邻苯二甲酸二正己酯 (DnHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 100.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 100 ppm（美国 TPCH 包装邻苯限值）",
+      "scope": "美国 TPCH（2021 修订版，覆盖 19+ 州）：包装及包装印刷油墨/胶粘剂禁止故意添加邻苯，偶发含量 ≤ 100 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_INK_COATING_RISK",
+      "cas_no": "80-05-7",
+      "substance_name": "双酚 A (BPA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止添加 (0 ppm)",
+      "scope": "欧盟 (EU) 2024/3190 食品接触材料全面禁用双酚 A（2025年起生效）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_INK_COATING_RISK",
+      "cas_no": "119-61-9",
+      "substance_name": "二苯甲酮 (Benzophenone)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.6,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 0.6 ppm",
+      "scope": "欧盟食品包装 UV 油墨光引发剂特定迁移限值 ≤ 0.6 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_INK_COATING_RISK",
+      "cas_no": "71-43-2",
+      "substance_name": "苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 5.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 5 ppm",
+      "scope": "包装印刷油墨与胶粘剂苯残余严控 ≤ 5 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_INK_COATING_RISK",
+      "cas_no": "108-88-3",
+      "substance_name": "甲苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm",
+      "scope": "食品包装油墨与胶粘剂甲苯残余严控",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_PPWR_INK_COATING_RISK",
+      "cas_no": "85535-84-8",
+      "substance_name": "短链氯化石蜡 (SCCPs)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止添加 (0 ppm)",
+      "scope": "包装材料与油墨严禁含有",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "contact:food_or_mouth"
+      ]
+    }
+  ]
+}

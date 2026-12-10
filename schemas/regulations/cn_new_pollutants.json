@@ -1,0 +1,692 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "CN_NEW_POLLUTANTS",
+    "name_zh": "中国《重点管控新污染物清单》及优先控制化学品动态汇编",
+    "name_en": "China Key Controlled New Pollutants List (14 Categories + 2025-2026 Updates)",
+    "country_region": "中国",
+    "industry": "全行业通用,涂料与水性材料,高分子与塑胶",
+    "version": "生态环境部 2023 版 14 大类 + 2025–2026 地方补充清单与第三批优先控制名录",
+    "profile": {
+      "authority": "中华人民共和国生态环境部等六部委",
+      "status": "强制施行（国内化工/涂料/塑料生产、使用与进出口环保合规红线）",
+      "effective_date": "2023-03-01（2025–2026 持续发布地方补充与第三批优先控制名录）",
+      "source_ref": "生态环境部令第28号《重点管控新污染物清单（2023年版）》；2025–2026 地方补充清单及《优先控制化学品名录（第三批）》",
+      "applicable_scenarios": "中国境内化工原料生产、水性涂料/树脂/胶粘剂配制、工业排污许可及海关化学品进出口合规核查。",
+      "controlled_objects": "PFOS/PFOA/PFHxS 全氟类、SCCP、十溴二苯醚、得克隆、六氯丁二烯、五氯苯酚、二氯甲烷、三氯甲烷、壬基酚、已淘汰 POPs 及 2025–2026 增补双酚 A。",
+      "core_requirements": "对 14 大类新污染物实施“一品一策”源头禁限、清洁生产替代与危废环境监管。",
+      "exemption_rules": "仅极少数国家清单明确列明的特定工业豁免用途（如半导体光刻胶 PFOA）允许在期限内使用。",
+      "calculation_method": "禁限类物质按不得故意添加/禁止生产使用判定；过程减排类按配方浓度与排放标准核查。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "cn_new_pollutants_authoritative",
+        "title": "中国《重点管控新污染物清单（14大类）》及 2025–2026 动态补充权威源文件",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN",
+        "official_ref": "生态环境部令第28号（2023年版）；2025–2026 优先控制化学品第三批",
+        "source_url": "https://www.mee.gov.cn/",
+        "source_path": "schemas/sources/cn_new_pollutants.md",
+        "content_markdown": "# 中国《重点管控新污染物清单》及优先控制化学品动态汇编（CN_NEW_POLLUTANTS）权威法规源文件\n\n本标准基于生态环境部等六部门令第 28 号 **《重点管控新污染物清单（2023年版）》14 大类**，并同步吸纳 **2025–2026 年山东/江苏等化工大省地方补充清单（新增双酚 A）** 与 **《优先控制化学品名录（第三批）》** 扩展 PFAS 要求。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`CN_NEW_POLLUTANTS`\n- **中文名称**：中国《重点管控新污染物清单》及优先控制化学品动态汇编\n- **英文名称**：China Key Controlled New Pollutants List (14 Categories + 2025-2026 Updates)\n- **适用国家/地区**：中国\n- **适用行业**：全行业通用,涂料与水性材料,高分子与塑胶\n- **当前版本**：生态环境部 2023 版 14 大类 + 2025–2026 地方补充清单与第三批优先控制名录\n- **发布/主管机构**：中华人民共和国生态环境部等六部委\n- **生效状态**：强制施行（国内化工/涂料/塑料生产、使用与进出口环保合规红线）（生效日期：2023-03-01（2025–2026 持续发布地方补充与第三批优先控制名录））\n- **官方出处**：生态环境部令第28号《重点管控新污染物清单（2023年版）》；2025–2026 地方补充清单及《优先控制化学品名录（第三批）》\n- **核算/测试方法**：禁限类物质按不得故意添加/禁止生产使用判定；过程减排类按配方浓度与排放标准核查。\n- **豁免总则**：仅极少数国家清单明确列明的特定工业豁免用途（如半导体光刻胶 PFOA）允许在期限内使用。\n\n## 分组汇总（共 5 组，39 条规则）\n\n### 第 1–3 类：全氟类 POPs（PFOS / PFOA / PFHxS 及相关化合物） (`GRP_CNNP_PFAS_POPS`)\n- **规则数量**：14 条\n- **代表物质 CAS**：335-67-1(全氟辛酸 (PFOA)), 3825-26-1(全氟辛酸铵 (APFO)), 1763-23-1(全氟辛烷磺酸 (PFOS)), 2795-39-3(全氟辛烷磺酸钾 (PFOS-K)), 29081-56-9(全氟辛烷磺酸铵 (PFOS-NH4)), 307-35-7(全氟辛基磺酰氟 (PFOSF)), 754-91-6(全氟辛烷磺酰胺 (PFOSA)), 376-14-7(2-(N-乙基全氟辛烷磺酰胺基)甲基丙烯酸乙)\n\n### 第 4–9 类：短链氯化石蜡、十溴二苯醚、得克隆、六氯丁二烯、五氯苯酚与三氯杀螨醇 (`GRP_CNNP_HALOGEN_POPS`)\n- **规则数量**：9 条\n- **代表物质 CAS**：85535-84-8(短链氯化石蜡 (SCCPs)), 1163-19-5(十溴二苯醚 (DecaBDE)), 87-68-3(六氯丁二烯 (HCBD)), 87-86-5(五氯苯酚 (PCP)), 131-52-2(五氯苯酚钠), 115-32-2(三氯杀螨醇), 13560-89-9(得克隆 (Dechlorane Plus)), 135821-03-3(顺式得克隆 (syn-Dechlorane )\n\n### 第 10–11 类：二氯甲烷与三氯甲烷 (`GRP_CNNP_CHLOROMETHANES`)\n- **规则数量**：2 条\n- **代表物质 CAS**：75-09-2(二氯甲烷), 67-66-3(三氯甲烷 (氯仿))\n\n### 第 12 类及 2025–2026 补充：壬基酚（NP）与地方增补双酚 A (`GRP_CNNP_EDC_NP_BPA`)\n- **规则数量**：4 条\n- **代表物质 CAS**：25154-52-3(壬基酚 (NP)), 84852-15-3(支链 4-壬基酚), 104-40-5(4-正壬基酚), 80-05-7(双酚 A (BPA))\n\n### 第 14 类：已淘汰类持久性有机污染物（HBCDD / PCB / 六氯苯等） (`GRP_CNNP_LEGACY_POPS`)\n- **规则数量**：10 条\n- **代表物质 CAS**：25637-99-4(六溴环十二烷 (HBCDD)), 1336-36-3(多氯联苯 (PCBs)), 118-74-1(六氯苯 (HCB)), 58-89-9(林丹), 115-29-7(硫丹), 32534-81-9(五溴二苯醚), 32536-52-0(八溴二苯醚), 608-93-5(五氯苯)\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_CNNP_PFAS_POPS",
+      "name_zh": "第 1–3 类：全氟类 POPs（PFOS / PFOA / PFHxS 及相关化合物）",
+      "name_en": "PFOS, PFOA & PFHxS POPs",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CNNP_HALOGEN_POPS",
+      "name_zh": "第 4–9 类：短链氯化石蜡、十溴二苯醚、得克隆、六氯丁二烯、五氯苯酚与三氯杀螨醇",
+      "name_en": "Halogenated POPs (SCCPs, DecaBDE, Dechlorane Plus)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CNNP_CHLOROMETHANES",
+      "name_zh": "第 10–11 类：二氯甲烷与三氯甲烷",
+      "name_en": "Dichloromethane & Chloroform",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CNNP_EDC_NP_BPA",
+      "name_zh": "第 12 类及 2025–2026 补充：壬基酚（NP）与地方增补双酚 A",
+      "name_en": "Endocrine Disruptors (Nonylphenol & BPA)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CNNP_LEGACY_POPS",
+      "name_zh": "第 14 类：已淘汰类持久性有机污染物（HBCDD / PCB / 六氯苯等）",
+      "name_en": "Eliminated Legacy POPs",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "335-67-1",
+      "substance_name": "全氟辛酸 (PFOA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "3825-26-1",
+      "substance_name": "全氟辛酸铵 (APFO)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "1763-23-1",
+      "substance_name": "全氟辛烷磺酸 (PFOS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "2795-39-3",
+      "substance_name": "全氟辛烷磺酸钾 (PFOS-K)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "29081-56-9",
+      "substance_name": "全氟辛烷磺酸铵 (PFOS-NH4)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "307-35-7",
+      "substance_name": "全氟辛基磺酰氟 (PFOSF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "754-91-6",
+      "substance_name": "全氟辛烷磺酰胺 (PFOSA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "376-14-7",
+      "substance_name": "2-(N-乙基全氟辛烷磺酰胺基)甲基丙烯酸乙酯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "355-46-4",
+      "substance_name": "全氟己烷磺酸 (PFHxS)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "3871-99-6",
+      "substance_name": "全氟己烷磺酸钾 (PFHxS-K)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "423-50-7",
+      "substance_name": "全氟己烷磺酰氟 (PFHxSF)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "307-24-4",
+      "substance_name": "全氟己酸 (PFHxA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "375-95-1",
+      "substance_name": "全氟壬酸 (PFNA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_PFAS_POPS",
+      "cas_no": "335-76-2",
+      "substance_name": "全氟癸酸 (PFDA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与加工使用（仅限国家清单列明特定豁免）",
+      "scope": "中国《重点管控新污染物清单（2023年版）》第1–3类及《优先控制化学品名录（第三批）》：PFOS/PFOA/PFHxS 及扩展 PFAS 实施源头禁限与进出口严格管控",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_HALOGEN_POPS",
+      "cas_no": "85535-84-8",
+      "substance_name": "短链氯化石蜡 (SCCPs)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与使用 (0 ppm)",
+      "scope": "第4类重点管控新污染物：禁止生产与加工使用，重点替代塑料/橡胶/涂料增塑阻燃用途",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_HALOGEN_POPS",
+      "cas_no": "1163-19-5",
+      "substance_name": "十溴二苯醚 (DecaBDE)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与使用 (0 ppm)",
+      "scope": "第5类重点管控新污染物：除特定豁免外禁止生产、加工使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_HALOGEN_POPS",
+      "cas_no": "87-68-3",
+      "substance_name": "六氯丁二烯 (HCBD)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与使用 (0 ppm)",
+      "scope": "第6类重点管控新污染物：全面禁止生产、加工使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_HALOGEN_POPS",
+      "cas_no": "87-86-5",
+      "substance_name": "五氯苯酚 (PCP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与使用 (0 ppm)",
+      "scope": "第7类重点管控新污染物：全面禁止生产、加工使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_HALOGEN_POPS",
+      "cas_no": "131-52-2",
+      "substance_name": "五氯苯酚钠",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与使用 (0 ppm)",
+      "scope": "第7类五氯苯酚盐类：全面禁止生产与使用",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_HALOGEN_POPS",
+      "cas_no": "115-32-2",
+      "substance_name": "三氯杀螨醇",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与使用 (0 ppm)",
+      "scope": "第8类重点管控新污染物：全面禁止生产与使用",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_HALOGEN_POPS",
+      "cas_no": "13560-89-9",
+      "substance_name": "得克隆 (Dechlorane Plus)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与使用 (0 ppm)",
+      "scope": "第9类重点管控新污染物：禁止生产、加工使用与进出口（特定豁免除外）",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_HALOGEN_POPS",
+      "cas_no": "135821-03-3",
+      "substance_name": "顺式得克隆 (syn-Dechlorane Plus)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与使用 (0 ppm)",
+      "scope": "第9类得克隆顺式异构体：禁止生产、加工使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_HALOGEN_POPS",
+      "cas_no": "135821-74-8",
+      "substance_name": "反式得克隆 (anti-Dechlorane Plus)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止生产与使用 (0 ppm)",
+      "scope": "第9类得克隆反式异构体：禁止生产、加工使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_CHLOROMETHANES",
+      "cas_no": "75-09-2",
+      "substance_name": "二氯甲烷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（重点管控源头减排）",
+      "scope": "第10类重点管控新污染物：列入强制排放与消费品/脱漆剂限制管控，推行无氯替代",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_CHLOROMETHANES",
+      "cas_no": "67-66-3",
+      "substance_name": "三氯甲烷 (氯仿)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（重点管控源头减排）",
+      "scope": "第11类重点管控新污染物：实施强制污染排放监控与源头减排替代",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_EDC_NP_BPA",
+      "cas_no": "25154-52-3",
+      "substance_name": "壬基酚 (NP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止用于限制领域 (0 ppm)",
+      "scope": "第12类重点管控新污染物：禁止使用壬基酚作为助剂生产农药乳化剂，并严格限制用于化妆品与消费品",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_EDC_NP_BPA",
+      "cas_no": "84852-15-3",
+      "substance_name": "支链 4-壬基酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止用于限制领域 (0 ppm)",
+      "scope": "第12类壬基酚异构体：严禁违规添加",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_EDC_NP_BPA",
+      "cas_no": "104-40-5",
+      "substance_name": "4-正壬基酚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "禁止用于限制领域 (0 ppm)",
+      "scope": "第12类壬基酚异构体：严禁违规添加",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_EDC_NP_BPA",
+      "cas_no": "80-05-7",
+      "substance_name": "双酚 A (BPA)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（2025–2026 重点管控）",
+      "scope": "2025–2026 山东/江苏等省《重点管控新污染物补充清单》及国家第三批优先控制化学品重点纳管内分泌干扰物",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_LEGACY_POPS",
+      "cas_no": "25637-99-4",
+      "substance_name": "六溴环十二烷 (HBCDD)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "已淘汰 POPs 全面禁止 (0 ppm)",
+      "scope": "第14类已淘汰持久性有机污染物：国内全面禁止生产、使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_LEGACY_POPS",
+      "cas_no": "1336-36-3",
+      "substance_name": "多氯联苯 (PCBs)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "已淘汰 POPs 全面禁止 (0 ppm)",
+      "scope": "第14类已淘汰持久性有机污染物：国内全面禁止生产、使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_LEGACY_POPS",
+      "cas_no": "118-74-1",
+      "substance_name": "六氯苯 (HCB)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "已淘汰 POPs 全面禁止 (0 ppm)",
+      "scope": "第14类已淘汰持久性有机污染物：国内全面禁止生产、使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_LEGACY_POPS",
+      "cas_no": "58-89-9",
+      "substance_name": "林丹",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "已淘汰 POPs 全面禁止 (0 ppm)",
+      "scope": "第14类已淘汰持久性有机污染物：国内全面禁止生产、使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_LEGACY_POPS",
+      "cas_no": "115-29-7",
+      "substance_name": "硫丹",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "已淘汰 POPs 全面禁止 (0 ppm)",
+      "scope": "第14类已淘汰持久性有机污染物：国内全面禁止生产、使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_LEGACY_POPS",
+      "cas_no": "32534-81-9",
+      "substance_name": "五溴二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "已淘汰 POPs 全面禁止 (0 ppm)",
+      "scope": "第14类已淘汰持久性有机污染物：国内全面禁止生产、使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_LEGACY_POPS",
+      "cas_no": "32536-52-0",
+      "substance_name": "八溴二苯醚",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "已淘汰 POPs 全面禁止 (0 ppm)",
+      "scope": "第14类已淘汰持久性有机污染物：国内全面禁止生产、使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_LEGACY_POPS",
+      "cas_no": "608-93-5",
+      "substance_name": "五氯苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "已淘汰 POPs 全面禁止 (0 ppm)",
+      "scope": "第14类已淘汰持久性有机污染物：国内全面禁止生产、使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_LEGACY_POPS",
+      "cas_no": "36355-01-8",
+      "substance_name": "六溴联苯",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "已淘汰 POPs 全面禁止 (0 ppm)",
+      "scope": "第14类已淘汰持久性有机污染物：国内全面禁止生产、使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    },
+    {
+      "group_code": "GRP_CNNP_LEGACY_POPS",
+      "cas_no": "2385-85-5",
+      "substance_name": "灭蚁灵",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 0.0,
+      "limit_unit": "ppm",
+      "limit_text": "已淘汰 POPs 全面禁止 (0 ppm)",
+      "scope": "第14类已淘汰持久性有机污染物：国内全面禁止生产、使用与进出口",
+      "control_type": "BAN",
+      "applicable_tags": [
+        "sector:coating_ink",
+        "sector:adhesive",
+        "sector:polymer"
+      ]
+    }
+  ]
+}

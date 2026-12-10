@@ -1,0 +1,696 @@
+{
+  "schema_version": "1.0",
+  "regulation": {
+    "code": "US_CPSIA_ASTM_F963",
+    "name_zh": "美国消费品安全改进法 (CPSIA) 与 ASTM F963-23 玩具安全标准",
+    "name_en": "US CPSIA (16 CFR 1303/1307) & ASTM F963-23 (16 CFR 1250) Toy Safety Standard",
+    "country_region": "北美洲",
+    "industry": "消费品与玩具,涂料与水性材料,胶粘剂与油墨",
+    "version": "ASTM F963-23（2024年4月强制）+ CPSIA 16 CFR 1303 / 1307 现行版",
+    "profile": {
+      "authority": "美国消费品安全委员会（CPSC）",
+      "status": "联邦强制法律标准（出口美国儿童产品与玩具涂层签发 CPC 证书必检）",
+      "effective_date": "2024-04-20（美国玩具安全标准 F963-23 联邦强制生效）",
+      "source_ref": "CPSIA 第101与108节；16 CFR 1250 / 1303 / 1307；美国玩具安全标准 F963-23",
+      "applicable_scenarios": "出口美国 12 岁及以下儿童玩具、儿童家具、文具及儿童护理用品的水性漆、油墨、塑料与涂层。",
+      "controlled_objects": "涂层总铅（≤ 90 ppm）、基材总铅（≤ 100 ppm）、美国玩具安全标准 F963 八大可溶性重金属（Sb/As/Ba/Cd/Cr/Pb/Hg/Se）及 16 CFR 1307 八项永久禁用邻苯。",
+      "core_requirements": "所有出口美国儿童产品须经 CPSC 认可第三方实验室检测合格并签发儿童产品证书（CPC）。",
+      "exemption_rules": "纸张、未加工天然木材等特定豁免材质可免测部分可溶性重金属，但表面涂层与油墨绝不豁免总铅 90 ppm 要求。",
+      "calculation_method": "总铅按干膜涂层总质量分数测定；八大重金属按 0.07 mol/L HCl 模拟胃液可溶性迁移值测定；邻苯按单项质量分数测定。"
+    },
+    "source_documents": [
+      {
+        "doc_id": "us_cpsia_astm_f963_authoritative",
+        "title": "美国 CPSIA 与 ASTM F963-23（16 CFR 1250/1303/1307）玩具安全标准权威源文件",
+        "doc_type": "OFFICIAL_TEXT",
+        "language": "zh-CN / en",
+        "official_ref": "16 CFR 1250 (ASTM F963-23); 16 CFR 1303; 16 CFR 1307",
+        "source_url": "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Toy-Safety",
+        "source_path": "schemas/sources/us_cpsia_astm_f963.md",
+        "content_markdown": "# 美国消费品安全改进法 (CPSIA) 与 ASTM F963-23 玩具安全标准（US_CPSIA_ASTM_F963）权威法规源文件\n\n本标准整合美国联邦强制性儿童产品法规 **CPSIA（16 CFR 1303/1307）** 与最新 **ASTM F963-23（16 CFR 1250）**，覆盖表面涂层总铅 ≤ 90 ppm、八大可溶性重金属（Sb 60 / As 25 / Ba 1000 / Cd 75 / Cr 60 / Pb 90 / Hg 60 / Se 500 ppm）以及 16 CFR 1307 八项永久禁用邻苯二甲酸酯（≤ 1000 ppm），与欧盟 `EN 71-3` 构成欧美玩具合规双标闭环。\n\n## 法规元数据与官方出处\n\n- **法规编码**：`US_CPSIA_ASTM_F963`\n- **中文名称**：美国消费品安全改进法 (CPSIA) 与 ASTM F963-23 玩具安全标准\n- **英文名称**：US CPSIA (16 CFR 1303/1307) & ASTM F963-23 (16 CFR 1250) Toy Safety Standard\n- **适用国家/地区**：北美洲\n- **适用行业**：消费品与玩具,涂料与水性材料,胶粘剂与油墨\n- **当前版本**：ASTM F963-23（2024年4月强制）+ CPSIA 16 CFR 1303 / 1307 现行版\n- **发布/主管机构**：美国消费品安全委员会（CPSC）\n- **生效状态**：联邦强制法律标准（出口美国儿童产品与玩具涂层签发 CPC 证书必检）（生效日期：2024-04-20（美国玩具安全标准 F963-23 联邦强制生效））\n- **官方出处**：CPSIA 第101与108节；16 CFR 1250 / 1303 / 1307；美国玩具安全标准 F963-23\n- **核算/测试方法**：总铅按干膜涂层总质量分数测定；八大重金属按 0.07 mol/L HCl 模拟胃液可溶性迁移值测定；邻苯按单项质量分数测定。\n- **豁免总则**：纸张、未加工天然木材等特定豁免材质可免测部分可溶性重金属，但表面涂层与油墨绝不豁免总铅 90 ppm 要求。\n\n## 分组汇总（共 3 组，40 条规则）\n\n### CPSIA 表面涂层总铅强制上限（≤ 90 ppm；基材 ≤ 100 ppm） (`GRP_CPSIA_TOTAL_LEAD`)\n- **规则数量**：6 条\n- **代表物质 CAS**：7439-92-1(铅 (Lead)), 1317-36-8(氧化铅), 1314-41-6(四氧化三铅), 7758-97-6(铬酸铅), 301-04-2(乙酸铅), 10099-74-8(硝酸铅)\n\n### 美国玩具安全标准 F963-23 八大可溶性重金属迁移限值 (`GRP_ASTMF963_SOLUBLE_METALS`)\n- **规则数量**：22 条\n- **代表物质 CAS**：7440-36-0(锑 (Antimony)), 1309-64-4(三氧化二锑), 1345-04-6(三硫化二锑), 7440-38-2(砷 (Arsenic)), 1327-53-3(三氧化二砷), 1303-28-2(五氧化二砷), 7440-39-3(钡 (Barium)), 7727-43-7(硫酸钡)\n\n### 16 CFR 1307 八项永久禁止邻苯二甲酸酯（≤ 1000 ppm） (`GRP_CPSIA_PHTHALATES_8`)\n- **规则数量**：12 条\n- **代表物质 CAS**：117-81-7(邻苯二甲酸二(2-乙基己基)酯 (DEHP)), 84-74-2(邻苯二甲酸二丁酯 (DBP)), 85-68-7(邻苯二甲酸丁苄酯 (BBP)), 84-69-5(邻苯二甲酸二异丁酯 (DIBP)), 28553-12-0(邻苯二甲酸二异壬酯 (DINP)), 68515-48-0(支链邻苯二甲酸二异壬酯 (DINP)), 26761-40-0(邻苯二甲酸二异癸酯 (DIDP)), 68515-49-1(支链邻苯二甲酸二异癸酯 (DIDP))\n"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "code": "GRP_CPSIA_TOTAL_LEAD",
+      "name_zh": "CPSIA 表面涂层总铅强制上限（≤ 90 ppm；基材 ≤ 100 ppm）",
+      "name_en": "CPSIA Total Lead Limit (90 ppm Coating)",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "name_zh": "美国玩具安全标准 F963-23 八大可溶性重金属迁移限值",
+      "name_en": "ASTM F963-23 8 Soluble Heavy Metals",
+      "kind": "GROUP"
+    },
+    {
+      "code": "GRP_CPSIA_PHTHALATES_8",
+      "name_zh": "16 CFR 1307 八项永久禁止邻苯二甲酸酯（≤ 1000 ppm）",
+      "name_en": "16 CFR 1307 8 Permanent Banned Phthalates",
+      "kind": "GROUP"
+    }
+  ],
+  "rules": [
+    {
+      "group_code": "GRP_CPSIA_TOTAL_LEAD",
+      "cas_no": "7439-92-1",
+      "substance_name": "铅 (Lead)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 90 ppm（16 CFR 1303 表面涂层总铅；可接触基材 ≤ 100 ppm）",
+      "scope": "美国 CPSIA Section 101 & 16 CFR 1303：12 岁及以下儿童产品油漆与表面涂层总铅不得超过 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_TOTAL_LEAD",
+      "cas_no": "1317-36-8",
+      "substance_name": "氧化铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 90 ppm（16 CFR 1303 表面涂层总铅；可接触基材 ≤ 100 ppm）",
+      "scope": "美国 CPSIA Section 101 & 16 CFR 1303：12 岁及以下儿童产品油漆与表面涂层总铅不得超过 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_TOTAL_LEAD",
+      "cas_no": "1314-41-6",
+      "substance_name": "四氧化三铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 90 ppm（16 CFR 1303 表面涂层总铅；可接触基材 ≤ 100 ppm）",
+      "scope": "美国 CPSIA Section 101 & 16 CFR 1303：12 岁及以下儿童产品油漆与表面涂层总铅不得超过 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_TOTAL_LEAD",
+      "cas_no": "7758-97-6",
+      "substance_name": "铬酸铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 90 ppm（16 CFR 1303 表面涂层总铅；可接触基材 ≤ 100 ppm）",
+      "scope": "美国 CPSIA Section 101 & 16 CFR 1303：12 岁及以下儿童产品油漆与表面涂层总铅不得超过 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_TOTAL_LEAD",
+      "cas_no": "301-04-2",
+      "substance_name": "乙酸铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 90 ppm（16 CFR 1303 表面涂层总铅；可接触基材 ≤ 100 ppm）",
+      "scope": "美国 CPSIA Section 101 & 16 CFR 1303：12 岁及以下儿童产品油漆与表面涂层总铅不得超过 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_TOTAL_LEAD",
+      "cas_no": "10099-74-8",
+      "substance_name": "硝酸铅",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 90.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 90 ppm（16 CFR 1303 表面涂层总铅；可接触基材 ≤ 100 ppm）",
+      "scope": "美国 CPSIA Section 101 & 16 CFR 1303：12 岁及以下儿童产品油漆与表面涂层总铅不得超过 90 ppm",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "7440-36-0",
+      "substance_name": "锑 (Antimony)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 ppm（F963-23 可溶性锑 Sb上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性锑 Sb ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "1309-64-4",
+      "substance_name": "三氧化二锑",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 ppm（F963-23 可溶性锑 Sb上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性锑 Sb ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "1345-04-6",
+      "substance_name": "三硫化二锑",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 ppm（F963-23 可溶性锑 Sb上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性锑 Sb ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "7440-38-2",
+      "substance_name": "砷 (Arsenic)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 25.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 25 ppm（F963-23 可溶性砷 As上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性砷 As ≤ 25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "1327-53-3",
+      "substance_name": "三氧化二砷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 25.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 25 ppm（F963-23 可溶性砷 As上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性砷 As ≤ 25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "1303-28-2",
+      "substance_name": "五氧化二砷",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 25.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 25 ppm（F963-23 可溶性砷 As上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性砷 As ≤ 25 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "7440-39-3",
+      "substance_name": "钡 (Barium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（F963-23 可溶性钡 Ba上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性钡 Ba ≤ 1000 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "7727-43-7",
+      "substance_name": "硫酸钡",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（F963-23 可溶性钡 Ba上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性钡 Ba ≤ 1000 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "513-77-9",
+      "substance_name": "碳酸钡",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm（F963-23 可溶性钡 Ba上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性钡 Ba ≤ 1000 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "7440-43-9",
+      "substance_name": "镉 (Cadmium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 75 ppm（F963-23 可溶性镉 Cd上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性镉 Cd ≤ 75 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "1306-19-0",
+      "substance_name": "氧化镉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 75 ppm（F963-23 可溶性镉 Cd上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性镉 Cd ≤ 75 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "1306-23-6",
+      "substance_name": "硫化镉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 75 ppm（F963-23 可溶性镉 Cd上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性镉 Cd ≤ 75 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "10108-64-2",
+      "substance_name": "氯化镉",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 75.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 75 ppm（F963-23 可溶性镉 Cd上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性镉 Cd ≤ 75 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "7440-47-3",
+      "substance_name": "铬 (Chromium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 ppm（F963-23 可溶性铬 Cr上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性铬 Cr ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "18540-29-9",
+      "substance_name": "六价铬",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 ppm（F963-23 可溶性铬 Cr上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性铬 Cr ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "1333-82-0",
+      "substance_name": "三氧化铬",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 ppm（F963-23 可溶性铬 Cr上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性铬 Cr ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "1308-38-9",
+      "substance_name": "三氧化二铬",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 ppm（F963-23 可溶性铬 Cr上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性铬 Cr ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "7439-97-6",
+      "substance_name": "汞 (Mercury)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 ppm（F963-23 可溶性汞 Hg上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性汞 Hg ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "7487-94-7",
+      "substance_name": "氯化汞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 ppm（F963-23 可溶性汞 Hg上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性汞 Hg ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "21908-53-2",
+      "substance_name": "氧化汞",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 60.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 60 ppm（F963-23 可溶性汞 Hg上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性汞 Hg ≤ 60 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "7782-49-2",
+      "substance_name": "硒 (Selenium)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（F963-23 可溶性硒 Se上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性硒 Se ≤ 500 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_ASTMF963_SOLUBLE_METALS",
+      "cas_no": "7446-08-4",
+      "substance_name": "二氧化硒",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 500.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 500 ppm（F963-23 可溶性硒 Se上限）",
+      "scope": "美国玩具安全标准 F963-23 (16 CFR 1250) 第4.3.5节：玩具表面涂层与可接触基材可溶性硒 Se ≤ 500 mg/kg",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "117-81-7",
+      "substance_name": "邻苯二甲酸二(2-乙基己基)酯 (DEHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "84-74-2",
+      "substance_name": "邻苯二甲酸二丁酯 (DBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "85-68-7",
+      "substance_name": "邻苯二甲酸丁苄酯 (BBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "84-69-5",
+      "substance_name": "邻苯二甲酸二异丁酯 (DIBP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "28553-12-0",
+      "substance_name": "邻苯二甲酸二异壬酯 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "68515-48-0",
+      "substance_name": "支链邻苯二甲酸二异壬酯 (DINP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "26761-40-0",
+      "substance_name": "邻苯二甲酸二异癸酯 (DIDP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "68515-49-1",
+      "substance_name": "支链邻苯二甲酸二异癸酯 (DIDP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "117-84-0",
+      "substance_name": "邻苯二甲酸二正辛酯 (DnOP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "131-18-0",
+      "substance_name": "邻苯二甲酸二正戊酯 (DnPP / DPENP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "84-61-7",
+      "substance_name": "邻苯二甲酸二环己酯 (DCHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    },
+    {
+      "group_code": "GRP_CPSIA_PHTHALATES_8",
+      "cas_no": "84-75-3",
+      "substance_name": "邻苯二甲酸二正己酯 (DnHP)",
+      "rule_mode": "BLACKLIST",
+      "limit_value": 1000.0,
+      "limit_unit": "ppm",
+      "limit_text": "≤ 1000 ppm (0.1% w/w，16 CFR 1307 永久禁令)",
+      "scope": "美国 CPSIA & 16 CFR Part 1307：儿童玩具与儿童护理用品可塑部件及涂层中单项受限邻苯不得超过 0.1%",
+      "control_type": "LIMIT",
+      "applicable_tags": [
+        "sector:consumer_toy",
+        "sector:coating_ink",
+        "contact:food_or_mouth"
+      ]
+    }
+  ]
+}

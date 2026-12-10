@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-09T08:45:43Z",
+  "generated_at": "2026-12-10T03:08:01Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
     "sha256": "06b129eade20a77ac9c0b5389d9cd23ee2fda63089b5880a945204a6807c4962",
@@ -48,6 +48,22 @@
       "sha256": "425c0520cfd282abffb5b192f6c3466f53cd65525e0f8da9cf743ec83e7bc313"
     },
     {
+      "code": "CN_GB4806_10_FCM",
+      "name_zh": "中国食品安全国家标准 食品接触用涂料及涂层 (GB 4806.10-2025 & GB 9685)",
+      "version": "GB 4806.10-2025（2025年9月2日发布，2026年9月2日正式实施）+ GB 9685",
+      "rule_count": 57,
+      "path": "schemas/regulations/cn_gb4806_10_fcm.json",
+      "sha256": "759ba9f69674b92a7cc1b7386d8ce796b363889978a2327c8ab06e2edf6647bf"
+    },
+    {
+      "code": "CN_NEW_POLLUTANTS",
+      "name_zh": "中国《重点管控新污染物清单》及优先控制化学品动态汇编",
+      "version": "生态环境部 2023 版 14 大类 + 2025–2026 地方补充清单与第三批优先控制名录",
+      "rule_count": 39,
+      "path": "schemas/regulations/cn_new_pollutants.json",
+      "sha256": "6de0eb1877a72b0c48c4e78cbbb791cb41f3d0ca2de30337484640004785fa93"
+    },
+    {
       "code": "CN_ROHS",
       "name_zh": "中国电器电子产品有害物质限制使用标准 (中国RoHS)",
       "version": "GB/T 26572-2011 第1号修改单 / GB 26572-2025",
@@ -88,6 +104,14 @@
       "sha256": "10b61f8b396e19e978150241a8d5987d00e79937195ac57548ee8c18b4a1ffc5"
     },
     {
+      "code": "EU_PPWR_PACKAGING",
+      "name_zh": "欧盟新包装法规 (EU) 2025/40 (PPWR) 与美国 TPCH 包装法规",
+      "version": "Regulation (EU) 2025/40（2026年8月12日全面实施）+ US TPCH 2021 修订版",
+      "rule_count": 49,
+      "path": "schemas/regulations/eu_ppwr_packaging.json",
+      "sha256": "597af30187938dd3297d04b11a212121b21e1dc548047aa498b277a1c38616e4"
+    },
+    {
       "code": "EU_REACH_ANNEX_XVII",
       "name_zh": "欧盟 REACH 法规限制物质清单 (附录 XVII)",
       "version": "EC 1907/2006 (截至 2026-11 (EU) 2026/2593 · Entry 01–83 现行79项)",
@@ -120,6 +144,14 @@
       "sha256": "39b6fd3171e2efcdddd31457bacb604dfe45ea60ac82c1ae591952d69c19aa74"
     },
     {
+      "code": "GADSL",
+      "name_zh": "全球汽车申报物质清单 (GADSL 2025/2026)",
+      "version": "GADSL 2025/2026（含 PFAS 升级禁止、UV-328、得克隆及 IMDS/SVHC 联动）",
+      "rule_count": 387,
+      "path": "schemas/regulations/gadsl.json",
+      "sha256": "69008449bef7bab13745a130ac74e7aee42bc76e9d1b718d304f4026d64effb6"
+    },
+    {
       "code": "HSF_001",
       "name_zh": "英业达 HSF-001 企业无有害物质标准清单",
       "version": "HSF 001（30类管控项，172条记录清洗核验，169个唯一有效CAS）",
@@ -134,6 +166,14 @@
       "rule_count": 278,
       "path": "schemas/regulations/ikea_ios_mat.json",
       "sha256": "92a140559a7f765888af5f8abf81ee2da6c7f70137a44be6d8eb92fa06ea4c59"
+    },
+    {
+      "code": "JP_CSCL_KR_KREACH",
+      "name_zh": "日本化审法 (CSCL 第一类) 与韩国 K-REACH / CCA 限制禁用法规",
+      "version": "日本 CSCL（含 2025-02 UV-328/得克隆 & 2026-06 PFHxS）+ 韩国 K-REACH/CCA（2025–2026 新分类）",
+      "rule_count": 51,
+      "path": "schemas/regulations/jp_cscl_kr_kreach.json",
+      "sha256": "273a6482efff3a945e2d14bf8c838a05b4125d40fcc8b2469234158dd5840f9a"
     },
     {
       "code": "MATTEL_HASBRO_BV",
@@ -152,6 +192,14 @@
       "sha256": "6aa540235effb582eaa3ea7ffb0e3b0cf324d6063da6c2a19358e550bff7813b"
     },
     {
+      "code": "OEKO_TEX_STANDARD_100",
+      "name_zh": "OEKO-TEX Standard 100 生态纺织品与皮革涂层标准 (2025/2026)",
+      "version": "2025/2026 现行版（含 2025-04 BPA 降至 10 ppm & 2026-06 新增 BPS 与 PFOS 收严）",
+      "rule_count": 107,
+      "path": "schemas/regulations/oeko_tex_standard_100.json",
+      "sha256": "b8b94bd1a2abafd411b519fb507df7346dd10c690d87ea67029b3d7675098e27"
+    },
+    {
       "code": "PPG_RMIR_RSL",
       "name_zh": "PPG 全球原材料申报与受限物质清单 (RMIR & RSL)",
       "version": "PPG RMIR Oct 2024 & RSL (1,500+ CAS 核验版)",
@@ -160,12 +208,28 @@
       "sha256": "5830fe91689c70c9f2ce31481ed722a599f3cf6173805c2eaeafc2ae02f8b794"
     },
     {
+      "code": "SONY_SS00259",
+      "name_zh": "索尼 SS-00259 部件与材料环境管理物质技术标准（第24版）",
+      "version": "第24版（2026年5月1日发布，2026年6月1日强制生效）",
+      "rule_count": 90,
+      "path": "schemas/regulations/sony_ss00259.json",
+      "sha256": "e16c9191385e38322c177049fb90896809ff172a660e2f68da3518172cdc54c6"
+    },
+    {
       "code": "US_CA_PROP65",
       "name_zh": "美国加州第65号提案（安全饮用水与有毒物质执行法案）",
       "version": "OEHHA Proposition 65 List（核验至 2026年12月，高关注工业核心子集 152 项已核验CAS）",
       "rule_count": 152,
       "path": "schemas/regulations/us_ca_prop65.json",
       "sha256": "d7d94b68a4b1cfa0100fb372f0f68439fad49628d7a74e8cfd226b1776d29a85"
+    },
+    {
+      "code": "US_CPSIA_ASTM_F963",
+      "name_zh": "美国消费品安全改进法 (CPSIA) 与 ASTM F963-23 玩具安全标准",
+      "version": "ASTM F963-23（2024年4月强制）+ CPSIA 16 CFR 1303 / 1307 现行版",
+      "rule_count": 40,
+      "path": "schemas/regulations/us_cpsia_astm_f963.json",
+      "sha256": "3148eabd0987ced2c9fab0459a71d3148d44cc5f084413b3b809a74618b2fe9b"
     },
     {
       "code": "US_TSCA_PBT",
@@ -224,6 +288,18 @@
       "bytes": 3408
     },
     {
+      "code": "CN_GB4806_10_FCM",
+      "path": "schemas/sources/cn_gb4806_10_fcm.md",
+      "sha256": "d3049e283ed8468e29162d91d80575316b9a71fbb8052435b583f2a83705253a",
+      "bytes": 3637
+    },
+    {
+      "code": "CN_NEW_POLLUTANTS",
+      "path": "schemas/sources/cn_new_pollutants.md",
+      "sha256": "e5d713b72f93f754bea359bcc3511251bac3a3c92211680c47972627d452c4d3",
+      "bytes": 3556
+    },
+    {
       "code": "CN_ROHS",
       "path": "schemas/sources/cn_rohs.md",
       "sha256": "95923e73fb0a4d3ea0242cd25fef10d885b6969c7882d8d563c4cc2bc56ac479",
@@ -254,6 +330,12 @@
       "bytes": 26382
     },
     {
+      "code": "EU_PPWR_PACKAGING",
+      "path": "schemas/sources/eu_ppwr_packaging.md",
+      "sha256": "540aed08a60f50ce548508398ebb6583f0d3c4ca41769e43646e3ddfac1c318a",
+      "bytes": 3382
+    },
+    {
       "code": "EU_REACH_ANNEX_XVII",
       "path": "schemas/sources/eu_reach_annex_xvii.md",
       "sha256": "c802e9edc55f4c40713bdfb5f05f76c5b18e2c478085a94a692bfc5947af31d2",
@@ -278,6 +360,12 @@
       "bytes": 3488
     },
     {
+      "code": "GADSL",
+      "path": "schemas/sources/gadsl.md",
+      "sha256": "9ebb90d5c51d5f4e38db60aac6a6210c8626a495873d8785cda11a93d4f1281e",
+      "bytes": 4650
+    },
+    {
       "code": "HSF_001",
       "path": "schemas/sources/hsf_001.md",
       "sha256": "a106ed0640c8b4821f04c97270d7c6b00f499d9d1615d32bfd6f4529d9311f1e",
@@ -288,6 +376,12 @@
       "path": "schemas/sources/ikea_ios_mat.md",
       "sha256": "5fa744ec7090d31e98cf89d2449332461e2a32eccbd7b8813e99ed1f7e0c3d26",
       "bytes": 3457
+    },
+    {
+      "code": "JP_CSCL_KR_KREACH",
+      "path": "schemas/sources/jp_cscl_kr_kreach.md",
+      "sha256": "e4397793f0f6d822ac7257aea61ca289e4bdf1a5c02cd4ed1c7a82802ae983e6",
+      "bytes": 3699
     },
     {
       "code": "MATTEL_HASBRO_BV",
@@ -302,16 +396,34 @@
       "bytes": 4073
     },
     {
+      "code": "OEKO_TEX_STANDARD_100",
+      "path": "schemas/sources/oeko_tex_standard_100.md",
+      "sha256": "042918b1dd3882e8eb50c6d3b8f60fc8e2d009caba895e3caedfbe03b2ec902e",
+      "bytes": 4779
+    },
+    {
       "code": "PPG_RMIR_RSL",
       "path": "schemas/sources/ppg_rmir_rsl.md",
       "sha256": "2970450ec852697a048905bf9d3111f198b9b12cbe4a315e1b70ba20113066a2",
       "bytes": 3373
     },
     {
+      "code": "SONY_SS00259",
+      "path": "schemas/sources/sony_ss00259.md",
+      "sha256": "f0a81e08b97eacf5690e71d64a65ab2431ac23b5db57e4a52f0c7ae652e9e368",
+      "bytes": 4115
+    },
+    {
       "code": "US_CA_PROP65",
       "path": "schemas/sources/us_ca_prop65.md",
       "sha256": "47fe10af3d09c36766e67bd1d5a1a5d44e1856105032775d602fae233365df35",
       "bytes": 42525
+    },
+    {
+      "code": "US_CPSIA_ASTM_F963",
+      "path": "schemas/sources/us_cpsia_astm_f963.md",
+      "sha256": "be5d1588ad35cb04491c85c7ae612f15464943a4dded41b30448533ad2f0b486",
+      "bytes": 2990
     },
     {
       "code": "US_TSCA_PBT",
