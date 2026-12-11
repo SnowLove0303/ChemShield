@@ -1,1 +1,1 @@
-{"default":{"identifier":"default","description":"Default ChemShield desktop permissions","local":true,"windows":["main"],"permissions":["core:default","updater:default","process:default"]}}
+{"default":{"identifier":"default","description":"Default ChemShield desktop permissions","local":true,"windows":["main"],"permissions":["core:default","dialog:default","updater:default","process:default"]}}

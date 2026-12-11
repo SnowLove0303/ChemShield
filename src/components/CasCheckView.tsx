@@ -1,13 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { isTauri } from "@tauri-apps/api/core";
+import { getCurrentWebview } from "@tauri-apps/api/webview";
 import {
   CheckCircle2,
   ClipboardPaste,
+  FileUp,
   GripHorizontal,
   Plus,
   Search,
   Trash2,
   X,
 } from "lucide-react";
+import { base64ToUint8Array } from "../services/enterpriseDocs";
+import { readLocalFilesForCasParse } from "../services/fileBridge";
 import {
   resolveCasNames,
   validateCasInputs,
@@ -41,6 +46,10 @@ import {
   toCasInputRowsFromBatch,
   type ParsedCasBatchRow,
 } from "../utils/casBatchParser";
+import {
+  parseMultipleSdsFiles,
+  type ParsedSdsBatchFilesResult,
+} from "../utils/sdsFileParser";
 
 export interface CasCheckViewProps {
   initialRegulations?: RegulationSummary[];
@@ -80,6 +89,7 @@ export function CasCheckView({
   onJumpToRecords,
 }: CasCheckViewProps) {
   const nextRowSeqRef = useRef<number>(4);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const casInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const modalDialogRef = useRef<HTMLDivElement | null>(null);
   const dragStartRef = useRef<{
@@ -145,6 +155,11 @@ export function CasCheckView({
   const [batchDefaultUnit, setBatchDefaultUnit] = useState<ConcentrationUnit>("%");
   const [batchShowSkipped, setBatchShowSkipped] = useState<boolean>(false);
   const [batchNotice, setBatchNotice] = useState<string | null>(null);
+  const [fileDragging, setFileDragging] = useState<boolean>(false);
+  const [fileParsing, setFileParsing] = useState<boolean>(false);
+  const [pendingFileImport, setPendingFileImport] = useState<ParsedSdsBatchFilesResult | null>(
+    null,
+  );
   const [scenarioAudience, setScenarioAudience] = useState<string>("");
   const [scenarioSector, setScenarioSector] = useState<string>("");
 
@@ -220,6 +235,10 @@ export function CasCheckView({
     setAutoArchivedInfo(null);
     setAutoArchiveError(null);
     if (launchContext.initialRows && launchContext.initialRows.length > 0) {
+      nextRowSeqRef.current = Math.max(
+        nextRowSeqRef.current,
+        launchContext.initialRows.length + 10,
+      );
       setRows(launchContext.initialRows);
       setValidation(null);
       setReportError(null);
@@ -471,26 +490,179 @@ export function CasCheckView({
     setRows([createEmptyRow(nextRowSeqRef.current++)]);
   };
 
-  const applyParsedBatchRows = (mode: "replace" | "append", parsedRows: ParsedCasBatchRow[]) => {
-    if (parsedRows.length === 0) return;
-    setReportError(null);
-    const startSeq = nextRowSeqRef.current;
-    nextRowSeqRef.current += parsedRows.length;
-    const incoming = toCasInputRowsFromBatch(parsedRows, startSeq);
+  const applyParsedBatchRows = useCallback(
+    (mode: "replace" | "append", parsedRows: ParsedCasBatchRow[]) => {
+      if (parsedRows.length === 0) return;
+      setReportError(null);
+      const startSeq = nextRowSeqRef.current;
+      nextRowSeqRef.current += parsedRows.length;
+      const incoming = toCasInputRowsFromBatch(parsedRows, startSeq);
 
-    setRows((prev) => {
-      if (mode === "replace") {
-        return incoming;
-      }
-      const nonEmpty = prev.filter(
-        (row) =>
-          row.cas_no.trim().length > 0 ||
-          (row.content_raw?.trim().length ?? 0) > 0 ||
-          (row.material_note?.trim().length ?? 0) > 0,
-      );
-      return [...nonEmpty, ...incoming];
-    });
+      setRows((prev) => {
+        if (mode === "replace") {
+          return incoming;
+        }
+        const nonEmpty = prev.filter(
+          (row) =>
+            row.cas_no.trim().length > 0 ||
+            (row.content_raw?.trim().length ?? 0) > 0 ||
+            (row.material_note?.trim().length ?? 0) > 0,
+        );
+        return [...nonEmpty, ...incoming];
+      });
+    },
+    [],
+  );
+
+  const buildFileImportNotice = (res: ParsedSdsBatchFilesResult, count: number): string => {
+    const names = res.files.map((f) => f.fileName).join("、");
+    const extras: string[] = [];
+    if (res.totalFilteredNoiseCas > 0) {
+      extras.push(`过滤 ${res.totalFilteredNoiseCas} 条非标号数字`);
+    }
+    if (res.scannedPdfFiles.length > 0) {
+      extras.push(`疑似扫描版 PDF：${res.scannedPdfFiles.join("、")}`);
+    }
+    if (res.errors.length > 0) {
+      extras.push(`部分文件跳过：${res.errors.join("；")}`);
+    }
+    return `已从 ${names} 识别并填入 ${count} 条有效 CAS` + (extras.length > 0 ? `（${extras.join("；")}）` : "");
   };
+
+  const rowsHasExistingDataRef = useRef<boolean>(false);
+  rowsHasExistingDataRef.current = rows.some(
+    (row) =>
+      row.cas_no.trim().length > 0 ||
+      (row.content_raw?.trim().length ?? 0) > 0 ||
+      (row.material_note?.trim().length ?? 0) > 0,
+  );
+
+  const ingestFileInputs = useCallback(
+    async (
+      filePayloads: Array<{ fileName: string; bytes: Uint8Array }>,
+      preRejected: string[] = [],
+    ) => {
+      if (filePayloads.length === 0) {
+        setFileParsing(false);
+        if (preRejected.length > 0) {
+          setReportError(`未导入任何支持的文件：${preRejected.join("；")}`);
+        }
+        return;
+      }
+      setFileParsing(true);
+      setReportError(null);
+      setBatchNotice(null);
+      try {
+        const res = await parseMultipleSdsFiles(filePayloads, batchDefaultUnit);
+        if (preRejected.length > 0) {
+          res.errors.unshift(...preRejected);
+        }
+
+        if (res.rows.length === 0) {
+          const warnings = [
+            ...res.files.map((f) => f.warning).filter((w): w is string => Boolean(w)),
+            ...res.errors,
+          ];
+          setReportError(
+            warnings.length > 0
+              ? warnings.join("；")
+              : "未从所选文件中识别出有效 CAS 号，请确认文件包含可选中文本或标准成分表",
+          );
+          return;
+        }
+
+        if (rowsHasExistingDataRef.current) {
+          setPendingFileImport(res);
+          return;
+        }
+
+        applyParsedBatchRows("replace", res.rows);
+        setBatchNotice(buildFileImportNotice(res, res.rows.length));
+      } catch (err: unknown) {
+        setReportError(err instanceof Error ? err.message : String(err));
+      } finally {
+        setFileParsing(false);
+      }
+    },
+    [applyParsedBatchRows, batchDefaultUnit],
+  );
+
+  const handleConfirmFileImportMode = (mode: "append" | "replace") => {
+    if (!pendingFileImport) return;
+    applyParsedBatchRows(mode, pendingFileImport.rows);
+    setBatchNotice(buildFileImportNotice(pendingFileImport, pendingFileImport.rows.length));
+    setPendingFileImport(null);
+  };
+
+  const fileParsingRef = useRef<boolean>(false);
+  fileParsingRef.current = fileParsing;
+
+  const handleSelectedFileList = async (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0 || fileParsingRef.current) return;
+    setFileParsing(true);
+    try {
+      const payloads = await Promise.all(
+        Array.from(fileList).map(async (f) => ({
+          fileName: f.name,
+          bytes: new Uint8Array(await f.arrayBuffer()),
+        })),
+      );
+      await ingestFileInputs(payloads);
+    } catch (err: unknown) {
+      setReportError(
+        err instanceof Error ? `读取所选文件失败：${err.message}` : String(err),
+      );
+      setFileParsing(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!isTauri() || activeStage !== "input") {
+      setFileDragging(false);
+      return;
+    }
+    let unlisten: (() => void) | null = null;
+    let active = true;
+    void getCurrentWebview()
+      .onDragDropEvent(async (event) => {
+        if (!active) return;
+        const payload = event.payload;
+        if (payload.type === "drop") {
+          setFileDragging(false);
+          if (fileParsingRef.current) return;
+          const paths = payload.paths ?? [];
+          if (paths.length === 0) return;
+          setFileParsing(true);
+          try {
+            const loaded = await readLocalFilesForCasParse(paths);
+            const payloads = loaded.files.map((f) => ({
+              fileName: f.file_name,
+              bytes: base64ToUint8Array(f.content_base64),
+            }));
+            await ingestFileInputs(payloads, loaded.rejected);
+          } catch (err: unknown) {
+            setReportError(err instanceof Error ? err.message : String(err));
+            setFileParsing(false);
+          }
+          return;
+        }
+        setFileDragging(payload.type !== "leave");
+      })
+      .then((fn) => {
+        if (active) {
+          unlisten = fn;
+        } else {
+          fn();
+        }
+      })
+      .catch(() => {
+        // Non-webview environments gracefully skip native drag listener
+      });
+    return () => {
+      active = false;
+      unlisten?.();
+    };
+  }, [activeStage, ingestFileInputs]);
 
   const handleConfirmBatchImport = (mode: "replace" | "append") => {
     if (batchPreview.rows.length === 0) return;
@@ -696,6 +868,7 @@ export function CasCheckView({
       ? {
           projectId: boundProjectId,
           projectName: boundProject?.name ?? launchContext?.projectName ?? "已选项目",
+          customerName: boundProject?.customer_name ?? launchContext?.customerName ?? null,
           modelCode: boundModelCode.trim(),
         }
       : null;
@@ -723,7 +896,45 @@ export function CasCheckView({
           onCatalogUpdated={handleCatalogUpdated}
         />
       ) : (
-        <div className="cas-editor-panel">
+        <div
+          className="cas-editor-panel"
+          onDragOver={(e) => {
+            if (!isTauri() && e.dataTransfer?.types?.includes("Files")) {
+              e.preventDefault();
+              setFileDragging(true);
+            }
+          }}
+          onDragLeave={(e) => {
+            if (!isTauri() && e.currentTarget === e.target) {
+              setFileDragging(false);
+            }
+          }}
+          onDrop={(e) => {
+            if (!isTauri() && e.dataTransfer?.files?.length) {
+              e.preventDefault();
+              setFileDragging(false);
+              void handleSelectedFileList(e.dataTransfer.files);
+            }
+          }}
+        >
+        <input
+          ref={fileInputRef}
+          type="file"
+          multiple
+          accept=".pdf,.xlsx,.xls,.csv,.tsv,.docx,.doc,.txt,.md"
+          style={{ display: "none" }}
+          onChange={(e) => {
+            void handleSelectedFileList(e.target.files);
+            e.target.value = "";
+          }}
+        />
+        {fileDragging && (
+          <div className="cas-drop-overlay" aria-live="polite">
+            <FileUp size={28} strokeWidth={1.75} aria-hidden="true" />
+            <strong>松开鼠标立即解析文件并提取 CAS 与含量</strong>
+            <span>支持供应商 SDS (PDF) 与 Excel / Word / CSV 配方表</span>
+          </div>
+        )}
         <div className="cas-bind-bar">
           <div className="cas-bind-fields">
             <label className="cas-bind-label">
@@ -839,6 +1050,16 @@ export function CasCheckView({
             >
               <ClipboardPaste size={14} strokeWidth={1.75} aria-hidden="true" />
               <span>批量识别</span>
+            </button>
+            <button
+              type="button"
+              className="cas-secondary-btn"
+              disabled={fileParsing}
+              title="支持直接拖拽或选择 PDF / Excel / Word / CSV 文件解析"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <FileUp size={14} strokeWidth={1.75} aria-hidden="true" />
+              <span>{fileParsing ? "解析文件中…" : "导入文件"}</span>
             </button>
             <button
               type="button"
@@ -1423,6 +1644,98 @@ export function CasCheckView({
                   onClick={() => handleConfirmBatchImport("replace")}
                 >
                   覆盖表格 ({batchPreview.rows.length})
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {pendingFileImport && (
+        <div
+          className="cas-modal-backdrop"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setPendingFileImport(null);
+            }
+          }}
+        >
+          <div
+            className="cas-modal-dialog cas-modal-dialog-paste"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cas-file-import-title"
+          >
+            <div className="cas-modal-header">
+              <div className="cas-modal-title-wrap">
+                <h2 id="cas-file-import-title" className="cas-modal-title">
+                  文件识别确认（已提取 {pendingFileImport.rows.length} 条 CAS）
+                </h2>
+              </div>
+              <button
+                type="button"
+                className="cas-modal-close"
+                aria-label="关闭文件导入确认"
+                onClick={() => setPendingFileImport(null)}
+              >
+                <X size={16} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="cas-paste-body">
+              <div className="cas-paste-summary">
+                <span>
+                  当前输入表已有配方行，请选择将「
+                  {pendingFileImport.files.map((f) => f.fileName).join("、")}
+                  」的解析结果追加到末尾或覆盖现有内容。
+                </span>
+              </div>
+              <div className="cas-paste-preview-wrap">
+                <table className="prj-table">
+                  <thead>
+                    <tr>
+                      <th className="prj-col-cas">CAS 号</th>
+                      <th className="prj-col-input">含量</th>
+                      <th className="prj-col-worst">单位</th>
+                      <th>原料名</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pendingFileImport.rows.map((item, idx) => (
+                      <tr key={`${item.source_line}-${item.cas_no}-${idx}`}>
+                        <td className="cas-mono">{item.cas_no}</td>
+                        <td className="cas-mono">{item.content_raw ?? "定性"}</td>
+                        <td>{item.unit}</td>
+                        <td>{item.material_note ?? "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="cas-modal-footer cas-modal-footer-end">
+              <div className="cas-modal-footer-actions">
+                <button
+                  type="button"
+                  className="cas-secondary-btn"
+                  onClick={() => setPendingFileImport(null)}
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  className="cas-secondary-btn"
+                  onClick={() => handleConfirmFileImportMode("append")}
+                >
+                  追加到末尾
+                </button>
+                <button
+                  type="button"
+                  className="cas-primary-btn"
+                  onClick={() => handleConfirmFileImportMode("replace")}
+                >
+                  覆盖当前表格 ({pendingFileImport.rows.length})
                 </button>
               </div>
             </div>

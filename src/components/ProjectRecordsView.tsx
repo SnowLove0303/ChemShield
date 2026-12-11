@@ -30,6 +30,8 @@ import {
   type WorkspaceStateSummary,
 } from "../services/projects";
 import type { CasInputRow, ConcentrationUnit } from "../services/cas";
+import { buildExportDocumentFromHistoryDetail } from "../utils/reportExportModel";
+import { ReportExportControl } from "./ReportExportControl";
 
 export interface ProjectRecordsViewProps {
   initialProjectId?: string | null;
@@ -126,6 +128,8 @@ export function ProjectRecordsView({
   const [clearAllOpen, setClearAllOpen] = useState<boolean>(false);
   const [clearConfirmed, setClearConfirmed] = useState<boolean>(false);
   const [clearFeedback, setClearFeedback] = useState<string | null>(null);
+  const [exportStatus, setExportStatus] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
 
   const refreshProjects = useCallback(
     async (preferSelectId?: string | null) => {
@@ -238,6 +242,8 @@ export function ProjectRecordsView({
   const handleInspectEvaluation = async (evalId: string) => {
     setErrorMsg(null);
     setDiffResult(null);
+    setExportStatus(null);
+    setExportError(null);
     try {
       const res = await getProjectEvaluationDetail(evalId);
       setInspectedEval(res);
@@ -780,7 +786,39 @@ export function ProjectRecordsView({
                     : "带此型号重测"}
                 </span>
               </button>
+              <ReportExportControl
+                buildDocument={(scope) =>
+                  buildExportDocumentFromHistoryDetail(inspectedEval, scope)
+                }
+                onExportSuccess={(msg) => {
+                  setExportError(null);
+                  setExportStatus(msg);
+                }}
+                onExportError={(msg) => {
+                  setExportStatus(null);
+                  setExportError(msg);
+                }}
+              />
             </div>
+
+            {exportError && (
+              <div className="cas-error-notice" role="alert">
+                {exportError}
+              </div>
+            )}
+
+            {exportStatus && (
+              <div className="cas-paste-notice" role="status">
+                <span>{exportStatus}</span>
+                <button
+                  type="button"
+                  className="cas-mini-btn"
+                  onClick={() => setExportStatus(null)}
+                >
+                  关闭
+                </button>
+              </div>
+            )}
 
             <div className="prj-sanitized-banner">
               {inspectedEval.snapshot.sanitized

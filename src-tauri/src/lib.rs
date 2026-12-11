@@ -12,6 +12,10 @@ use tauri_plugin_updater::UpdaterExt;
 
 use crate::core::cas::{normalize_cas, validate_cas_batch, CasBatchValidation, CasInputRow};
 use crate::core::report::{CasNameMetadata, ComplianceReport, ScenarioProfile};
+use crate::domain::file_bridge::{
+    export_html_to_pdf_file, read_local_files_for_cas_parse, write_binary_export_file,
+    ReadDroppedFilesResult,
+};
 use crate::domain::enterprise_docs::{
     delete_enterprise_doc, get_enterprise_doc, import_enterprise_doc_file, list_enterprise_docs,
     read_enterprise_doc_attachment_base64, resolve_enterprise_doc_attachment_path,
@@ -1319,9 +1323,39 @@ fn open_enterprise_doc_attachment_cmd(
     }
 }
 
+#[tauri::command]
+async fn read_local_files_for_cas_parse_cmd(
+    paths: Vec<String>,
+) -> Result<ReadDroppedFilesResult, String> {
+    tauri::async_runtime::spawn_blocking(move || read_local_files_for_cas_parse(&paths))
+        .await
+        .map_err(|e| format!("读取拖拽文件任务异常: {e}"))?
+}
+
+#[tauri::command]
+async fn write_binary_export_file_cmd(
+    target_path: String,
+    content_base64: String,
+) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || write_binary_export_file(&target_path, &content_base64))
+        .await
+        .map_err(|e| format!("写出导出文件任务异常: {e}"))?
+}
+
+#[tauri::command]
+async fn export_html_to_pdf_file_cmd(
+    html_content: String,
+    target_path: String,
+) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || export_html_to_pdf_file(&html_content, &target_path))
+        .await
+        .map_err(|e| format!("生成 PDF 报告任务异常: {e}"))?
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
@@ -1354,6 +1388,9 @@ pub fn run() {
             read_enterprise_doc_attachment_base64_cmd,
             update_enterprise_doc_attachment_base64_cmd,
             open_enterprise_doc_attachment_cmd,
+            read_local_files_for_cas_parse_cmd,
+            write_binary_export_file_cmd,
+            export_html_to_pdf_file_cmd,
             validate_cas_inputs,
             resolve_cas_names,
             list_missing_cas_names_cmd,

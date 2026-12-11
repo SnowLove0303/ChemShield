@@ -6,7 +6,17 @@ import {
   createProjectRecord,
   type ProjectSummaryRecord,
 } from "../services/projects";
-import type { CheckOutcome, ComplianceCheckItem, ComplianceReport } from "../services/report";
+import type { ComplianceCheckItem, ComplianceReport } from "../services/report";
+import { buildExportDocumentFromLiveReport } from "../utils/reportExportModel";
+import {
+  formatControlOrMode,
+  formatDisplayLimit,
+  formatOutcomeHeadline,
+  isControlledOutcome,
+  isIssueOutcome,
+  shouldShowSeparateScope,
+} from "../utils/complianceDisplay";
+import { ReportExportControl } from "./ReportExportControl";
 import {
   SubstanceNameCell,
   buildSubstanceTooltip,
@@ -16,6 +26,7 @@ import {
 export interface ReportProjectBinding {
   projectId: string;
   projectName: string;
+  customerName?: string | null;
   modelCode: string;
 }
 
@@ -39,93 +50,10 @@ export interface ComplianceReportViewProps {
 type ReportFilterMode = "all" | "issues" | "controlled";
 type ReportGroupMode = "by-regulation" | "by-cas";
 
-const RULE_MODE_LABELS: Record<string, string> = {
-  BLACKLIST: "禁用 / 限值",
-  GROUP_SUM: "同组加和限值",
-  WHITELIST: "准用白名单",
-  CONDITIONAL: "条件限制",
-};
-
-const CONTROL_TYPE_LABELS: Record<string, string> = {
-  EXPOSURE_LABEL: "暴露量警示",
-  CUSTOMER_LIST: "企业管控清单",
-  SCENARIO_BAN: "特定用途禁用",
-  TRAINING_OR_PROCESS: "工艺/培训要求",
-  TIERED_LIMIT: "多品类分级",
-  BAN: "全面禁用",
-};
-
-function isIssueOutcome(outcome: CheckOutcome): boolean {
-  return (
-    outcome === "FAIL" ||
-    outcome === "RISK" ||
-    outcome === "REVIEW_REQUIRED" ||
-    outcome === "NOT_WHITELISTED" ||
-    outcome === "RESTRICTED_WARN"
-  );
-}
-
 function matchesFilter(item: ComplianceCheckItem, filterMode: ReportFilterMode): boolean {
   if (filterMode === "all") return true;
   if (filterMode === "issues") return isIssueOutcome(item.outcome);
-  return item.outcome !== "NOT_LISTED" && item.outcome !== "NOT_APPLICABLE";
-}
-
-function formatControlOrMode(mode: string | null, controlType?: string | null): string {
-  if (controlType && CONTROL_TYPE_LABELS[controlType]) {
-    return CONTROL_TYPE_LABELS[controlType];
-  }
-  return formatRuleMode(mode);
-}
-
-const CONTROL_TYPE_LIMIT_DISPLAY: Record<string, string> = {
-  EXPOSURE_LABEL: "按暴露量贴标",
-  CUSTOMER_LIST: "按客户规格",
-  SCENARIO_BAN: "特定用途禁用",
-  TRAINING_OR_PROCESS: "工艺/培训要求",
-  TIERED_LIMIT: "按品类分级",
-  BAN: "全面禁用",
-};
-
-const CONTROL_TYPE_ACTION_PREFIX: Record<string, string> = {
-  EXPOSURE_LABEL: "须按暴露量评估/贴警示标签",
-  CUSTOMER_LIST: "企业受控清单",
-  SCENARIO_BAN: "特定用途禁用（落入下述用途即不符合）",
-  TRAINING_OR_PROCESS: "须落实法定培训/工艺防护",
-  TIERED_LIMIT: "按产品品类对照分级限值",
-};
-
-function formatDisplayLimit(limitDisplay: string, controlType?: string | null): string {
-  if (
-    (limitDisplay === "按适用条件" || limitDisplay === "条件限制") &&
-    controlType &&
-    CONTROL_TYPE_LIMIT_DISPLAY[controlType]
-  ) {
-    return CONTROL_TYPE_LIMIT_DISPLAY[controlType];
-  }
-  return limitDisplay;
-}
-
-function formatOutcomeHeadline(item: ComplianceCheckItem): string {
-  if (
-    item.outcome === "REVIEW_REQUIRED" &&
-    item.primary_control_type &&
-    CONTROL_TYPE_ACTION_PREFIX[item.primary_control_type]
-  ) {
-    return `${CONTROL_TYPE_ACTION_PREFIX[item.primary_control_type]}｜${item.explanation}`;
-  }
-  return item.explanation;
-}
-
-function shouldShowSeparateScope(item: ComplianceCheckItem): boolean {
-  if (!item.scope_note || item.outcome === "NOT_APPLICABLE") return false;
-  const headline = formatOutcomeHeadline(item);
-  return !headline.includes(item.scope_note.slice(0, 18));
-}
-
-function formatRuleMode(mode: string | null): string {
-  if (!mode) return "";
-  return RULE_MODE_LABELS[mode] ?? mode;
+  return isControlledOutcome(item.outcome);
 }
 
 export function ComplianceReportView({
@@ -156,6 +84,8 @@ export function ComplianceReportView({
   const [newProjName, setNewProjName] = useState<string>("");
   const [archiving, setArchiving] = useState<boolean>(false);
   const [archiveError, setArchiveError] = useState<string | null>(initialArchiveError);
+  const [exportStatus, setExportStatus] = useState<string | null>(null);
+  const [exportError, setExportError] = useState<string | null>(null);
   const [archivedInfo, setArchivedInfo] = useState<{
     projectId: string;
     modelCode: string;
@@ -354,6 +284,24 @@ export function ComplianceReportView({
                     : "归档到项目"}
             </span>
           </button>
+          <ReportExportControl
+            buildDocument={(scope) =>
+              buildExportDocumentFromLiveReport(report, {
+                scope,
+                projectName: projectBinding?.projectName,
+                customerName: projectBinding?.customerName,
+                modelCode: projectBinding?.modelCode,
+              })
+            }
+            onExportSuccess={(msg) => {
+              setExportError(null);
+              setExportStatus(msg);
+            }}
+            onExportError={(msg) => {
+              setExportStatus(null);
+              setExportError(msg);
+            }}
+          />
           <label className="cas-archive-toggle">
             <input
               type="checkbox"
@@ -447,6 +395,26 @@ export function ComplianceReportView({
       {archiveError && !archiveOpen && (
         <div className="cas-error-notice" role="alert">
           {archiveError}
+        </div>
+      )}
+
+      {exportError && (
+        <div className="cas-error-notice" role="alert">
+          {exportError}
+        </div>
+      )}
+
+      {exportStatus && (
+        <div className="cas-paste-notice" role="status">
+          <span>{exportStatus}</span>
+          <button
+            type="button"
+            className="cas-modal-close"
+            aria-label="关闭导出提示"
+            onClick={() => setExportStatus(null)}
+          >
+            <X size={13} strokeWidth={1.75} aria-hidden="true" />
+          </button>
         </div>
       )}
 

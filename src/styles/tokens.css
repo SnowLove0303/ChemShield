@@ -4729,3 +4729,127 @@ body,
 .lk-candidate-select {
   max-width: 240px;
 }
+
+.rpt-export-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rpt-export-trigger {
+  gap: 5px;
+}
+
+.rpt-export-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  width: 292px;
+  padding: 10px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-canvas-default);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rpt-export-menu-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-fg-muted);
+}
+
+.rpt-export-scope-row {
+  display: inline-flex;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  width: 100%;
+}
+
+.rpt-export-scope-row .rpt-seg-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.rpt-export-divider {
+  height: 1px;
+  background: var(--color-border-subtle);
+}
+
+.rpt-export-action {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--color-canvas-subtle);
+  color: var(--color-fg-primary);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.rpt-export-action:hover:not(:disabled) {
+  border-color: var(--color-brand-primary);
+  background: var(--color-brand-subtle);
+}
+
+.rpt-export-action:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rpt-export-action-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rpt-export-action-text strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-fg-primary);
+}
+
+.rpt-export-action-text span {
+  font-size: 11px;
+  color: var(--color-fg-secondary);
+}
+
+.cas-editor-panel {
+  position: relative;
+}
+
+.cas-drop-overlay {
+  position: absolute;
+  inset: 8px;
+  z-index: 30;
+  border: 2px dashed var(--color-brand-primary);
+  border-radius: var(--radius-md);
+  background: rgba(239, 246, 255, 0.94);
+  color: var(--color-brand-hover);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.cas-drop-overlay strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cas-drop-overlay span {
+  font-size: 12.5px;
+  color: var(--color-fg-secondary);
+}
