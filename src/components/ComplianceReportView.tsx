@@ -108,6 +108,8 @@ export function ComplianceReportView({
 
   const { summary, input_rows, sections, group_warnings } = report;
   const warnCount = summary.warn_count ?? 0;
+  const missingCasCount = summary.missing_cas_count ?? 0;
+  const undisclosedRows = input_rows.filter((r) => r.subject_kind === "UNDISCLOSED");
   const riskReviewTotal =
     summary.risk_count + summary.review_count + summary.not_whitelisted_count;
 
@@ -430,6 +432,9 @@ export function ComplianceReportView({
           <span className="rpt-kpi-item" data-tone={summary.fail_count > 0 ? "fail" : "muted"}>
             超标 {summary.fail_count}
           </span>
+          <span className="rpt-kpi-item" data-tone={missingCasCount > 0 ? "risk" : "muted"}>
+            缺 CAS {missingCasCount}
+          </span>
           <span className="rpt-kpi-item" data-tone={riskReviewTotal > 0 ? "risk" : "muted"}>
             待核实 {riskReviewTotal}
           </span>
@@ -455,6 +460,33 @@ export function ComplianceReportView({
           </span>
         </div>
       </div>
+
+      {undisclosedRows.length > 0 && (
+        <div
+          className="rpt-warnings-box"
+          role="region"
+          aria-label="缺失 CAS 号风险提示"
+        >
+          <div className="rpt-warnings-head">
+            <strong>缺失 CAS 号待核实提示（{undisclosedRows.length} 项未披露组分）</strong>
+            <span>系统仅能对真实 CAS 号进行自动清单比对，商业机密或未披露项须向供应商索取真实 CAS 号或书面无害声明</span>
+          </div>
+          <ul className="rpt-warnings-list">
+            {undisclosedRows.map((row) => (
+              <li
+                key={`missing-cas-${row.row_id}`}
+                className="rpt-warning-row"
+                data-outcome="MISSING_CAS"
+              >
+                <div className="rpt-warning-text">
+                  <strong>第 {String(row.row_number).padStart(2, "0")} 行（{row.cas_no}）</strong>
+                  ：录入含量 {row.input_display}，因缺乏具体 CAS 号无法比对所选法规清单。
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {group_warnings.length > 0 && (
         <div
@@ -522,6 +554,11 @@ export function ComplianceReportView({
                       {sec.summary.fail_count > 0 && (
                         <span className="rpt-kpi-item" data-tone="fail">
                           超标 {sec.summary.fail_count}
+                        </span>
+                      )}
+                      {(sec.summary.missing_cas_count ?? 0) > 0 && (
+                        <span className="rpt-kpi-item" data-tone="risk">
+                          缺 CAS {sec.summary.missing_cas_count}
                         </span>
                       )}
                       {secIssueCount - sec.summary.fail_count > 0 && (
@@ -593,15 +630,23 @@ export function ComplianceReportView({
                                 </td>
                                 <td className="rpt-col-cas rpt-mono">{item.cas_no}</td>
                                 <td className="rpt-col-zhname">
-                                  <SubstanceNameCell
-                                    casNo={item.cas_no}
-                                    nameZh={item.substance_name_zh}
-                                    nameEn={item.substance_name_en}
-                                    aliasesZh={item.substance_aliases_zh}
-                                    source={item.substance_name_source}
-                                    allowOnlineLookup
-                                    onCatalogUpdated={onCatalogUpdated}
-                                  />
+                                  {item.subject_kind === "UNDISCLOSED" || item.outcome === "MISSING_CAS" ? (
+                                    <span className="rpt-muted">
+                                      {item.substance_name_zh
+                                        ? `${item.substance_name_zh}（缺 CAS 号）`
+                                        : "未披露组分（缺 CAS 号）"}
+                                    </span>
+                                  ) : (
+                                    <SubstanceNameCell
+                                      casNo={item.cas_no}
+                                      nameZh={item.substance_name_zh}
+                                      nameEn={item.substance_name_en}
+                                      aliasesZh={item.substance_aliases_zh}
+                                      source={item.substance_name_source}
+                                      allowOnlineLookup
+                                      onCatalogUpdated={onCatalogUpdated}
+                                    />
+                                  )}
                                 </td>
                                 <td className="rpt-col-input">
                                   <div className="rpt-cell-main">{item.input_display}</div>
@@ -721,7 +766,11 @@ export function ComplianceReportView({
                       <span className="rpt-group-title">
                         {String(inputRow.row_number).padStart(2, "0")}{" "}
                         <span className="rpt-mono">{inputRow.cas_no}</span>
-                        {inputRow.substance_name_zh ? `（${inputRow.substance_name_zh}）` : ""}
+                        {inputRow.substance_name_zh
+                          ? `（${inputRow.substance_name_zh}）`
+                          : inputRow.subject_kind === "UNDISCLOSED"
+                            ? `（${inputRow.material_note ? `${inputRow.material_note}，` : ""}缺 CAS 待核实）`
+                            : ""}
                       </span>
                       <span className="rpt-group-meta">
                         {aliasesPreview.length > 0 ? `常用名：${aliasesPreview.join(" / ")}，` : ""}
@@ -733,7 +782,7 @@ export function ComplianceReportView({
                           : ""}
                       </span>
                     </div>
-                    {!inputRow.substance_name_zh && (
+                    {!inputRow.substance_name_zh && inputRow.subject_kind !== "UNDISCLOSED" && (
                       <SubstanceNameCell
                         casNo={inputRow.cas_no}
                         nameZh={inputRow.substance_name_zh}

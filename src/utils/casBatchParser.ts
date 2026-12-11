@@ -1,4 +1,5 @@
 import type { CasInputRow, ConcentrationUnit } from "../services/cas";
+import undisclosedCasTokensConfig from "../../schemas/undisclosed-cas-tokens.json";
 
 export interface ParsedCasBatchRow {
   cas_no: string;
@@ -79,6 +80,103 @@ function normalizeFullWidth(input: string): string {
     }
   }
   return out;
+}
+
+function normalizeUndisclosedKey(raw: string): string {
+  const norm = normalizeFullWidth(raw).trim().toLowerCase();
+  const collapsed = norm
+    .replace(/[\s_-]+/g, " ")
+    .replace(/[()[\]（）【】'"`.,;:/\\]/g, "")
+    .trim();
+  const stripped = norm
+    .replace(/^cas\s*(?:(?:no\.?|number|号|编号)\s*[:：=]?\s*|[:：=]\s*)/i, "")
+    .replace(/[\s_-]+/g, " ")
+    .replace(/[()[\]（）【】'"`.,;:/\\]/g, "")
+    .trim();
+  return UNDISCLOSED_TOKEN_LOOKUP.has(collapsed) ? collapsed : stripped;
+}
+
+const UNDISCLOSED_TOKEN_LOOKUP = new Set<string>(
+  (undisclosedCasTokensConfig.tokens ?? [])
+    .map((t) =>
+      normalizeFullWidth(t)
+        .trim()
+        .toLowerCase()
+        .replace(/[\s_-]+/g, " ")
+        .replace(/[()[\]（）【】'"`.,;:/\\]/g, "")
+        .trim(),
+    )
+    .filter(Boolean),
+);
+
+interface UndisclosedMatch {
+  token: string;
+  start: number;
+  end: number;
+  hasExplicitCasPrefix: boolean;
+}
+
+const UNDISCLOSED_SORTED_TOKENS = [...(undisclosedCasTokensConfig.tokens ?? [])]
+  .map((t) => normalizeFullWidth(t).trim())
+  .filter(Boolean)
+  .sort((a, b) => b.length - a.length);
+
+function escapeRegexLiteral(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function buildUndisclosedTokenPatterns(): Array<{ canonical: string; regex: RegExp }> {
+  return UNDISCLOSED_SORTED_TOKENS.map((token) => {
+    const escaped = escapeRegexLiteral(token).replace(/\s+/g, "\\s+");
+    const isAsciiOnly = /^[A-Za-z0-9\s_-]+$/.test(token);
+    const body = isAsciiOnly ? `(?<![A-Za-z0-9_])${escaped}(?![A-Za-z0-9_])` : escaped;
+    return {
+      canonical: token,
+      regex: new RegExp(
+        `(?:(cas\\s*(?:(?:no\\.?|number|号|编号)\\s*[:：=]?\\s*|[:：=]\\s*))?)(${body})`,
+        "i",
+      ),
+    };
+  });
+}
+
+const UNDISCLOSED_PATTERNS = buildUndisclosedTokenPatterns();
+
+export function isUndisclosedCasToken(raw: string | null | undefined): boolean {
+  if (!raw) return false;
+  const key = normalizeUndisclosedKey(raw);
+  return key.length > 0 && UNDISCLOSED_TOKEN_LOOKUP.has(key);
+}
+
+function normalizeUndisclosedDisplayToken(raw: string): string {
+  const norm = normalizeFullWidth(raw)
+    .trim()
+    .replace(/^cas\s*(?:(?:no\.?|number|号|编号)\s*[:：=]?\s*|[:：=]\s*)/i, "")
+    .replace(/^[()[\]（）【】'"`.,;:/\\]+|[()[\]（）【】'"`.,;:/\\]+$/g, "")
+    .trim();
+  return norm || raw.trim();
+}
+
+function findUndisclosedMatchInText(normText: string): UndisclosedMatch | null {
+  let best: UndisclosedMatch | null = null;
+  for (const { regex } of UNDISCLOSED_PATTERNS) {
+    const m = regex.exec(normText);
+    if (!m) continue;
+    const match: UndisclosedMatch = {
+      token: m[2].trim(),
+      start: m.index,
+      end: m.index + m[0].length,
+      hasExplicitCasPrefix: Boolean(m[1]),
+    };
+    if (
+      !best ||
+      match.start < best.start ||
+      (match.start === best.start && match.end > best.end)
+    ) {
+      best = match;
+    }
+  }
+  return best;
 }
 
 function normalizeUnitToken(raw: string | undefined | null): ConcentrationUnit | null {
@@ -335,28 +433,63 @@ function parseCellConcentration(
   return null;
 }
 
+function lineHasTabularUndisclosedCell(text: string): boolean {
+  for (const kind of ["tab", "pipe", "comma", "semicolon", "spaces"] as const) {
+    const cells = splitByDelimiter(text, kind);
+    if (cells.length >= 2 && cells.some((c) => isUndisclosedCasToken(c))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function cellMatchesCasColumn(cell: string): boolean {
+  return findCasMatches(cell).length === 1 || isUndisclosedCasToken(cell);
+}
+
 function detectTableDelimiter(lines: Array<{ num: number; text: string }>): TableDelimiter | null {
   const casLines = lines.filter((l) => findCasMatches(l.text).length === 1);
-  if (casLines.length === 0) return null;
+  const candidateLines = lines.filter(
+    (l) => findCasMatches(l.text).length === 1 || lineHasTabularUndisclosedCell(l.text),
+  );
+  const basisLines = casLines.length > 0 ? casLines : candidateLines;
+  if (basisLines.length === 0) return null;
 
-  if (casLines.some((l) => l.text.includes("\t"))) {
+  if (basisLines.some((l) => l.text.includes("\t"))) {
     return "tab";
   }
-  if (casLines.every((l) => l.text.includes("|"))) {
+  if (basisLines.every((l) => l.text.includes("|"))) {
     return "pipe";
   }
 
-  // Comma CSV only if >= 2 lines split consistently into >= 2 cells and CAS aligns on a column
+  // Comma CSV only if >= 2 lines split consistently into >= 2 cells and CAS/undisclosed aligns on a column
+  const alignmentLines = candidateLines.length >= 2 ? candidateLines : basisLines;
   for (const kind of ["comma", "semicolon", "spaces"] as const) {
-    const splits = casLines.map((l) => splitByDelimiter(l.text, kind));
+    const splits = alignmentLines.map((l) => splitByDelimiter(l.text, kind));
     const multiColCount = splits.filter((cols) => cols.length >= 2).length;
-    if (multiColCount < Math.max(2, Math.ceil(casLines.length * 0.7))) {
+    if (multiColCount < Math.max(2, Math.ceil(alignmentLines.length * 0.7))) {
       continue;
     }
-    const casColIndices = splits.map((cols) =>
-      cols.findIndex((cell) => findCasMatches(cell).length === 1),
-    );
-    if (casColIndices.every((idx) => idx >= 0) && new Set(casColIndices).size === 1) {
+    const casColIndices = splits.map((cols) => cols.findIndex((cell) => cellMatchesCasColumn(cell)));
+    if (
+      casColIndices.every((idx) => idx >= 0) &&
+      new Set(casColIndices).size === 1 &&
+      (casLines.length > 0 ||
+        lines.some((l) => {
+          const hCells = splitByDelimiter(l.text, kind);
+          return (
+            looksLikeHeaderRow(hCells) &&
+            HEADER_CAS_HINT_RE.test(normalizeFullWidth(hCells[casColIndices[0]] ?? ""))
+          );
+        }) ||
+        splits.some((cols, rowIdx) =>
+          cols.some((cell, colIdx) => {
+            if (colIdx === casColIndices[rowIdx]) return false;
+            const p = parseCellConcentration(cell);
+            return Boolean(p && (p.content !== null || p.isQualitativeMarker));
+          }),
+        ))
+    ) {
       return kind;
     }
   }
@@ -478,6 +611,118 @@ function parseFreeTextSegment(
   };
 }
 
+function parseUndisclosedFreeTextSegment(
+  segment: string,
+  lineNumber: number,
+  defaultUnit: ConcentrationUnit,
+  headerUnit: ConcentrationUnit | null,
+): ParsedCasBatchRow | null {
+  const norm = normalizeFullWidth(segment);
+  const match = findUndisclosedMatchInText(norm);
+  if (!match) return null;
+
+  let left = norm.slice(0, match.start).replace(LEADING_LIST_INDEX_RE, "");
+  let right = norm.slice(match.end);
+  if (/[(\[（【]\s*$/.test(left) && /^\s*[)\]）】]/.test(right)) {
+    left = left.replace(/[(\[（【]\s*$/, "");
+    right = right.replace(/^\s*[)\]）】]/, "");
+  }
+
+  let contentRaw: string | null = null;
+  let explicitUnit: ConcentrationUnit | null = null;
+  let bareWithoutUnit = false;
+
+  const rightWithUnit = CONC_WITH_UNIT_RE.exec(right);
+  if (rightWithUnit) {
+    contentRaw = normalizeConcentrationExpr(rightWithUnit[1]);
+    explicitUnit = normalizeUnitToken(rightWithUnit[2]);
+    if (contentRaw) {
+      right =
+        right.slice(0, rightWithUnit.index) +
+        " " +
+        right.slice(rightWithUnit.index + rightWithUnit[0].length);
+    }
+  }
+
+  if (!contentRaw) {
+    const leftWithUnit = CONC_WITH_UNIT_RE.exec(left);
+    if (leftWithUnit) {
+      contentRaw = normalizeConcentrationExpr(leftWithUnit[1]);
+      explicitUnit = normalizeUnitToken(leftWithUnit[2]);
+      if (contentRaw) {
+        left =
+          left.slice(0, leftWithUnit.index) +
+          " " +
+          left.slice(leftWithUnit.index + leftWithUnit[0].length);
+      }
+    }
+  }
+
+  if (!contentRaw) {
+    const bareMatch = CONC_BARE_FREETEXT_RE.exec(right);
+    if (bareMatch) {
+      const prefixBeforeBare = right.slice(0, bareMatch.index);
+      const afterToken = right.slice(bareMatch.index + bareMatch[0].length);
+      const unitAfter = /^\s*(mg\s*\/\s*kg|毫克\s*\/\s*千克|ppm|wt\s*%|%|w\s*\/\s*w)/i.exec(
+        afterToken,
+      );
+      const isTrailingProseWord =
+        !unitAfter && /^\s+[A-Za-z\u4e00-\u9fff]/.test(afterToken);
+      const hasProsePrefixKeyword =
+        !unitAfter &&
+        /(?:第|共|年|页|条|款|章|节|GB\s*\/?\s*T|ISO|page|sec(?:tion)?|clause|part|no\.?)\s*$/i.test(
+          prefixBeforeBare,
+        );
+      if (!isTrailingProseWord && !hasProsePrefixKeyword) {
+        const candidate = normalizeConcentrationExpr(bareMatch[1]);
+        if (candidate) {
+          contentRaw = candidate;
+          bareWithoutUnit = true;
+          if (unitAfter) {
+            explicitUnit = normalizeUnitToken(unitAfter[1]);
+            bareWithoutUnit = false;
+            right = right.slice(0, bareMatch.index) + " " + afterToken.slice(unitAfter[0].length);
+          } else {
+            right = right.slice(0, bareMatch.index) + " " + afterToken;
+          }
+        }
+      }
+    }
+  }
+
+  // Structural guard against false positives on prose sentences mentioning "商业机密":
+  // Require either an explicit CAS prefix or an explicit concentration/percentage/range where every endpoint <= 100.
+  if (!match.hasExplicitCasPrefix) {
+    if (!contentRaw) return null;
+    if (bareWithoutUnit) {
+      const nums = (contentRaw.match(/\d+(?:\.\d+)?/g) ?? []).map((n) => Number.parseFloat(n));
+      if (nums.length === 0 || nums.some((n) => Number.isNaN(n) || n > 100)) {
+        return null;
+      }
+    }
+  }
+
+  const leftNote = cleanMaterialText(left);
+  const rightNote = cleanMaterialText(right);
+  const noteParts = [leftNote, rightNote].filter((part): part is string => Boolean(part));
+
+  const resolvedUnit: ConcentrationUnit = explicitUnit ?? headerUnit ?? defaultUnit;
+  const unitSource: ParsedCasBatchRow["unit_source"] = explicitUnit
+    ? "explicit"
+    : headerUnit
+      ? "header"
+      : "default";
+
+  return {
+    cas_no: normalizeUndisclosedDisplayToken(match.token),
+    content_raw: contentRaw,
+    unit: resolvedUnit,
+    material_note: joinMaterialNoteParts(noteParts),
+    source_line: lineNumber,
+    unit_source: unitSource,
+  };
+}
+
 function parseFreeTextLine(
   line: string,
   lineNumber: number,
@@ -485,22 +730,31 @@ function parseFreeTextLine(
   headerUnit: ConcentrationUnit | null,
 ): ParsedCasBatchRow[] {
   const norm = normalizeFullWidth(line);
-  const matches = findCasMatches(norm);
-  if (matches.length === 0) return [];
-  if (matches.length === 1) {
-    const row = parseFreeTextSegment(line, lineNumber, defaultUnit, headerUnit);
-    return row ? [row] : [];
-  }
-
-  // Multiple CAS on one line: split by semicolon if each segment has CAS, otherwise slice between anchors
   const semiParts = norm.split(/[;；]/).map((s) => s.trim()).filter(Boolean);
   if (semiParts.length >= 2 && semiParts.every((p) => findCasMatches(p).length <= 1)) {
     const rows: ParsedCasBatchRow[] = [];
     for (const part of semiParts) {
-      const row = parseFreeTextSegment(part, lineNumber, defaultUnit, headerUnit);
+      const row =
+        parseFreeTextSegment(part, lineNumber, defaultUnit, headerUnit) ??
+        parseUndisclosedFreeTextSegment(part, lineNumber, defaultUnit, headerUnit);
       if (row) rows.push(row);
     }
-    return rows;
+    if (rows.length > 0) return rows;
+  }
+
+  const matches = findCasMatches(norm);
+  if (matches.length === 0) {
+    const singleUndisclosed = parseUndisclosedFreeTextSegment(
+      line,
+      lineNumber,
+      defaultUnit,
+      headerUnit,
+    );
+    return singleUndisclosed ? [singleUndisclosed] : [];
+  }
+  if (matches.length === 1) {
+    const row = parseFreeTextSegment(line, lineNumber, defaultUnit, headerUnit);
+    return row ? [row] : [];
   }
 
   const rows: ParsedCasBatchRow[] = [];
@@ -535,6 +789,7 @@ function tryTransposeColumnBlocks(rawText: string): string | null {
 
   // Optional single-line header row above the multiline column blocks
   let headerLine: string | null = null;
+  let headerCasCol = -1;
   let bodyText = normalized;
   const firstNl = normalized.indexOf("\n");
   if (firstNl > 0) {
@@ -543,6 +798,9 @@ function tryTransposeColumnBlocks(rawText: string): string | null {
       const headerCells = firstLine.split("\t").map((c) => c.trim());
       if (looksLikeHeaderRow(headerCells) && findCasMatches(firstLine).length === 0) {
         headerLine = firstLine;
+        headerCasCol = headerCells.findIndex((c) =>
+          HEADER_CAS_HINT_RE.test(normalizeFullWidth(c).trim()),
+        );
         bodyText = normalized.slice(firstNl + 1);
       }
     }
@@ -560,19 +818,25 @@ function tryTransposeColumnBlocks(rawText: string): string | null {
       .filter((l) => l.length > 0 && !isMarkdownDividerLine(l)),
   );
 
-  // Structural guard: must have a dedicated CAS column block (>= 2 CAS lines)
+  // Structural guard: must have a dedicated CAS column block (real CAS + undisclosed tokens)
   // AND a distinct concentration column block (>= 2 parseable concentration lines).
   let casBlockIdx = -1;
   let concBlockIdx = -1;
   for (let col = 0; col < colLines.length; col += 1) {
     const lines = colLines[col];
     if (lines.length < 2) continue;
-    const casLineCount = lines.filter((l) => findCasMatches(l).length === 1).length;
+    const realCasCount = lines.filter((l) => findCasMatches(l).length === 1).length;
+    const undisclosedCount = lines.filter((l) => isUndisclosedCasToken(l)).length;
+    const casLineCount = realCasCount + undisclosedCount;
     const concLineCount = lines.filter((l) => {
       const p = parseCellConcentration(l);
       return Boolean(p && (p.content !== null || p.isQualitativeMarker));
     }).length;
-    if (casLineCount >= 2 && casBlockIdx === -1) {
+    if (
+      casLineCount >= 2 &&
+      (realCasCount >= 1 || col === headerCasCol) &&
+      casBlockIdx === -1
+    ) {
       casBlockIdx = col;
     } else if (concLineCount >= 2 && concBlockIdx === -1) {
       concBlockIdx = col;
@@ -656,10 +920,17 @@ export function parseCasBatchText(
     casMatches: findCasMatches(entry.text),
   }));
 
-  const singleCasRows = splitRows.filter((r) => r.casMatches.length === 1 && r.cells.length >= 2);
+  const singleCasRows = splitRows.filter(
+    (r) =>
+      r.cells.length >= 2 &&
+      (r.casMatches.length === 1 || r.cells.some((c) => isUndisclosedCasToken(c))),
+  );
   const casColFreq = new Map<number, number>();
   for (const r of singleCasRows) {
-    const idx = r.cells.findIndex((c) => findCasMatches(c).length === 1);
+    const idx =
+      r.casMatches.length === 1
+        ? r.cells.findIndex((c) => findCasMatches(c).length === 1)
+        : r.cells.findIndex((c) => isUndisclosedCasToken(c));
     if (idx >= 0) {
       casColFreq.set(idx, (casColFreq.get(idx) ?? 0) + 1);
     }
@@ -674,23 +945,32 @@ export function parseCasBatchText(
     }
   }
 
+  let headerCasCol: number | null = null;
   let headerContentCol: number | null = null;
   let headerUnitCol: number | null = null;
   let indexCol: number | null = null;
   let detectedHeaderUnit: ConcentrationUnit | null = null;
   const headerLineNums = new Set<number>();
 
-  // Inspect lines preceding first CAS row for header metadata
-  const firstCasIdx = splitRows.findIndex((r) => r.casMatches.length > 0);
+  // Inspect lines preceding first CAS / undisclosed row for header metadata
+  const firstCasIdx = splitRows.findIndex(
+    (r) =>
+      r.casMatches.length > 0 ||
+      (r.cells.length >= 2 && r.cells.some((c) => isUndisclosedCasToken(c))),
+  );
   if (firstCasIdx > 0) {
     for (let i = 0; i < firstCasIdx; i += 1) {
       const candidate = splitRows[i];
       if (looksLikeHeaderRow(candidate.cells)) {
         headerLineNums.add(candidate.num);
         for (let col = 0; col < candidate.cells.length; col += 1) {
-          if (col === primaryCasCol) continue;
           const cellNorm = normalizeFullWidth(candidate.cells[col]).trim();
           if (!cellNorm) continue;
+          if (HEADER_CAS_HINT_RE.test(cellNorm)) {
+            if (headerCasCol === null) headerCasCol = col;
+            continue;
+          }
+          if (col === primaryCasCol) continue;
           if (HEADER_UNIT_HINT_RE.test(cellNorm)) {
             headerUnitCol = col;
           } else if (HEADER_INDEX_HINT_RE.test(cellNorm)) {
@@ -705,8 +985,10 @@ export function parseCasBatchText(
     }
   }
 
+  const effectiveCasCol = primaryCasCol >= 0 ? primaryCasCol : (headerCasCol ?? -1);
+
   // Infer pure monotonic index column at col 0 if not declared by header
-  if (indexCol === null && primaryCasCol > 0 && singleCasRows.length >= 2) {
+  if (indexCol === null && effectiveCasCol > 0 && singleCasRows.length >= 2) {
     const allPureIdx = singleCasRows.every((r) => PURE_INDEX_RE.test(r.cells[0] ?? ""));
     if (allPureIdx) {
       indexCol = 0;
@@ -723,31 +1005,68 @@ export function parseCasBatchText(
       continue;
     }
 
+    let casCol = -1;
+    let resolvedCasToken = "";
+    let casCellRemainder: string | null = null;
+
     if (entry.casMatches.length === 0) {
-      skippedLines.push({ line_number: entry.num, text: entry.text.trim(), reason: "no_cas" });
-      continue;
-    }
+      if (entry.cells.length >= 2) {
+        if (effectiveCasCol >= 0 && effectiveCasCol < entry.cells.length) {
+          if (isUndisclosedCasToken(entry.cells[effectiveCasCol])) {
+            casCol = effectiveCasCol;
+          }
+        } else {
+          const idx = entry.cells.findIndex((c) => isUndisclosedCasToken(c));
+          const hasConcPeer =
+            idx >= 0 &&
+            entry.cells.some((c, cIdx) => {
+              if (cIdx === idx) return false;
+              const p = parseCellConcentration(c);
+              return Boolean(p && (p.content !== null || p.isQualitativeMarker));
+            });
+          if (hasConcPeer) {
+            casCol = idx;
+          }
+        }
+      }
 
-    if (entry.casMatches.length > 1 || entry.cells.length < 2) {
+      if (casCol < 0) {
+        const freetextUndisclosed = parseFreeTextLine(
+          entry.text,
+          entry.num,
+          defaultUnit,
+          detectedHeaderUnit,
+        );
+        if (freetextUndisclosed.length > 0) {
+          usedFreetextFallback = true;
+          rows.push(...freetextUndisclosed);
+        } else {
+          skippedLines.push({ line_number: entry.num, text: entry.text.trim(), reason: "no_cas" });
+        }
+        continue;
+      }
+
+      resolvedCasToken = normalizeUndisclosedDisplayToken(entry.cells[casCol]);
+    } else if (entry.casMatches.length > 1 || entry.cells.length < 2) {
       usedFreetextFallback = true;
       rows.push(...parseFreeTextLine(entry.text, entry.num, defaultUnit, detectedHeaderUnit));
       continue;
+    } else {
+      casCol = entry.cells.findIndex((c) => findCasMatches(c).length === 1);
+      if (casCol < 0) {
+        usedFreetextFallback = true;
+        rows.push(...parseFreeTextLine(entry.text, entry.num, defaultUnit, detectedHeaderUnit));
+        continue;
+      }
+      const casCell = entry.cells[casCol];
+      const casMatch = findCasMatches(casCell)[0];
+      resolvedCasToken = casMatch.cas;
+      casCellRemainder = cleanMaterialText(
+        normalizeFullWidth(casCell).slice(0, casMatch.start) +
+          " " +
+          normalizeFullWidth(casCell).slice(casMatch.end),
+      );
     }
-
-    const casCol = entry.cells.findIndex((c) => findCasMatches(c).length === 1);
-    if (casCol < 0) {
-      usedFreetextFallback = true;
-      rows.push(...parseFreeTextLine(entry.text, entry.num, defaultUnit, detectedHeaderUnit));
-      continue;
-    }
-
-    const casCell = entry.cells[casCol];
-    const casMatch = findCasMatches(casCell)[0];
-    const casCellRemainder = cleanMaterialText(
-      normalizeFullWidth(casCell).slice(0, casMatch.start) +
-        " " +
-        normalizeFullWidth(casCell).slice(casMatch.end),
-    );
 
     // 1. Identify standalone unit column
     let unitColUsed: number | null = null;
@@ -845,7 +1164,7 @@ export function parseCasBatchText(
         : "default";
 
     rows.push({
-      cas_no: casMatch.cas,
+      cas_no: resolvedCasToken,
       content_raw: contentRaw,
       unit: resolvedUnit,
       material_note: joinMaterialNoteParts(noteParts),

@@ -9,6 +9,7 @@ import {
 
 function buildOverviewSheet(doc: ReportExportDocument): XLSX.WorkSheet {
   const warnCount = doc.summary.warn_count ?? 0;
+  const missingCasCount = doc.summary.missing_cas_count ?? 0;
   const reviewTotal =
     doc.summary.risk_count + doc.summary.review_count + doc.summary.not_whitelisted_count;
 
@@ -27,6 +28,7 @@ function buildOverviewSheet(doc: ReportExportDocument): XLSX.WorkSheet {
     [],
     ["核查统计指标", "数量", "说明"],
     ["超标项（FAIL）", doc.summary.fail_count, "超出法规限值或命中禁止条款"],
+    ["缺 CAS 待核实（MISSING_CAS）", missingCasCount, "商业机密或未披露 CAS 成分，缺乏 CAS 号无法自动比对法规清单"],
     ["待核实与限用条件（RISK / REVIEW）", reviewTotal, "区间跨限值或需对照场景/暴露量复核"],
     ["受限警示（RESTRICTED_WARN）", warnCount, "命中受限清单但当前浓度未超限，须关注杂质控制"],
     ["查限值（QUALITATIVE）", doc.summary.qualitative_count, "未填含量，按定性清单给出限值要求"],

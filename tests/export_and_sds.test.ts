@@ -76,6 +76,7 @@ if (typeof globalThis.DOMParser === "undefined") {
   (globalThis as unknown as { DOMParser: unknown }).DOMParser = MiniDomParser;
 }
 
+import { parseCasBatchText } from "../src/utils/casBatchParser";
 import {
   buildExportDocumentFromHistoryDetail,
   buildExportDocumentFromLiveReport,
@@ -498,4 +499,239 @@ test("report export model projects live and archived reports and builds valid XL
   const archivedDoc = buildExportDocumentFromHistoryDetail(historyDetail, "controlled");
   assert.equal(archivedDoc.substances.length, 1);
   assert.equal(archivedDoc.findings.length, 1);
+});
+
+test("parseCasBatchText accepts undisclosed CAS tokens and rejects prose mentions", () => {
+  const mixedTable = [
+    "化学品名称\tCAS编号\t含量%（w/w）",
+    "封闭型脂肪族聚异氰酸酯\t商业机密\t35-45",
+    "丙酮\t67-64-1\t0.1-1",
+    "乙酸\t64-19-7\t0.2-2",
+    "水\t7732-18-5\t55-65",
+  ].join("\n");
+  const tableRes = parseCasBatchText(mixedTable);
+  assert.equal(tableRes.mode, "tabular");
+  assert.equal(tableRes.rows.length, 4);
+  assert.equal(tableRes.rows[0].cas_no, "商业机密");
+  assert.equal(tableRes.rows[0].content_raw, "35-45");
+  assert.equal(tableRes.rows[0].unit, "%");
+  assert.equal(tableRes.rows[0].material_note, "封闭型脂肪族聚异氰酸酯");
+
+  const transposed = [
+    "化学品名称\tCAS编号\t含量%",
+    '"羟基丙烯酸酯聚合物\n水\n丙二醇丁醚"\t"商业机密\n7732-18-5\n5131-66-8"\t">40\n>40\n5-10"',
+  ].join("\n");
+  const transRes = parseCasBatchText(transposed);
+  assert.equal(transRes.rows.length, 3);
+  assert.equal(transRes.rows[0].cas_no, "商业机密");
+  assert.equal(transRes.rows[0].content_raw, ">40");
+
+  const freeTextAndProse = [
+    "某特种树脂 Trade Secret 15-25%",
+    "添加剂 CAS: 保密",
+    "丙酮 67-64-1 1%; 特种树脂 商业机密 40%",
+    "本技术文档包含商业机密，未经书面授权不得复制。",
+    "声明：配方受商业机密声明 2024-2026 保护。",
+    "保密协议第 5 条规定如下。",
+    "本商业机密文件共 3 页。",
+    "本商业机密遵循 GB/T 16483-2008 编写。",
+  ].join("\n");
+  const freeRes = parseCasBatchText(freeTextAndProse);
+  assert.equal(freeRes.rows.length, 4);
+  assert.equal(freeRes.rows[0].cas_no, "Trade Secret");
+  assert.equal(freeRes.rows[0].content_raw, "15-25");
+  assert.equal(freeRes.rows[1].cas_no, "保密");
+  assert.equal(freeRes.rows[2].cas_no, "67-64-1");
+  assert.equal(freeRes.rows[3].cas_no, "商业机密");
+  assert.equal(freeRes.rows[3].content_raw, "40");
+  assert.equal(freeRes.skippedLines.length, 5);
+
+  const bracketedTable = [
+    "名称\tCAS\t含量%",
+    "树脂A\tTrade-Secret\t30",
+    "树脂B\t(商业机密)\t20",
+    "树脂C\tConfidential.\t10",
+  ].join("\n");
+  const bracketRes = parseCasBatchText(bracketedTable);
+  assert.equal(bracketRes.rows.length, 3);
+  assert.equal(bracketRes.rows[0].cas_no, "Trade-Secret");
+  assert.equal(bracketRes.rows[1].cas_no, "商业机密");
+  assert.equal(bracketRes.rows[2].cas_no, "Confidential");
+});
+
+test("parseSdsFileBytes preserves undisclosed CAS in real BL-8129A PDF and synthetic Section 3.2 CSV", async () => {
+  const csvWithOnlyUndisclosed = "物质名称,CAS号,含量(%)\n特种树脂,商业机密,40\n助剂B,CBI,2\n";
+  const csvRes = await parseSdsFileBytes(
+    "cbi_only.csv",
+    new TextEncoder().encode(csvWithOnlyUndisclosed),
+  );
+  assert.equal(csvRes.rows.length, 2);
+  assert.equal(csvRes.rows[0].cas_no, "商业机密");
+  assert.equal(csvRes.rows[1].cas_no, "CBI");
+
+  const realPdfPath =
+    "F:\\App Location\\Guanzhi Tong\\Skill\\MSDS-Engine\\算法训练材料\\TDS MSDS 重写版\\PDF\\06-2 水性封闭型异氰酸酯固化剂 BL\\BL-8129A\\BL-8129A msds_CN 冠志.pdf";
+  if (fs.existsSync(realPdfPath)) {
+    const bytes = new Uint8Array(fs.readFileSync(realPdfPath));
+    const pdfRes = await parseSdsFileBytes("BL-8129A msds_CN 冠志.pdf", bytes);
+    const casSet = new Set(pdfRes.rows.map((r) => r.cas_no));
+    assert.ok(casSet.has("商业机密"), `Expected 商业机密 in ${JSON.stringify(pdfRes.rows)}`);
+    assert.ok(casSet.has("67-64-1"), "Expected acetone 67-64-1");
+    assert.ok(casSet.has("64-19-7"), "Expected acetic acid 64-19-7");
+    assert.ok(casSet.has("7732-18-5"), "Expected water 7732-18-5");
+    const cbiRow = pdfRes.rows.find((r) => r.cas_no === "商业机密");
+    assert.equal(cbiRow?.content_raw, "35-45");
+    assert.equal(cbiRow?.unit, "%");
+  }
+});
+
+test("report export surfaces MISSING_CAS in XLSX Overview and PDF risk banner", () => {
+  const cbiReport: ComplianceReport = {
+    summary: {
+      overall_verdict: "RISK",
+      verdict_label: "存在缺 CAS 待核实项",
+      regulation_count: 1,
+      cas_count: 2,
+      fail_count: 0,
+      risk_count: 0,
+      review_count: 0,
+      missing_cas_count: 1,
+      not_whitelisted_count: 0,
+      qualitative_count: 0,
+      warn_count: 0,
+      pass_count: 0,
+      not_applicable_count: 0,
+      not_listed_count: 1,
+      group_warning_count: 0,
+    },
+    input_rows: [
+      {
+        row_id: "r1",
+        row_number: 1,
+        cas_no: "商业机密",
+        subject_kind: "UNDISCLOSED",
+        substance_name_zh: null,
+        substance_name_en: null,
+        substance_aliases_zh: null,
+        substance_name_source: null,
+        material_note: "封闭型脂肪族聚异氰酸酯",
+        input_display: "35-45 %",
+        converted_ppm_display: "350000 ~ 450000 ppm",
+        assessment_mode: "QUANTITATIVE",
+      },
+      {
+        row_id: "r2",
+        row_number: 2,
+        cas_no: "7732-18-5",
+        subject_kind: "STANDARD_CAS",
+        substance_name_zh: "水",
+        substance_name_en: "Water",
+        substance_aliases_zh: null,
+        substance_name_source: "CATALOG",
+        material_note: null,
+        input_display: "55-65 %",
+        converted_ppm_display: "550000 ~ 650000 ppm",
+        assessment_mode: "QUANTITATIVE",
+      },
+    ],
+    sections: [
+      {
+        regulation_id: "reg-eu-rohs",
+        regulation_code: "EU_ROHS",
+        regulation_name_zh: "欧盟 RoHS 2.0 限制物质指令",
+        country_region: "欧盟/欧洲",
+        industry: "电子电器",
+        version: "2011/65/EU & (EU) 2015/863",
+        summary: {
+          fail_count: 0,
+          risk_count: 0,
+          review_count: 0,
+          missing_cas_count: 1,
+          not_whitelisted_count: 0,
+          qualitative_count: 0,
+          warn_count: 0,
+          pass_count: 0,
+          not_applicable_count: 0,
+          not_listed_count: 1,
+          has_findings: true,
+        },
+        items: [
+          {
+            row_id: "r1",
+            row_number: 1,
+            cas_no: "商业机密",
+            subject_kind: "UNDISCLOSED",
+            substance_name_zh: null,
+            substance_name_en: null,
+            substance_aliases_zh: null,
+            substance_name_source: null,
+            material_note: "封闭型脂肪族聚异氰酸酯",
+            input_display: "35-45 %",
+            converted_ppm_display: "350000 ~ 450000 ppm",
+            assessment_mode: "QUANTITATIVE",
+            outcome: "MISSING_CAS",
+            outcome_label: "缺 CAS 待核实",
+            matched_rule_count: 0,
+            primary_substance_name: null,
+            primary_group_name: null,
+            primary_rule_mode: null,
+            primary_control_type: null,
+            limit_display: "—",
+            scope_note: null,
+            explanation: "该组分未提供具体 CAS 号（商业机密），无法自动比对法规清单，须向供应商核实。",
+            matched_rules: [],
+          },
+          {
+            row_id: "r2",
+            row_number: 2,
+            cas_no: "7732-18-5",
+            subject_kind: "STANDARD_CAS",
+            substance_name_zh: "水",
+            substance_name_en: "Water",
+            substance_aliases_zh: null,
+            substance_name_source: "CATALOG",
+            material_note: null,
+            input_display: "55-65 %",
+            converted_ppm_display: "550000 ~ 650000 ppm",
+            assessment_mode: "QUANTITATIVE",
+            outcome: "NOT_LISTED",
+            outcome_label: "未受控",
+            matched_rule_count: 0,
+            primary_substance_name: null,
+            primary_group_name: null,
+            primary_rule_mode: null,
+            primary_control_type: null,
+            limit_display: "—",
+            scope_note: null,
+            explanation: "未在该法规受控清单命中",
+            matched_rules: [],
+          },
+        ],
+      },
+    ],
+    group_warnings: [],
+  };
+
+  const issuesDoc = buildExportDocumentFromLiveReport(cbiReport, {
+    scope: "issues",
+    projectName: "BL-8129A 测试",
+    modelCode: "BL-8129A",
+  });
+  assert.equal(issuesDoc.substances.length, 1);
+  assert.equal(issuesDoc.substances[0].worst_outcome, "MISSING_CAS");
+  assert.ok(issuesDoc.substances[0].summary_note.includes("缺乏 CAS 号"));
+
+  const xlsxBytes = buildReportWorkbookBytes(issuesDoc);
+  const parsedWb = XLSX.read(xlsxBytes, { type: "array" });
+  const overviewAoA = XLSX.utils.sheet_to_json(parsedWb.Sheets["核查总览"], {
+    header: 1,
+  }) as unknown[][];
+  const missingRow = overviewAoA.find((r) => String(r[0] ?? "").includes("MISSING_CAS"));
+  assert.equal(missingRow?.[1], 1);
+
+  const html = buildComplianceReportHtml(issuesDoc);
+  assert.ok(html.includes("missing-cas-banner"));
+  assert.ok(html.includes("缺 CAS 待核实"));
+  assert.ok(html.includes("缺 CAS 1"));
+  assert.ok(!html.includes("·"));
 });

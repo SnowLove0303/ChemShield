@@ -307,6 +307,7 @@ export function CasCheckView({
     const validCas = Array.from(
       new Set(
         (validation?.rows ?? [])
+          .filter((r) => r.normalized_cas && r.subject_kind !== "UNDISCLOSED")
           .map((r) => r.normalized_cas)
           .filter((cas): cas is string => Boolean(cas)),
       ),
@@ -1212,7 +1213,9 @@ export function CasCheckView({
                       />
                     </td>
                     <td className="cas-col-zhname">
-                      {validated?.normalized_cas ? (
+                      {validated?.subject_kind === "UNDISCLOSED" ? (
+                        <span className="cas-muted-hint">未披露 CAS（报告将提示缺 CAS）</span>
+                      ) : validated?.normalized_cas ? (
                         <SubstanceNameCell
                           casNo={validated.normalized_cas}
                           nameZh={casMeta?.name_zh ?? null}

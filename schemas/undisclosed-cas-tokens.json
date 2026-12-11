@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "description": "L1 pluggable undisclosed/trade-secret CAS placeholder tokens accepted in CAS input and SDS parsing.",
+  "tokens": [
+    "商业机密",
+    "保密",
+    "机密",
+    "未公开",
+    "未披露",
+    "不公开",
+    "不予公开",
+    "暂不公开",
+    "缺cas",
+    "无cas",
+    "无cas号",
+    "cbi",
+    "trade secret",
+    "tradesecret",
+    "confidential",
+    "confidential business information",
+    "proprietary",
+    "undisclosed",
+    "withheld",
+    "secret",
+    "not disclosed",
+    "cas withheld"
+  ]
+}

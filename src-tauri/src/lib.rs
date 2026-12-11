@@ -10,7 +10,10 @@ use serde::Serialize;
 use tauri::{Emitter, Manager};
 use tauri_plugin_updater::UpdaterExt;
 
-use crate::core::cas::{normalize_cas, validate_cas_batch, CasBatchValidation, CasInputRow};
+use crate::core::cas::{
+    normalize_cas, validate_cas_batch_with_tokens, CasBatchValidation, CasInputRow,
+};
+use crate::domain::undisclosed_tokens::get_undisclosed_cas_tokens;
 use crate::core::report::{CasNameMetadata, ComplianceReport, ScenarioProfile};
 use crate::domain::file_bridge::{
     export_html_to_pdf_file, read_local_files_for_cas_parse, write_binary_export_file,
@@ -685,7 +688,7 @@ async fn install_app_update(
 
 #[tauri::command]
 fn validate_cas_inputs(rows: Vec<CasInputRow>) -> CasBatchValidation {
-    validate_cas_batch(&rows)
+    validate_cas_batch_with_tokens(&rows, get_undisclosed_cas_tokens())
 }
 
 #[tauri::command]

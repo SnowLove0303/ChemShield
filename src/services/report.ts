@@ -1,10 +1,11 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import type { AssessmentMode, CasInputRow } from "./cas";
+import type { AssessmentMode, CasInputRow, CasSubjectKind } from "./cas";
 
 export type CheckOutcome =
   | "FAIL"
   | "RISK"
   | "REVIEW_REQUIRED"
+  | "MISSING_CAS"
   | "NOT_WHITELISTED"
   | "CONTROLLED_QUALITATIVE"
   | "RESTRICTED_WARN"
@@ -41,6 +42,7 @@ export interface ComplianceCheckItem {
   row_id: string;
   row_number: number;
   cas_no: string;
+  subject_kind?: CasSubjectKind;
   substance_name_zh: string | null;
   substance_name_en: string | null;
   substance_aliases_zh?: string | null;
@@ -81,6 +83,7 @@ export interface RegulationSectionSummary {
   fail_count: number;
   risk_count: number;
   review_count: number;
+  missing_cas_count?: number;
   not_whitelisted_count: number;
   qualitative_count: number;
   warn_count?: number;
@@ -106,6 +109,7 @@ export interface ReportInputRowSummary {
   row_id: string;
   row_number: number;
   cas_no: string;
+  subject_kind?: CasSubjectKind;
   substance_name_zh: string | null;
   substance_name_en: string | null;
   substance_aliases_zh?: string | null;
@@ -124,6 +128,7 @@ export interface ComplianceReportSummary {
   fail_count: number;
   risk_count: number;
   review_count: number;
+  missing_cas_count?: number;
   not_whitelisted_count: number;
   qualitative_count: number;
   warn_count?: number;

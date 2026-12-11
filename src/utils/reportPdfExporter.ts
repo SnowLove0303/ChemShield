@@ -21,7 +21,8 @@ function outcomeTone(outcome: CheckOutcome): "fail" | "warn" | "pass" | "muted" 
     outcome === "RISK" ||
     outcome === "REVIEW_REQUIRED" ||
     outcome === "CONTROLLED_QUALITATIVE" ||
-    outcome === "RESTRICTED_WARN"
+    outcome === "RESTRICTED_WARN" ||
+    outcome === "MISSING_CAS"
   ) {
     return "warn";
   }
@@ -31,8 +32,21 @@ function outcomeTone(outcome: CheckOutcome): "fail" | "warn" | "pass" | "muted" 
 
 export function buildComplianceReportHtml(doc: ReportExportDocument): string {
   const warnCount = doc.summary.warn_count ?? 0;
+  const missingCasCount = doc.summary.missing_cas_count ?? 0;
   const reviewTotal =
     doc.summary.risk_count + doc.summary.review_count + doc.summary.not_whitelisted_count;
+  const undisclosedSubstances = doc.substances.filter((s) => s.worst_outcome === "MISSING_CAS");
+  const missingCasBannerHtml =
+    undisclosedSubstances.length > 0
+      ? `<div class="missing-cas-banner">
+          <strong>缺失 CAS 号核实提示（${undisclosedSubstances.length} 项未披露组分）</strong>
+          <span>${escapeHtml(
+            undisclosedSubstances
+              .map((s) => `第 ${s.row_number} 行（${s.cas_no}，含量 ${s.input_display}）`)
+              .join("；"),
+          )}：因商业机密或未披露导致缺乏 CAS 编号，系统无法对其开展法规清单比对，请向供应商索取真实 CAS 号或书面无害声明后再行确认。</span>
+        </div>`
+      : "";
 
   const substanceRowsHtml = doc.substances
     .map(
@@ -162,7 +176,17 @@ export function buildComplianceReportHtml(doc: ReportExportDocument): string {
   .kpi-verdict[data-verdict="FAIL"] { color: #cf222e; }
   .kpi-verdict[data-verdict="RISK"], .kpi-verdict[data-verdict="RESTRICTED_ALERT"] { color: #9a6700; }
   .kpi-verdict[data-verdict="PASS"] { color: #1a7f37; }
-  .kpi-nums { display: flex; gap: 12px; font-size: 10.5px; color: #424a53; }
+  .kpi-nums { display: flex; flex-wrap: wrap; gap: 12px; font-size: 10.5px; color: #424a53; }
+  .missing-cas-banner {
+    padding: 8px 12px;
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 10.5px;
+    margin-bottom: 12px;
+  }
+  .missing-cas-banner strong { display: block; margin-bottom: 2px; font-size: 11px; }
   .section { margin-bottom: 14px; }
   h2 {
     font-size: 12.5px;
@@ -232,6 +256,7 @@ export function buildComplianceReportHtml(doc: ReportExportDocument): string {
     <div class="kpi-verdict" data-verdict="${escapeHtml(doc.summary.overall_verdict)}">综合判定：${escapeHtml(doc.summary.verdict_label)}</div>
     <div class="kpi-nums">
       <span>超标 ${doc.summary.fail_count}</span>
+      <span>缺 CAS ${missingCasCount}</span>
       <span>待核实 ${reviewTotal}</span>
       <span>受限警示 ${warnCount}</span>
       <span>查限值 ${doc.summary.qualitative_count}</span>
@@ -239,6 +264,8 @@ export function buildComplianceReportHtml(doc: ReportExportDocument): string {
       <span>未受控 ${doc.summary.not_listed_count}</span>
     </div>
   </div>
+
+  ${missingCasBannerHtml}
 
   ${warningsHtml}
 

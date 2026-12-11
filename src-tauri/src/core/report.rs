@@ -6,8 +6,8 @@ use serde::{Deserialize, Serialize};
 
 use super::cas::{
     evaluate_concentration_limit, format_bounds_ppm, format_ppm, unit_scale_to_ppm,
-    validate_cas_batch, AssessmentMode, CasInputRow, ConcentrationInputKind,
-    LimitComplianceOutcome, NormalizedConcentration, ValidatedCasRow,
+    validate_cas_batch_with_tokens, AssessmentMode, CasInputRow, CasSubjectKind,
+    ConcentrationInputKind, LimitComplianceOutcome, NormalizedConcentration, ValidatedCasRow,
 };
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -64,6 +64,7 @@ pub enum CheckOutcome {
     Fail,
     Risk,
     ReviewRequired,
+    MissingCas,
     NotWhitelisted,
     ControlledQualitative,
     RestrictedWarn,
@@ -73,12 +74,13 @@ pub enum CheckOutcome {
 }
 
 impl CheckOutcome {
-    fn severity_rank(self) -> u8 {
+    pub fn severity_rank(self) -> u8 {
         match self {
             Self::Fail => 7,
             Self::Risk => 6,
             Self::NotWhitelisted => 5,
             Self::ReviewRequired => 4,
+            Self::MissingCas => 4,
             Self::ControlledQualitative => 3,
             Self::RestrictedWarn => 2,
             Self::Pass => 1,
@@ -87,11 +89,12 @@ impl CheckOutcome {
         }
     }
 
-    fn label_zh(self) -> &'static str {
+    pub fn label_zh(self) -> &'static str {
         match self {
             Self::Fail => "超标",
             Self::Risk => "待核实",
             Self::ReviewRequired => "限用条件",
+            Self::MissingCas => "缺 CAS 待核实",
             Self::NotWhitelisted => "未在白名单",
             Self::ControlledQualitative => "受控",
             Self::RestrictedWarn => "受限警示",
@@ -141,6 +144,8 @@ pub struct ComplianceCheckItem {
     pub row_id: String,
     pub row_number: usize,
     pub cas_no: String,
+    #[serde(default)]
+    pub subject_kind: CasSubjectKind,
     pub substance_name_zh: Option<String>,
     pub substance_name_en: Option<String>,
     #[serde(default)]
@@ -185,6 +190,8 @@ pub struct RegulationSectionSummary {
     pub fail_count: usize,
     pub risk_count: usize,
     pub review_count: usize,
+    #[serde(default)]
+    pub missing_cas_count: usize,
     pub not_whitelisted_count: usize,
     pub qualitative_count: usize,
     #[serde(default)]
@@ -214,6 +221,8 @@ pub struct ReportInputRowSummary {
     pub row_id: String,
     pub row_number: usize,
     pub cas_no: String,
+    #[serde(default)]
+    pub subject_kind: CasSubjectKind,
     pub substance_name_zh: Option<String>,
     pub substance_name_en: Option<String>,
     #[serde(default)]
@@ -234,6 +243,8 @@ pub struct ComplianceReportSummary {
     pub fail_count: usize,
     pub risk_count: usize,
     pub review_count: usize,
+    #[serde(default)]
+    pub missing_cas_count: usize,
     pub not_whitelisted_count: usize,
     pub qualitative_count: usize,
     #[serde(default)]
@@ -257,6 +268,7 @@ struct PreparedInputRow<'a> {
     raw: &'a CasInputRow,
     validated: &'a ValidatedCasRow,
     cas_no: String,
+    subject_kind: CasSubjectKind,
     substance_name_zh: Option<String>,
     substance_name_en: Option<String>,
     substance_aliases_zh: Option<String>,
@@ -290,11 +302,23 @@ pub fn evaluate_compliance_report_with_options(
     cas_catalog: &HashMap<String, CasNameMetadata>,
     scenario_profile: Option<&ScenarioProfile>,
 ) -> Result<ComplianceReport, String> {
+    evaluate_compliance_report_with_tokens(rows, regulations, cas_catalog, scenario_profile, &[])
+}
+
+/// Evaluates validated CAS rows with an injected CAS dictionary, optional scenario filter,
+/// and L1-injected undisclosed CAS placeholder tokens.
+pub fn evaluate_compliance_report_with_tokens(
+    rows: &[CasInputRow],
+    regulations: &[ReportRegulationSpec],
+    cas_catalog: &HashMap<String, CasNameMetadata>,
+    scenario_profile: Option<&ScenarioProfile>,
+    undisclosed_tokens: &[&str],
+) -> Result<ComplianceReport, String> {
     if regulations.is_empty() {
         return Err("请至少选择 1 部比对法律法规".to_owned());
     }
 
-    let validation = validate_cas_batch(rows);
+    let validation = validate_cas_batch_with_tokens(rows, undisclosed_tokens);
     if !validation.can_run_check {
         return Err("CAS 输入存在异常或尚未录入有效 CAS 号，请先修正后再检测".to_owned());
     }
@@ -314,6 +338,7 @@ pub fn evaluate_compliance_report_with_options(
         .filter_map(|(raw, validated)| {
             let cas_no = validated.normalized_cas.clone()?;
             let mode = validated.assessment_mode?;
+            let subject_kind = validated.subject_kind;
             let input_display = match raw.content_raw.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
                 Some(c) => format!("{c} {}", raw.unit.trim()),
                 None => "留空（查限值）".to_owned(),
@@ -322,22 +347,40 @@ pub fn evaluate_compliance_report_with_options(
                 .concentration_bounds
                 .as_ref()
                 .map(format_bounds_ppm);
-            let cat_meta = cas_catalog.get(&cas_no);
-            let fallback_rule_name = rule_names_fallback.get(cas_no.as_str()).copied();
-            let substance_name_zh = cat_meta
-                .and_then(|m| m.name_zh.clone())
-                .or_else(|| fallback_rule_name.filter(|s| s.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c))).map(ToOwned::to_owned));
-            let substance_name_en = cat_meta
-                .and_then(|m| m.name_en.clone())
-                .or_else(|| fallback_rule_name.filter(|s| !s.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c))).map(ToOwned::to_owned));
-            let substance_aliases_zh = cat_meta.and_then(|m| m.aliases_zh.clone());
-            let substance_name_source = cat_meta
-                .map(|m| m.source.clone())
-                .or_else(|| fallback_rule_name.map(|_| "MATCHED_RULE".to_owned()));
+            let (substance_name_zh, substance_name_en, substance_aliases_zh, substance_name_source) =
+                if subject_kind == CasSubjectKind::Undisclosed {
+                    let note = raw
+                        .material_note
+                        .as_deref()
+                        .map(str::trim)
+                        .filter(|s| !s.is_empty())
+                        .map(ToOwned::to_owned);
+                    let src = note.as_ref().map(|_| "MATERIAL_NOTE".to_owned());
+                    (note, None, None, src)
+                } else {
+                    let cat_meta = cas_catalog.get(&cas_no);
+                    let fallback_rule_name = rule_names_fallback.get(cas_no.as_str()).copied();
+                    let zh = cat_meta.and_then(|m| m.name_zh.clone()).or_else(|| {
+                        fallback_rule_name
+                            .filter(|s| s.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c)))
+                            .map(ToOwned::to_owned)
+                    });
+                    let en = cat_meta.and_then(|m| m.name_en.clone()).or_else(|| {
+                        fallback_rule_name
+                            .filter(|s| !s.chars().any(|c| ('\u{4E00}'..='\u{9FFF}').contains(&c)))
+                            .map(ToOwned::to_owned)
+                    });
+                    let aliases = cat_meta.and_then(|m| m.aliases_zh.clone());
+                    let source = cat_meta
+                        .map(|m| m.source.clone())
+                        .or_else(|| fallback_rule_name.map(|_| "MATCHED_RULE".to_owned()));
+                    (zh, en, aliases, source)
+                };
             Some(PreparedInputRow {
                 raw,
                 validated,
                 cas_no,
+                subject_kind,
                 substance_name_zh,
                 substance_name_en,
                 substance_aliases_zh,
@@ -359,6 +402,7 @@ pub fn evaluate_compliance_report_with_options(
             row_id: entry.raw.row_id.clone(),
             row_number: entry.validated.row_number,
             cas_no: entry.cas_no.clone(),
+            subject_kind: entry.subject_kind,
             substance_name_zh: entry.substance_name_zh.clone(),
             substance_name_en: entry.substance_name_en.clone(),
             substance_aliases_zh: entry.substance_aliases_zh.clone(),
@@ -380,6 +424,7 @@ pub fn evaluate_compliance_report_with_options(
         fail_count: 0,
         risk_count: 0,
         review_count: 0,
+        missing_cas_count: 0,
         not_whitelisted_count: 0,
         qualitative_count: 0,
         warn_count: 0,
@@ -406,6 +451,7 @@ pub fn evaluate_compliance_report_with_options(
             fail_count: 0,
             risk_count: 0,
             review_count: 0,
+            missing_cas_count: 0,
             not_whitelisted_count: 0,
             qualitative_count: 0,
             warn_count: 0,
@@ -422,6 +468,37 @@ pub fn evaluate_compliance_report_with_options(
             BTreeMap::new();
 
         for (p_idx, entry) in prepared_rows.iter().enumerate() {
+            if entry.subject_kind == CasSubjectKind::Undisclosed {
+                let item = ComplianceCheckItem {
+                    row_id: entry.raw.row_id.clone(),
+                    row_number: entry.validated.row_number,
+                    cas_no: entry.cas_no.clone(),
+                    subject_kind: CasSubjectKind::Undisclosed,
+                    substance_name_zh: entry.substance_name_zh.clone(),
+                    substance_name_en: entry.substance_name_en.clone(),
+                    substance_aliases_zh: entry.substance_aliases_zh.clone(),
+                    substance_name_source: entry.substance_name_source.clone(),
+                    material_note: entry.raw.material_note.clone(),
+                    input_display: entry.input_display.clone(),
+                    converted_ppm_display: entry.converted_ppm_display.clone(),
+                    assessment_mode: entry.mode,
+                    matched_rule_count: 0,
+                    primary_substance_name: None,
+                    primary_group_name: None,
+                    primary_rule_mode: None,
+                    primary_control_type: None,
+                    limit_display: "缺乏 CAS 号".to_owned(),
+                    scope_note: None,
+                    outcome: CheckOutcome::MissingCas,
+                    outcome_label: CheckOutcome::MissingCas.label_zh().to_owned(),
+                    explanation: "未提供有效 CAS 号（商业机密或未披露），无法比对当前法规受控物质清单，请向供应商索取完整成分信息或按物质类别人工复核。".to_owned(),
+                    matched_rules: Vec::new(),
+                };
+                tally_outcome(&mut sec_summary, &mut batch_summary, item.outcome);
+                items.push(item);
+                continue;
+            }
+
             let matched = rules_by_cas
                 .get(entry.cas_no.as_str())
                 .cloned()
@@ -442,6 +519,7 @@ pub fn evaluate_compliance_report_with_options(
                     row_id: entry.raw.row_id.clone(),
                     row_number: entry.validated.row_number,
                     cas_no: entry.cas_no.clone(),
+                    subject_kind: entry.subject_kind,
                     substance_name_zh: entry.substance_name_zh.clone(),
                     substance_name_en: entry.substance_name_en.clone(),
                     substance_aliases_zh: entry.substance_aliases_zh.clone(),
@@ -506,6 +584,7 @@ pub fn evaluate_compliance_report_with_options(
                     row_id: entry.raw.row_id.clone(),
                     row_number: entry.validated.row_number,
                     cas_no: entry.cas_no.clone(),
+                    subject_kind: entry.subject_kind,
                     substance_name_zh: entry.substance_name_zh.clone(),
                     substance_name_en: entry.substance_name_en.clone(),
                     substance_aliases_zh: entry.substance_aliases_zh.clone(),
@@ -1027,6 +1106,11 @@ fn tally_outcome(
             sec.has_findings = true;
             batch.review_count += 1;
         }
+        CheckOutcome::MissingCas => {
+            sec.missing_cas_count += 1;
+            sec.has_findings = true;
+            batch.missing_cas_count += 1;
+        }
         CheckOutcome::NotWhitelisted => {
             sec.not_whitelisted_count += 1;
             sec.has_findings = true;
@@ -1068,7 +1152,14 @@ fn compute_overall_verdict(
         || summary.not_whitelisted_count > 0
         || warnings.iter().any(|w| w.outcome == CheckOutcome::Risk)
     {
-        (OverallVerdict::Risk, "存在待核实项".to_owned())
+        let label = if summary.missing_cas_count > 0 {
+            "存在待核实及缺 CAS 项"
+        } else {
+            "存在待核实项"
+        };
+        (OverallVerdict::Risk, label.to_owned())
+    } else if summary.missing_cas_count > 0 {
+        (OverallVerdict::Risk, "存在缺 CAS 待核实项".to_owned())
     } else if summary.warn_count > 0 {
         (OverallVerdict::RestrictedAlert, "含受限物质（暂未超限）".to_owned())
     } else if summary.qualitative_count > 0 {
@@ -1694,5 +1785,50 @@ mod tests {
         )
         .unwrap();
         assert_eq!(rep_zero.sections[0].items[0].outcome, CheckOutcome::RestrictedWarn);
+    }
+
+    #[test]
+    fn evaluates_undisclosed_cas_as_missing_cas_and_escalates_overall_verdict() {
+        let regs = sample_regulations();
+        let rows = vec![
+            CasInputRow {
+                row_id: "cbi1".into(),
+                cas_no: "CBI_TOKEN".into(),
+                content_raw: Some("35-45".into()),
+                unit: "%".into(),
+                material_note: Some("Proprietary Polymer".into()),
+            },
+            CasInputRow {
+                row_id: "water".into(),
+                cas_no: "7732-18-5".into(),
+                content_raw: Some("55-65".into()),
+                unit: "%".into(),
+                material_note: Some("Water".into()),
+            },
+        ];
+
+        let rep = evaluate_compliance_report_with_tokens(
+            &rows,
+            &regs,
+            &HashMap::new(),
+            None,
+            &["cbi_token"],
+        )
+        .expect("evaluate report with undisclosed cas");
+
+        assert_eq!(rep.summary.overall_verdict, OverallVerdict::Risk);
+        assert_eq!(rep.summary.verdict_label, "存在缺 CAS 待核实项");
+        assert_eq!(rep.summary.missing_cas_count, regs.len());
+        assert_eq!(rep.input_rows[0].subject_kind, CasSubjectKind::Undisclosed);
+        assert_eq!(rep.input_rows[0].substance_name_zh.as_deref(), Some("Proprietary Polymer"));
+
+        for sec in &rep.sections {
+            assert_eq!(sec.summary.missing_cas_count, 1);
+            assert!(sec.summary.has_findings);
+            assert_eq!(sec.items[0].outcome, CheckOutcome::MissingCas);
+            assert_eq!(sec.items[0].outcome_label, "缺 CAS 待核实");
+            assert_eq!(sec.items[0].limit_display, "缺乏 CAS 号");
+            assert_ne!(sec.items[1].outcome, CheckOutcome::MissingCas);
+        }
     }
 }

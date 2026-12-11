@@ -245,3 +245,103 @@ fn chemshield_api_cli_and_http_serve_execute_end_to_end() {
     let _ = child.kill();
     let _ = child.wait();
 }
+
+#[test]
+fn undisclosed_cas_placeholders_evaluate_as_missing_cas_while_numeric_typo_still_fails() {
+    let dbs = TempSeedDbs::create("undisclosed");
+
+    let rows = vec![
+        CasInputRow {
+            row_id: "r1".to_owned(),
+            cas_no: "商业机密".to_owned(),
+            content_raw: Some("35-45".to_owned()),
+            unit: "%".to_owned(),
+            material_note: Some("封闭型脂肪族聚异氰酸酯".to_owned()),
+        },
+        CasInputRow {
+            row_id: "r2".to_owned(),
+            cas_no: "CBI".to_owned(),
+            content_raw: Some("5-10".to_owned()),
+            unit: "%".to_owned(),
+            material_note: Some("保密助剂".to_owned()),
+        },
+        CasInputRow {
+            row_id: "r3".to_owned(),
+            cas_no: "67-64-1".to_owned(),
+            content_raw: Some("0.1-1".to_owned()),
+            unit: "%".to_owned(),
+            material_note: Some("丙酮".to_owned()),
+        },
+    ];
+
+    let report = execute_compliance_check(
+        &dbs.db_path,
+        Some(&dbs.catalog_db_path),
+        &rows,
+        RegulationSelection::All,
+    )
+    .expect("generate compliance report with undisclosed CAS");
+
+    assert_eq!(report.sections.len(), 5);
+    assert_eq!(report.summary.missing_cas_count, 2 * report.sections.len());
+    assert_ne!(report.summary.overall_verdict, OverallVerdict::Pass);
+    assert!(report.sections.iter().all(|sec| sec.summary.missing_cas_count == 2));
+    assert!(report.sections[0]
+        .items
+        .iter()
+        .take(2)
+        .all(|item| item.outcome == CheckOutcome::MissingCas));
+
+    let validation = universal_compliance_shell_lib::core::cas::validate_cas_batch_with_tokens(
+        &[
+            CasInputRow {
+                row_id: "bad-1".to_owned(),
+                cas_no: "7439-92-2".to_owned(),
+                content_raw: Some("10".to_owned()),
+                unit: "ppm".to_owned(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "cbi-punct-1".to_owned(),
+                cas_no: "Trade-Secret".to_owned(),
+                content_raw: Some("30".to_owned()),
+                unit: "%".to_owned(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "cbi-punct-2".to_owned(),
+                cas_no: "(商业机密)".to_owned(),
+                content_raw: Some("20".to_owned()),
+                unit: "%".to_owned(),
+                material_note: None,
+            },
+            CasInputRow {
+                row_id: "cbi-punct-3".to_owned(),
+                cas_no: "Confidential.".to_owned(),
+                content_raw: Some("10".to_owned()),
+                unit: "%".to_owned(),
+                material_note: None,
+            },
+        ],
+        universal_compliance_shell_lib::domain::undisclosed_tokens::get_undisclosed_cas_tokens(),
+    );
+    assert_eq!(validation.error_count, 1);
+    assert_eq!(validation.valid_count, 3);
+    assert_eq!(validation.duplicate_count, 0);
+    assert_eq!(
+        validation.rows[0].status,
+        universal_compliance_shell_lib::core::cas::ValidationSeverity::Error
+    );
+    assert_eq!(
+        validation.rows[1].subject_kind,
+        universal_compliance_shell_lib::core::cas::CasSubjectKind::Undisclosed
+    );
+    assert_eq!(
+        validation.rows[2].subject_kind,
+        universal_compliance_shell_lib::core::cas::CasSubjectKind::Undisclosed
+    );
+    assert_eq!(
+        validation.rows[3].subject_kind,
+        universal_compliance_shell_lib::core::cas::CasSubjectKind::Undisclosed
+    );
+}

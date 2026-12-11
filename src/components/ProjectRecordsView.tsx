@@ -844,7 +844,8 @@ export function ProjectRecordsView({
                       data-tone={
                         reg.summary.review_count +
                           reg.summary.risk_count +
-                          reg.summary.not_whitelisted_count >
+                          reg.summary.not_whitelisted_count +
+                          (reg.summary.missing_cas_count ?? 0) >
                         0
                           ? "warn"
                           : "muted"
@@ -853,7 +854,8 @@ export function ProjectRecordsView({
                       待核/条件{" "}
                       {reg.summary.review_count +
                         reg.summary.risk_count +
-                        reg.summary.not_whitelisted_count}
+                        reg.summary.not_whitelisted_count +
+                        (reg.summary.missing_cas_count ?? 0)}
                     </span>
                   </div>
                 </div>

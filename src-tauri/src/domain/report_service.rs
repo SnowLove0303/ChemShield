@@ -6,9 +6,10 @@ use serde::{Deserialize, Serialize};
 
 use crate::core::cas::CasInputRow;
 use crate::core::report::{
-    evaluate_compliance_report_with_options, ComplianceReport, ReportRegulationSpec,
+    evaluate_compliance_report_with_tokens, ComplianceReport, ReportRegulationSpec,
     ReportRuleSpec, ScenarioProfile,
 };
+use crate::domain::undisclosed_tokens::get_undisclosed_cas_tokens;
 use crate::infra::db::{
     catalog::{open_and_init_catalog, resolve_cas_metadata_combined},
     open_and_init,
@@ -184,7 +185,13 @@ pub fn execute_compliance_check_with_scenario(
     let catalog_map = resolve_cas_metadata_combined(&conn, catalog_conn.as_ref(), &cas_list)
         .map_err(|err| err.to_string())?;
 
-    evaluate_compliance_report_with_options(rows, &specs, &catalog_map, scenario_profile)
+    evaluate_compliance_report_with_tokens(
+        rows,
+        &specs,
+        &catalog_map,
+        scenario_profile,
+        get_undisclosed_cas_tokens(),
+    )
 }
 
 /// Convenience wrapper for API/CLI request structs.

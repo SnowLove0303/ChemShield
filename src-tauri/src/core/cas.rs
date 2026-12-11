@@ -34,6 +34,14 @@ pub enum AssessmentMode {
     Quantitative,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum CasSubjectKind {
+    #[default]
+    StandardCas,
+    Undisclosed,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum ValidationSeverity {
@@ -88,6 +96,8 @@ pub struct ValidatedCasRow {
     pub row_id: String,
     pub row_number: usize,
     pub normalized_cas: Option<String>,
+    #[serde(default)]
+    pub subject_kind: CasSubjectKind,
     pub normalized_ppm: Option<f64>,
     pub concentration_bounds: Option<NormalizedConcentration>,
     pub assessment_mode: Option<AssessmentMode>,
@@ -176,8 +186,68 @@ pub fn is_valid_cas(raw: &str) -> bool {
     normalize_cas(raw).is_ok()
 }
 
-/// Validates a table of CAS input rows for format, check digit, duplicates, and optional concentration.
+fn canonical_undisclosed_key(raw: &str) -> String {
+    let mut normalized = String::with_capacity(raw.len());
+    let mut prev_space = true;
+    for ch in raw.trim().chars() {
+        let mapped = match ch {
+            '\u{3000}' | '_' | '-' | '\u{2010}'..='\u{2015}' => ' ',
+            '\u{ff01}'..='\u{ff5e}' => {
+                char::from_u32(('!' as u32) + (ch as u32 - '\u{ff01}' as u32)).unwrap_or(ch)
+            }
+            other => other,
+        };
+        if matches!(
+            mapped,
+            '(' | ')' | '[' | ']' | '（' | '）' | '【' | '】' | '\'' | '"' | '`' | '.' | ',' | ';' | ':' | '/' | '\\'
+        ) {
+            continue;
+        }
+        if mapped.is_whitespace() {
+            if !prev_space {
+                normalized.push(' ');
+                prev_space = true;
+            }
+        } else {
+            for lower in mapped.to_lowercase() {
+                normalized.push(lower);
+            }
+            prev_space = false;
+        }
+    }
+    normalized.trim().to_owned()
+}
+
+fn match_undisclosed_token(raw: &str, undisclosed_tokens: &[&str]) -> Option<String> {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() || undisclosed_tokens.is_empty() {
+        return None;
+    }
+    let candidate_key = canonical_undisclosed_key(trimmed);
+    if candidate_key.is_empty() {
+        return None;
+    }
+    if undisclosed_tokens
+        .iter()
+        .any(|tok| canonical_undisclosed_key(tok) == candidate_key)
+    {
+        Some(trimmed.to_owned())
+    } else {
+        None
+    }
+}
+
+/// Validates a table of CAS input rows without undisclosed placeholders.
 pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
+    validate_cas_batch_with_tokens(rows, &[])
+}
+
+/// Validates a table of CAS input rows for format, check digit, duplicates, optional concentration,
+/// and IoC-injected undisclosed/trade-secret placeholder tokens.
+pub fn validate_cas_batch_with_tokens(
+    rows: &[CasInputRow],
+    undisclosed_tokens: &[&str],
+) -> CasBatchValidation {
     let mut normalized_cas_list: Vec<Option<String>> = Vec::with_capacity(rows.len());
     let mut cas_positions: HashMap<String, Vec<usize>> = HashMap::new();
 
@@ -215,6 +285,7 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
                     row_id: row.row_id.clone(),
                     row_number: row_num,
                     normalized_cas: None,
+                    subject_kind: CasSubjectKind::StandardCas,
                     normalized_ppm: None,
                     concentration_bounds: None,
                     assessment_mode: None,
@@ -230,6 +301,7 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
                     row_id: row.row_id.clone(),
                     row_number: row_num,
                     normalized_cas: None,
+                    subject_kind: CasSubjectKind::StandardCas,
                     normalized_ppm: None,
                     concentration_bounds: None,
                     assessment_mode: None,
@@ -246,12 +318,18 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
 
         let mut messages = Vec::new();
         let mut has_error = false;
+        let mut subject_kind = CasSubjectKind::StandardCas;
         let canonical_cas = match cas_check {
             Ok(cas) => Some(cas),
-            Err(CasError::InvalidFormat(_)) => {
-                has_error = true;
-                messages.push("CAS 格式有误（标准格式如 7439-92-1）".to_owned());
-                None
+            Err(CasError::InvalidFormat(raw_norm)) => {
+                if let Some(undisclosed_label) = match_undisclosed_token(&raw_norm, undisclosed_tokens) {
+                    subject_kind = CasSubjectKind::Undisclosed;
+                    Some(undisclosed_label)
+                } else {
+                    has_error = true;
+                    messages.push("CAS 格式有误（标准格式如 7439-92-1）".to_owned());
+                    None
+                }
             }
             Err(CasError::InvalidChecksum(_)) => {
                 has_error = true;
@@ -275,17 +353,22 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
                 }
             };
 
-        let duplicate_rows: Vec<usize> = canonical_cas
-            .as_ref()
-            .and_then(|c| cas_positions.get(c))
-            .map(|positions| {
-                positions
-                    .iter()
-                    .copied()
-                    .filter(|&pos| pos != row_num)
-                    .collect()
-            })
-            .unwrap_or_default();
+        let is_undisclosed = subject_kind == CasSubjectKind::Undisclosed;
+        let duplicate_rows: Vec<usize> = if is_undisclosed {
+            Vec::new()
+        } else {
+            canonical_cas
+                .as_ref()
+                .and_then(|c| cas_positions.get(c))
+                .map(|positions| {
+                    positions
+                        .iter()
+                        .copied()
+                        .filter(|&pos| pos != row_num)
+                        .collect()
+                })
+                .unwrap_or_default()
+        };
         let is_duplicate = !duplicate_rows.is_empty();
 
         if is_duplicate {
@@ -293,9 +376,14 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
             let row_refs: Vec<String> = duplicate_rows.iter().map(|n| format!("第 {n} 行")).collect();
             messages.push(format!("与{} CAS 重复", row_refs.join("、")));
         }
+        if is_undisclosed && !has_error {
+            messages.push("未披露 CAS 号（仍可继续核查，报告将提示缺乏 CAS 号）".to_owned());
+        }
 
         let status_label = if has_error {
             "异常".to_owned()
+        } else if is_undisclosed {
+            "缺 CAS".to_owned()
         } else if is_duplicate {
             let refs: Vec<String> = duplicate_rows.iter().map(|n| format!("第{n}行")).collect();
             format!("重复（{}）", refs.join("、"))
@@ -306,18 +394,23 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
         let assessment_summary = if has_error {
             messages.first().cloned()
         } else {
-            match (assessment_mode, concentration_bounds.as_ref()) {
+            let base = match (assessment_mode, concentration_bounds.as_ref()) {
                 (Some(AssessmentMode::Quantitative), Some(bounds)) => {
-                    Some(format_assessment_basis(bounds))
+                    format_assessment_basis(bounds)
                 }
-                _ => Some("定性（仅查限值）".to_owned()),
+                _ => "定性（仅查限值）".to_owned(),
+            };
+            if is_undisclosed {
+                Some(format!("{base}（缺 CAS 待复核）"))
+            } else {
+                Some(base)
             }
         };
 
         let status = if has_error {
             error_count += 1;
             ValidationSeverity::Error
-        } else if is_duplicate {
+        } else if is_duplicate || is_undisclosed {
             warning_count += 1;
             valid_count += 1;
             ValidationSeverity::Warning
@@ -338,6 +431,7 @@ pub fn validate_cas_batch(rows: &[CasInputRow]) -> CasBatchValidation {
             row_id: row.row_id.clone(),
             row_number: row_num,
             normalized_cas: canonical_cas,
+            subject_kind,
             normalized_ppm,
             concentration_bounds: if has_error { None } else { concentration_bounds },
             assessment_mode: if has_error { None } else { assessment_mode },
@@ -934,5 +1028,66 @@ mod tests {
             evaluate_concentration_limit(&lt_01, 500.0, true),
             LimitComplianceOutcome::PossibleExceedance
         );
+    }
+
+    #[test]
+    fn accepts_injected_undisclosed_tokens_without_duplicate_false_positives() {
+        let rows = vec![
+            CasInputRow {
+                row_id: "r1".into(),
+                cas_no: "CBI_TOKEN".into(),
+                content_raw: Some("35-45".into()),
+                unit: "%".into(),
+                material_note: Some("Polymer A".into()),
+            },
+            CasInputRow {
+                row_id: "r2".into(),
+                cas_no: "cbi_token".into(),
+                content_raw: Some("5-10".into()),
+                unit: "%".into(),
+                material_note: Some("Additive B".into()),
+            },
+            CasInputRow {
+                row_id: "r3".into(),
+                cas_no: "7732-18-5".into(),
+                content_raw: Some("50".into()),
+                unit: "%".into(),
+                material_note: Some("Water".into()),
+            },
+        ];
+
+        let res = validate_cas_batch_with_tokens(&rows, &["cbi_token"]);
+        assert!(res.can_run_check);
+        assert_eq!(res.error_count, 0);
+        assert_eq!(res.duplicate_count, 0);
+        assert_eq!(res.rows[0].subject_kind, CasSubjectKind::Undisclosed);
+        assert_eq!(res.rows[0].status, ValidationSeverity::Warning);
+        assert_eq!(res.rows[0].status_label, "缺 CAS");
+        assert_eq!(res.rows[1].subject_kind, CasSubjectKind::Undisclosed);
+        assert!(!res.rows[1].is_duplicate);
+        assert_eq!(res.rows[2].subject_kind, CasSubjectKind::StandardCas);
+
+        // Numeric check-digit typos and unrecognized garbage must still fail validation
+        let bad = validate_cas_batch_with_tokens(
+            &[
+                CasInputRow {
+                    row_id: "bad1".into(),
+                    cas_no: "7439-92-2".into(),
+                    content_raw: Some("10".into()),
+                    unit: "ppm".into(),
+                    material_note: None,
+                },
+                CasInputRow {
+                    row_id: "bad2".into(),
+                    cas_no: "UNKNOWN_TEXT".into(),
+                    content_raw: Some("10".into()),
+                    unit: "ppm".into(),
+                    material_note: None,
+                },
+            ],
+            &["cbi_token"],
+        );
+        assert!(!bad.can_run_check);
+        assert_eq!(bad.error_count, 2);
     }
 }

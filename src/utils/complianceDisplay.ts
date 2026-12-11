@@ -5,6 +5,7 @@ export const OUTCOME_SEVERITY_RANK: Record<CheckOutcome, number> = {
   RISK: 6,
   NOT_WHITELISTED: 5,
   REVIEW_REQUIRED: 4,
+  MISSING_CAS: 4,
   CONTROLLED_QUALITATIVE: 3,
   RESTRICTED_WARN: 2,
   PASS: 1,
@@ -16,6 +17,7 @@ export const OUTCOME_LABEL_MAP: Record<CheckOutcome, string> = {
   FAIL: "超标",
   RISK: "待核实",
   REVIEW_REQUIRED: "限用条件",
+  MISSING_CAS: "缺 CAS 待核实",
   NOT_WHITELISTED: "未在白名单",
   CONTROLLED_QUALITATIVE: "受控",
   RESTRICTED_WARN: "受限警示",
@@ -62,6 +64,7 @@ export function isIssueOutcome(outcome: CheckOutcome): boolean {
     outcome === "FAIL" ||
     outcome === "RISK" ||
     outcome === "REVIEW_REQUIRED" ||
+    outcome === "MISSING_CAS" ||
     outcome === "NOT_WHITELISTED" ||
     outcome === "RESTRICTED_WARN"
   );

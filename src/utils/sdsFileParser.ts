@@ -4,7 +4,11 @@ import pdfWorkerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url";
 import * as XLSX from "xlsx";
 import { parseLegacyDocBytes } from "../services/legacyDocParser";
 import type { ConcentrationUnit } from "../services/cas";
-import { parseCasBatchText, type ParsedCasBatchRow } from "./casBatchParser";
+import {
+  isUndisclosedCasToken,
+  parseCasBatchText,
+  type ParsedCasBatchRow,
+} from "./casBatchParser";
 
 if (typeof window !== "undefined" && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
   pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
@@ -493,7 +497,7 @@ export async function parseSdsFileBytes(
     filteredNoiseCasCount += filteredCount;
     const parsed = parseCasBatchText(sanitizedText, defaultUnit);
     for (const row of parsed.rows) {
-      if (isValidCasCheckDigit(row.cas_no)) {
+      if (isValidCasCheckDigit(row.cas_no) || isUndisclosedCasToken(row.cas_no)) {
         validRows.push(row);
       } else {
         filteredNoiseCasCount += 1;

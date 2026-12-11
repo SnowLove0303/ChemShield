@@ -310,7 +310,17 @@ pub struct SnapshotDiffResult {
 }
 
 fn review_alert_total(summary: &RegulationSectionSummary) -> usize {
-    summary.review_count + summary.risk_count + summary.not_whitelisted_count
+    summary.review_count
+        + summary.risk_count
+        + summary.not_whitelisted_count
+        + summary.missing_cas_count
+}
+
+fn snapshot_review_alert_total(summary: &ComplianceReportSummary) -> usize {
+    summary.review_count
+        + summary.risk_count
+        + summary.not_whitelisted_count
+        + summary.missing_cas_count
 }
 
 fn index_worst_findings<'a>(
@@ -323,7 +333,7 @@ fn index_worst_findings<'a>(
             let key = (item.cas_no.clone(), v.regulation_code.clone());
             match map.get(&key) {
                 Some((_, existing))
-                    if outcome_severity(existing.outcome) >= outcome_severity(v.outcome) => {}
+                    if existing.outcome.severity_rank() >= v.outcome.severity_rank() => {}
                 _ => {
                     map.insert(key, (item, v));
                 }
@@ -334,31 +344,11 @@ fn index_worst_findings<'a>(
 }
 
 fn outcome_label_zh(outcome: CheckOutcome) -> &'static str {
-    match outcome {
-        CheckOutcome::Fail => "超标",
-        CheckOutcome::Risk => "待核实",
-        CheckOutcome::ReviewRequired => "限用条件",
-        CheckOutcome::NotWhitelisted => "未在白名单",
-        CheckOutcome::ControlledQualitative => "受控",
-        CheckOutcome::RestrictedWarn => "受限警示",
-        CheckOutcome::Pass => "达标",
-        CheckOutcome::NotApplicable => "场景不适用",
-        CheckOutcome::NotListed => "未受控",
-    }
+    outcome.label_zh()
 }
 
 fn outcome_severity(outcome: CheckOutcome) -> u8 {
-    match outcome {
-        CheckOutcome::Fail => 7,
-        CheckOutcome::Risk => 6,
-        CheckOutcome::NotWhitelisted => 5,
-        CheckOutcome::ReviewRequired => 4,
-        CheckOutcome::ControlledQualitative => 3,
-        CheckOutcome::RestrictedWarn => 2,
-        CheckOutcome::Pass => 1,
-        CheckOutcome::NotApplicable => 0,
-        CheckOutcome::NotListed => 0,
-    }
+    outcome.severity_rank()
 }
 
 fn generate_record_id(prefix: &str) -> String {
@@ -987,11 +977,7 @@ pub fn get_project_records_detail(
                 latest_warn_count: parsed.as_ref().map(|s| s.summary.warn_count).unwrap_or(0),
                 latest_review_count: parsed
                     .as_ref()
-                    .map(|s| {
-                        s.summary.review_count
-                            + s.summary.risk_count
-                            + s.summary.not_whitelisted_count
-                    })
+                    .map(|s| snapshot_review_alert_total(&s.summary))
                     .unwrap_or(0),
                 latest_cas_count: parsed.as_ref().map(|s| s.summary.cas_count).unwrap_or(0),
                 latest_regulation_ids: parsed
@@ -1080,9 +1066,7 @@ fn to_history_item(
         fail_count: snapshot.map(|s| s.summary.fail_count).unwrap_or(0),
         warn_count: snapshot.map(|s| s.summary.warn_count).unwrap_or(0),
         review_count: snapshot
-            .map(|s| {
-                s.summary.review_count + s.summary.risk_count + s.summary.not_whitelisted_count
-            })
+            .map(|s| snapshot_review_alert_total(&s.summary))
             .unwrap_or(0),
         regulation_names: snapshot
             .map(|s| {

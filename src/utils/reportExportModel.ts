@@ -110,6 +110,9 @@ function summarizeSubstanceNote(
   controlledRegs: string[],
   worstOutcome: CheckOutcome,
 ): string {
+  if (worstOutcome === "MISSING_CAS") {
+    return "缺乏 CAS 号（商业机密或未披露），无法比对法规清单，须向供应商核实真实物质身份";
+  }
   if (failRegs.length > 0) {
     return `超标法规：${failRegs.join("、")}`;
   }

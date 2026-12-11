@@ -424,3 +424,35 @@ fn archive_toggle_blocks_writes_clear_all_purges_projects_and_workspaces_stay_is
     assert!(switched);
     assert!(!ws_dir.exists());
 }
+
+#[test]
+fn archived_history_and_model_overview_include_missing_cas_count_in_review_totals() {
+    let tmp = TempProjectDb::create("cbi_history");
+    let mut conn = open_and_init(&tmp.db_path).expect("init");
+    import_regulation_pack_str(&mut conn, CN_ROHS_JSON).expect("import cn_rohs");
+    drop(conn);
+
+    let proj = create_project(&tmp.db_path, "CBI History Project", None).expect("proj");
+    let rows = vec![CasInputRow {
+        row_id: "1".into(),
+        cas_no: "商业机密".into(),
+        content_raw: Some("35-45".into()),
+        unit: "%".into(),
+        material_note: Some("封闭型脂肪族聚异氰酸酯".into()),
+    }];
+    let report =
+        execute_compliance_check(&tmp.db_path, None, &rows, RegulationSelection::All).expect("run");
+    let expected_missing = report.sections.len();
+    assert_eq!(expected_missing, 2);
+    assert_eq!(report.summary.missing_cas_count, expected_missing);
+    assert_ne!(report.summary.overall_verdict, OverallVerdict::Pass);
+
+    let saved =
+        archive_compliance_evaluation(&tmp.db_path, &proj.id, "BL-8129A", &report).expect("save");
+    let detail_bundle = get_project_records_detail(&tmp.db_path, &proj.id).expect("detail");
+    assert_eq!(detail_bundle.models.len(), 1);
+    assert_eq!(detail_bundle.models[0].latest_review_count, expected_missing);
+    assert_eq!(detail_bundle.history.len(), 1);
+    assert_eq!(detail_bundle.history[0].id, saved.id);
+    assert_eq!(detail_bundle.history[0].review_count, expected_missing);
+}

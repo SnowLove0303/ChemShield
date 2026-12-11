@@ -3,6 +3,7 @@ import { invoke, isTauri } from "@tauri-apps/api/core";
 export type ConcentrationUnit = "%" | "ppm" | "mg/kg";
 export type AssessmentMode = "QUALITATIVE" | "QUANTITATIVE";
 export type ValidationSeverity = "EMPTY" | "VALID" | "WARNING" | "ERROR";
+export type CasSubjectKind = "STANDARD_CAS" | "UNDISCLOSED";
 export type ConcentrationInputKind =
   | "EXACT"
   | "RANGE"
@@ -31,6 +32,7 @@ export interface ValidatedCasRow {
   row_id: string;
   row_number: number;
   normalized_cas: string | null;
+  subject_kind?: CasSubjectKind;
   normalized_ppm: number | null;
   concentration_bounds: NormalizedConcentration | null;
   assessment_mode: AssessmentMode | null;
