@@ -239,7 +239,7 @@
   - 可入口玩具及儿童护理用品（第52条）
 
 ### 二异氰酸酯与丙烯酰胺 (`GRP_AXVII_DIISOCYANATES_AMINES`)
-- **规则数量**：19 条 | **规则模式**：CONDITIONAL | **管控类型**：TIERED_LIMIT, TRAINING_OR_PROCESS
+- **规则数量**：19 条 | **规则模式**：CONDITIONAL | **管控类型**：TIERED_LIMIT, LABEL_AND_USE
 - **数值限值**：1000 ppm
 - **代表物质 CAS**：101-68-8(二苯基甲烷-4,4'-二异氰酸酯 (4,4’-Methylenediphenyl diisocyanate, 2536-05-2(1,1'-亚甲基双(2-异氰酸基苯) (2,2’-Methylenediphenyl diisocyanate, 26447-40-5(1,1'-亚甲基双[异氰酸根合苯] (Methylenediphenyl diisocyanate (MDI, 5873-54-1(1-异氰酸基-2-[(4-异氰酸基苯基)甲基]苯 (2,4’-Methylenediphenyl diisocyanate, 79-06-1(2-丙烯酰胺 (Acrylamide, 101-68-8(二苯基甲烷-4,4'-二异氰酸酯 (4,4’-Methylenediphenyl diisocyanate, 2162-73-4(2,4-二氰氧基-1,3,5-三(1-甲基乙基)-苯 (2,4,6-triisopropyl-m-phenylene diisocyanate, 2536-05-2(1,1'-亚甲基双(2-异氰酸基苯) (2,2’-Methylenediphenyl diisocyanate 等
 - **条款细则与适用条件**：

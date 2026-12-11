@@ -76,6 +76,11 @@ if (typeof globalThis.DOMParser === "undefined") {
   (globalThis as unknown as { DOMParser: unknown }).DOMParser = MiniDomParser;
 }
 
+import {
+  formatControlOrMode,
+  formatDisplayLimit,
+  formatOutcomeHeadline,
+} from "../src/utils/complianceDisplay";
 import { parseCasBatchText } from "../src/utils/casBatchParser";
 import {
   buildExportDocumentFromHistoryDetail,
@@ -734,4 +739,41 @@ test("report export surfaces MISSING_CAS in XLSX Overview and PDF risk banner", 
   assert.ok(html.includes("缺 CAS 待核实"));
   assert.ok(html.includes("缺 CAS 1"));
   assert.ok(!html.includes("·"));
+});
+
+test("complianceDisplay renders orthogonal action-specific control types without irrelevant training labels", () => {
+  assert.equal(formatControlOrMode("BLACKLIST", "PERMIT_AND_FILING"), "许可与备案监管");
+  assert.equal(formatDisplayLimit("按适用条件", "PERMIT_AND_FILING"), "许可与备案监管");
+  assert.equal(
+    formatOutcomeHeadline({
+      outcome: "REVIEW_REQUIRED",
+      primary_control_type: "PERMIT_AND_FILING",
+      explanation: "列入易制毒化学品目录",
+    }),
+    "须落实法定许可、备案及台账管理｜列入易制毒化学品目录",
+  );
+
+  assert.equal(formatControlOrMode("CONDITIONAL", "OCCUPATIONAL_CONTROL"), "职业防护控制");
+  assert.equal(formatDisplayLimit("条件限制", "OCCUPATIONAL_CONTROL"), "职业防护控制");
+  assert.ok(
+    formatOutcomeHeadline({
+      outcome: "REVIEW_REQUIRED",
+      primary_control_type: "OCCUPATIONAL_CONTROL",
+      explanation: "TSCA NMP 防护要求",
+    }).includes("须落实职业暴露防护与限值管理"),
+  );
+
+  assert.equal(formatControlOrMode("CONDITIONAL", "LABEL_AND_USE"), "标签与使用规范");
+  assert.equal(formatDisplayLimit("按适用条件", "LABEL_AND_USE"), "标签与使用规范");
+  assert.ok(
+    formatOutcomeHeadline({
+      outcome: "REVIEW_REQUIRED",
+      primary_control_type: "LABEL_AND_USE",
+      explanation: "REACH 第74条",
+    }).includes("须落实工业使用包装警示与合规规范"),
+  );
+
+  const legacyDisplay = formatControlOrMode("CONDITIONAL", "TRAINING_OR_PROCESS");
+  assert.equal(legacyDisplay, "使用规范与防护");
+  assert.ok(!legacyDisplay.includes("工艺/培训要求"));
 });

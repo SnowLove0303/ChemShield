@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-10T03:25:20Z",
+  "generated_at": "2026-12-11T05:49:10Z",
   "catalog": {
     "path": "schemas/catalogs/iecsc_cas_catalog.tsv",
     "sha256": "06b129eade20a77ac9c0b5389d9cd23ee2fda63089b5880a945204a6807c4962",
@@ -53,7 +53,7 @@
       "version": "易制毒目录（2024-2025修订）/ 易制爆名录（2017）/ 严格限制有毒名录（2023-2025）",
       "rule_count": 124,
       "path": "schemas/regulations/cn_controlled_chemicals_three_lists.json",
-      "sha256": "0083d82c4ed1762ae91514dc4a4c7a8a12bb2d85379ca8b622c86f18c2503314"
+      "sha256": "1c587cf31cfee9e6e177eebea6812b42e182110792286381957fc482758b5414"
     },
     {
       "code": "CN_GB4806_10_FCM",
@@ -133,7 +133,7 @@
       "version": "EC 1907/2006 (截至 2026-11 (EU) 2026/2593 · Entry 01–83 现行79项)",
       "rule_count": 3755,
       "path": "schemas/regulations/eu_reach_annex_xvii.json",
-      "sha256": "ddba13bd12c95e6259c700d8422e4e43754384840c5866001cfe5bc32f5c61c8"
+      "sha256": "45d8e00f156237a8cc47b745494fc6312fda4fab5bccd0bf870b6bbed74c2380"
     },
     {
       "code": "EU_REACH_SVHC",
@@ -237,7 +237,7 @@
       "version": "TCCSCA 2025-2026 列管毒化物与 169 项 PFAS 关注化学物质新制",
       "rule_count": 57,
       "path": "schemas/regulations/tw_tccsca_controlled.json",
-      "sha256": "611cf7f6850993ef11b9560cb4ec3e84a3814fbca160291bf2bfe5f7fc28de49"
+      "sha256": "813ef62911b4a79efa9174740f5ab6e32c7c020c6bc44ab6ca9002959b86d791"
     },
     {
       "code": "US_CA_PROP65",
@@ -277,7 +277,7 @@
       "version": "40 CFR 59 + SCAQMD Rule 1113/1168 (2024)",
       "rule_count": 10,
       "path": "schemas/regulations/us_voc_epa_scaqmd.json",
-      "sha256": "0e400ce9e8d7db3ca7360a1849423d2c84d61aa816357d9d3c62e80b3de0fe22"
+      "sha256": "6a45d9a5588b1b28bb38bf04224b39245c8ee8def534eb72a7790355e3d2916d"
     },
     {
       "code": "ZDHC_MRSL",
@@ -382,8 +382,8 @@
     {
       "code": "EU_REACH_ANNEX_XVII",
       "path": "schemas/sources/eu_reach_annex_xvii.md",
-      "sha256": "c802e9edc55f4c40713bdfb5f05f76c5b18e2c478085a94a692bfc5947af31d2",
-      "bytes": 32253
+      "sha256": "4dc3fb46d54dd54cf3bd6423806ad80b18702ccfe0db62939d59c178c7cbd0b3",
+      "bytes": 32247
     },
     {
       "code": "EU_REACH_SVHC",
@@ -490,8 +490,8 @@
     {
       "code": "US_VOC_EPA_SCAQMD",
       "path": "schemas/sources/us_voc_epa_scaqmd.md",
-      "sha256": "02a8dc72215389bfc7bb7b7e9afb14ec9c265755840076a91e45777fd9ca8638",
-      "bytes": 3451
+      "sha256": "30ab940debf2e2a8d897d2ceae463582bf8baf225696727dfda4c68e17e053ae",
+      "bytes": 3452
     },
     {
       "code": "ZDHC_MRSL",

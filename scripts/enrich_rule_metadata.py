@@ -20,7 +20,7 @@ def infer_reach_xvii_meta(rule: dict) -> tuple[str | None, list[str]]:
     tags: list[str] = []
 
     if "须培训" in scope or "第74条" in scope:
-        return "TRAINING_OR_PROCESS", ["audience:industrial", "sector:coating_ink", "sector:adhesive"]
+        return "LABEL_AND_USE", ["audience:industrial", "sector:coating_ink", "sector:adhesive"]
 
     if "向普通居民零售禁用" in scope or "向公众销售" in scope:
         tags.append("audience:consumer")

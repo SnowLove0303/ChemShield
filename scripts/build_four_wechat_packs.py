@@ -433,7 +433,7 @@ def build_cn_three_lists() -> None:
                 "ppm",
                 "第二类易制毒化学品（须备案证明与双人双锁台账管理）",
                 "列入《易制毒化学品的分类和品种目录》第二类，含该组分之混合物须核实公安备案与流向申报要求。",
-                "TRAINING_OR_PROCESS",
+                "PERMIT_AND_FILING",
                 tags=tags,
             )
         )
@@ -457,7 +457,7 @@ def build_cn_three_lists() -> None:
                 "ppm",
                 "第三类易制毒化学品（须购买备案与使用台账登记）",
                 "列入《易制毒化学品的分类和品种目录》第三类，常规溶剂或酸碱混合物在境内采购及大厂 HSE 登记时须如实申报。",
-                "TRAINING_OR_PROCESS",
+                "PERMIT_AND_FILING",
                 tags=tags,
             )
         )
@@ -534,7 +534,7 @@ def build_cn_three_lists() -> None:
                 "ppm",
                 "易制爆危险化学品（须实名登记、治安备案及流向监控）",
                 "列入公安部《易制爆危险化学品名录（2017年版）》，涉及生产、储存、购买与大厂 HSE 准入时须申报并落实治安管控。",
-                "TRAINING_OR_PROCESS",
+                "PERMIT_AND_FILING",
                 tags=tags,
             )
         )
@@ -954,7 +954,7 @@ def build_tw_tccsca() -> None:
                 "ppm",
                 ltxt,
                 "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
-                "TRAINING_OR_PROCESS",
+                "PERMIT_AND_FILING",
                 tags=tags,
             )
         )

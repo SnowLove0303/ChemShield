@@ -835,7 +835,7 @@
       "limit_unit": "ppm",
       "limit_text": "公告关注化学物质（须核可、标示与逐笔记录，禁止网购）",
       "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
-      "control_type": "TRAINING_OR_PROCESS",
+      "control_type": "PERMIT_AND_FILING",
       "applicable_tags": [
         "sector:general",
         "market:tw"
@@ -850,7 +850,7 @@
       "limit_unit": "ppm",
       "limit_text": "公告关注化学物质（管制浓度 >= 1%，须核可与申报）",
       "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
-      "control_type": "TRAINING_OR_PROCESS",
+      "control_type": "PERMIT_AND_FILING",
       "applicable_tags": [
         "sector:general",
         "market:tw"
@@ -865,7 +865,7 @@
       "limit_unit": "ppm",
       "limit_text": "具危害性关注化学物质（须核可与防灾应变）",
       "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
-      "control_type": "TRAINING_OR_PROCESS",
+      "control_type": "PERMIT_AND_FILING",
       "applicable_tags": [
         "sector:general",
         "market:tw"
@@ -880,7 +880,7 @@
       "limit_unit": "ppm",
       "limit_text": "具危害性关注化学物质（须核可、标示与防灾）",
       "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
-      "control_type": "TRAINING_OR_PROCESS",
+      "control_type": "PERMIT_AND_FILING",
       "applicable_tags": [
         "sector:general",
         "market:tw"
@@ -895,7 +895,7 @@
       "limit_unit": "ppm",
       "limit_text": "公告关注化学物质（须核可与记录申报）",
       "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
-      "control_type": "TRAINING_OR_PROCESS",
+      "control_type": "PERMIT_AND_FILING",
       "applicable_tags": [
         "sector:general",
         "market:tw"
@@ -910,7 +910,7 @@
       "limit_unit": "ppm",
       "limit_text": "具危害性关注化学物质（须核可与记录）",
       "scope": "依据台湾环境部公告关注化学物质清单（TCCSCA），运作达管制门槛须取得核可、落实包装标示及定期申报。",
-      "control_type": "TRAINING_OR_PROCESS",
+      "control_type": "PERMIT_AND_FILING",
       "applicable_tags": [
         "sector:general",
         "market:tw"

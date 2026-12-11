@@ -6,6 +6,11 @@ import {
   type RegulationProfile,
   type RegulationRuleDetail,
 } from "../services/regulations";
+import {
+  CONTROL_TYPE_LIMIT_DISPLAY,
+  formatControlOrMode,
+  formatRuleMode,
+} from "../utils/complianceDisplay";
 
 export interface RegulationDetailViewProps {
   regulationId: string;
@@ -44,33 +49,6 @@ const PROFILE_ROWS: ReadonlyArray<{
   { key: "calculation_method", label: "怎么算/测" },
 ];
 
-const RULE_MODE_LABELS: Record<string, string> = {
-  BLACKLIST: "禁用/限量",
-  GROUP_SUM: "分组加和",
-  WHITELIST: "白名单许可",
-  CONDITIONAL: "条件限制",
-};
-
-function formatRuleMode(mode: string): string {
-  return RULE_MODE_LABELS[mode] ?? mode;
-}
-
-const CONTROL_TYPE_LIMIT_LABELS: Record<string, string> = {
-  EXPOSURE_LABEL: "按暴露量贴标",
-  CUSTOMER_LIST: "企业管控清单",
-  SCENARIO_BAN: "特定用途禁用",
-  TRAINING_OR_PROCESS: "工艺/培训要求",
-  TIERED_LIMIT: "多品类分级",
-  BAN: "全面禁用",
-};
-
-function formatRuleControlOrMode(mode: string, controlType?: string | null): string {
-  if (controlType && CONTROL_TYPE_LIMIT_LABELS[controlType]) {
-    return CONTROL_TYPE_LIMIT_LABELS[controlType];
-  }
-  return formatRuleMode(mode);
-}
-
 function formatLimit(
   limitValue: number | null,
   limitUnit: string,
@@ -81,8 +59,8 @@ function formatLimit(
   if (limitValue === null || limitValue === undefined) {
     const explicit = limitText?.trim();
     if (explicit) return explicit;
-    if (controlType && CONTROL_TYPE_LIMIT_LABELS[controlType]) {
-      return CONTROL_TYPE_LIMIT_LABELS[controlType];
+    if (controlType && CONTROL_TYPE_LIMIT_DISPLAY[controlType]) {
+      return CONTROL_TYPE_LIMIT_DISPLAY[controlType];
     }
     if (ruleMode === "WHITELIST") return "准用";
     if (ruleMode === "CONDITIONAL") return "按适用条件";
@@ -162,7 +140,7 @@ function renderRulesTable(rules: RegulationRuleDetail[], showGroupColumn: boolea
             <td className="col-substance">{rule.substance_name ?? "—"}</td>
             <td className="col-mode">
               <span className="reg-mode-label">
-                {formatRuleControlOrMode(rule.rule_mode, rule.control_type)}
+                {formatControlOrMode(rule.rule_mode, rule.control_type)}
               </span>
             </td>
             <td className="col-limit">

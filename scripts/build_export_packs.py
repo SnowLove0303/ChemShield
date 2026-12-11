@@ -81,9 +81,13 @@ def extract_non_mass_limit_text(code: str, scope: str, control_type: str | None)
     m_nh3 = re.search(r"氨释放\s*[<≤]\s*[0-9.]+\s*ppm", scope)
     if m_nh3:
         return m_nh3.group(0)
-    if control_type == "TRAINING_OR_PROCESS":
-        return "须落实法定安全培训/工艺防护要求"
-    return None
+    control_fallback = {
+        "PERMIT_AND_FILING": "须落实法定许可、备案及台账管理",
+        "OCCUPATIONAL_CONTROL": "须落实职业暴露防护与限值管理",
+        "LABEL_AND_USE": "须落实工业使用包装警示与合规规范",
+        "TRAINING_OR_PROCESS": "须落实法定使用规范与警示",
+    }
+    return control_fallback.get(control_type or "")
 
 
 def standardize_existing_packs() -> None:
@@ -346,7 +350,7 @@ def build_new_export_packs() -> None:
                 make_rule("GRP_USVOC_PROHIBITED_HAPS", "79-01-6", "三氯乙烯", "BLACKLIST", 100.0, "ppm", "SCAQMD Rule 1168 禁止含氯化合物（≥ 100 ppm 违规）且美国联邦 TSCA 第6条全面禁止", "LIMIT", ["sector:coating_ink", "sector:adhesive"]),
                 make_rule("GRP_USVOC_PROHIBITED_HAPS", "67-66-3", "氯仿（三氯甲烷）", "BLACKLIST", 100.0, "ppm", "SCAQMD Rule 1168 明确禁止作为胶粘剂/密封胶组分（≥ 100 ppm 违规）", "LIMIT", ["sector:adhesive"]),
                 make_rule("GRP_USVOC_PROHIBITED_HAPS", "98-56-6", "对氯三氟甲苯（PCBTF）", "CONDITIONAL", None, "ppm", "加州 SCAQMD Rule 1113/1168 修订案已取消豁免并逐步禁止（致癌风险），出口加州配方须淘汰替换", "SCENARIO_BAN", ["sector:coating_ink", "sector:adhesive"], "加州逐步禁止使用（取消 VOC 豁免）"),
-                make_rule("GRP_USVOC_PROHIBITED_HAPS", "872-50-4", "N-甲基吡咯烷酮（NMP）", "CONDITIONAL", None, "ppm", "美国联邦 TSCA 风险管理规则（2024）对 NMP 实施严格浓度上限与职业暴露防护要求（消费品限值及防护要求）", "TRAINING_OR_PROCESS", ["sector:coating_ink", "sector:adhesive"], "TSCA 风险管控（职业暴露防护/消费品限值）"),
+                make_rule("GRP_USVOC_PROHIBITED_HAPS", "872-50-4", "N-甲基吡咯烷酮（NMP）", "CONDITIONAL", None, "ppm", "美国联邦 TSCA 风险管理规则（2024）对 NMP 实施严格浓度上限与职业暴露防护要求（消费品限值及防护要求）", "OCCUPATIONAL_CONTROL", ["sector:coating_ink", "sector:adhesive"], "TSCA 风险管控（职业暴露防护/消费品限值）"),
             ],
         },
         # 4. Canada CEPA Prohibition of Certain Toxic Substances Regulations

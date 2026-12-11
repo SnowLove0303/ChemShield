@@ -1290,3 +1290,83 @@ fn imports_four_wechat_packs_and_two_upgrades_and_evaluates_limits() {
         CheckOutcome::Fail
     );
 }
+
+#[test]
+fn refined_control_type_taxonomy_imports_cleanly_and_preserves_legacy_compatibility() {
+    use universal_compliance_shell_lib::domain::report_service::load_report_regulation_spec;
+
+    let mut conn = open_in_memory().expect("open sqlite");
+    init_schema(&conn).expect("init schema");
+
+    for raw in [
+        include_str!("../../schemas/regulations/cn_controlled_chemicals_three_lists.json"),
+        include_str!("../../schemas/regulations/tw_tccsca_controlled.json"),
+        include_str!("../../schemas/regulations/us_voc_epa_scaqmd.json"),
+        include_str!("../../schemas/regulations/eu_reach_annex_xvii.json"),
+    ] {
+        import_regulation_pack_str(&mut conn, raw).expect("import refined pack");
+    }
+
+    for code in [
+        "CN_CONTROLLED_CHEMICALS_THREE_LISTS",
+        "TW_TCCSCA_CONTROLLED",
+        "US_VOC_EPA_SCAQMD",
+        "EU_REACH_ANNEX_XVII",
+    ] {
+        let spec = load_report_regulation_spec(&conn, code).expect("load refined spec");
+        assert!(
+            spec.rules
+                .iter()
+                .all(|r| r.control_type.as_deref() != Some("TRAINING_OR_PROCESS")),
+            "unexpected legacy TRAINING_OR_PROCESS in {code}"
+        );
+    }
+
+    let cn_spec = load_report_regulation_spec(&conn, "CN_CONTROLLED_CHEMICALS_THREE_LISTS")
+        .expect("cn spec");
+    let acetone = cn_spec
+        .rules
+        .iter()
+        .find(|r| r.cas_no == "67-64-1")
+        .expect("acetone rule");
+    assert_eq!(acetone.control_type.as_deref(), Some("PERMIT_AND_FILING"));
+
+    let us_spec = load_report_regulation_spec(&conn, "US_VOC_EPA_SCAQMD").expect("us spec");
+    let nmp = us_spec
+        .rules
+        .iter()
+        .find(|r| r.cas_no == "872-50-4")
+        .expect("nmp rule");
+    assert_eq!(nmp.control_type.as_deref(), Some("OCCUPATIONAL_CONTROL"));
+
+    let reach_spec = load_report_regulation_spec(&conn, "EU_REACH_ANNEX_XVII").expect("reach spec");
+    assert!(reach_spec
+        .rules
+        .iter()
+        .any(|r| r.cas_no == "101-68-8" && r.control_type.as_deref() == Some("LABEL_AND_USE")));
+
+    // Legacy pack compatibility check
+    let legacy_pack = r#"{
+      "schema_version": "1.0",
+      "regulation": {
+        "code": "LEGACY_CT_PACK",
+        "name_zh": "旧分类兼容测试包",
+        "name_en": null,
+        "country_region": "TEST",
+        "industry": "测试",
+        "version": "1.0"
+      },
+      "rules": [
+        {
+          "cas_no": "101-68-8",
+          "substance_name": "MDI",
+          "rule_mode": "CONDITIONAL",
+          "limit_value": 1000.0,
+          "limit_unit": "ppm",
+          "control_type": "TRAINING_OR_PROCESS"
+        }
+      ]
+    }"#;
+    let legacy_sum = import_regulation_pack_str(&mut conn, legacy_pack).expect("import legacy pack");
+    assert_eq!(legacy_sum.rules_written, 1);
+}

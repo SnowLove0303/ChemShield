@@ -27,7 +27,7 @@
   - SCAQMD Rule 1168：室内地毯/木材/多功能建筑胶粘剂施工态 VOC ≤ 50 g/L（部分特种胶 ≤ 100–250 g/L）
 
 ### 受禁氯代溶剂与严格管控空气有害溶剂（HAPs） (`GRP_USVOC_PROHIBITED_HAPS`)
-- **规则数量**：6 条 | **规则模式**：BLACKLIST, CONDITIONAL | **管控类型**：LIMIT, SCENARIO_BAN, TRAINING_OR_PROCESS
+- **规则数量**：6 条 | **规则模式**：BLACKLIST, CONDITIONAL | **管控类型**：LIMIT, SCENARIO_BAN, OCCUPATIONAL_CONTROL
 - **数值限值**：100 ppm
 - **代表物质 CAS**：75-09-2(二氯甲烷, 127-18-4(四氯乙烯, 79-01-6(三氯乙烯, 67-66-3(氯仿（三氯甲烷）, 98-56-6(对氯三氟甲苯（PCBTF）, 872-50-4(N-甲基吡咯烷酮（NMP）
 - **条款细则与适用条件**：

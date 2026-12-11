@@ -37,7 +37,10 @@ export const CONTROL_TYPE_LABELS: Record<string, string> = {
   EXPOSURE_LABEL: "暴露量警示",
   CUSTOMER_LIST: "企业管控清单",
   SCENARIO_BAN: "特定用途禁用",
-  TRAINING_OR_PROCESS: "工艺/培训要求",
+  PERMIT_AND_FILING: "许可与备案监管",
+  OCCUPATIONAL_CONTROL: "职业防护控制",
+  LABEL_AND_USE: "标签与使用规范",
+  TRAINING_OR_PROCESS: "使用规范与防护",
   TIERED_LIMIT: "多品类分级",
   BAN: "全面禁用",
 };
@@ -46,7 +49,10 @@ export const CONTROL_TYPE_LIMIT_DISPLAY: Record<string, string> = {
   EXPOSURE_LABEL: "按暴露量贴标",
   CUSTOMER_LIST: "按客户规格",
   SCENARIO_BAN: "特定用途禁用",
-  TRAINING_OR_PROCESS: "工艺/培训要求",
+  PERMIT_AND_FILING: "许可与备案监管",
+  OCCUPATIONAL_CONTROL: "职业防护控制",
+  LABEL_AND_USE: "标签与使用规范",
+  TRAINING_OR_PROCESS: "使用规范与防护",
   TIERED_LIMIT: "按品类分级",
   BAN: "全面禁用",
 };
@@ -55,7 +61,10 @@ export const CONTROL_TYPE_ACTION_PREFIX: Record<string, string> = {
   EXPOSURE_LABEL: "须按暴露量评估/贴警示标签",
   CUSTOMER_LIST: "企业受控清单",
   SCENARIO_BAN: "特定用途禁用（落入下述用途即不符合）",
-  TRAINING_OR_PROCESS: "须落实法定培训/工艺防护",
+  PERMIT_AND_FILING: "须落实法定许可、备案及台账管理",
+  OCCUPATIONAL_CONTROL: "须落实职业暴露防护与限值管理",
+  LABEL_AND_USE: "须落实工业使用包装警示与合规规范",
+  TRAINING_OR_PROCESS: "须落实法定使用规范与警示",
   TIERED_LIMIT: "按产品品类对照分级限值",
 };
 
