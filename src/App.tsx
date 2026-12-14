@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Settings } from "lucide-react";
 import { BrandWordmark } from "./components/BrandWordmark";
 import { CasCheckView } from "./components/CasCheckView";
 import { CasLookupView } from "./components/CasLookupView";
@@ -8,6 +8,7 @@ import { ProjectRecordsView } from "./components/ProjectRecordsView";
 import { RegulationLibraryView } from "./components/RegulationLibraryView";
 import { SidebarNav } from "./components/SidebarNav";
 import { SubNavBar } from "./components/SubNavBar";
+import { SettingsModal } from "./components/SettingsModal";
 import { UpdateCenterModal } from "./components/UpdateCenterModal";
 import { APP_BRAND_NAME, PRIMARY_NAV_ITEMS } from "./config/navigation";
 import { isWebOnlyMode } from "./utils/runtimeMode";
@@ -22,6 +23,10 @@ import {
   setArchiveEnabled,
   switchUserWorkspace,
 } from "./services/projects";
+import {
+  getWebServerStatus,
+  type WebServerStatus,
+} from "./services/webServer";
 import {
   applyRuleUpdates,
   checkAppUpdate,
@@ -64,6 +69,8 @@ export function App() {
   const [launchContext, setLaunchContext] = useState<ProjectCheckLaunchContext | null>(null);
   const [launchCounter, setLaunchCounter] = useState<number>(1);
   const [storageStatus, setStorageStatus] = useState<WorkspaceStateSummary | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
+  const [webStatus, setWebStatus] = useState<WebServerStatus | null>(null);
 
   const refreshStorageStatus = useCallback(async () => {
     try {
@@ -122,6 +129,11 @@ export function App() {
       return;
     }
     void refreshStorageStatus();
+    void getWebServerStatus()
+      .then((next) => setWebStatus(next))
+      .catch((err: unknown) => {
+        setErrorMsg(err instanceof Error ? err.message : String(err));
+      });
     const timer = window.setTimeout(() => {
       void runUpdateCheck(true);
     }, 350);
@@ -281,25 +293,40 @@ export function App() {
           activeId={activeSubId}
           onSelect={handleSelectSub}
           rightSlot={
-            <button
-              type="button"
-              className="upd-trigger"
-              data-has-update={hasUpdates ? "true" : "false"}
-              title="查看软件版本与法规库在线更新"
-              onClick={() => {
-                setFeedbackMsg(null);
-                setErrorMsg(null);
-                setUpdateModalOpen(true);
-              }}
-            >
-              <RefreshCw
-                size={13}
-                strokeWidth={1.75}
-                className={checkingUpdates || syncingRules ? "upd-spin" : ""}
-                aria-hidden="true"
-              />
-              <span>{statusLabel}</span>
-            </button>
+            <div className="topbar-right-actions">
+              <button
+                type="button"
+                className="upd-trigger settings-trigger"
+                data-running={webStatus?.running ? "true" : "false"}
+                title="打开系统设置（Web 服务与通用配置）"
+                onClick={() => setSettingsOpen(true)}
+              >
+                <Settings size={13} strokeWidth={1.75} aria-hidden="true" />
+                <span>设置</span>
+                {webStatus?.running && (
+                  <span className="settings-live-dot" aria-label="Web 服务运行中" />
+                )}
+              </button>
+              <button
+                type="button"
+                className="upd-trigger"
+                data-has-update={hasUpdates ? "true" : "false"}
+                title="查看软件版本与法规库在线更新"
+                onClick={() => {
+                  setFeedbackMsg(null);
+                  setErrorMsg(null);
+                  setUpdateModalOpen(true);
+                }}
+              >
+                <RefreshCw
+                  size={13}
+                  strokeWidth={1.75}
+                  className={checkingUpdates || syncingRules ? "upd-spin" : ""}
+                  aria-hidden="true"
+                />
+                <span>{statusLabel}</span>
+              </button>
+            </div>
           }
         />
         <main
@@ -385,6 +412,12 @@ export function App() {
           )}
         </main>
       </div>
+      <SettingsModal
+        open={settingsOpen}
+        webStatus={webStatus}
+        onWebStatusChange={setWebStatus}
+        onClose={() => setSettingsOpen(false)}
+      />
       <UpdateCenterModal
         open={updateModalOpen}
         status={syncStatus}

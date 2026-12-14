@@ -83,6 +83,7 @@ import {
 } from "../src/utils/complianceDisplay";
 import { parseCasBatchText } from "../src/utils/casBatchParser";
 import { isWebOnlyMode } from "../src/utils/runtimeMode";
+import { normalizeWebPort } from "../src/services/webServer";
 import {
   buildExportDocumentFromHistoryDetail,
   buildExportDocumentFromLiveReport,
@@ -783,4 +784,13 @@ test("isWebOnlyMode distinguishes desktop runtime from browser and explicit web 
   assert.equal(isWebOnlyMode({ isTauriRuntime: false, appMode: "production" }), true);
   assert.equal(isWebOnlyMode({ isTauriRuntime: true, appMode: "web" }), true);
   assert.equal(isWebOnlyMode({ isTauriRuntime: true, appMode: "production" }), false);
+});
+
+test("normalizeWebPort enforces unprivileged valid TCP port range", () => {
+  assert.equal(normalizeWebPort("18080"), 18080);
+  assert.equal(normalizeWebPort(1024), 1024);
+  assert.equal(normalizeWebPort(65535), 65535);
+  assert.equal(normalizeWebPort("80"), null);
+  assert.equal(normalizeWebPort("70000"), null);
+  assert.equal(normalizeWebPort("abc"), null);
 });

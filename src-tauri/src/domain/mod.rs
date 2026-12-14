@@ -6,3 +6,4 @@ pub mod regulation_pack;
 pub mod report_service;
 pub mod sync;
 pub mod undisclosed_tokens;
+pub mod web_server;

@@ -4,7 +4,7 @@ pub mod infra;
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::RwLock;
+use std::sync::{Mutex, RwLock};
 
 use serde::Serialize;
 use tauri::{Emitter, Manager};
@@ -37,7 +37,11 @@ use crate::domain::project_service::{
     WorkspaceStateSummary,
 };
 use crate::domain::bootstrap::{
-    collect_schema_roots, seed_catalog_if_empty_from_roots, seed_regulations_if_empty_from_roots,
+    collect_schema_roots, ensure_general_databases_seeded, seed_catalog_if_empty_from_roots,
+    seed_regulations_if_empty_from_roots,
+};
+use crate::domain::web_server::{
+    resolve_web_dist_dir, WebServerController, WebServerPaths, WebServerStatus,
 };
 use crate::domain::report_service::{
     execute_compliance_check_with_scenario, list_available_regulations_with_facets,
@@ -79,6 +83,10 @@ struct ActivePaths {
 
 struct AppDbState {
     active: RwLock<ActivePaths>,
+}
+
+struct WebServerState {
+    controller: Mutex<WebServerController>,
 }
 
 fn active_paths(state: &AppDbState) -> Result<ActivePaths, String> {
@@ -1311,6 +1319,137 @@ async fn export_html_to_pdf_file_cmd(
         .map_err(|e| format!("生成 PDF 报告任务异常: {e}"))?
 }
 
+fn desktop_web_dir(app: &tauri::AppHandle) -> Option<PathBuf> {
+    let mut extra = Vec::new();
+    if let Ok(res_dir) = app.path().resource_dir() {
+        extra.push(res_dir.join("web"));
+        extra.push(res_dir.join("dist-web"));
+    }
+    resolve_web_dist_dir(&extra)
+}
+
+fn desktop_web_data_dir(state: &AppDbState) -> Result<PathBuf, String> {
+    Ok(active_paths(state)?.base_data_dir.join("web_portal_runtime"))
+}
+
+fn desktop_web_schema_roots(app: &tauri::AppHandle) -> Vec<PathBuf> {
+    let mut extra = Vec::new();
+    if let Ok(res_dir) = app.path().resource_dir() {
+        extra.push(res_dir.join("schemas"));
+    }
+    extra
+}
+
+#[tauri::command]
+fn get_web_server_status(
+    app: tauri::AppHandle,
+    db_state: tauri::State<'_, AppDbState>,
+    web_state: tauri::State<'_, WebServerState>,
+) -> Result<WebServerStatus, String> {
+    let data_dir = desktop_web_data_dir(&db_state)?;
+    let web_dir = desktop_web_dir(&app);
+    let guard = web_state
+        .controller
+        .lock()
+        .map_err(|_| "Web 服务状态锁获取失败".to_owned())?;
+    Ok(guard.status(web_dir.as_deref(), &data_dir))
+}
+
+#[tauri::command]
+fn start_web_server(
+    app: tauri::AppHandle,
+    port: u16,
+    allow_lan: bool,
+    db_state: tauri::State<'_, AppDbState>,
+    web_state: tauri::State<'_, WebServerState>,
+) -> Result<WebServerStatus, String> {
+    let data_dir = desktop_web_data_dir(&db_state)?;
+    let extra_schema_roots = desktop_web_schema_roots(&app);
+    let (db_path, catalog_db_path) =
+        ensure_general_databases_seeded(&data_dir, &extra_schema_roots)?;
+    let web_dir = desktop_web_dir(&app);
+    let mut guard = web_state
+        .controller
+        .lock()
+        .map_err(|_| "Web 服务状态锁获取失败".to_owned())?;
+    guard.start(
+        port,
+        allow_lan,
+        WebServerPaths {
+            db_path,
+            catalog_db_path: Some(catalog_db_path),
+            web_dir,
+        },
+        &data_dir,
+    )
+}
+
+#[tauri::command]
+fn stop_web_server(
+    app: tauri::AppHandle,
+    db_state: tauri::State<'_, AppDbState>,
+    web_state: tauri::State<'_, WebServerState>,
+) -> Result<WebServerStatus, String> {
+    let data_dir = desktop_web_data_dir(&db_state)?;
+    let web_dir = desktop_web_dir(&app);
+    let mut guard = web_state
+        .controller
+        .lock()
+        .map_err(|_| "Web 服务状态锁获取失败".to_owned())?;
+    Ok(guard.stop(web_dir.as_deref(), &data_dir))
+}
+
+fn validate_external_http_url(url: &str) -> Result<String, String> {
+    let trimmed = url.trim();
+    if trimmed.is_empty()
+        || trimmed.chars().any(|ch| {
+            ch.is_control()
+                || ch.is_whitespace()
+                || ['"', '\'', '`', '$', '&', '|', '<', '>', '^', '%', '(', ')', ';', ',', '!']
+                    .contains(&ch)
+        })
+    {
+        return Err("仅支持打开合法的 http/https 访问地址".to_owned());
+    }
+    let parsed = tauri::Url::parse(trimmed)
+        .map_err(|_| "仅支持打开合法的 http/https 访问地址".to_owned())?;
+    if !matches!(parsed.scheme(), "http" | "https") || !parsed.has_host() {
+        return Err("仅支持打开合法的 http/https 访问地址".to_owned());
+    }
+    Ok(parsed.as_str().to_owned())
+}
+
+#[tauri::command]
+fn open_external_url(url: String) -> Result<(), String> {
+    let safe_url = validate_external_http_url(&url)?;
+
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        std::process::Command::new("cmd")
+            .args(["/C", "start", "", &safe_url])
+            .creation_flags(CREATE_NO_WINDOW)
+            .spawn()
+            .map_err(|e| format!("打开系统浏览器失败: {e}"))?;
+    }
+    #[cfg(target_os = "macos")]
+    {
+        std::process::Command::new("open")
+            .arg(&safe_url)
+            .spawn()
+            .map_err(|e| format!("打开系统浏览器失败: {e}"))?;
+    }
+    #[cfg(all(not(target_os = "windows"), not(target_os = "macos")))]
+    {
+        std::process::Command::new("xdg-open")
+            .arg(&safe_url)
+            .spawn()
+            .map_err(|e| format!("打开系统浏览器失败: {e}"))?;
+    }
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -1332,6 +1471,9 @@ pub fn run() {
             app.manage(AppDbState {
                 active: RwLock::new(paths),
             });
+            app.manage(WebServerState {
+                controller: Mutex::new(WebServerController::default()),
+            });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -1350,6 +1492,10 @@ pub fn run() {
             read_local_files_for_cas_parse_cmd,
             write_binary_export_file_cmd,
             export_html_to_pdf_file_cmd,
+            get_web_server_status,
+            start_web_server,
+            stop_web_server,
+            open_external_url,
             validate_cas_inputs,
             resolve_cas_names,
             list_missing_cas_names_cmd,
@@ -1380,6 +1526,21 @@ pub fn run() {
             check_app_update,
             install_app_update
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .build(tauri::generate_context!())
+        .expect("error while building tauri application")
+        .run(|app_handle, event| {
+            if matches!(event, tauri::RunEvent::Exit) {
+                if let (Some(web_state), Some(db_state)) = (
+                    app_handle.try_state::<WebServerState>(),
+                    app_handle.try_state::<AppDbState>(),
+                ) {
+                    if let (Ok(mut guard), Ok(data_dir)) =
+                        (web_state.controller.lock(), desktop_web_data_dir(&db_state))
+                    {
+                        let web_dir = desktop_web_dir(app_handle);
+                        let _ = guard.stop(web_dir.as_deref(), &data_dir);
+                    }
+                }
+            }
+        });
 }

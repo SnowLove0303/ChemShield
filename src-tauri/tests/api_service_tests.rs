@@ -448,3 +448,65 @@ fn chemshield_api_serves_web_validation_names_facets_static_spa_and_guards_trave
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dbs.dir);
 }
+
+#[test]
+fn embedded_web_server_controller_starts_serves_stops_and_releases_port() {
+    use universal_compliance_shell_lib::domain::web_server::{WebServerController, WebServerPaths};
+
+    let dbs = TempSeedDbs::create("web_ctrl");
+    let web_dir = dbs.dir.join("web");
+    std::fs::create_dir_all(&web_dir).expect("create web dir");
+    std::fs::write(web_dir.join("index.html"), "<html><body>Embedded Web</body></html>")
+        .expect("write index.html");
+
+    let mut ctrl = WebServerController::default();
+
+    // Reject privileged port
+    assert!(ctrl
+        .start(
+            80,
+            false,
+            WebServerPaths {
+                db_path: dbs.db_path.clone(),
+                catalog_db_path: Some(dbs.catalog_db_path.clone()),
+                web_dir: Some(web_dir.clone()),
+            },
+            &dbs.dir,
+        )
+        .is_err());
+
+    let started = ctrl
+        .start(
+            0,
+            false,
+            WebServerPaths {
+                db_path: dbs.db_path.clone(),
+                catalog_db_path: Some(dbs.catalog_db_path.clone()),
+                web_dir: Some(web_dir.clone()),
+            },
+            &dbs.dir,
+        )
+        .expect("start embedded web server");
+    assert!(started.running);
+    let url = started.local_url.expect("local_url present");
+    let addr = url.strip_prefix("http://").expect("http prefix");
+
+    let (health_status, health_body) =
+        send_raw_http(addr, "GET /api/health HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+    assert_eq!(health_status, 200);
+    assert!(health_body.contains("\"ok\":true"));
+
+    let (html_status, html_body) = send_raw_http(addr, "GET / HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+    assert_eq!(html_status, 200);
+    assert!(html_body.contains("Embedded Web"));
+
+    let stopped = ctrl.stop(Some(&web_dir), &dbs.dir);
+    assert!(!stopped.running);
+
+    // Port must be cleanly released immediately after stop
+    let rebound = std::net::TcpListener::bind(("127.0.0.1", started.port));
+    assert!(rebound.is_ok(), "port {} should be released after stop", started.port);
+    drop(rebound);
+
+    let _ = std::fs::remove_dir_all(&dbs.dir);
+}
