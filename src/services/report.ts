@@ -1,5 +1,6 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import type { AssessmentMode, CasInputRow, CasSubjectKind } from "./cas";
+import { requestWebApi } from "./httpClient";
 
 export type CheckOutcome =
   | "FAIL"
@@ -151,7 +152,19 @@ export async function generateComplianceReport(
   scenarioProfile?: ScenarioProfile | null,
 ): Promise<ComplianceReport> {
   if (!isTauri()) {
-    throw new Error("Tauri desktop runtime is required to generate compliance reports.");
+    const res = await requestWebApi<{ ok: boolean; report: ComplianceReport }>(
+      "/api/check",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          rows,
+          regulations: regulationIds,
+          all_regulations: false,
+          scenario_profile: scenarioProfile ?? null,
+        }),
+      },
+    );
+    return res.report;
   }
 
   return invoke<ComplianceReport>("generate_compliance_report", {

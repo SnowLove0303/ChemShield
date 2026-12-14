@@ -2,17 +2,21 @@ use std::env;
 use std::fs;
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::thread;
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
-use universal_compliance_shell_lib::core::cas::CasInputRow;
+use universal_compliance_shell_lib::core::cas::{validate_cas_batch_with_tokens, CasInputRow};
+use universal_compliance_shell_lib::domain::bootstrap::ensure_general_databases_seeded;
 use universal_compliance_shell_lib::domain::report_service::{
-    execute_compliance_check_request, list_available_regulations, ComplianceCheckRequest,
+    execute_compliance_check_request, list_available_regulations,
+    list_available_regulations_with_facets, ComplianceCheckRequest,
 };
+use universal_compliance_shell_lib::domain::undisclosed_tokens::get_undisclosed_cas_tokens;
 use universal_compliance_shell_lib::infra::db::{
+    catalog::{open_and_init_catalog, resolve_cas_metadata_combined},
     open_and_init,
     repo::{get_regulation_source_docs_by_code, search_regulation_source_docs},
 };
@@ -20,10 +24,36 @@ use universal_compliance_shell_lib::infra::db::{
 const MAX_HTTP_BODY_BYTES: usize = 4 * 1024 * 1024;
 const API_VERSION: &str = env!("CARGO_PKG_VERSION");
 
+const STATIC_MIME_TYPES: &[(&str, &str)] = &[
+    ("html", "text/html; charset=utf-8"),
+    ("js", "application/javascript; charset=utf-8"),
+    ("mjs", "application/javascript; charset=utf-8"),
+    ("css", "text/css; charset=utf-8"),
+    ("json", "application/json; charset=utf-8"),
+    ("svg", "image/svg+xml"),
+    ("png", "image/png"),
+    ("ico", "image/x-icon"),
+    ("woff", "font/woff"),
+    ("woff2", "font/woff2"),
+    ("wasm", "application/wasm"),
+    ("txt", "text/plain; charset=utf-8"),
+];
+
 #[derive(Debug, Clone)]
 struct DbPaths {
     db_path: PathBuf,
     catalog_db_path: Option<PathBuf>,
+    web_dir: Option<PathBuf>,
+}
+
+#[derive(Debug, Deserialize)]
+struct ValidateCasRequest {
+    rows: Vec<CasInputRow>,
+}
+
+#[derive(Debug, Deserialize)]
+struct ResolveCasNamesRequest {
+    cas_numbers: Vec<String>,
 }
 
 #[derive(Serialize)]
@@ -61,7 +91,60 @@ fn discover_db_paths(
     Ok(DbPaths {
         db_path,
         catalog_db_path,
+        web_dir: None,
     })
+}
+
+fn resolve_serve_paths(
+    explicit_db: Option<PathBuf>,
+    explicit_catalog: Option<PathBuf>,
+    explicit_data_dir: Option<PathBuf>,
+    explicit_web_dir: Option<PathBuf>,
+) -> Result<DbPaths, String> {
+    let data_dir = explicit_data_dir
+        .or_else(|| env::var_os("CHEMSHIELD_WEB_DATA_DIR").map(PathBuf::from));
+
+    let mut resolved = if let Some(dir) = data_dir.filter(|_| explicit_db.is_none()) {
+        let (db_path, catalog_db_path) = ensure_general_databases_seeded(&dir, &[])?;
+        DbPaths {
+            db_path,
+            catalog_db_path: Some(catalog_db_path),
+            web_dir: None,
+        }
+    } else if explicit_db.is_some() || find_existing_db("compliance.db").is_some() {
+        discover_db_paths(explicit_db, explicit_catalog)?
+    } else {
+        let fallback_dir = env::current_exe()
+            .ok()
+            .and_then(|p| p.parent().map(|d| d.join("web_data")))
+            .unwrap_or_else(|| PathBuf::from("web_data"));
+        let (db_path, catalog_db_path) = ensure_general_databases_seeded(&fallback_dir, &[])?;
+        DbPaths {
+            db_path,
+            catalog_db_path: Some(catalog_db_path),
+            web_dir: None,
+        }
+    };
+
+    let web_dir_candidate = explicit_web_dir
+        .or_else(|| env::var_os("CHEMSHIELD_WEB_DIR").map(PathBuf::from))
+        .or_else(|| {
+            env::current_exe().ok().and_then(|p| {
+                let d = p.parent()?.join("web");
+                d.join("index.html").is_file().then_some(d)
+            })
+        });
+
+    if let Some(raw_web) = web_dir_candidate {
+        if !raw_web.is_dir() {
+            return Err(format!("指定的 Web 静态目录不存在: {}", raw_web.display()));
+        }
+        let canon = fs::canonicalize(&raw_web)
+            .map_err(|e| format!("无法规范化 Web 静态目录 {}: {e}", raw_web.display()))?;
+        resolved.web_dir = Some(canon);
+    }
+
+    Ok(resolved)
 }
 
 fn find_existing_db(file_name: &str) -> Option<PathBuf> {
@@ -90,7 +173,7 @@ fn print_usage() {
          \tchemshield_api source-docs --code <CODE> [--db <path>]\n\
          \tchemshield_api search-docs --query <q> [--code <CODE>] [--limit <N>] [--db <path>]\n\
          \tchemshield_api check [--db <path>] [--catalog-db <path>] [--all | --regs <codes_or_ids>] [--input <file.json> | --rows-json <json> | --stdin]\n\
-         \tchemshield_api serve [--host 127.0.0.1] [--port 18080] [--db <path>] [--catalog-db <path>]"
+         \tchemshield_api serve [--host 127.0.0.1] [--port 18080] [--db <path>] [--catalog-db <path>] [--data-dir <dir>] [--web-dir <dir>]"
     );
 }
 
@@ -318,6 +401,8 @@ fn cmd_serve(args: &[String]) -> Result<(), String> {
     let mut port: u16 = 18080;
     let mut db: Option<PathBuf> = None;
     let mut catalog_db: Option<PathBuf> = None;
+    let mut data_dir: Option<PathBuf> = None;
+    let mut web_dir: Option<PathBuf> = None;
 
     let mut i = 0;
     while i < args.len() {
@@ -333,12 +418,18 @@ fn cmd_serve(args: &[String]) -> Result<(), String> {
             "--catalog-db" => {
                 catalog_db = Some(PathBuf::from(next_flag_value(args, &mut i, "--catalog-db")?))
             }
+            "--data-dir" => {
+                data_dir = Some(PathBuf::from(next_flag_value(args, &mut i, "--data-dir")?))
+            }
+            "--web-dir" => {
+                web_dir = Some(PathBuf::from(next_flag_value(args, &mut i, "--web-dir")?))
+            }
             other => return Err(format!("未知参数: {other}")),
         }
         i += 1;
     }
 
-    let paths = Arc::new(discover_db_paths(db, catalog_db)?);
+    let paths = Arc::new(resolve_serve_paths(db, catalog_db, data_dir, web_dir)?);
     let listener = TcpListener::bind((host.as_str(), port))
         .map_err(|e| format!("绑定 HTTP 端口 {host}:{port} 失败: {e}"))?;
     let local_addr = listener
@@ -350,6 +441,7 @@ fn cmd_serve(args: &[String]) -> Result<(), String> {
         "listening": format!("http://{local_addr}"),
         "db": paths.db_path,
         "catalog_db": paths.catalog_db_path,
+        "web_dir": paths.web_dir,
     });
     println!("{ready}");
     let _ = io::stdout().flush();
@@ -370,16 +462,19 @@ fn cmd_serve(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-fn write_http_response(
+fn write_http_bytes_response(
     stream: &mut TcpStream,
     status: u16,
     reason: &str,
+    content_type: &str,
+    cache_control: &str,
     body: &[u8],
 ) -> io::Result<()> {
     let header = format!(
         "HTTP/1.1 {status} {reason}\r\n\
-         Content-Type: application/json; charset=utf-8\r\n\
+         Content-Type: {content_type}\r\n\
          Content-Length: {}\r\n\
+         Cache-Control: {cache_control}\r\n\
          Access-Control-Allow-Origin: *\r\n\
          Access-Control-Allow-Methods: GET, POST, OPTIONS\r\n\
          Access-Control-Allow-Headers: Content-Type\r\n\
@@ -389,6 +484,86 @@ fn write_http_response(
     stream.write_all(header.as_bytes())?;
     stream.write_all(body)?;
     stream.flush()
+}
+
+fn write_http_response(
+    stream: &mut TcpStream,
+    status: u16,
+    reason: &str,
+    body: &[u8],
+) -> io::Result<()> {
+    write_http_bytes_response(
+        stream,
+        status,
+        reason,
+        "application/json; charset=utf-8",
+        "no-store",
+        body,
+    )
+}
+
+fn content_type_for_path(path: &Path) -> &'static str {
+    let ext = path
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|s| s.to_ascii_lowercase())
+        .unwrap_or_default();
+    STATIC_MIME_TYPES
+        .iter()
+        .find(|(k, _)| *k == ext)
+        .map(|(_, mime)| *mime)
+        .unwrap_or("application/octet-stream")
+}
+
+fn try_serve_static_asset(
+    stream: &mut TcpStream,
+    web_dir: &Path,
+    request_path: &str,
+) -> io::Result<bool> {
+    if request_path.starts_with("/api/") || request_path == "/api" {
+        return Ok(false);
+    }
+    let decoded = decode_query_component(request_path);
+    let trimmed = decoded.trim_start_matches('/');
+    if trimmed.contains('\\') || trimmed.split('/').any(|seg| seg == "..") {
+        respond_error(stream, 403, "Forbidden", "非法静态资源路径")?;
+        return Ok(true);
+    }
+
+    let rel_path = if trimmed.is_empty() { "index.html" } else { trimmed };
+    let candidate = web_dir.join(rel_path);
+    let target = match fs::canonicalize(&candidate) {
+        Ok(canon) if canon.starts_with(web_dir) && canon.is_file() => canon,
+        _ => {
+            // Extensionless SPA route fallback to index.html; missing static asset returns 404
+            let has_extension = Path::new(rel_path).extension().is_some();
+            if has_extension {
+                respond_error(stream, 404, "Not Found", "静态资源不存在")?;
+                return Ok(true);
+            }
+            let fallback = web_dir.join("index.html");
+            match fs::canonicalize(&fallback) {
+                Ok(canon) if canon.starts_with(web_dir) && canon.is_file() => canon,
+                _ => return Ok(false),
+            }
+        }
+    };
+
+    let bytes = match fs::read(&target) {
+        Ok(b) => b,
+        Err(err) => {
+            respond_error(stream, 500, "Internal Server Error", &format!("读取静态资源失败: {err}"))?;
+            return Ok(true);
+        }
+    };
+    let mime = content_type_for_path(&target);
+    let cache_ctrl = if rel_path.starts_with("assets/") {
+        "public, max-age=31536000, immutable"
+    } else {
+        "no-cache"
+    };
+    write_http_bytes_response(stream, 200, "OK", mime, cache_ctrl, &bytes)?;
+    Ok(true)
 }
 
 fn respond_json<T: Serialize>(stream: &mut TcpStream, status: u16, reason: &str, payload: &T) -> io::Result<()> {
@@ -512,8 +687,13 @@ fn handle_connection(mut stream: TcpStream, paths: &DbPaths) -> io::Result<()> {
             }
             let c_refs: Vec<&str> = countries.iter().map(String::as_str).collect();
             let i_refs: Vec<&str> = industries.iter().map(String::as_str).collect();
-            match list_available_regulations(&paths.db_path, &c_refs, &i_refs, keyword.as_deref()) {
-                Ok(regs) => respond_json(
+            match list_available_regulations_with_facets(
+                &paths.db_path,
+                &c_refs,
+                &i_refs,
+                keyword.as_deref(),
+            ) {
+                Ok((regs, facets)) => respond_json(
                     &mut stream,
                     200,
                     "OK",
@@ -521,9 +701,78 @@ fn handle_connection(mut stream: TcpStream, paths: &DbPaths) -> io::Result<()> {
                         "ok": true,
                         "count": regs.len(),
                         "regulations": regs,
+                        "facets": facets,
                     }),
                 ),
                 Err(err) => respond_error(&mut stream, 500, "Internal Server Error", &err),
+            }
+        }
+        ("POST", "/api/cas/validate") => {
+            let body_str = match std::str::from_utf8(&body_buf) {
+                Ok(s) => s,
+                Err(_) => return respond_error(&mut stream, 400, "Bad Request", "请求体必须为 UTF-8"),
+            };
+            let req: ValidateCasRequest = match serde_json::from_str(body_str) {
+                Ok(r) => r,
+                Err(e) => {
+                    return respond_error(
+                        &mut stream,
+                        400,
+                        "Bad Request",
+                        &format!("请求 JSON 格式错误: {e}"),
+                    )
+                }
+            };
+            let validation =
+                validate_cas_batch_with_tokens(&req.rows, get_undisclosed_cas_tokens());
+            respond_json(
+                &mut stream,
+                200,
+                "OK",
+                &serde_json::json!({
+                    "ok": true,
+                    "validation": validation,
+                }),
+            )
+        }
+        ("POST", "/api/cas/resolve-names") => {
+            let body_str = match std::str::from_utf8(&body_buf) {
+                Ok(s) => s,
+                Err(_) => return respond_error(&mut stream, 400, "Bad Request", "请求体必须为 UTF-8"),
+            };
+            let req: ResolveCasNamesRequest = match serde_json::from_str(body_str) {
+                Ok(r) => r,
+                Err(e) => {
+                    return respond_error(
+                        &mut stream,
+                        400,
+                        "Bad Request",
+                        &format!("请求 JSON 格式错误: {e}"),
+                    )
+                }
+            };
+            let conn = match open_and_init(&paths.db_path) {
+                Ok(c) => c,
+                Err(err) => {
+                    return respond_error(&mut stream, 500, "Internal Server Error", &err.to_string())
+                }
+            };
+            let cat_conn = paths
+                .catalog_db_path
+                .as_deref()
+                .filter(|p| p.is_file())
+                .and_then(|p| open_and_init_catalog(p).ok());
+            match resolve_cas_metadata_combined(&conn, cat_conn.as_ref(), &req.cas_numbers) {
+                Ok(names) => respond_json(
+                    &mut stream,
+                    200,
+                    "OK",
+                    &serde_json::json!({
+                        "ok": true,
+                        "names": names,
+                    }),
+                ),
+                Err(err) => respond_error(&mut stream, 500, "Internal Server Error", &err.to_string()),
             }
         }
         ("GET", "/api/source-docs") => {
@@ -623,7 +872,16 @@ fn handle_connection(mut stream: TcpStream, paths: &DbPaths) -> io::Result<()> {
                 Err(err) => respond_error(&mut stream, 400, "Bad Request", &err),
             }
         }
-        _ => respond_error(&mut stream, 404, "Not Found", "未知的 API 路径"),
+        _ => {
+            if method == "GET" {
+                if let Some(web_dir) = paths.web_dir.as_deref() {
+                    if try_serve_static_asset(&mut stream, web_dir, path)? {
+                        return Ok(());
+                    }
+                }
+            }
+            respond_error(&mut stream, 404, "Not Found", "未知的 API 路径")
+        }
     }
 }
 

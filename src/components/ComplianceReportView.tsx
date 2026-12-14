@@ -22,6 +22,7 @@ import {
   buildSubstanceTooltip,
   parseDistinctAliases,
 } from "./SubstanceNameCell";
+import { isWebOnlyMode } from "../utils/runtimeMode";
 
 export interface ReportProjectBinding {
   projectId: string;
@@ -36,6 +37,7 @@ export interface ComplianceReportViewProps {
   projectBinding?: ReportProjectBinding | null;
   availableProjects?: ProjectSummaryRecord[];
   archiveEnabled?: boolean;
+  webMode?: boolean;
   onToggleArchiveEnabled?: (enabled: boolean) => Promise<void> | void;
   initialArchivedInfo?: { projectId: string; modelCode: string } | null;
   initialArchiveError?: string | null;
@@ -62,6 +64,7 @@ export function ComplianceReportView({
   projectBinding,
   availableProjects = [],
   archiveEnabled = true,
+  webMode,
   onToggleArchiveEnabled,
   initialArchivedInfo = null,
   initialArchiveError = null,
@@ -72,6 +75,7 @@ export function ComplianceReportView({
   onReselectRegulations,
   onCatalogUpdated,
 }: ComplianceReportViewProps) {
+  const isWebMode = webMode ?? isWebOnlyMode();
   const [filterMode, setFilterMode] = useState<ReportFilterMode>("all");
   const [groupMode, setGroupMode] = useState<ReportGroupMode>("by-regulation");
   const [archiveOpen, setArchiveOpen] = useState<boolean>(false);
@@ -268,6 +272,7 @@ export function ComplianceReportView({
             <SlidersHorizontal size={13} strokeWidth={1.75} aria-hidden="true" />
             <span>重选法规</span>
           </button>
+          {!isWebMode && (
           <button
             type="button"
             className="cas-mini-btn"
@@ -286,6 +291,7 @@ export function ComplianceReportView({
                     : "归档到项目"}
             </span>
           </button>
+          )}
           <ReportExportControl
             buildDocument={(scope) =>
               buildExportDocumentFromLiveReport(report, {
@@ -304,6 +310,7 @@ export function ComplianceReportView({
               setExportError(msg);
             }}
           />
+          {!isWebMode && (
           <label className="cas-archive-toggle">
             <input
               type="checkbox"
@@ -312,7 +319,8 @@ export function ComplianceReportView({
             />
             <span>留档记录</span>
           </label>
-          {archivedInfo && (
+          )}
+          {!isWebMode && archivedInfo && (
             <button
               type="button"
               className="prj-archived-link"
@@ -643,7 +651,8 @@ export function ComplianceReportView({
                                       nameEn={item.substance_name_en}
                                       aliasesZh={item.substance_aliases_zh}
                                       source={item.substance_name_source}
-                                      allowOnlineLookup
+                                      allowOnlineLookup={!isWebMode}
+                                      readOnlyCatalog={isWebMode}
                                       onCatalogUpdated={onCatalogUpdated}
                                     />
                                   )}
@@ -789,7 +798,8 @@ export function ComplianceReportView({
                         nameEn={inputRow.substance_name_en}
                         aliasesZh={inputRow.substance_aliases_zh}
                         source={inputRow.substance_name_source}
-                        allowOnlineLookup
+                        allowOnlineLookup={!isWebMode}
+                        readOnlyCatalog={isWebMode}
                         onCatalogUpdated={onCatalogUpdated}
                       />
                     )}
@@ -872,7 +882,7 @@ export function ComplianceReportView({
         )}
       </div>
 
-      {archiveOpen && (
+      {!isWebMode && archiveOpen && (
         <div
           className="cas-modal-backdrop"
           role="presentation"

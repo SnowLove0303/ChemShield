@@ -1,4 +1,5 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
+import { requestWebApi } from "./httpClient";
 
 export interface RegulationProfile {
   authority?: string | null;
@@ -82,14 +83,24 @@ export interface RegulationDetailQuery {
 export async function fetchRegulationCatalog(
   query: RegulationFilterQuery,
 ): Promise<RegulationCatalogResponse> {
+  const normalizedKeyword = query.keyword?.trim() ?? "";
   if (!isTauri()) {
+    const params = new URLSearchParams();
+    if (query.country) params.set("country", query.country);
+    if (query.industry) params.set("industry", query.industry);
+    if (normalizedKeyword.length > 0) params.set("keyword", normalizedKeyword);
+    const qs = params.toString();
+    const res = await requestWebApi<{
+      ok: boolean;
+      regulations: RegulationSummary[];
+      facets?: RegulationFacets;
+    }>(`/api/regulations${qs ? `?${qs}` : ""}`);
     return {
-      items: [],
-      facets: { countries: [], industries: [] },
+      items: res.regulations ?? [],
+      facets: res.facets ?? { countries: [], industries: [] },
     };
   }
 
-  const normalizedKeyword = query.keyword?.trim() ?? "";
   return invoke<RegulationCatalogResponse>("list_regulations", {
     country: query.country ?? null,
     industry: query.industry ?? null,

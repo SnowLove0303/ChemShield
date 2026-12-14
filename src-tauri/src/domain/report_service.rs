@@ -13,7 +13,10 @@ use crate::domain::undisclosed_tokens::get_undisclosed_cas_tokens;
 use crate::infra::db::{
     catalog::{open_and_init_catalog, resolve_cas_metadata_combined},
     open_and_init,
-    repo::{query_regulation_detail, query_regulation_summaries, RegulationSummaryRecord},
+    repo::{
+        list_regulation_facets, query_regulation_detail, query_regulation_summaries,
+        RegulationFacets, RegulationSummaryRecord,
+    },
 };
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -43,6 +46,20 @@ impl ComplianceCheckRequest {
     }
 }
 
+/// Lists available regulations in `compliance.db` along with country/industry facets.
+pub fn list_available_regulations_with_facets(
+    db_path: &Path,
+    country_filter: &[&str],
+    industry_filter: &[&str],
+    keyword: Option<&str>,
+) -> Result<(Vec<RegulationSummaryRecord>, RegulationFacets), String> {
+    let conn = open_and_init(db_path).map_err(|err| err.to_string())?;
+    let items = query_regulation_summaries(&conn, country_filter, industry_filter, keyword)
+        .map_err(|err| err.to_string())?;
+    let facets = list_regulation_facets(&conn).map_err(|err| err.to_string())?;
+    Ok((items, facets))
+}
+
 /// Lists available regulations in `compliance.db` using dynamic filters (no hardcoded IDs).
 pub fn list_available_regulations(
     db_path: &Path,
@@ -50,9 +67,8 @@ pub fn list_available_regulations(
     industry_filter: &[&str],
     keyword: Option<&str>,
 ) -> Result<Vec<RegulationSummaryRecord>, String> {
-    let conn = open_and_init(db_path).map_err(|err| err.to_string())?;
-    query_regulation_summaries(&conn, country_filter, industry_filter, keyword)
-        .map_err(|err| err.to_string())
+    list_available_regulations_with_facets(db_path, country_filter, industry_filter, keyword)
+        .map(|(items, _)| items)
 }
 
 /// Resolves caller-supplied regulation IDs or codes (`EU_ROHS`, etc.), or all active regulations.

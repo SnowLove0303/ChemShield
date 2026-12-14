@@ -50,6 +50,7 @@ import {
   parseMultipleSdsFiles,
   type ParsedSdsBatchFilesResult,
 } from "../utils/sdsFileParser";
+import { isWebOnlyMode } from "../utils/runtimeMode";
 
 export interface CasCheckViewProps {
   initialRegulations?: RegulationSummary[];
@@ -57,6 +58,7 @@ export interface CasCheckViewProps {
   initialRows?: CasInputRow[];
   launchContext?: ProjectCheckLaunchContext | null;
   archiveEnabled?: boolean;
+  readOnlyCatalog?: boolean;
   onToggleArchiveEnabled?: (enabled: boolean) => Promise<void> | void;
   workspaceLabel?: string;
   onClearLaunchContext?: () => void;
@@ -82,12 +84,14 @@ export function CasCheckView({
   initialRows,
   launchContext,
   archiveEnabled = true,
+  readOnlyCatalog,
   onToggleArchiveEnabled,
   workspaceLabel,
   onClearLaunchContext,
   onArchiveSuccess,
   onJumpToRecords,
 }: CasCheckViewProps) {
+  const webMode = readOnlyCatalog ?? isWebOnlyMode();
   const nextRowSeqRef = useRef<number>(4);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const casInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
@@ -213,18 +217,21 @@ export function CasCheckView({
     [batchText, batchDefaultUnit],
   );
 
-  const loadProjects = async () => {
+  const loadProjects = useCallback(async () => {
+    if (webMode) return;
     try {
       const list = await listProjectRecords();
       setAvailableProjects(list);
     } catch (err: unknown) {
       setReportError(err instanceof Error ? err.message : String(err));
     }
-  };
+  }, [webMode]);
 
   useEffect(() => {
-    void loadProjects();
-  }, []);
+    if (!webMode) {
+      void loadProjects();
+    }
+  }, [webMode, loadProjects]);
 
   useEffect(() => {
     if (!launchContext) return;
@@ -782,7 +789,7 @@ export function CasCheckView({
     setAutoArchiveError(null);
     try {
       const report = await generateComplianceReport(rows, selectedRegIds, activeScenarioProfile);
-      if (archiveEnabled && activeBinding) {
+      if (!webMode && archiveEnabled && activeBinding) {
         try {
           await archiveProjectEvaluation(
             activeBinding.projectId,
@@ -880,9 +887,10 @@ export function CasCheckView({
         <ComplianceReportView
           report={reportData}
           rawRows={rows}
-          projectBinding={activeBinding}
-          availableProjects={availableProjects}
-          archiveEnabled={archiveEnabled}
+          projectBinding={webMode ? null : activeBinding}
+          availableProjects={webMode ? [] : availableProjects}
+          archiveEnabled={webMode ? false : archiveEnabled}
+          webMode={webMode}
           onToggleArchiveEnabled={onToggleArchiveEnabled}
           initialArchivedInfo={autoArchivedInfo}
           initialArchiveError={autoArchiveError}
@@ -936,6 +944,7 @@ export function CasCheckView({
             <span>支持供应商 SDS (PDF) 与 Excel / Word / CSV 配方表</span>
           </div>
         )}
+        {!webMode && (
         <div className="cas-bind-bar">
           <div className="cas-bind-fields">
             <label className="cas-bind-label">
@@ -1029,6 +1038,7 @@ export function CasCheckView({
             </span>
           ) : null}
         </div>
+        )}
 
         <div className="cas-editor-toolbar">
           <div className="cas-editor-actions">
@@ -1222,6 +1232,7 @@ export function CasCheckView({
                           nameEn={casMeta?.name_en ?? null}
                           aliasesZh={casMeta?.aliases_zh ?? null}
                           source={casMeta?.source ?? null}
+                          readOnlyCatalog={webMode}
                           emptyText="—"
                           onCatalogUpdated={handleCatalogUpdated}
                         />

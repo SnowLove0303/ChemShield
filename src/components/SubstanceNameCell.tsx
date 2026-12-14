@@ -67,6 +67,7 @@ export interface SubstanceNameCellProps {
   aliasesZh?: string | null;
   source: string | null;
   allowOnlineLookup?: boolean;
+  readOnlyCatalog?: boolean;
   emptyText?: string;
   compactMaxAliases?: number;
   onCatalogUpdated: (casNo: string, meta: CasNameMetadata) => void;
@@ -79,6 +80,7 @@ export function SubstanceNameCell({
   aliasesZh,
   source,
   allowOnlineLookup = false,
+  readOnlyCatalog = false,
   emptyText = "暂未收录",
   compactMaxAliases = 2,
   onCatalogUpdated,
@@ -175,13 +177,15 @@ export function SubstanceNameCell({
       <div className="zhname-cell" title={tooltip || undefined}>
         <div className="rpt-zhname-row">
           <span className="zhname-primary">{nameZh}</span>
-          <button
-            type="button"
-            className="rpt-inline-link rpt-hover-edit"
-            onClick={startEdit}
-          >
-            改名
-          </button>
+          {!readOnlyCatalog && (
+            <button
+              type="button"
+              className="rpt-inline-link rpt-hover-edit"
+              onClick={startEdit}
+            >
+              改名
+            </button>
+          )}
         </div>
         {previewAliases.length > 0 && (
           <div
@@ -200,7 +204,7 @@ export function SubstanceNameCell({
     <div className="rpt-zhname-cell">
       <div className="rpt-zhname-row">
         <span className="rpt-muted">{emptyText}</span>
-        {!allowOnlineLookup && (
+        {!readOnlyCatalog && !allowOnlineLookup && (
           <button
             type="button"
             className="rpt-inline-link rpt-hover-edit"
@@ -210,7 +214,7 @@ export function SubstanceNameCell({
           </button>
         )}
       </div>
-      {allowOnlineLookup && (
+      {!readOnlyCatalog && allowOnlineLookup && (
         <div className="rpt-inline-actions">
           <button
             type="button"

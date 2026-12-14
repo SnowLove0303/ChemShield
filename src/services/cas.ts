@@ -1,4 +1,5 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
+import { requestWebApi } from "./httpClient";
 
 export type ConcentrationUnit = "%" | "ppm" | "mg/kg";
 export type AssessmentMode = "QUALITATIVE" | "QUANTITATIVE";
@@ -65,28 +66,14 @@ export async function validateCasInputs(
   rows: CasInputRow[],
 ): Promise<CasBatchValidation> {
   if (!isTauri()) {
-    return {
-      total_rows: rows.length,
-      valid_count: 0,
-      warning_count: 0,
-      error_count: 0,
-      duplicate_count: 0,
-      can_run_check: false,
-      rows: rows.map((row, idx) => ({
-        row_id: row.row_id,
-        row_number: idx + 1,
-        normalized_cas: null,
-        normalized_ppm: null,
-        concentration_bounds: null,
-        assessment_mode: null,
-        status: "EMPTY",
-        status_label: "待输入",
-        assessment_summary: null,
-        is_duplicate: false,
-        duplicate_rows: [],
-        messages: ["待连接桌面引擎校验"],
-      })),
-    };
+    const res = await requestWebApi<{ ok: boolean; validation: CasBatchValidation }>(
+      "/api/cas/validate",
+      {
+        method: "POST",
+        body: JSON.stringify({ rows }),
+      },
+    );
+    return res.validation;
   }
 
   return invoke<CasBatchValidation>("validate_cas_inputs", { rows });
@@ -95,8 +82,18 @@ export async function validateCasInputs(
 export async function resolveCasNames(
   casNumbers: string[],
 ): Promise<Record<string, CasNameMetadata>> {
-  if (!isTauri() || casNumbers.length === 0) {
+  if (casNumbers.length === 0) {
     return {};
+  }
+  if (!isTauri()) {
+    const res = await requestWebApi<{
+      ok: boolean;
+      names: Record<string, CasNameMetadata>;
+    }>("/api/cas/resolve-names", {
+      method: "POST",
+      body: JSON.stringify({ cas_numbers: casNumbers }),
+    });
+    return res.names ?? {};
   }
   return invoke<Record<string, CasNameMetadata>>("resolve_cas_names", {
     casNumbers,

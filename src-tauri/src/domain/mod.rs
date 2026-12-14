@@ -1,3 +1,4 @@
+pub mod bootstrap;
 pub mod enterprise_docs;
 pub mod file_bridge;
 pub mod project_service;

@@ -36,8 +36,13 @@ use crate::domain::project_service::{
     EvaluationHistoryDetail, EvaluationHistoryItem, ProjectRecordsDetail, SnapshotDiffResult,
     WorkspaceStateSummary,
 };
-use crate::domain::regulation_pack::import_regulation_pack_file;
-use crate::domain::report_service::{execute_compliance_check_with_scenario, RegulationSelection};
+use crate::domain::bootstrap::{
+    collect_schema_roots, seed_catalog_if_empty_from_roots, seed_regulations_if_empty_from_roots,
+};
+use crate::domain::report_service::{
+    execute_compliance_check_with_scenario, list_available_regulations_with_facets,
+    RegulationSelection,
+};
 use crate::domain::sync::{
     build_download_candidates, build_streaming_http_client, build_updater_endpoints,
     diff_manifest_against_local, download_pending_assets, fetch_remote_manifest,
@@ -49,15 +54,14 @@ use crate::domain::sync::{
 use crate::infra::db::catalog::{
     batch_search_cas_catalog_by_names, enrich_hits_with_controlled_counts, list_missing_cas_names,
     open_and_init_catalog, record_missing_cas_names, resolve_cas_metadata_combined,
-    search_cas_catalog_by_name, seed_catalog_from_tsv_if_empty, upsert_catalog_entry,
-    BatchCasNameSearchItem, CasNameSearchHit, MissingCasNameRecord,
+    search_cas_catalog_by_name, upsert_catalog_entry, BatchCasNameSearchItem, CasNameSearchHit,
+    MissingCasNameRecord,
 };
 use crate::infra::db::open_and_init;
 use crate::infra::db::repo::{
-    get_regulation_source_docs_by_code, list_regulation_facets, query_regulation_detail,
-    query_regulation_summaries, search_regulation_source_docs, ProjectRecord, ProjectSummaryRecord,
-    RegulationDetailResult, RegulationFacets, RegulationSourceDoc, RegulationSummaryRecord,
-    SourceDocSearchHit,
+    get_regulation_source_docs_by_code, query_regulation_detail, query_regulation_summaries,
+    search_regulation_source_docs, ProjectRecord, ProjectSummaryRecord, RegulationDetailResult,
+    RegulationFacets, RegulationSourceDoc, RegulationSummaryRecord, SourceDocSearchHit,
 };
 
 #[derive(Clone)]
@@ -111,20 +115,17 @@ fn list_regulations(
     keyword: Option<String>,
 ) -> Result<RegulationCatalogResponse, String> {
     let paths = active_paths(&state)?;
-    let conn = open_and_init(&paths.db_path).map_err(|err| err.to_string())?;
     let country_tokens = parse_optional_tokens(country.as_deref());
     let industry_tokens = parse_optional_tokens(industry.as_deref());
     let country_refs: Vec<&str> = country_tokens.iter().map(String::as_str).collect();
     let industry_refs: Vec<&str> = industry_tokens.iter().map(String::as_str).collect();
 
-    let items = query_regulation_summaries(
-        &conn,
+    let (items, facets) = list_available_regulations_with_facets(
+        &paths.db_path,
         &country_refs,
         &industry_refs,
         keyword.as_deref(),
-    )
-    .map_err(|err| err.to_string())?;
-    let facets = list_regulation_facets(&conn).map_err(|err| err.to_string())?;
+    )?;
 
     Ok(RegulationCatalogResponse { items, facets })
 }
@@ -253,77 +254,32 @@ fn initialize_workspace_paths(
     })
 }
 
-fn push_schema_roots(app: &tauri::AppHandle, out: &mut Vec<PathBuf>) {
+fn desktop_schema_roots(app: &tauri::AppHandle) -> Vec<PathBuf> {
+    let mut extra = Vec::new();
     if let Ok(res_dir) = app.path().resource_dir() {
-        out.push(res_dir.join("schemas"));
+        extra.push(res_dir.join("schemas"));
     }
-    if let Ok(exe_path) = std::env::current_exe() {
-        if let Some(exe_dir) = exe_path.parent() {
-            out.push(exe_dir.join("schemas"));
-            if let Some(parent) = exe_dir.parent() {
-                out.push(parent.join("schemas"));
-            }
-        }
-    }
-    if let Ok(cwd) = std::env::current_dir() {
-        out.push(cwd.join("schemas"));
-        if let Some(parent) = cwd.parent() {
-            out.push(parent.join("schemas"));
-        }
-    }
-}
-
-fn find_regulation_pack_dir(app: &tauri::AppHandle) -> Option<PathBuf> {
-    let mut roots = Vec::new();
-    push_schema_roots(app, &mut roots);
-    roots
-        .into_iter()
-        .map(|root| root.join("regulations"))
-        .find(|path| path.is_dir())
-}
-
-fn find_cas_catalog_tsv(app: &tauri::AppHandle) -> Option<PathBuf> {
-    let mut roots = Vec::new();
-    push_schema_roots(app, &mut roots);
-    roots
-        .into_iter()
-        .map(|root| root.join("catalogs").join("iecsc_cas_catalog.tsv"))
-        .find(|path| path.is_file())
+    collect_schema_roots(&extra)
 }
 
 fn seed_regulations_if_empty(
     app: &tauri::AppHandle,
     db_path: &Path,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let mut conn = open_and_init(db_path)?;
-    if !query_regulation_summaries(&conn, &[], &[], None)?.is_empty() {
-        return Ok(());
-    }
-
-    if let Some(pack_dir) = find_regulation_pack_dir(app) {
-        let mut json_paths: Vec<PathBuf> = std::fs::read_dir(pack_dir)?
-            .filter_map(Result::ok)
-            .map(|entry| entry.path())
-            .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("json"))
-            .collect();
-        json_paths.sort();
-
-        for path in json_paths {
-            let _ = import_regulation_pack_file(&mut conn, &path)?;
-        }
-    }
-    Ok(())
+    let roots = desktop_schema_roots(app);
+    seed_regulations_if_empty_from_roots(db_path, &roots)
+        .map(|_| ())
+        .map_err(|e| e.into())
 }
 
 fn seed_catalog_if_empty(
     app: &tauri::AppHandle,
     catalog_db_path: &Path,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    let mut conn = open_and_init_catalog(catalog_db_path)?;
-    if let Some(tsv_path) = find_cas_catalog_tsv(app) {
-        let _ = seed_catalog_from_tsv_if_empty(&mut conn, &tsv_path)?;
-    }
-    Ok(())
+    let roots = desktop_schema_roots(app);
+    seed_catalog_if_empty_from_roots(catalog_db_path, &roots)
+        .map(|_| ())
+        .map_err(|e| e.into())
 }
 
 fn build_sync_status(app: &tauri::AppHandle, paths: &ActivePaths) -> Result<SyncStatusSummary, String> {

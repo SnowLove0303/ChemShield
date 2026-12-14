@@ -82,6 +82,7 @@ import {
   formatOutcomeHeadline,
 } from "../src/utils/complianceDisplay";
 import { parseCasBatchText } from "../src/utils/casBatchParser";
+import { isWebOnlyMode } from "../src/utils/runtimeMode";
 import {
   buildExportDocumentFromHistoryDetail,
   buildExportDocumentFromLiveReport,
@@ -776,4 +777,10 @@ test("complianceDisplay renders orthogonal action-specific control types without
   const legacyDisplay = formatControlOrMode("CONDITIONAL", "TRAINING_OR_PROCESS");
   assert.equal(legacyDisplay, "使用规范与防护");
   assert.ok(!legacyDisplay.includes("工艺/培训要求"));
+});
+
+test("isWebOnlyMode distinguishes desktop runtime from browser and explicit web builds", () => {
+  assert.equal(isWebOnlyMode({ isTauriRuntime: false, appMode: "production" }), true);
+  assert.equal(isWebOnlyMode({ isTauriRuntime: true, appMode: "web" }), true);
+  assert.equal(isWebOnlyMode({ isTauriRuntime: true, appMode: "production" }), false);
 });

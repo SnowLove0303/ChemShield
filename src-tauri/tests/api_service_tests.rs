@@ -345,3 +345,106 @@ fn undisclosed_cas_placeholders_evaluate_as_missing_cas_while_numeric_typo_still
         universal_compliance_shell_lib::core::cas::CasSubjectKind::Undisclosed
     );
 }
+
+#[test]
+fn chemshield_api_serves_web_validation_names_facets_static_spa_and_guards_traversal() {
+    let dbs = TempSeedDbs::create("web_spa");
+    let web_dir = dbs.dir.join("dist-web");
+    let assets_dir = web_dir.join("assets");
+    std::fs::create_dir_all(&assets_dir).expect("create web assets dir");
+    std::fs::write(web_dir.join("index.html"), "<!doctype html><html><body>ChemShield Web</body></html>")
+        .expect("write index.html");
+    std::fs::write(assets_dir.join("app.js"), "console.log('chemshield-web');")
+        .expect("write app.js");
+
+    let bin_path = env!("CARGO_BIN_EXE_chemshield_api");
+    let mut child = Command::new(bin_path)
+        .args(["serve", "--host", "127.0.0.1", "--port", "0", "--db"])
+        .arg(&dbs.db_path)
+        .args(["--catalog-db"])
+        .arg(&dbs.catalog_db_path)
+        .args(["--web-dir"])
+        .arg(&web_dir)
+        .stdout(Stdio::piped())
+        .spawn()
+        .expect("spawn chemshield_api serve with web-dir");
+
+    let mut ready_line = String::new();
+    {
+        let stdout = child.stdout.as_mut().expect("child stdout");
+        let mut reader = BufReader::new(stdout);
+        reader.read_line(&mut ready_line).expect("read ready line");
+    }
+    let ready_val: serde_json::Value =
+        serde_json::from_str(&ready_line).expect("parse ready JSON");
+    let listening = ready_val["listening"].as_str().expect("listening URL");
+    let addr = listening.strip_prefix("http://").expect("http prefix");
+
+    // 1. Regulations includes facets
+    let (reg_status, reg_body) =
+        send_raw_http(addr, "GET /api/regulations HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+    assert_eq!(reg_status, 200);
+    let reg_json: serde_json::Value = serde_json::from_str(&reg_body).expect("parse reg JSON");
+    assert_eq!(reg_json["count"], 5);
+    assert!(reg_json["facets"]["countries"].is_array());
+    assert!(reg_json["facets"]["industries"].is_array());
+
+    // 2. POST /api/cas/validate supports undisclosed tokens and rejects check-digit errors
+    let val_req = serde_json::json!({
+        "rows": [
+            {"row_id": "1", "cas_no": "商业机密", "content_raw": "35-45", "unit": "%"},
+            {"row_id": "2", "cas_no": "7440-43-9", "content_raw": "10", "unit": "ppm"},
+            {"row_id": "3", "cas_no": "7439-92-2", "content_raw": "5", "unit": "ppm"}
+        ]
+    })
+    .to_string();
+    let val_http = format!(
+        "POST /api/cas/validate HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{}",
+        val_req.len(),
+        val_req
+    );
+    let (val_status, val_body) = send_raw_http(addr, &val_http);
+    assert_eq!(val_status, 200);
+    let val_json: serde_json::Value = serde_json::from_str(&val_body).expect("parse validate JSON");
+    assert_eq!(val_json["validation"]["valid_count"], 2);
+    assert_eq!(val_json["validation"]["error_count"], 1);
+    assert_eq!(val_json["validation"]["can_run_check"], false);
+
+    // 3. POST /api/cas/resolve-names returns catalog entries read-only
+    let name_req = serde_json::json!({"cas_numbers": ["7440-43-9"]}).to_string();
+    let name_http = format!(
+        "POST /api/cas/resolve-names HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{}",
+        name_req.len(),
+        name_req
+    );
+    let (name_status, name_body) = send_raw_http(addr, &name_http);
+    assert_eq!(name_status, 200);
+    assert!(name_body.contains("7440-43-9"));
+
+    // 4. Static SPA serving + SPA fallback + missing asset 404 + path traversal 403
+    let (root_status, root_body) = send_raw_http(addr, "GET / HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+    assert_eq!(root_status, 200);
+    assert!(root_body.contains("ChemShield Web"));
+
+    let (js_status, js_body) =
+        send_raw_http(addr, "GET /assets/app.js HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+    assert_eq!(js_status, 200);
+    assert!(js_body.contains("chemshield-web"));
+
+    let (spa_status, spa_body) =
+        send_raw_http(addr, "GET /screening/workspace HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+    assert_eq!(spa_status, 200);
+    assert!(spa_body.contains("ChemShield Web"));
+
+    let (miss_status, _) =
+        send_raw_http(addr, "GET /assets/missing.js HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+    assert_eq!(miss_status, 404);
+
+    let (trav_status, _) =
+        send_raw_http(addr, "GET /../../Cargo.toml HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n");
+    assert_eq!(trav_status, 403);
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dbs.dir);
+}

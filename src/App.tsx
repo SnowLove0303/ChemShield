@@ -10,6 +10,7 @@ import { SidebarNav } from "./components/SidebarNav";
 import { SubNavBar } from "./components/SubNavBar";
 import { UpdateCenterModal } from "./components/UpdateCenterModal";
 import { APP_BRAND_NAME, PRIMARY_NAV_ITEMS } from "./config/navigation";
+import { isWebOnlyMode } from "./utils/runtimeMode";
 import type {
   ProjectCheckLaunchContext,
   WorkspaceStateSummary,
@@ -34,6 +35,7 @@ import {
 } from "./services/sync";
 
 export function App() {
+  const webOnlyMode = isWebOnlyMode();
   const [activePrimaryId, setActivePrimaryId] = useState<string>(PRIMARY_NAV_ITEMS[0].id);
   const [activeSubByPrimary, setActiveSubByPrimary] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
@@ -116,12 +118,15 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if (webOnlyMode) {
+      return;
+    }
     void refreshStorageStatus();
     const timer = window.setTimeout(() => {
       void runUpdateCheck(true);
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [refreshStorageStatus, runUpdateCheck]);
+  }, [webOnlyMode, refreshStorageStatus, runUpdateCheck]);
 
   const handleToggleArchiveEnabled = async (enabled: boolean) => {
     try {
@@ -237,6 +242,27 @@ export function App() {
       [activePrimaryId]: subId,
     }));
   };
+
+  if (webOnlyMode) {
+    return (
+      <div className="app-shell app-shell-web">
+        <div className="workspace-column">
+          <header className="web-topbar">
+            <div className="web-brand-group">
+              <BrandWordmark label={APP_BRAND_NAME} className="web-brand-svg" />
+              <span className="web-mode-badge">合规筛查 Web 版</span>
+            </div>
+            <span className="web-mode-note">
+              仅开放 CAS 录入识别、通用法律法规选择与合规报告核查导出（不留存配方记录）
+            </span>
+          </header>
+          <main className="workspace-stage" data-route="compliance:cas-check" aria-label="CAS输入与核查报告">
+            <CasCheckView readOnlyCatalog archiveEnabled={false} />
+          </main>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="app-shell">
